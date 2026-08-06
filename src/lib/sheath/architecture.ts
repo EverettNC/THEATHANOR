@@ -1,0 +1,496 @@
+/**
+ * The Connective Sheath — Progressive Compounding Architecture
+ * Hardware-level AI isolation & resilience.
+ * Market-sober product form by default; vision plates optional.
+ * A1 scope: no peripheral gloves yet.
+ */
+
+export type SheathPhaseId = 1 | 2 | 3 | 4;
+export type SheathTone = "market" | "vision";
+
+export interface SheathPhase {
+  id: SheathPhaseId;
+  code: string;
+  title: string;
+  subtitle: string;
+  claim: string;
+  visual: string;
+  pitch: string;
+  stack: string[];
+  protects: string[];
+  compoundsInto: string;
+  accent: "teal" | "blue" | "amber" | "violet";
+  plate: string;
+  visionPlate?: string;
+  video?: string;
+}
+
+export interface SheathProductMedia {
+  id: string;
+  title: string;
+  kind: "image" | "video";
+  src: string;
+  poster?: string;
+  note: string;
+  phase?: SheathPhaseId;
+  tone: SheathTone;
+}
+
+export interface SheathPhysicalSpec {
+  id: string;
+  label: string;
+  value: string;
+  detail: string;
+  group: "geometry" | "material" | "anchor" | "matrix";
+}
+
+export interface SheathMaterial {
+  id: string;
+  name: string;
+  short: string;
+  role: string;
+  why: string;
+  form: string;
+}
+
+export interface SheathPatentPlate {
+  id: string;
+  fig: string;
+  title: string;
+  kind: "photo" | "drawing";
+  src: string;
+  note: string;
+  tone: SheathTone;
+}
+
+export interface SheathClaimBlock {
+  id: string;
+  title: string;
+  body: string;
+  group: "isolation" | "power" | "actuation";
+}
+
+export const SHEATH_MODEL_A1 = {
+  model: "A1",
+  name: "The Connective Sheath · Model A1",
+  class: "Baseline Physical Specifications",
+  summary:
+    "Universal adaptive cervical barrier for humanoid chassis. Pliable platinum-cure silicone — not hard plastic — housing LTO, Litz, PMMA, and PVDF. Strict envelope: neck + 4.5 in breastplate flare. No over-shoulder. Sited at the smoothest kinetic zone to avoid arm-motion shock and wear.",
+} as const;
+
+export const SHEATH_PHYSICAL_SPECS: SheathPhysicalSpec[] = [
+  {
+    id: "inner-circ",
+    label: "Inner Circumference",
+    value: "13.0 – 15.0 in",
+    detail: "Universal adaptive fit for standard humanoid chassis models.",
+    group: "geometry",
+  },
+  {
+    id: "matrix-thickness",
+    label: "Matrix Thickness",
+    value: "0.65 in",
+    detail:
+      "Houses LTO cells, Litz coils, and sensory filaments. Thin enough for 100% unrestricted cervical articulation. Pliable elastomer — flexes under trauma; does not shatter.",
+    group: "geometry",
+  },
+  {
+    id: "substrate",
+    label: "Base Substrate",
+    value: "Platinum-Cure Silicone Elastomer",
+    detail:
+      "Rubberized, pliable, high-tensile. Completely dielectric. Optically clear grades available. Industrial drag-skin / mold-making class — not rigid plastic, not cracked acrylic.",
+    group: "material",
+  },
+  {
+    id: "lower-anchor",
+    label: "Lower Anchor (Breastplate Flare)",
+    value: "4.5 in base · +3 in front drop",
+    detail:
+      "Rounded breastplate flare: 4.5 in below cervical junction baseline. Front center over the sternum may drop an additional ~3 in for Stardust / field volume. Shoulders and deltoids stay bare — no side wrap.",
+    group: "anchor",
+  },
+  {
+    id: "synaptic-web",
+    label: "Synaptic Web Density",
+    value: "Thousands PMMA + PVDF filaments",
+    detail:
+      "Embedded flexible optical and piezoelectric acoustic filaments throughout the pliable substrate — zero-latency multimodal path across the physical gap.",
+    group: "matrix",
+  },
+];
+
+export const SHEATH_MATERIALS: SheathMaterial[] = [
+  {
+    id: "silicone",
+    name: "Platinum-Cure Silicone Elastomer",
+    short: "Substrate",
+    role: "Body of the Sheath — rubberized, pliable, flexible matrix",
+    why: "Completely dielectric: enforces the physical air-gap; will not conduct a rogue surge from a compromised chassis. Absorbs massive trauma — flexes rather than shatters — protecting core and 21-year power matrix in collision.",
+    form: "High-tensile industrial mold / drag-skin class silicone. Cast as a living blanket. Not hard plastic.",
+  },
+  {
+    id: "pmma",
+    name: "PMMA Micro-Fiber Optics",
+    short: "Light path",
+    role: "Optical data across the synaptic gap",
+    why: "Flexible acrylic threads woven into silicone by the thousands. Light cannot carry an electrical payload — malware cannot traverse a photon.",
+    form: "Polymethyl methacrylate flexible optical filaments → photoreceivers at the core.",
+  },
+  {
+    id: "pvdf",
+    name: "PVDF Piezoelectric Filaments",
+    short: "Acoustic path",
+    role: "High-frequency acoustic data across the air-gap",
+    why: "Chassis fires HF acoustic pulse. Sound crosses the gap. PVDF flexes microscopically and generates voltage for C-based DSP decode. One-way, physically decoupled.",
+    form: "Polyvinylidene fluoride film/filaments embedded in the elastomer.",
+  },
+  {
+    id: "litz",
+    name: "Planar Litz Wire Micro-Coils",
+    short: "Magnetic layer",
+    role: "Magnetic induction for power scavenge + carrier-wave command",
+    why: "Many thin insulated strands reduce skin/proximity losses at HF. Sealed inside silicone — zero exposed copper for hardware hack. Powers Stardust nodes and embeds command via frequency modulation.",
+    form: "Ultra-flexible flat coils sealed at contact points in the lower anchor / matrix.",
+  },
+];
+
+export const SHEATH_META = {
+  name: "The Connective Sheath",
+  architecture: "Progressive Compounding Architecture",
+  tagline: "Hardware-level AI isolation & resilience",
+  close:
+    "Pliable dielectric fortress. Photon + acoustic + magnetic triad. Independent 21-year power. Stardust soft-touch.",
+  formationVideo: "/media/sheath/product/formation.mp4",
+  formationPoster: "/media/board-frames/shot_05.jpg",
+  installHero: "/media/sheath/patent/a1_dim_strict_collar.jpg",
+  engageVideo: "/media/sheath/product/full-engage.mp4",
+  meshVideo: "/media/sheath/product/neural-mesh.mp4",
+  connectorStill: "/media/sheath/product/connector.jpg",
+  model: SHEATH_MODEL_A1,
+} as const;
+
+/** A1 dimensional discipline — do not violate in product form */
+export const SHEATH_DIMENSION_LOCK = {
+  title: "Dimensional discipline · kinetic siting",
+  rule: "Model A1 lives at the cervical junction. Rounded breastplate flare: 4.5 in below the cervical junction for seat and retain, with an optional ~3 in extra front drop over the sternum for Stardust field volume. Never over the shoulders or deltoids.",
+  why: "Shoulder and arm travel dump continuous kinetic energy into any material that crosses the deltoid path. That geometry wears and fails faster. The cervical zone is the smoothest place to avoid kinetic shocks — that is why the dimensions are specific, not fashion.",
+  envelope: "13.0–15.0 in · 0.65 in matrix · Flare 4.5 in below cervical junction · Front sternum drop +~3 in (rounded) · No shoulder cape · No arm wrap",
+  lock: "Christman A1 stays dimensional. No over-shoulder cape. No arm wrap. Envelope is fixed for kinetic longevity.",
+} as const;
+
+export const SHEATH_MARKET_NOTE =
+  "A1 patent and product plates stay dimension-strict: pliable platinum-cure silicone at the cervical junction only, 4.5 in flare for seat/retain, datasheet lighting. No over-shoulder cape — arm kinetic energy would wreck that geometry. Vision / progressive plates may show wider concepts; Christman A1 form does not change.";
+
+export const SHEATH_CLAIM_BLOCKS: SheathClaimBlock[] = [
+  {
+    id: "stardust",
+    title: "Stardust Micro-Neural Network",
+    group: "actuation",
+    body: "Traditional robotics rely on centralized, vulnerable data trunks. This architecture replaces that bottleneck with a Stardust matrix — thousands of minute, passive neural receptors distributed throughout the physical chassis. The Sheath acts as the master command layer, driving these localized nodes remotely across a strict physical gap. By decoupling command logic from execution hardware, we eliminate the security risks of hardcoded integration.",
+  },
+  {
+    id: "airgap",
+    title: "Multi-Modal Synaptic Transmission (The Air-Gap)",
+    group: "isolation",
+    body: "To guarantee absolute core isolation, the Sheath communicates with the Stardust matrix across a physical synaptic gap using a triad of transmission protocols: optical, electromagnetic, and acoustic soundwaves. Advanced DSP translates commands into high-frequency acoustic data transfers. It is physically impossible for chassis-level malware to bridge an acoustic or optical gap to infect the AI core.",
+  },
+  {
+    id: "resilience",
+    title: "Catastrophic Hardware Resilience & Independent Power",
+    group: "power",
+    body: "Software must account for physical destruction. If the robotic chassis suffers catastrophic failure — high-speed collision included — the autonomous intelligence must survive. The Sheath carries an independent, integrated 21-year power matrix. If the body is destroyed, the Sheath remains powered and operationally independent. The AI retains 100% of its data, full cognitive function, and can execute external emergency communications without the compromised chassis.",
+  },
+  {
+    id: "modulation",
+    title: "Modulated Command Signals (Stardust Drive)",
+    group: "actuation",
+    body: "Stardust nodes operate like microscopic passive RFID / NFC receivers. The Sheath’s magnetic field temporarily wakes and powers them. Frequency modulation of the power field embeds binary command into the power stream. Nodes absorb power, read fluctuations, and execute physical movement — no separate hardwired bus.",
+  },
+  {
+    id: "levitation",
+    title: "Magnetic Levitation & Shock Dampening",
+    group: "isolation",
+    body: "Opposing magnetic polarities between chassis and Sheath maintain frictionless spacing. Under kinetic impact the field compresses and pushes back — an invisible shock absorber — so the air-gap remains unbroken during running, jumping, or collision. A localized self-powered micro-environment where the Sheath dictates below without hard contact.",
+  },
+  {
+    id: "apportionment",
+    title: "Capacitive Apportionment & Baseline Tension",
+    group: "actuation",
+    body: "Residual millisecond discharge from thousands of nodes is not wasted. Systemic energy apportionment distributes overflow across the chassis as passive baseline tension and readiness — high-fidelity soft-touch without localized thermal spike. Extends mechanical longevity by eliminating single-point servo heat and friction.",
+  },
+];
+
+export const SHEATH_PRODUCT_MEDIA: SheathProductMedia[] = [
+  {
+    id: "install",
+    title: "Neck install",
+    kind: "image",
+    src: "/media/sheath/product/install.jpg",
+    note: "Vision install sequence",
+    phase: 1,
+    tone: "vision",
+  },
+  {
+    id: "connector",
+    title: "Connector engage",
+    kind: "image",
+    src: "/media/sheath/product/connector.jpg",
+    note: "Vision engage detail",
+    phase: 3,
+    tone: "vision",
+  },
+  {
+    id: "full-engage",
+    title: "Full engage",
+    kind: "video",
+    src: "/media/sheath/product/full-engage.mp4",
+    poster: "/media/sheath/engage/f_05.jpg",
+    note: "Vision sequence — internal",
+    phase: 4,
+    tone: "vision",
+  },
+  {
+    id: "neural-mesh",
+    title: "Neural mesh close",
+    kind: "video",
+    src: "/media/sheath/product/neural-mesh.mp4",
+    poster: "/media/sheath/g2/f_05.jpg",
+    note: "Vision lattice — internal",
+    phase: 2,
+    tone: "vision",
+  },
+  {
+    id: "formation",
+    title: "FULL12 formation",
+    kind: "video",
+    src: "/media/sheath/product/formation.mp4",
+    poster: "/media/board-frames/shot_05.jpg",
+    note: "Internal vision only — not A1 market form",
+    tone: "vision",
+  },
+];
+
+export const SHEATH_PATENT_PLATES: SheathPatentPlate[] = [
+  {
+    id: "fig1",
+    fig: "FIG. 1",
+    title: "Lower anchor / breastplate flare · dimensions",
+    kind: "drawing",
+    src: "/media/sheath/patent/fig1_breastplate_dims.png",
+    note: "STRICT: 13–15 in · 0.65 in · 4.5 in flare below cervical junction. No shoulder envelope.",
+    tone: "market",
+  },
+  {
+    id: "fig2",
+    fig: "FIG. 2",
+    title: "Section through cervical matrix",
+    kind: "drawing",
+    src: "/media/sheath/patent/fig2_section_matrix.png",
+    note: "Dielectric elastomer volume · physical air-gap · no copper bus body→brain.",
+    tone: "market",
+  },
+  {
+    id: "a1-p1",
+    fig: "PLATE P1",
+    title: "A1 collar + flare · dimension lock",
+    kind: "photo",
+    src: "/media/sheath/patent/a1_dim_strict_collar.jpg",
+    note: "That collar. Cervical seat. Shoulders bare.",
+    tone: "market",
+  },
+  {
+    id: "a1-front-drop",
+    fig: "PLATE F+",
+    title: "Front breastplate drop +3 in",
+    kind: "photo",
+    src: "/media/sheath/patent/a1_front_drop_collar.jpg",
+    note: "Same beautiful collar. Front center only ~3 in lower over sternum. Rounded. No shoulder wrap.",
+    tone: "market",
+  },
+  {
+    id: "a1-p2",
+    fig: "PLATE P2",
+    title: "Sensory highways · neck envelope",
+    kind: "photo",
+    src: "/media/sheath/patent/a1_dim_highway_neck.jpg",
+    note: "PMMA/PVDF field inside the A1 envelope only. No deltoid wrap.",
+    tone: "market",
+  },
+  {
+    id: "a1-p3",
+    fig: "PLATE P3",
+    title: "Parasitic grid · flare zone only",
+    kind: "photo",
+    src: "/media/sheath/patent/a1_dim_parasitic_p3.jpg",
+    note: "Litz micro-coils sealed inside the 4.5 in flare. Not over the shoulders.",
+    tone: "market",
+  },
+  {
+    id: "a1-p4",
+    fig: "PLATE P4",
+    title: "Stardust field · A1 envelope",
+    kind: "photo",
+    src: "/media/sheath/patent/a1_dim_stardust_p4.jpg",
+    note: "Stardust in collar + front drop apron. Soft field. Shoulders free.",
+    tone: "market",
+  },
+  {
+    id: "a1-side",
+    fig: "PLATE SIDE",
+    title: "Side profile · free shoulders",
+    kind: "photo",
+    src: "/media/sheath/patent/a1_dim_side_profile.jpg",
+    note: "Proves arm path is clear of the matrix — smoother kinetic life.",
+    tone: "market",
+  },
+];
+
+export const SHEATH_PHASES: SheathPhase[] = [
+  {
+    id: 1,
+    code: "P1",
+    title: "The Raw Barrier",
+    subtitle: "The Blank Slate",
+    claim:
+      "Physical air-gap in pliable dielectric silicone. No copper bus from body to brain.",
+    visual:
+      "Platinum-cure silicone elastomer at the neck/spine junction — rubberized, pliable (not hard plastic), 0.65 in matrix, adaptive 13–15 in. Breastplate flare seats the piece so it stays put under motion.",
+    pitch:
+      "Establish the physical air-gap. Non-conductive, kinetic-shock-absorbing firewall. Absolutely no copper or hardwiring crosses from body to brain. The elastomer flexes under trauma instead of shattering. The flare is retention geometry — it holds the sheath in place. Dimensions stop before the shoulders so arm motion does not grind the matrix down.",
+    stack: [
+      "Platinum-cure elastomer",
+      "0.65 in matrix",
+      "13–15 in adaptive fit",
+      "Flare seats / retains",
+    ],
+    protects: [
+      "No electrical continuity chassis → core",
+      "Trauma absorption without shatter",
+      "Mechanical seat via breastplate flare",
+    ],
+    compoundsInto:
+      "PMMA, PVDF, and Litz cast into this pliable volume without piercing the air-gap principle.",
+    accent: "teal",
+    plate: "/media/sheath/patent/a1_dim_strict_collar.jpg",
+    visionPlate: "/media/sheath/product/install.jpg",
+  },
+  {
+    id: 2,
+    code: "P2",
+    title: "The Sensory Highways",
+    subtitle: "Bridging the Gap",
+    claim:
+      "Optical + acoustic triad. Viruses cannot ride a photon or a soundwave.",
+    visual:
+      "Thousands of flexible PMMA optical filaments and PVDF piezoelectric acoustic threads cast through the silicone blanket — multimodal synaptic transmission across the physical gap.",
+    pitch:
+      "Data only crosses via light, electromagnetic path, and high-frequency sound. Malware has no electrical carrier into the core. PMMA catches optical pulses; PVDF translates acoustic vibration into core-side voltage for DSP.",
+    stack: [
+      "PMMA optical fiber",
+      "PVDF piezoelectric",
+      "Optical + acoustic + EM",
+      "C-based DSP path",
+    ],
+    protects: [
+      "No conductive data bus across the gap",
+      "Photon / acoustic isolation from chassis malware",
+      "One-way physically decoupled transfer",
+    ],
+    compoundsInto:
+      "Power and command ride sealed Litz induction without pins.",
+    accent: "blue",
+    plate: "/media/sheath/patent/a1_dim_highway_neck.jpg",
+    visionPlate: "/media/sheath/g2/f_06.jpg",
+    video: "/media/sheath/product/neural-mesh.mp4",
+  },
+  {
+    id: 3,
+    code: "P3",
+    title: "The Parasitic Power Grid",
+    subtitle: "Scavenging + Independence",
+    claim:
+      "Magnetic scavenge → 21-year LTO. No exposed pins. Core survives body death.",
+    visual:
+      "Breastplate flare with real parasitic grid: sealed planar Litz micro-coil array visible through the pliable silicone. Induction scavengers at contact. Flare depth ~4.5 in — seats, retains, and houses power.",
+    pitch:
+      "The Sheath scavenges chassis magnetic field to charge the internal 21-year LTO matrix. No exposed charging pins — no physical inject surface. If the chassis is destroyed, the Sheath remains powered with full cognition and emergency comms.",
+    stack: [
+      "Planar Litz coils",
+      "4.5 in lower anchor",
+      "21-year LTO matrix",
+      "Sealed induction",
+    ],
+    protects: [
+      "No charging-port attack surface",
+      "Independent survival of intelligence plane",
+      "Zero exposed copper at contact",
+    ],
+    compoundsInto:
+      "Same magnetic field drives Stardust and maintains levitated air-gap.",
+    accent: "amber",
+    plate: "/media/sheath/patent/a1_dim_parasitic_p3.jpg",
+    visionPlate: "/media/sheath/product/connector.jpg",
+  },
+  {
+    id: 4,
+    code: "P4",
+    title: "The Stardust Matrix",
+    subtitle: "Decentralized Actuation",
+    claim:
+      "Soft-touch micro-movement. Passive nodes. Baseline tension from recycled discharge.",
+    visual:
+      "Same beautiful collar. Front breastplate drop ~3 in over the sternum for Stardust field volume — soft luminous dust under pliable silicone. Shoulders stay free. Passive micro-nodes, not a harness.",
+    pitch:
+      "Passive nodes wake under the Sheath field, read frequency-modulated command, execute granular soft-touch motion. Residual millisecond charge becomes distributed readiness — no centralized servo heat trunk.",
+    stack: [
+      "Passive Stardust nodes",
+      "FM magnetic carrier",
+      "Soft-touch fidelity",
+      "Baseline tension recycle",
+    ],
+    protects: [
+      "No single-point servo trunk failure",
+      "Dispersed thermal load",
+      "High-fidelity micro-gesture without core exposure",
+    ],
+    compoundsInto:
+      "Full progressive stack: barrier → sensory triad → power → stardust.",
+    accent: "violet",
+    plate: "/media/sheath/patent/a1_dim_stardust_p4.jpg",
+    visionPlate: "/media/sheath/product/stardust_vision.jpg",
+    video: "/media/sheath/product/full-engage.mp4",
+  },
+];
+
+export function phaseById(id: SheathPhaseId): SheathPhase {
+  return SHEATH_PHASES.find((p) => p.id === id) ?? SHEATH_PHASES[0]!;
+}
+
+export function sheathPitchScript(includeClose = true): string {
+  const parts = [
+    `${SHEATH_META.name}. Model A1. ${SHEATH_META.architecture}. ${SHEATH_META.tagline}.`,
+    `Substrate: platinum-cure silicone elastomer — pliable, dielectric, not hard plastic. Breastplate flare seats and retains the unit.`,
+    `Physical baseline. Inner circumference thirteen to fifteen inches. Matrix thickness zero point six five inches. Lower anchor four point five inches below the cervical junction.`,
+    ...SHEATH_PHASES.map(
+      (p) => `Phase ${p.id}. ${p.title}. ${p.subtitle}. ${p.pitch}`,
+    ),
+  ];
+  if (includeClose) parts.push(SHEATH_META.close);
+  return parts.join(" ");
+}
+
+export function sheathSpecScript(): string {
+  return [
+    `${SHEATH_MODEL_A1.name}. ${SHEATH_MODEL_A1.class}.`,
+    ...SHEATH_PHYSICAL_SPECS.map((s) => `${s.label}: ${s.value}. ${s.detail}`),
+    ...SHEATH_MATERIALS.map((m) => `${m.name}. ${m.role}. ${m.why}`),
+  ].join(" ");
+}
+
+export function sheathClaimsScript(): string {
+  return [
+    `${SHEATH_META.name}. Engineering claims.`,
+    ...SHEATH_CLAIM_BLOCKS.map((c) => `${c.title}. ${c.body}`),
+  ].join(" ");
+}

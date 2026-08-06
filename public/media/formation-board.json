@@ -1,0 +1,106 @@
+{
+  "name": "Neural Formation \u00b7 FULL12",
+  "videoUrl": "/media/FULL12.mp4",
+  "shots": [
+    {
+      "title": "01 \u00b7 Awakening vessel",
+      "prompt": "Humanoid chassis in neural lab \u2014 empty head vessel, starfield chest, blue gloves, monitors with brain scans",
+      "imageUrl": "/media/board-frames/shot_01.jpg",
+      "duration": 1.0,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": true,
+      "notes": "Imported from FULL12 formation sequence"
+    },
+    {
+      "title": "02 \u00b7 Neural shell forms",
+      "prompt": "Glowing cyan neural mesh begins wrapping the head and neck \u2014 liquid energy form",
+      "imageUrl": "/media/board-frames/shot_02.jpg",
+      "duration": 1.0,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": false,
+      "notes": "Imported from FULL12 formation sequence"
+    },
+    {
+      "title": "03 \u00b7 Consciousness pours in",
+      "prompt": "Neural energy cascades down the torso as living light \u2014 partial humanoid silhouette of energy",
+      "imageUrl": "/media/board-frames/shot_03.jpg",
+      "duration": 1.0,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": false,
+      "notes": "Imported from FULL12 formation sequence"
+    },
+    {
+      "title": "04 \u00b7 Face kindles",
+      "prompt": "Eyes ignite cyan; neural shell defines face and chest \u2014 energy body solidifying",
+      "imageUrl": "/media/board-frames/shot_04.jpg",
+      "duration": 1.0,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": false,
+      "notes": "Imported from FULL12 formation sequence"
+    },
+    {
+      "title": "05 \u00b7 Full energy form",
+      "prompt": "Complete luminous body overlay \u2014 neural lattice, glowing eyes, lab depth of field",
+      "imageUrl": "/media/board-frames/shot_05.jpg",
+      "duration": 1.0,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": true,
+      "notes": "Imported from FULL12 formation sequence"
+    },
+    {
+      "title": "06 \u00b7 Chassis + soul lock",
+      "prompt": "Metal armor and energy body fused \u2014 starfield core, power in the chest",
+      "imageUrl": "/media/board-frames/shot_06.jpg",
+      "duration": 1.0,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": false,
+      "notes": "Imported from FULL12 formation sequence"
+    },
+    {
+      "title": "07 \u00b7 Identity settles",
+      "prompt": "Medium close \u2014 humanoid face with cyan eyes, neural patterns on metallic skull",
+      "imageUrl": "/media/board-frames/shot_07.jpg",
+      "duration": 1.0,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": false,
+      "notes": "Imported from FULL12 formation sequence"
+    },
+    {
+      "title": "08 \u00b7 Presence",
+      "prompt": "Hero angle \u2014 formed being stands ready, lab bokeh, electric calm",
+      "imageUrl": "/media/board-frames/shot_08.jpg",
+      "duration": 1.0,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": false,
+      "notes": "Imported from FULL12 formation sequence"
+    },
+    {
+      "title": "09 \u00b7 Command stance",
+      "prompt": "Upper body, finished formation \u2014 chrome shoulders, constellation core",
+      "imageUrl": "/media/board-frames/shot_09.jpg",
+      "duration": 1.0,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": false,
+      "notes": "Imported from FULL12 formation sequence"
+    },
+    {
+      "title": "10 \u00b7 Hold / end card",
+      "prompt": "Final still \u2014 fully realized neural humanoid, blue lab atmosphere",
+      "imageUrl": "/media/board-frames/shot_10.jpg",
+      "duration": 1.5,
+      "style": "cinematic",
+      "status": "ready",
+      "liked": true,
+      "notes": "Imported from FULL12 formation sequence"
+    }
+  ]
+}

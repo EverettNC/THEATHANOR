@@ -1,0 +1,184 @@
+import { Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  Flame,
+  MessageSquareText,
+  Shield,
+  Sparkles,
+  Workflow,
+  FlaskConical,
+  BookOpen,
+} from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { EXPERTS } from "@/lib/research/experts";
+import { RESEARCH_STARTERS } from "@/lib/research/knowledge";
+
+const DOORS = [
+  {
+    to: "/research" as const,
+    label: "Intelligence",
+    subtitle: "Mind · multi-expert forge",
+    body: "Eight specialists. Isolation-aware AI systems, materials, controls, and manufacturing — consult solo, team, or full lab.",
+    icon: MessageSquareText,
+    accent: "text-teal border-teal/30 bg-teal-dim/40",
+  },
+  {
+    to: "/sheath" as const,
+    label: "The Sheath",
+    subtitle: "Where intelligence is kept",
+    body: "Air-gapped, shock-absorbing, dielectric housing. Physical firewall and master command layer. Completely decouples mind from body.",
+    icon: Shield,
+    accent: "text-amber border-amber/30 bg-amber-dim/50",
+  },
+  {
+    to: "/stardust" as const,
+    label: "Stardust Chassis",
+    subtitle: "Body · pneumatic matrix",
+    body: "Decentralized, pneumatically driven execution layer. No central brain. Soft-touch trauma-aware limbs. Reality over theory.",
+    icon: Sparkles,
+    accent: "text-violet border-violet/30 bg-violet/10",
+  },
+  {
+    to: "/integration" as const,
+    label: "Integration",
+    subtitle: "Where mind and body marry",
+    body: "Air-gap coupling range. Command drop, tactile return, kinetic trauma, body-loss protocol — instrumented test scenarios T1–T7.",
+    icon: Workflow,
+    accent: "text-blue border-blue/30 bg-blue/10",
+  },
+];
+
+export function CompoundHome() {
+  return (
+    <div className="space-y-8">
+      <section className="relative overflow-hidden rounded-2xl border border-line bg-panel p-6 md:p-10">
+        <div className="lab-grid pointer-events-none absolute inset-0 opacity-30" />
+        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-amber/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-24 left-10 h-56 w-56 rounded-full bg-teal/10 blur-3xl" />
+        <div className="relative max-w-3xl space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="warn">THE ATHANOR</Badge>
+            <Badge variant="accent">The Tower Furnace</Badge>
+          </div>
+          <h1 className="font-display text-balance text-3xl font-bold tracking-tight text-fg md:text-4xl">
+            Where tech meets the crucible
+          </h1>
+          <p className="max-w-2xl text-base leading-relaxed text-fg-muted md:text-lg">
+            Intelligence is isolated and protected inside{" "}
+            <strong className="font-medium text-fg">The Sheath</strong>. The{" "}
+            <strong className="font-medium text-fg">Stardust Chassis</strong> executes without a
+            central brain. They marry only across the air-gap — under test, in the real world.
+          </p>
+          <p className="max-w-2xl text-sm leading-relaxed text-fg-subtle">
+            The Sheath is an air-gapped, shock-absorbing, dielectric housing — master command layer
+            and physical firewall against destruction, kinetic trauma, and hardware-level malware.
+            It sits above the frame as a sovereign umbrella. Not the robot. The housing of the mind.
+          </p>
+          <div className="flex flex-wrap gap-3 pt-1">
+            <Button asChild size="lg" variant="accent">
+              <Link to="/integration">
+                Open Integration
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="secondary">
+              <Link to="/research">Consult Intelligence</Link>
+            </Button>
+            <Button asChild size="lg" variant="ghost">
+              <Link to="/sheath">The Sheath A1</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {DOORS.map(({ to, label, subtitle, body, icon: Icon, accent }) => (
+          <Link
+            key={to}
+            to={to}
+            className="group rounded-2xl border border-line bg-panel p-5 transition-colors hover:border-line-2 hover:bg-panel-2"
+          >
+            <div
+              className={`mb-3 flex h-10 w-10 items-center justify-center rounded-xl border ${accent}`}
+            >
+              <Icon className="h-4 w-4" />
+            </div>
+            <p className="font-display text-lg font-semibold text-fg group-hover:text-teal">
+              {label}
+            </p>
+            <p className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-fg-subtle">
+              {subtitle}
+            </p>
+            <p className="mt-2 text-xs leading-relaxed text-fg-muted">{body}</p>
+          </Link>
+        ))}
+      </section>
+
+      <section className="grid gap-3 sm:grid-cols-3">
+        {[
+          {
+            icon: Flame,
+            title: "Compound law",
+            body: "Mind ⟂ body. Sheath decouples intelligence from chassis. No copper trunks into the core.",
+          },
+          {
+            icon: FlaskConical,
+            title: "Reality over theory",
+            body: "Integration scenarios instrument the air-gap: command out, tactile return, body-loss survival.",
+          },
+          {
+            icon: BookOpen,
+            title: "Grounded lab",
+            body: `${EXPERTS.length} specialists · sheath isolation · stardust pneumatics · plastics & controls.`,
+          },
+        ].map(({ icon: Icon, title, body }) => (
+          <Card key={title} className="border-line bg-panel/80">
+            <CardContent className="flex gap-3 p-4">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-panel-2">
+                <Icon className="h-4 w-4 text-amber" />
+              </div>
+              <div>
+                <p className="text-sm font-semibold text-fg">{title}</p>
+                <p className="mt-0.5 text-xs leading-relaxed text-fg-muted">{body}</p>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </section>
+
+      <section className="space-y-4">
+        <div className="flex items-end justify-between gap-3">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-fg">Start a research thread</h2>
+            <p className="text-sm text-fg-muted">Curated questions across mind, housing, and body</p>
+          </div>
+          <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+            <Link to="/research">
+              All research
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </Button>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {RESEARCH_STARTERS.slice(0, 6).map((s) => (
+            <Link
+              key={s.title}
+              to="/research"
+              search={{ q: s.prompt, mode: "team" }}
+              className="group rounded-xl border border-line bg-surface/40 p-4 transition-colors hover:border-line-2 hover:bg-panel-2"
+            >
+              <div className="mb-2 flex items-center gap-2 text-fg-subtle">
+                <MessageSquareText className="h-3.5 w-3.5" />
+                <span className="text-[11px] font-medium uppercase tracking-wider">Prompt</span>
+              </div>
+              <p className="text-sm font-semibold text-fg group-hover:text-teal">{s.title}</p>
+              <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-fg-muted">{s.prompt}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

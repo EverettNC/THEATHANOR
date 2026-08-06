@@ -1,0 +1,67 @@
+{
+  "name": "The Sheath \u00b7 Progressive Compounding Architecture",
+  "tagline": "Gateway between robotic structure and AI intelligence",
+  "videoUrl": "/media/sheath/product/full-engage.mp4",
+  "shots": [
+    {
+      "title": "00 \u00b7 Title \u00b7 Install",
+      "prompt": "Neck sheath install \u2014 clear silicone barrier seated at cervical junction, neural lattice, technician glove confirm",
+      "imageUrl": "/media/sheath/product/install.jpg",
+      "duration": 3.0,
+      "style": "clinical",
+      "status": "ready",
+      "liked": true,
+      "notes": "PITCH: The Sheath \u2014 Progressive Compounding Architecture. Gateway between robotic structure and AI intelligence."
+    },
+    {
+      "title": "Phase 1 \u00b7 Raw Barrier",
+      "prompt": "Clear platinum-cure silicone mold at neck/spine \u2014 empty air-gap firewall, no copper",
+      "imageUrl": "/media/sheath/product/install.jpg",
+      "duration": 4.0,
+      "style": "clinical",
+      "status": "ready",
+      "liked": true,
+      "notes": "PITCH: Establish the physical air-gap. Non-conductive, kinetic-shock-absorbing firewall. Absolutely no copper or hardwiring crosses from body to brain."
+    },
+    {
+      "title": "Phase 2 \u00b7 Sensory Highways",
+      "prompt": "PMMA optical fibers and PVDF acoustic threads igniting inside clear silicone \u2014 data as light and sound only",
+      "imageUrl": "/media/sheath/g2/f_06.jpg",
+      "duration": 4.0,
+      "style": "clinical",
+      "status": "ready",
+      "liked": true,
+      "notes": "PITCH: Data only crosses via light and high-frequency sound. Viruses cannot ride a photon or acoustic wave. AI core permanently isolated from chassis malware."
+    },
+    {
+      "title": "Phase 3 \u00b7 Parasitic Power",
+      "prompt": "Sealed multi-contact path at barrier edge \u2014 Litz micro-coils, magnetic scavenge, 21-year LTO, no exposed pins",
+      "imageUrl": "/media/sheath/product/connector.jpg",
+      "duration": 4.0,
+      "style": "clinical",
+      "status": "ready",
+      "liked": true,
+      "notes": "PITCH: Sheath scavenges chassis magnetic field for 21-year LTO. No exposed charging pins. No physical access for unauthorized code injection."
+    },
+    {
+      "title": "Phase 4 \u00b7 Stardust Matrix",
+      "prompt": "Full engage \u2014 field climbs cervical stack, soft-touch distributed actuation, residual baseline tension",
+      "imageUrl": "/media/sheath/engage/f_08.jpg",
+      "duration": 4.0,
+      "style": "clinical",
+      "status": "ready",
+      "liked": true,
+      "notes": "PITCH: Magnetic field powers passive Stardust nodes for soft-touch micro-movements. Eliminates concentrated heat of centralized servo trunks."
+    },
+    {
+      "title": "05 \u00b7 Close \u00b7 Claim",
+      "prompt": "Embodiment without exposing the mind",
+      "imageUrl": "/media/sheath/g2/f_09.jpg",
+      "duration": 3.5,
+      "style": "clinical",
+      "status": "ready",
+      "liked": true,
+      "notes": "PITCH: Physical air-gap. Photon data. Acoustic bridge. Magnetic scavenge. Stardust soft-touch."
+    }
+  ]
+}

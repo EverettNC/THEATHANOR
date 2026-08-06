@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#0a0c10"/>
+  <text x="48" y="42" fill="#1fc8b8" font-family="ui-monospace,monospace" font-size="14" letter-spacing="3">FIG. 2  ·  SECTION THROUGH CERVICAL MATRIX  ·  MODEL A1</text>
+  <text x="48" y="64" fill="#8791a3" font-family="ui-monospace,monospace" font-size="11">Dielectric volume, air-gap principle, sealed scavengers — no copper bus across mind path</text>
+  <rect x="480" y="120" width="80" height="480" rx="8" fill="#141a26" stroke="#2a3344" stroke-width="2"/>
+  <text x="492" y="360" fill="#556070" font-family="ui-monospace,monospace" font-size="11" transform="rotate(-90 492 360)">CHASSIS STRUCTURE</text>
+  <rect x="400" y="160" width="80" height="360" fill="rgba(31,200,184,0.12)" stroke="#1fc8b8" stroke-width="2"/>
+  <rect x="560" y="160" width="80" height="360" fill="rgba(31,200,184,0.12)" stroke="#1fc8b8" stroke-width="2"/>
+  <line x1="480" y1="200" x2="480" y2="480" stroke="#e8a838" stroke-dasharray="6 4" stroke-width="2"/>
+  <line x1="560" y1="200" x2="560" y2="480" stroke="#e8a838" stroke-dasharray="6 4" stroke-width="2"/>
+  <text x="600" y="200" fill="#e8a838" font-family="ui-monospace,monospace" font-size="12">PHYSICAL AIR-GAP</text>
+  <text x="600" y="218" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">No copper / hardwire body→brain</text>
+  <line x1="400" y1="540" x2="480" y2="540" stroke="#1fc8b8" stroke-width="1.5"/>
+  <line x1="400" y1="534" x2="400" y2="546" stroke="#1fc8b8"/>
+  <line x1="480" y1="534" x2="480" y2="546" stroke="#1fc8b8"/>
+  <text x="415" y="560" fill="#1fc8b8" font-family="ui-monospace,monospace" font-size="12">0.65 in</text>
+  <rect x="780" y="140" width="440" height="420" rx="12" fill="#0e131c" stroke="#1c2433"/>
+  <text x="804" y="180" fill="#e8a838" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">COMPOUND LAYERS (SECTION)</text>
+  <circle cx="820" cy="220" r="8" fill="rgba(31,200,184,0.3)" stroke="#1fc8b8"/>
+  <text x="840" y="225" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="14">Dielectric silicone matrix</text>
+  <text x="840" y="244" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">Houses LTO cells, Litz coils, filament field</text>
+  <circle cx="820" cy="290" r="8" fill="none" stroke="#e8a838" stroke-dasharray="3 2"/>
+  <text x="840" y="295" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="14">Air-gap interface</text>
+  <text x="840" y="314" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">Non-conductive firewall · kinetic absorb</text>
+  <circle cx="820" cy="360" r="8" fill="#141a26" stroke="#2a3344"/>
+  <text x="840" y="365" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="14">Chassis structure</text>
+  <text x="840" y="384" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">Actuators · magnetic field source</text>
+  <circle cx="820" cy="430" r="8" fill="none" stroke="#4da3ff"/>
+  <text x="840" y="435" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="14">Data path (not copper)</text>
+  <text x="840" y="454" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">Light (PMMA) + HF sound (PVDF) only</text>
+  <text x="804" y="520" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="13">Market-sober product form.</text>
+  <text x="804" y="540" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="13">Full-body formation drape is out of scope for A1 patent plates.</text>
+  <text x="48" y="690" fill="#556070" font-family="ui-monospace,monospace" font-size="11">CHRISTMAN AI PROJECT  ·  FIG. 2 SECTION  ·  MANUFACTURER DATASHEET LANGUAGE</text>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#0a0c10"/>
+  <text x="48" y="42" fill="#1fc8b8" font-family="ui-monospace,monospace" font-size="14" letter-spacing="3">FIG. 1  ·  THE SHEATH MODEL A1  ·  LOWER ANCHOR / BREASTPLATE FLARE</text>
+  <text x="48" y="64" fill="#8791a3" font-family="ui-monospace,monospace" font-size="11">Patent drawing — progressive compounding architecture · dimensional baseline</text>
+  <ellipse cx="420" cy="200" rx="70" ry="48" fill="none" stroke="#2a3344" stroke-width="2"/>
+  <rect x="370" y="240" width="100" height="160" rx="20" fill="none" stroke="#2a3344" stroke-width="2"/>
+  <path d="M370 300 C300 340 280 420 300 520 L540 520 C560 420 540 340 470 300" fill="none" stroke="#2a3344" stroke-width="2"/>
+  <path d="M355 255 C355 230 380 215 420 215 C460 215 485 230 485 255 L485 290 C485 305 460 318 420 318 C380 318 355 305 355 290 Z" fill="rgba(31,200,184,0.08)" stroke="#1fc8b8" stroke-width="2.5"/>
+  <path d="M355 290 C320 320 290 380 300 470 L540 470 C550 380 520 320 485 290 L485 305 C485 318 460 330 420 330 C380 330 355 318 355 305 Z" fill="rgba(232,168,56,0.10)" stroke="#e8a838" stroke-width="2.5"/>
+  <line x1="520" y1="255" x2="520" y2="290" stroke="#e8a838" stroke-width="1.5"/>
+  <line x1="514" y1="255" x2="526" y2="255" stroke="#e8a838"/>
+  <line x1="514" y1="290" x2="526" y2="290" stroke="#e8a838"/>
+  <text x="532" y="278" fill="#e8a838" font-family="ui-monospace,monospace" font-size="12">0.65 in</text>
+  <text x="532" y="294" fill="#8791a3" font-family="ui-monospace,monospace" font-size="10">MATRIX THICKNESS</text>
+  <line x1="300" y1="330" x2="300" y2="470" stroke="#e8a838" stroke-width="1.5"/>
+  <line x1="294" y1="330" x2="306" y2="330" stroke="#e8a838"/>
+  <line x1="294" y1="470" x2="306" y2="470" stroke="#e8a838"/>
+  <text x="160" y="400" fill="#e8a838" font-family="ui-monospace,monospace" font-size="12">4.5 in</text>
+  <text x="130" y="416" fill="#8791a3" font-family="ui-monospace,monospace" font-size="10">LOWER ANCHOR DEPTH</text>
+  <text x="120" y="432" fill="#8791a3" font-family="ui-monospace,monospace" font-size="10">BELOW CERVICAL JUNCTION</text>
+  <path d="M355 270 A65 40 0 0 1 485 270" fill="none" stroke="#1fc8b8" stroke-dasharray="4 3"/>
+  <text x="390" y="200" fill="#1fc8b8" font-family="ui-monospace,monospace" font-size="12">Ø 13.0–15.0 in</text>
+  <text x="385" y="216" fill="#8791a3" font-family="ui-monospace,monospace" font-size="10">INNER CIRCUMFERENCE</text>
+  <rect x="380" y="380" width="80" height="28" rx="4" fill="none" stroke="#c5ccd8" stroke-width="1.5"/>
+  <text x="388" y="398" fill="#c5ccd8" font-family="ui-monospace,monospace" font-size="10">INDUCTION</text>
+  <line x1="460" y1="394" x2="560" y2="360" stroke="#c5ccd8" stroke-width="1"/>
+  <text x="566" y="350" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="13">Primary induction</text>
+  <text x="566" y="368" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">power-scavenging receivers</text>
+  <text x="566" y="386" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">sealed in flare volume</text>
+  <circle cx="500" cy="430" r="10" fill="none" stroke="#1fc8b8" stroke-width="1.5"/>
+  <line x1="510" y1="430" x2="600" y2="450" stroke="#1fc8b8"/>
+  <text x="606" y="448" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="13">Flare retention geometry</text>
+  <text x="606" y="466" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">flare seats / retains on chassis</text>
+  <rect x="780" y="100" width="450" height="500" rx="12" fill="#0e131c" stroke="#1c2433"/>
+  <text x="804" y="140" fill="#e8a838" font-family="ui-monospace,monospace" font-size="12" letter-spacing="2">BASELINE PHYSICAL · MODEL A1</text>
+  <text x="804" y="180" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="15">Inner circumference</text>
+  <text x="804" y="202" fill="#1fc8b8" font-family="ui-monospace,monospace" font-size="18">13.0 – 15.0 in</text>
+  <text x="804" y="222" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">Universal adaptive humanoid chassis fit</text>
+  <text x="804" y="268" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="15">Matrix thickness</text>
+  <text x="804" y="290" fill="#1fc8b8" font-family="ui-monospace,monospace" font-size="18">0.65 in</text>
+  <text x="804" y="310" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">LTO + Litz + filaments · full cervical free</text>
+  <text x="804" y="356" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="15">Base substrate</text>
+  <text x="804" y="378" fill="#1fc8b8" font-family="ui-monospace,monospace" font-size="16">Dielectric platinum-cure silicone</text>
+  <text x="804" y="398" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">Optically clear · non-conductive · kinetic resilient</text>
+  <text x="804" y="444" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="15">Lower anchor (breastplate flare)</text>
+  <text x="804" y="466" fill="#1fc8b8" font-family="ui-monospace,monospace" font-size="18">4.5 in below cervical junction</text>
+  <text x="804" y="486" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">Induction scavengers + peripheral extension hub</text>
+  <text x="804" y="532" fill="#f3f5f9" font-family="ui-sans-serif,system-ui" font-size="15">Synaptic web density</text>
+  <text x="804" y="554" fill="#1fc8b8" font-family="ui-monospace,monospace" font-size="16">PMMA + PVDF filament field</text>
+  <text x="804" y="574" fill="#8791a3" font-family="ui-sans-serif,system-ui" font-size="12">Zero-latency optical / acoustic across air-gap</text>
+  <text x="48" y="690" fill="#556070" font-family="ui-monospace,monospace" font-size="11">CHRISTMAN AI PROJECT  ·  CHRISTMAN PRODUCT FORM  ·  MARKET-SOBER PRODUCT FORM</text>
+  <text x="980" y="690" fill="#556070" font-family="ui-monospace,monospace" font-size="11">NOT TO SCALE · FOR ILLUSTRATION</text>
+</svg>

@@ -1,0 +1,69 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.npm/
+
+# Build / framework
+dist/
+.output/
+.vinxi/
+.tanstack/
+.nitro/
+.vercel/
+.wrangler/
+*.tsbuildinfo
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.json
+
+# Python engines
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.so.corrupt
+.Python
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+uv.lock
+
+# OS / editor
+.DS_Store
+.AppleDouble
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs & local runtime
+*.log
+/tmp/
+/tmp/**
+logs/
+.pglite/
+*.db
+*.sqlite
+
+# Agent / session noise (keep product screenshots)
+.grok/sessions/
+*.local
+
+# Large generated / quarantine if any
+node_modules.lock
+.node_modules.lock
+
+# Oversized local export archives (GitHub 100MB limit)
+public/downloads/*.tar.gz
+public/downloads/*.zip
+!public/downloads/*.json
+!public/downloads/*.md

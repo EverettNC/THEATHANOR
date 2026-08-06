@@ -1,0 +1,1 @@
+Sheath scavenges chassis magnetic field to charge internal 21-year LTO battery. No exposed charging pins. No physical access for unauthorized code injection.
