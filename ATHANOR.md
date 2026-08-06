@@ -23,7 +23,9 @@ Compound where tech meets the crucible.
 
 ## Destination repo
 
-https://github.com/EverettNC/THEATHANOR.git
+https://github.com/EverettNC/THEATHANOR.git  
+**Pinned:** `main` · first commit `b5b2622` (Initial commit: THE ATHANOR compound)  
+Local workbench is this git repo; `origin` tracks THEATHANOR.
 
 ## Engines · Christman-Sound (canonical)
 
