@@ -53,7 +53,7 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **5174** | **UltimateEV** | Code mechanic (with Brockston start.sh) |
 | **8007** | **Guardian** perimeter | Security Layer FastAPI (when running) |
 | **8765** | **Full Sensory Bridge** (`mcp-media-ingestor`) | Whisper · IDE board · being channels · **Vega** · MCP |
-| **3000** | **Christman AI Stack** | 99 beings · clinical network · GitHub Forge |
+| **3000** | **Christman AI Stack** | 99 beings · **Sanctuary** · **Sovereignty & Regs** · **Carbon-in-loop** · **GitHub Forge** |
 | **8080** | **THE ATHANOR** | Compound: Sheath · Research · Stardust · Integration · Foundry |
 | **8618** | **ChristmanVideoEngine** (when running) | CVE render API |
 | **8619** | **ChristmanImageEngine** (when running) | CIE generate API |
@@ -105,7 +105,11 @@ Health examples:
 | **Virtus / AEGIS** | Fusion backbone + outside protector | Rules strong on paper · traffic wiring still open |
 | **External family assessment** | Useful map, **not** measured 9–10/10 scores | `docs/audits/FAMILY_ASSESSMENT_EXTERNAL_2026-08-06.md` |
 | **Tiffany** | Visual language (Tiffany blue / teal) across Brockston & media | CSS tokens in Brockston-Studio; steampunk teal art on LIFE2 |
-| **Family stack UI** | Full 99-being clinical network | `~/Downloads/christman-ai-stack3` · **:3000** |
+| **Family stack UI** | Full 99-being clinical network | `~/Downloads/christman-ai-stack3` · `~/christman-ai-stack2` · **:3000** |
+| **Stack four doors** | Sanctuary · Sovereignty & Regs · Carbon Gate · GitHub Forge | `docs/governance/SOVEREIGNTY_SANCTUARY_CARBON.md` |
+| **Carbon-in-the-loop** | Human releases care language; silicon drafts only | Carbon Gate · Carbon Liaison · conductor carbon-command |
+| **Constance Sanctuary** | Translation / patient-view (mock humans in sim — not live PHI) | Portal tab · Constance Care name-root |
+| **Sovereignty & Regs** | Data sovereignty charters · clearance pipeline · regional tower doctrine | Sovereignty tab · vault July 30 towers |
 
 **Iron Rule:** client stories are never marketing material.
 
