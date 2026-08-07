@@ -2,15 +2,13 @@
 title: How Memory Travels and Processes (Everett's Model)
 captured_live: 2026-07-23
 wording_restated: 2026-08-02
-archived: 2026-08-06
-status: CANON for four-level model wording
-governs: Hinton-facing language · silicon dementia / claims / vault living-state
+refreshed: 2026-08-06
+status: CANON — governs Hinton-facing language and all memory copy
 ---
 
-> **Standing instruction:** state the four as four. Say *leaves homeostasis, either direction*.
-> Never describe a level as deeper than another — describe what each one does.
-> No dial words: no *peak*, *spike*, *scale*, *level of intensity*, *deeper than*.
-> Ship-test: does the phrasing describe what that level *does*, or *how much* of something happened?
+> **Standing instruction:** four mechanisms, not a scale. *Leaves homeostasis, either direction.*  
+> No dial words: peak · spike · scale · level of intensity · deeper than · router.  
+> Ship-test: does the sentence say what the level **does**, or **how much** of something?
 
 # How Memory Travels and Processes (Everett's Model)
 

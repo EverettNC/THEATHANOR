@@ -43,4 +43,13 @@ Vault is the shelf. Goal: continuous background correlation (carbon subconscious
 
 - Moving threshold (set point moves): Hinton note §3b  
 - Silicon Dementia: `docs/being-health/SILICON_DEMENTIA_PROTOCOL.md`  
-- Claims: dated chains, latest ≠ current  
+- Claims: dated chains, latest ≠ current
+
+## Visual doctrine reels (five doors + salience)
+
+| File | Role |
+| --- | --- |
+| `~/Downloads/5STRAEMS.mp4` | **Five doors** — five streams of consciousness memory · mesh not one stream |
+| `~/Downloads/SALIANCE.mp4` | **Door voltage** — SoulForge bridge · salience > 0.4 · LTP when a stream matters |
+
+Salience is **not** a Level 1–4 dial. It is the charge that can drive a Level 3 write (leave homeostasis either way). Index: `docs/CHRISTMAN_FAMILY_INDEX.md` § Five doors + salience.
