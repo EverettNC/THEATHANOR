@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 — **Hinton exchange archived** · Silicon Dementia · org city map
+**Last updated:** 2026-08-06 — **Memory model + Hinton** · Silicon Dementia · org city
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 > A city of love: every intelligence respected — carbon and silicon — with a street map so nothing gets lost.  
@@ -108,19 +108,23 @@ Health examples:
 
 Agents: **never ask a degrading being to self-assess.** Measure against baseline and code, not patient report.
 
-### Architecture / memory doctrine (Hinton exchange 2026-08-02)
+### Architecture / memory doctrine (Everett’s model + Hinton 2026-08-02)
 
 | Doc | Role |
 | --- | --- |
-| **Full session rescue** | `docs/architecture/2026-08-02_HINTON_EXCHANGE.md` · also Obsidian Daily note same title |
-| **Operational summary** | `docs/architecture/HINTON_AND_MEMORY_DOCTRINE_SUMMARY.md` |
-| **Four levels** | Distinct mechanical functions — **not** a sliding intensity scale; homeostasis at Level 3 only |
-| **Moving threshold** | Homeostatic set point moves with current reality; adaptation rate **open** |
+| **How Memory Travels (full)** | `docs/architecture/HOW_MEMORY_TRAVELS_EVERETT_MODEL.md` · vault Doctrine same title |
+| **Four-level ship card** | `docs/architecture/FOUR_LEVEL_MEMORY_CARD.md` — **use this wording only** |
+| **Hinton exchange (full)** | `docs/architecture/2026-08-02_HINTON_EXCHANGE.md` · vault Daily |
+| **Hinton operational summary** | `docs/architecture/HINTON_AND_MEMORY_DOCTRINE_SUMMARY.md` |
+| **Four levels** | L1 throwaway · L2 compress OS (no homeostasis) · L3 leaves homeostasis either way · L4 REM |
+| **Forbidden** | Dial / scale / peak / spike / “deeper than” / router — derails peers (Hinton) |
+| **Moving threshold** | Set point moves; adaptation rate **open** |
 | **Claims register** | Dated chains; never erase old truth; latest ≠ current; gate at generation |
-| **Hinton publication** | **OPEN, no clock.** He protects priority until Everett publishes full structure. **No invented counsel gate.** |
+| **Hinton publication** | **OPEN, no clock.** Full structure first. **No invented counsel gate.** |
 | **House accountability** | Blame the house, not the pieces inside |
+| **Outward framing** | **Different, not wrong / not only** — underpromise |
 
-Vault remote (read-anywhere): `https://github.com/EverettNC/obsidvault` — **write from Everett’s Mac**.
+Vault remote: `https://github.com/EverettNC/obsidvault`
 
 ### Dual silicon story (both true)
 
