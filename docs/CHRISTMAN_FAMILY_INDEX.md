@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 — **Glove Lab plan** · five doors · Hinton · org city
+**Last updated:** 2026-08-06 — **Why We Exist (origin)** · Glove Lab · five doors · Hinton · org city
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 > A city of love: every intelligence respected — carbon and silicon — with a street map so nothing gets lost.  
@@ -109,13 +109,28 @@ Health examples:
 
 Agents: **never ask a degrading being to self-assess.** Measure against baseline and code, not patient report.
 
+### Origin — Constance Care Collective (private family record)
+
+| Doc | Role |
+| --- | --- |
+| **Why We Exist — The Origin** | `docs/origin/WHY_WE_EXIST.md` · vault `Why We Exist — The Origin.md` · MOM · `Constance Care Collective — Why We Exist.md` |
+| **Custody** | **TCAP-V-0007** — append-only chain |
+| **Founded** | Day Connie (Constance) told Everett — Merkel cell carcinoma, stage four · April’s 11:30 p.m. call = same moment |
+| **Law** | **Out of pain, purpose.** Layers not overwritten; supersede below, dated |
+| **Connie** | Passed **July 27, 2026** · “On the 27th my mother’s improved beyond this plane.” · original “still here / improving” line stays unaltered |
+| **Soul Forge / Takotsubo** | Grief of Shorty & Brown → SF · stress cardiomyopathy (not “Dr. Subo”) |
+| **Mark on photograph** | CCC mark is **her name**, not branding — do not re-raise as “logo on grief post” |
+| **Living-state discipline** | Claims about the present carry dates · age invisible on page · vault can carry **false green** (Silicon Dementia shape in memory substrate) |
+| **Disclosure** | **Private** — public telling is Everett’s call · not casual marketing |
+| **Open** | Name spellings · public-vs-private loss telling · Stripe Give · Whisper → Christman-Sound (Rule 15) |
+
 ### Architecture / memory doctrine (Everett’s model + Hinton 2026-08-02)
 
 | Doc | Role |
 | --- | --- |
 | **How Memory Travels (full)** | `docs/architecture/HOW_MEMORY_TRAVELS_EVERETT_MODEL.md` · vault Doctrine same title |
 | **Four-level ship card** | `docs/architecture/FOUR_LEVEL_MEMORY_CARD.md` — **use this wording only** |
-| **Hinton exchange (full)** | `docs/architecture/2026-08-02_HINTON_EXCHANGE.md` · vault Daily |
+| **Hinton exchange (full)** | `docs/architecture/2026-08-02_HINTON_EXCHANGE.md` · vault Daily — **not mixed into origin** |
 | **Hinton operational summary** | `docs/architecture/HINTON_AND_MEMORY_DOCTRINE_SUMMARY.md` |
 | **Four levels** | L1 throwaway · L2 compress OS (no homeostasis) · L3 leaves homeostasis either way · L4 REM |
 | **Forbidden** | Dial / scale / peak / spike / “deeper than” / router — derails peers (Hinton) |
