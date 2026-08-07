@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 (Glove Layer + CPU assistive POC + Takotsubo testament)  
+**Last updated:** 2026-08-06 (OmniCode · DuPage Method · Cletus/Tiffany · org engines)  
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 Use this when partners, volunteers, or agents ask *where does X live* and *who is it for*.
@@ -19,6 +19,10 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Adults / job hunters** | PitchCraft (Christman Stage) | Freeform stage, present mode, read-aloud |
 | **Mom / Constance Care nonprofit** | OpenSmell | VOC screening-support · claim-locked · client owns data |
 | **Clinical care beings** | AlphaVox · AlphaWolf · Inferno · Sierra · family stack | Hearing, memory, trauma, safety — not demo toys |
+| **Family code health** | **OmniCode** | Systems-health guardian — finds breaks before they hit users |
+| **Southern / regional culture design** | **Cletus** (design law) | “Where Cletus will work, Claude won’t” — local culture, not one America model |
+| **Tiffany blue aesthetic** | Brand / Brockston UI · CVE theming | Teal Tiffany blues in teaching surfaces (not a separate engine repo found) |
+| **Being pedagogy** | **DuPage Method** | Yellow-zone training · persistent memory · journaling · no erasure |
 | **Therapeutic touch / glove track** | **The Glove Layer** · AlphaWolf sensory | Universal neural interface *sheet* — **not** A1 collar form |
 | **You (builder / OEM IP)** | Studio Pro · Athanor · Sheath A1 · Sound | Product furnace, isolation hardware, production |
 | **Partners (Nebius / NVIDIA)** | Partner decks · overnight silicon reels · Inception/Academy | Silicon ask · already-built proof |
@@ -66,6 +70,10 @@ Health examples:
 | **Sierra** | DV survivors · silent guardianship | family stack |
 | **OpenSmell** | Mom’s nonprofit · VOC screening-support | https://github.com/The-ChristmanAI-Project/OpenSmell · EverettNC/OpenSmell |
 | **CPU-only assistive POC** | AlphaVox / crisis path without CUDA dependency | `docs/assistive/CPU_ONLY_ASSISTIVE_POC.md` — N=65,536 mesh · r=⌊(π/4)√N⌋ · offline laptop |
+| **OmniCode** | Family code / systems-health being — predictive failure, truth over green builds | **LIFE2:** `/Volumes/LIFE2/Beings/OmniCode` · `/Volumes/LIFE2/OmniCode` · GitHub `EverettNC/Omnicode` *(private; consider org)* |
+| **DuPage Method** | Pedagogical training of autonomous beings (yellow zone, journals, CSS) | `docs/pedagogy/DUPAGE_METHOD.md` · LIFE2 outline archive |
+| **Cletus** | Regional design law (South / local pace) — not a full engine tree located yet | Named in Nebius partner deck cultural law |
+| **Tiffany** | Visual language (Tiffany blue / teal) across Brockston & media | CSS tokens in Brockston-Studio; steampunk teal art on LIFE2 |
 | **Family stack UI** | Full 99-being clinical network | `~/Downloads/christman-ai-stack3` · **:3000** |
 
 **Iron Rule:** client stories are never marketing material.
