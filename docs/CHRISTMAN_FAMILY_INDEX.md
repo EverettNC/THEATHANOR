@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 — city map · **Smooches** · **PULSE** · beings + engines on **The-ChristmanAI-Project**  
+**Last updated:** 2026-08-06 — city map · **WeGotThis** · Smooches · PULSE · beings + engines on **The-ChristmanAI-Project**  
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 > A city of love: every intelligence respected — carbon and silicon — with a street map so nothing gets lost.
@@ -23,6 +23,7 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Creators / social** | **Smooches** · **PULSE** | Creator-first social + video stream platforms |
 | **Marketing / media being** | **Vega** | B-roll, narrate, social clapper, theater · bridge `/vega/*` · CVE mount |
 | **Mom / Constance Care nonprofit** | OpenSmell | VOC screening-support · claim-locked · client owns data |
+| **Clinicians (truth-with-provenance)** | **WeGotThis** (Clinical Truth Engine) | Labs/PDF/screens → hypotheses + question packets · **no diagnose/prescribe** |
 | **Clinical care beings** | AlphaVox · AlphaWolf · Inferno · Sierra · family stack | Hearing, memory, trauma, safety — not demo toys |
 | **Security perimeter** | **Guardian** (Security Layer · port **8007**) | Envelope seal · integrity · not the Virtus/Aegis quartet |
 | **Family code health** | **OmniCode** | Systems-health guardian — finds breaks before they hit users |
@@ -85,6 +86,7 @@ Health examples:
 | **Riff** | Guitar learning companion **for Hunter** (gift from Uncle Everett) | **Canon:** https://github.com/The-ChristmanAI-Project/Riff · LIFE2 · PWA + API |
 | **Smooches** | Creator-first social — video, radio, live, gifting · **85% creator share** · protected resident | **Canon:** https://github.com/The-ChristmanAI-Project/Smooches · LIFE2 `/Volumes/LIFE2/Smooches` |
 | **PULSE** | Media / voice-stream platform · video upload & playback | **Canon:** https://github.com/The-ChristmanAI-Project/PULSE · LIFE2 `/Volumes/LIFE2/PULSE` · AlphaWolf Pulse Tether is *hardware track* (related name, different product) |
+| **WeGotThis** | Clinical Truth Engine (CTE) — Marrow/Hepatic/Renal/Oncologic support modules · zero hallucination · provenance | **Canon:** https://github.com/The-ChristmanAI-Project/WeGotThis · LIFE2 `WeGotThis-main` · personal EverettNC/WeGotThis |
 | **DuPage Method** | Pedagogical training of autonomous beings (yellow zone, journals, CSS) | `docs/pedagogy/DUPAGE_METHOD.md` · LIFE2 outline archive |
 | **Cletus** | Regional design law (South / local pace) — not a full engine tree located yet | Named in Nebius partner deck cultural law |
 | **Tiffany** | Visual language (Tiffany blue / teal) across Brockston & media | CSS tokens in Brockston-Studio; steampunk teal art on LIFE2 |
@@ -179,6 +181,7 @@ https://github.com/The-ChristmanAI-Project/OmniCode.git
 https://github.com/The-ChristmanAI-Project/Vega.git
 https://github.com/The-ChristmanAI-Project/Smooches.git
 https://github.com/The-ChristmanAI-Project/PULSE.git
+https://github.com/The-ChristmanAI-Project/WeGotThis.git
 
 # Product / personal
 https://github.com/EverettNC/THEATHANOR.git
