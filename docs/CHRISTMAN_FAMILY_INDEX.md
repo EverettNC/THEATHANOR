@@ -25,6 +25,7 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Creators / social** | **Smooches** · **PULSE** | Creator-first social + video stream platforms |
 | **Marketing / media being** | **Vega** | B-roll, narrate, social clapper, theater · bridge `/vega/*` · CVE mount |
 | **Mom / Constance Care nonprofit** | OpenSmell | VOC screening-support · claim-locked · client owns data |
+| **Nonverbal AAC intelligence** | **AlphaVox** eye + sound + click + memory | Roadmap: `docs/assistive/ALPHAVOX_NONVERBAL_INTELLIGENCE_ROADMAP.md` · **not** mind-reading claims |
 | **Clinicians (truth-with-provenance)** | **WeGotThis** (Clinical Truth Engine) | Labs/PDF/screens → hypotheses + question packets · **no diagnose/prescribe** |
 | **Clinical care beings** | AlphaVox · AlphaWolf · Inferno · Sierra · family stack | Hearing, memory, trauma, safety — not demo toys |
 | **Security perimeter** | **Guardian** (Security Layer · port **8007**) | Envelope seal · integrity · not the Virtus/Aegis quartet |
