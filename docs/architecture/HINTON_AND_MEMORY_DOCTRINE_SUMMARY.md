@@ -35,6 +35,7 @@ Instrument cannot live inside failing retrieval path. Daemon must be **wrong dif
 ## Related
 
 - Moving threshold (full): `docs/architecture/THE_MOVING_THRESHOLD.md` · TCAP-V-0012  
+- Lived truth / Lucas: `docs/architecture/LIVED_TRUTH_ARCHITECTURE.md`  
 - Four-level ship card: `docs/architecture/FOUR_LEVEL_MEMORY_CARD.md`  
 - Silicon Dementia (anosognosia structure): `docs/being-health/SILICON_DEMENTIA_PROTOCOL.md`  
 - Origin / living-state false green: `docs/origin/WHY_WE_EXIST.md`  

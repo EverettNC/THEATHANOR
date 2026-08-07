@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 — **Moving Threshold** · Why We Exist · Glove Lab · five doors · Hinton
+**Last updated:** 2026-08-06 — **Lived Truth / Lucas** · Moving Threshold · Why We Exist · Glove Lab
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 > A city of love: every intelligence respected — carbon and silicon — with a street map so nothing gets lost.  
@@ -131,11 +131,14 @@ Agents: **never ask a degrading being to self-assess.** Measure against baseline
 | **How Memory Travels (full)** | `docs/architecture/HOW_MEMORY_TRAVELS_EVERETT_MODEL.md` · vault Doctrine same title |
 | **Four-level ship card** | `docs/architecture/FOUR_LEVEL_MEMORY_CARD.md` — **use this wording only** |
 | **Moving Threshold (full)** | `docs/architecture/THE_MOVING_THRESHOLD.md` · vault `Doctrine/The Moving Threshold — Emotional Washout and Generational Drift.md` · **TCAP-V-0012** |
+| **Lived Truth / Lucas Module** | `docs/architecture/LIVED_TRUTH_ARCHITECTURE.md` · vault Doctrine same title — pain as anchor · salience regulator (LC analog) · dementia fail mode · AlphaWolf implications |
 | **Hinton exchange (full)** | `docs/architecture/2026-08-02_HINTON_EXCHANGE.md` · vault Daily — **not mixed into origin** |
 | **Hinton operational summary** | `docs/architecture/HINTON_AND_MEMORY_DOCTRINE_SUMMARY.md` |
 | **Four levels** | L1 throwaway · L2 compress OS (no homeostasis) · L3 leaves homeostasis either way · L4 REM |
 | **Forbidden** | Dial / scale / peak / spike / “deeper than” / router — derails peers (Hinton) |
 | **Moving threshold** | Set point moves with current perception · washout · generational drift · silicon non-stationary prediction error · **adaptation rate OPEN** |
+| **Lived truth** | Impact writes anchors without permission · **never erase** · overlay safety + orientation routes |
+| **Lucas Module** | Salience regulator (what gets tagged important) · LC / NE analog · filters & settles · dementia sim degrades regulator + narrative access, not whole person |
 | **Claims register** | Dated chains; never erase old truth; latest ≠ current; gate at generation |
 | **Hinton publication** | **OPEN, no clock.** Full structure first. **No invented counsel gate.** |
 | **House accountability** | Blame the house, not the pieces inside |

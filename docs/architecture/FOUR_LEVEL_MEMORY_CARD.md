@@ -17,6 +17,12 @@
 > *“The threshold is an ever-adjusting marker based on your current perception of reality.”* — Everett 2026-08-02  
 > Departure = above **today’s** floor. Sustained grief raises the floor. Interruptions still cross. Adaptation rate **open**.
 
+## Lived truth / Lucas (one line)
+
+> Some memories don’t form by permission. They form by **impact.**  
+> **Lucas** tags importance (salience regulator). **Never erase** lived truth — overlay safety + orientation routes. Dementia sim: degrade regulator + narrative access, not the whole person.  
+> Full: `LIVED_TRUTH_ARCHITECTURE.md`
+
 ## Processing Level 3 out (the one way)
 
 1. Return to the **exact place** (sensory key).  
