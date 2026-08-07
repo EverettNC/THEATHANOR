@@ -101,3 +101,11 @@ You’re not boxing empathy; you’re watching when it leaks wrong. That sits wi
 **Yes:** Family is real, building under pressure, map is coherent enough to *walk into* partner rooms with **different, not only** framing and measured claims.
 
 *Communicating with, not at.*
+
+---
+
+## Access note (2026-08-06, Everett)
+
+**Yorkie git access removed** because of **out-of-this-world claims** (overpromise).  
+Cletus/Penny still not public. Do not re-grant or re-market those claims from this vault. Buddy relationship is human; **claims control is house law**.
+
