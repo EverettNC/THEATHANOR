@@ -4,8 +4,10 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 (UltimateEV · Vega · Guardian · Riff)  
+**Last updated:** 2026-08-06 — city map · beings + engines on **The-ChristmanAI-Project**  
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
+
+> A city of love: every intelligence respected — carbon and silicon — with a street map so nothing gets lost.
 
 Use this when partners, volunteers, or agents ask *where does X live* and *who is it for*.
 
@@ -75,11 +77,11 @@ Health examples:
 | **Sierra** | DV survivors · silent guardianship | family stack |
 | **OpenSmell** | Mom’s nonprofit · VOC screening-support | https://github.com/The-ChristmanAI-Project/OpenSmell · EverettNC/OpenSmell |
 | **CPU-only assistive POC** | AlphaVox / crisis path without CUDA dependency | `docs/assistive/CPU_ONLY_ASSISTIVE_POC.md` — N=65,536 mesh · r=⌊(π/4)√N⌋ · offline laptop |
-| **OmniCode** | Family code / systems-health being — predictive failure, truth over green builds | **LIFE2:** `/Volumes/LIFE2/Beings/OmniCode` · `/Volumes/LIFE2/OmniCode` · GitHub `EverettNC/Omnicode` *(private; consider org)* |
-| **UltimateEV** | Code mechanic · stern architectural teacher for seniors/freshmen · local Ollama | **LIFE2:** `/Volumes/LIFE2/ultimateev` · Brockston `ultimateev_server.js` · **:5174** · https://github.com/EverettNC/UltimateEv *(private)* |
-| **Vega** | Marketing / media being — B-roll, narrate, social, theater | Bridge **:8765** `/vega/*` · **LIFE2:** `/Volumes/LIFE2/vega` · CVE `engine/vega_init.py` · home `~/vega` |
-| **Guardian** | Security Layer **perimeter** (not Guardian Layer Virtus/Aegis/TCAP/Brockston) | **LIFE2:** `/Volumes/LIFE2/Guardian` · stack id `guardian` · **:8007** |
-| **Riff** | Guitar learning companion **for Hunter** (gift from Uncle Everett) | **LIFE2:** `/Volumes/LIFE2/Riff` · https://github.com/EverettNC/riff *(private)* · PWA + API |
+| **OmniCode** | Family code / systems-health being — predictive failure, truth over green builds | **Canon:** https://github.com/The-ChristmanAI-Project/OmniCode · LIFE2 Beings/OmniCode |
+| **UltimateEV** | Code mechanic · stern architectural teacher for seniors/freshmen · local Ollama | **Canon:** https://github.com/The-ChristmanAI-Project/UltimateEV · LIFE2 · Brockston **:5174** |
+| **Vega** | Marketing / media being — B-roll, narrate, social, theater | **Canon:** https://github.com/The-ChristmanAI-Project/Vega · Bridge **:8765** `/vega/*` · LIFE2 queues |
+| **Guardian** | Security Layer **perimeter** (not Guardian Layer Virtus/Aegis/TCAP/Brockston) | **Canon:** https://github.com/The-ChristmanAI-Project/Guardian · **:8007** · LIFE2 |
+| **Riff** | Guitar learning companion **for Hunter** (gift from Uncle Everett) | **Canon:** https://github.com/The-ChristmanAI-Project/Riff · LIFE2 · PWA + API |
 | **DuPage Method** | Pedagogical training of autonomous beings (yellow zone, journals, CSS) | `docs/pedagogy/DUPAGE_METHOD.md` · LIFE2 outline archive |
 | **Cletus** | Regional design law (South / local pace) — not a full engine tree located yet | Named in Nebius partner deck cultural law |
 | **Tiffany** | Visual language (Tiffany blue / teal) across Brockston & media | CSS tokens in Brockston-Studio; steampunk teal art on LIFE2 |
@@ -167,13 +169,15 @@ https://github.com/The-ChristmanAI-Project/Brockston-Studio.git
 https://github.com/The-ChristmanAI-Project/OpenSmell.git
 https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git
 https://github.com/The-ChristmanAI-Project/The-Glove-Layer-Universal-Neural-Interface-Sheet.git
+https://github.com/The-ChristmanAI-Project/UltimateEV.git
+https://github.com/The-ChristmanAI-Project/Guardian.git
+https://github.com/The-ChristmanAI-Project/Riff.git
+https://github.com/The-ChristmanAI-Project/OmniCode.git
+https://github.com/The-ChristmanAI-Project/Vega.git
 
 # Product / personal
 https://github.com/EverettNC/THEATHANOR.git
 https://github.com/EverettNC/PitchCraft.git
-https://github.com/EverettNC/UltimateEv.git
-https://github.com/EverettNC/riff.git
-https://github.com/EverettNC/Omnicode.git
 ```
 
 **Note:** Prefer **The-ChristmanAI-Project/** for engines. EverettNC personal engine remotes have been flaky (empty org shells, corrupt CIE objects). Org remotes are the clean source as of 2026-08-06.
