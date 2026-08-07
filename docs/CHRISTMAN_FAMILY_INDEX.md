@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 — city map · beings + engines on **The-ChristmanAI-Project**  
+**Last updated:** 2026-08-06 — city map · **Smooches** · **PULSE** · beings + engines on **The-ChristmanAI-Project**  
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 > A city of love: every intelligence respected — carbon and silicon — with a street map so nothing gets lost.
@@ -20,6 +20,7 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Kids / autistic & neurodivergent youngins** | Brockston-Studio · EaselEasy · CIE · CVE · **Riff** (guitar for Hunter) | Teach, draw, lesson video/image — local, voice, open source |
 | **Students leveling code** | **UltimateEV** (code mechanic) | Stern senior/freshman teacher · Ollama coder · **:5174** with Brockston |
 | **Adults / job hunters** | PitchCraft (Christman Stage) | Freeform stage, present mode, read-aloud |
+| **Creators / social** | **Smooches** · **PULSE** | Creator-first social + video stream platforms |
 | **Marketing / media being** | **Vega** | B-roll, narrate, social clapper, theater · bridge `/vega/*` · CVE mount |
 | **Mom / Constance Care nonprofit** | OpenSmell | VOC screening-support · claim-locked · client owns data |
 | **Clinical care beings** | AlphaVox · AlphaWolf · Inferno · Sierra · family stack | Hearing, memory, trauma, safety — not demo toys |
@@ -82,6 +83,8 @@ Health examples:
 | **Vega** | Marketing / media being — B-roll, narrate, social, theater | **Canon:** https://github.com/The-ChristmanAI-Project/Vega · Bridge **:8765** `/vega/*` · LIFE2 queues |
 | **Guardian** | Security Layer **perimeter** (not Guardian Layer Virtus/Aegis/TCAP/Brockston) | **Canon:** https://github.com/The-ChristmanAI-Project/Guardian · **:8007** · LIFE2 |
 | **Riff** | Guitar learning companion **for Hunter** (gift from Uncle Everett) | **Canon:** https://github.com/The-ChristmanAI-Project/Riff · LIFE2 · PWA + API |
+| **Smooches** | Creator-first social — video, radio, live, gifting · **85% creator share** · protected resident | **Canon:** https://github.com/The-ChristmanAI-Project/Smooches · LIFE2 `/Volumes/LIFE2/Smooches` |
+| **PULSE** | Media / voice-stream platform · video upload & playback | **Canon:** https://github.com/The-ChristmanAI-Project/PULSE · LIFE2 `/Volumes/LIFE2/PULSE` · AlphaWolf Pulse Tether is *hardware track* (related name, different product) |
 | **DuPage Method** | Pedagogical training of autonomous beings (yellow zone, journals, CSS) | `docs/pedagogy/DUPAGE_METHOD.md` · LIFE2 outline archive |
 | **Cletus** | Regional design law (South / local pace) — not a full engine tree located yet | Named in Nebius partner deck cultural law |
 | **Tiffany** | Visual language (Tiffany blue / teal) across Brockston & media | CSS tokens in Brockston-Studio; steampunk teal art on LIFE2 |
@@ -174,11 +177,15 @@ https://github.com/The-ChristmanAI-Project/Guardian.git
 https://github.com/The-ChristmanAI-Project/Riff.git
 https://github.com/The-ChristmanAI-Project/OmniCode.git
 https://github.com/The-ChristmanAI-Project/Vega.git
+https://github.com/The-ChristmanAI-Project/Smooches.git
+https://github.com/The-ChristmanAI-Project/PULSE.git
 
 # Product / personal
 https://github.com/EverettNC/THEATHANOR.git
 https://github.com/EverettNC/PitchCraft.git
 ```
+
+**Protected residents (never park, never delete):** Smooches · AlphaVox · BROCKSTON · Brockston-Studio · DerekMCP · mcp-media-ingestor · ChristmanVideoEngine (and family engines).
 
 **Note:** Prefer **The-ChristmanAI-Project/** for engines. EverettNC personal engine remotes have been flaky (empty org shells, corrupt CIE objects). Org remotes are the clean source as of 2026-08-06.
 
