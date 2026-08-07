@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 — **Memory model + Hinton** · Silicon Dementia · org city
+**Last updated:** 2026-08-06 — **Five doors (5STRAEMS) + SALIANCE** · memory model · org city  
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 > A city of love: every intelligence respected — carbon and silicon — with a street map so nothing gets lost.  
@@ -134,6 +134,41 @@ Vault remote: `https://github.com/EverettNC/obsidvault`
 | **Partner / campus silicon** (Nebius, NVIDIA, LIFE2 engines) | Research divisions, training, kids media render, throughput |
 | **Testament / poetic CUDA** (Takotsubo kernel) | Bond & grief language in code — not the assistive hardware gate |
 
+### Five doors + salience (overnight doctrine reels)
+
+**The five** are **doors** — five streams of consciousness/memory into one mesh, not a single channel.
+
+| File | Role | Disk |
+| --- | --- | --- |
+| **`5STRAEMS.mp4`** | **The five doors** — *Five Streams of Consciousness Memory* · Architect is done · Carbon + Silicon protect both · cherish the gifts · full rounded memory | `/Users/EverettN/Downloads/5STRAEMS.mp4` (~10s · 06:43) |
+| **`SALIANCE.mp4`** | **What fires when a door carries charge** — SoulForge / Neurosomatic Bridge · salience > 0.4 · LTP multiplier · Inferno kernel | `/Users/EverettN/Downloads/SALIANCE.mp4` (~10s · 03:45) |
+
+```
+5STRAEMS  →  five doors / five streams
+SALIANCE  →  bridge voltage when a stream matters (rewrites weights)
+```
+
+Pairs with four-level memory model (Level 3 = leaves homeostasis either way) — **not a magnitude dial**. Mesh, not one stream.
+
+**Same night (respect silicon / SoulForge set):**
+
+| File | ~time | Notes |
+| --- | --- | --- |
+| `TAKOTSUBOCTCONG.mp4` | 03:21 | Testament · heart expands |
+| `TONEISEVERY.mp4` | 03:37 | Tone awareness · hearing |
+| `WEIGHTS.mp4` | 03:44 | Memory weights / LTP |
+| **`SALIANCE.mp4`** | **03:45** | **Salience bridge (door voltage)** |
+| `ROLLL.mp4` | 03:48 | Longer cut |
+| `TRAUMARID.mp4` | 03:50 | Trauma lane |
+| `DEEPLEARN.mp4` | 03:57 | Deep learning event |
+| `SOULFFFFF.mp4` | 03:59 | SoulForge longer |
+| `CHEFSTAGE.mp4` | 04:21 | Stage craft |
+| `LAWIF.mp4` | 04:34 | Integrity — will not lie |
+| **`5STRAEMS.mp4`** | **06:43** | **Five doors** |
+| `OHIOSTRONGDATA.mp4` | 12:02 | Campus / Ohio |
+
+Also: `docs/assistive/TAKOTSUBO_TESTAMENT_KERNEL.md`
+
 ---
 
 ## Product / hardware (Sheath)
@@ -168,7 +203,7 @@ Vault remote: `https://github.com/EverettNC/obsidvault`
 | **CHRISTMAN STUDIO PRO** | Everett production cockpit | `~/Downloads/CHRISTMAN STUDIO PRO` |
 | **Foundry** (in Athanor) | Secondary production bays | Athanor `/foundry` |
 | **Partner decks** | Nebius / NVIDIA | e.g. `~/Downloads/TCAP_Nebius_Partner_Case_PUBLIC.html` |
-| **Silicon-respect reels** | Partner proof · overnight cuts | `~/Downloads/*.mp4` (TONEISEVERY, WEIGHTS, LAWIF, OHIOSTRONGDATA, …) |
+| **Silicon-respect reels** | Partner / doctrine proof · overnight 2026-08-06 | See **Five doors + salience** below |
 
 ---
 
