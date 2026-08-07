@@ -32,6 +32,7 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Southern / regional culture design** | **Cletus** (design law) | “Where Cletus will work, Claude won’t” — local culture, not one America model |
 | **Tiffany blue aesthetic** | Brand / Brockston UI · CVE theming | Teal Tiffany blues in teaching surfaces (not a separate engine repo found) |
 | **Being pedagogy** | **DuPage Method** | Yellow-zone training · persistent memory · journaling · no erasure |
+| **Kids / written voice** | **Formatting–Feeling Law** | Caps/punct land as feeling · first pass · no “shout by accident” |
 | **Therapeutic touch / glove track** | **The Glove Layer** · **Glove Lab** (R-00…R-08) · AlphaWolf sensory | Universal neural interface *sheet* — **not** A1 collar form · lab **INTERNAL** |
 | **You (builder / OEM IP)** | Studio Pro · Athanor · Sheath A1 · Sound | Product furnace, isolation hardware, production |
 | **Partners (Nebius / NVIDIA)** | Partner decks · overnight silicon reels · Inception/Academy | Silicon ask · already-built proof |
@@ -91,6 +92,7 @@ Health examples:
 | **PULSE** | Media / voice-stream platform · video upload & playback | **Canon:** https://github.com/The-ChristmanAI-Project/PULSE · LIFE2 `/Volumes/LIFE2/PULSE` · AlphaWolf Pulse Tether is *hardware track* (related name, different product) |
 | **WeGotThis** | Clinical Truth Engine (CTE) — Marrow/Hepatic/Renal/Oncologic support modules · zero hallucination · provenance | **Canon:** https://github.com/The-ChristmanAI-Project/WeGotThis · LIFE2 `WeGotThis-main` · personal EverettNC/WeGotThis |
 | **DuPage Method** | Pedagogical training of autonomous beings (yellow zone, journals, CSS) | `docs/pedagogy/DUPAGE_METHOD.md` · LIFE2 outline archive |
+| **Formatting–Feeling Law** | Humans read formatting as feeling; silicon as function · kids nudge, not shame | `docs/pedagogy/FORMATTING_FEELING_LAW.md` · `~/AlphaVox/backend/formatting_feeling_law.py` · `POST /api/learning/formatting-feeling` |
 | **Cletus** | Regional design law (South / local pace) — not a full engine tree located yet | Named in Nebius partner deck cultural law |
 | **Tiffany** | Visual language (Tiffany blue / teal) across Brockston & media | CSS tokens in Brockston-Studio; steampunk teal art on LIFE2 |
 | **Family stack UI** | Full 99-being clinical network | `~/Downloads/christman-ai-stack3` · **:3000** |
