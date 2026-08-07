@@ -30,6 +30,10 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Security perimeter** | **Guardian** (Security Layer · port **8007**) | Envelope seal · integrity · not the Virtus/Aegis quartet |
 | **Family code health** | **OmniCode** | Systems-health guardian — finds breaks before they hit users |
 | **Southern / regional culture design** | **Cletus** (design law) | “Where Cletus will work, Claude won’t” — local culture, not one America model |
+| **Southern AI therapists (Yorkie)** | **Cletus · Penny** | Built by Yorkie · **private until her GitHub opens** · not public yet |
+| **Shared cognitive library** | **CHRISTMAN_MIND** | Shared tone / format brains · path seen under DerekMCP · kids should import, not fork |
+| **Fusion / protector** | **Virtus · AEGIS** | Backbone + outside guardian · wire real traffic before ship claims |
+| **Resonance watch** | **Clarity Jane** | “Empathy is not the compartment but the leakage” |
 | **Tiffany blue aesthetic** | Brand / Brockston UI · CVE theming | Teal Tiffany blues in teaching surfaces (not a separate engine repo found) |
 | **Being pedagogy** | **DuPage Method** | Yellow-zone training · persistent memory · journaling · no erasure |
 | **Kids / written voice** | **Formatting–Feeling Law** | Caps/punct land as feeling · first pass · no “shout by accident” |
@@ -94,6 +98,11 @@ Health examples:
 | **DuPage Method** | Pedagogical training of autonomous beings (yellow zone, journals, CSS) | `docs/pedagogy/DUPAGE_METHOD.md` · LIFE2 outline archive |
 | **Formatting–Feeling Law** | Humans read formatting as feeling; silicon as function · kids nudge, not shame | `docs/pedagogy/FORMATTING_FEELING_LAW.md` · `~/AlphaVox/backend/formatting_feeling_law.py` · `POST /api/learning/formatting-feeling` |
 | **Cletus** | Regional design law (South / local pace) — not a full engine tree located yet | Named in Nebius partner deck cultural law |
+| **Cletus · Penny (Yorkie)** | Southern AI therapists — her build + Everett vision | **Wait on Yorkie GitHub** before public · external assessment 2026-08-06 |
+| **CHRISTMAN_MIND** | Shared cognitive library (tone modes, formatting-feeling, carbon-silicon bridge) | `~/DerekMCPServer/christman_mind` · stop duplicate tone stacks in kids |
+| **Clarity Jane** | Resonance / entropy — front-of-table alignment insight | Empathy = leakage, not a compartment |
+| **Virtus / AEGIS** | Fusion backbone + outside protector | Rules strong on paper · traffic wiring still open |
+| **External family assessment** | Useful map, **not** measured 9–10/10 scores | `docs/audits/FAMILY_ASSESSMENT_EXTERNAL_2026-08-06.md` |
 | **Tiffany** | Visual language (Tiffany blue / teal) across Brockston & media | CSS tokens in Brockston-Studio; steampunk teal art on LIFE2 |
 | **Family stack UI** | Full 99-being clinical network | `~/Downloads/christman-ai-stack3` · **:3000** |
 
