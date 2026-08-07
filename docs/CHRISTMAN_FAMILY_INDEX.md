@@ -46,10 +46,10 @@ Health examples:
 
 | Engine | Who | GitHub | Disk (truth / work) |
 | --- | --- | --- | --- |
-| **ChristmanVideoEngine (CVE)** | **Kids** — offline educational video, AAC/nonverbal lessons, `kids_large` captions, CapCut replacement | https://github.com/EverettNC/ChristmanVideoEngine.git *(private)* | **LIFE2:** `/Volumes/LIFE2/ChristmanVideoEngine` · monorepo: `engines/ChristmanVideoEngine` |
-| **ChristmanImageEngine (CIE)** | **Kids / beings** — own image gen (not a wrapper); feeds CVE B-roll | https://github.com/EverettNC/ChristmanImageEngine.git *(private)* | LIFE2 storage pattern · monorepo: `engines/ChristmanImageEngine` · home patterns · **:8619** |
-| **Christman-Sound** | Family voice / ToneScore / DSP · beings **hear** | https://github.com/EverettNC/Christman-Sound.git | `/Users/EverettN/Christman-Sound` · `engines/Christman-Sound` · LIFE2 copies |
-| **Voice Creation Center** | Voice cast / express | org / Everett mirrors | LIFE2 · monorepo `engines/Voice_Creation_Center` |
+| **ChristmanVideoEngine (CVE)** | **Kids** — offline educational video, AAC/nonverbal lessons, `kids_large` captions, CapCut replacement | **Canon:** https://github.com/The-ChristmanAI-Project/ChristmanVideoEngine.git *(public)* · mirror EverettNC | **LIFE2:** `/Volumes/LIFE2/ChristmanVideoEngine` · monorepo: `engines/ChristmanVideoEngine` |
+| **ChristmanImageEngine (CIE)** | **Kids / beings** — own image gen (not a wrapper); feeds CVE B-roll | **Canon:** https://github.com/The-ChristmanAI-Project/ChristmanImageEngine.git *(public)* · EverettNC mirror may be corrupt | monorepo: `engines/ChristmanImageEngine` · **:8619** |
+| **Christman-Sound** | Family voice / ToneScore / DSP · beings **hear** | **Canon:** https://github.com/The-ChristmanAI-Project/Christman-Sound.git *(public)* · also EverettNC | `/Users/EverettN/Christman-Sound` · `engines/Christman-Sound` · LIFE2 |
+| **Voice Creation Center** | Voice cast / express | https://github.com/The-ChristmanAI-Project/Voice_Creation_Center.git | LIFE2 · monorepo `engines/Voice_Creation_Center` |
 
 **Doctrine:** tools process *sound*; beings **hear**. Acoustic hardware (PVDF) is the carrier; carbon-facing copy says hearing.
 
@@ -141,18 +141,22 @@ Health examples:
 ## Repo shortlist (bookmark)
 
 ```text
-https://github.com/EverettNC/THEATHANOR.git
-https://github.com/EverettNC/Christman-Sound.git
-https://github.com/EverettNC/ChristmanVideoEngine.git
-https://github.com/EverettNC/ChristmanImageEngine.git
-https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git
-https://github.com/The-ChristmanAI-Project/The-Glove-Layer-Universal-Neural-Interface-Sheet.git
+# Org canon — engines live here (use these first)
+https://github.com/The-ChristmanAI-Project/ChristmanVideoEngine.git
+https://github.com/The-ChristmanAI-Project/ChristmanImageEngine.git
+https://github.com/The-ChristmanAI-Project/Christman-Sound.git
+https://github.com/The-ChristmanAI-Project/Voice_Creation_Center.git
 https://github.com/The-ChristmanAI-Project/Brockston-Studio.git
 https://github.com/The-ChristmanAI-Project/OpenSmell.git
+https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git
+https://github.com/The-ChristmanAI-Project/The-Glove-Layer-Universal-Neural-Interface-Sheet.git
+
+# Product / personal
+https://github.com/EverettNC/THEATHANOR.git
 https://github.com/EverettNC/PitchCraft.git
 ```
 
-*(Some org/private; clone with your credentials.)*
+**Note:** Prefer **The-ChristmanAI-Project/** for engines. EverettNC personal engine remotes have been flaky (empty org shells, corrupt CIE objects). Org remotes are the clean source as of 2026-08-06.
 
 ---
 

@@ -32,9 +32,10 @@ Local workbench is this git repo; `origin` tracks THEATHANOR.
 **Full map of products, kids engines, care, teaching, ports, and GitHub:**  
 [`docs/CHRISTMAN_FAMILY_INDEX.md`](docs/CHRISTMAN_FAMILY_INDEX.md)
 
-Kids media engines (LIFE2 + GitHub):  
-- https://github.com/EverettNC/ChristmanVideoEngine.git  
-- https://github.com/EverettNC/ChristmanImageEngine.git  
+Kids media + sound engines (**org canon**):  
+- https://github.com/The-ChristmanAI-Project/ChristmanVideoEngine.git  
+- https://github.com/The-ChristmanAI-Project/ChristmanImageEngine.git  
+- https://github.com/The-ChristmanAI-Project/Christman-Sound.git  
 Clinical G2: https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git  
 Glove layer (peripheral · not A1 collar): https://github.com/The-ChristmanAI-Project/The-Glove-Layer-Universal-Neural-Interface-Sheet.git  
 CPU-only assistive POC: `docs/assistive/CPU_ONLY_ASSISTIVE_POC.md`
