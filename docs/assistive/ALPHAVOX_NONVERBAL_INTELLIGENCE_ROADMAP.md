@@ -98,7 +98,7 @@ Core directive still holds: *How can we help you love yourself more?*
 - **Edge default** — barn, grid down, still works (Cletus still goes).  
 - **Caregiver override** on safety phrases.  
 - **No mind-reading marketing** to families or partners.  
-- **Yorkie / Cletus / Penny** — southern therapists, her spirit + Everett vision; public when **her** GitHub is ready. Grief for her son is **not** product copy unless she chooses that story.
+- **Yorkie / Cletus / Penny** — southern therapists vision track; **git access revoked** after out-of-world claims (Everett). Not public. Grief for her son is **not** product copy.
 
 ---
 
