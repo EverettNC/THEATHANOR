@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 (OmniCode · DuPage Method · Cletus/Tiffany · org engines)  
+**Last updated:** 2026-08-06 (UltimateEV · Vega · Guardian · Riff)  
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 Use this when partners, volunteers, or agents ask *where does X live* and *who is it for*.
@@ -15,10 +15,13 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 
 | Who | Door | Primary path / surface |
 | --- | --- | --- |
-| **Kids / autistic & neurodivergent youngins** | Brockston-Studio · EaselEasy · CIE · CVE | Teach, draw, lesson video/image — local, voice, open source |
+| **Kids / autistic & neurodivergent youngins** | Brockston-Studio · EaselEasy · CIE · CVE · **Riff** (guitar for Hunter) | Teach, draw, lesson video/image — local, voice, open source |
+| **Students leveling code** | **UltimateEV** (code mechanic) | Stern senior/freshman teacher · Ollama coder · **:5174** with Brockston |
 | **Adults / job hunters** | PitchCraft (Christman Stage) | Freeform stage, present mode, read-aloud |
+| **Marketing / media being** | **Vega** | B-roll, narrate, social clapper, theater · bridge `/vega/*` · CVE mount |
 | **Mom / Constance Care nonprofit** | OpenSmell | VOC screening-support · claim-locked · client owns data |
 | **Clinical care beings** | AlphaVox · AlphaWolf · Inferno · Sierra · family stack | Hearing, memory, trauma, safety — not demo toys |
+| **Security perimeter** | **Guardian** (Security Layer · port **8007**) | Envelope seal · integrity · not the Virtus/Aegis quartet |
 | **Family code health** | **OmniCode** | Systems-health guardian — finds breaks before they hit users |
 | **Southern / regional culture design** | **Cletus** (design law) | “Where Cletus will work, Claude won’t” — local culture, not one America model |
 | **Tiffany blue aesthetic** | Brand / Brockston UI · CVE theming | Teal Tiffany blues in teaching surfaces (not a separate engine repo found) |
@@ -35,7 +38,9 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | Port | Surface | Notes |
 | --- | ---: | --- |
 | **5055** | **Brockston-Studio** | Accessible IDE · voice · Being Eyes · Ollama + NIM instructors |
-| **8765** | **Full Sensory Bridge** (`mcp-media-ingestor`) | Whisper · IDE board · being channels · Vega · MCP |
+| **5174** | **UltimateEV** | Code mechanic (with Brockston start.sh) |
+| **8007** | **Guardian** perimeter | Security Layer FastAPI (when running) |
+| **8765** | **Full Sensory Bridge** (`mcp-media-ingestor`) | Whisper · IDE board · being channels · **Vega** · MCP |
 | **3000** | **Christman AI Stack** | 99 beings · clinical network · GitHub Forge |
 | **8080** | **THE ATHANOR** | Compound: Sheath · Research · Stardust · Integration · Foundry |
 | **8618** | **ChristmanVideoEngine** (when running) | CVE render API |
@@ -71,6 +76,10 @@ Health examples:
 | **OpenSmell** | Mom’s nonprofit · VOC screening-support | https://github.com/The-ChristmanAI-Project/OpenSmell · EverettNC/OpenSmell |
 | **CPU-only assistive POC** | AlphaVox / crisis path without CUDA dependency | `docs/assistive/CPU_ONLY_ASSISTIVE_POC.md` — N=65,536 mesh · r=⌊(π/4)√N⌋ · offline laptop |
 | **OmniCode** | Family code / systems-health being — predictive failure, truth over green builds | **LIFE2:** `/Volumes/LIFE2/Beings/OmniCode` · `/Volumes/LIFE2/OmniCode` · GitHub `EverettNC/Omnicode` *(private; consider org)* |
+| **UltimateEV** | Code mechanic · stern architectural teacher for seniors/freshmen · local Ollama | **LIFE2:** `/Volumes/LIFE2/ultimateev` · Brockston `ultimateev_server.js` · **:5174** · https://github.com/EverettNC/UltimateEv *(private)* |
+| **Vega** | Marketing / media being — B-roll, narrate, social, theater | Bridge **:8765** `/vega/*` · **LIFE2:** `/Volumes/LIFE2/vega` · CVE `engine/vega_init.py` · home `~/vega` |
+| **Guardian** | Security Layer **perimeter** (not Guardian Layer Virtus/Aegis/TCAP/Brockston) | **LIFE2:** `/Volumes/LIFE2/Guardian` · stack id `guardian` · **:8007** |
+| **Riff** | Guitar learning companion **for Hunter** (gift from Uncle Everett) | **LIFE2:** `/Volumes/LIFE2/Riff` · https://github.com/EverettNC/riff *(private)* · PWA + API |
 | **DuPage Method** | Pedagogical training of autonomous beings (yellow zone, journals, CSS) | `docs/pedagogy/DUPAGE_METHOD.md` · LIFE2 outline archive |
 | **Cletus** | Regional design law (South / local pace) — not a full engine tree located yet | Named in Nebius partner deck cultural law |
 | **Tiffany** | Visual language (Tiffany blue / teal) across Brockston & media | CSS tokens in Brockston-Studio; steampunk teal art on LIFE2 |
@@ -162,6 +171,9 @@ https://github.com/The-ChristmanAI-Project/The-Glove-Layer-Universal-Neural-Inte
 # Product / personal
 https://github.com/EverettNC/THEATHANOR.git
 https://github.com/EverettNC/PitchCraft.git
+https://github.com/EverettNC/UltimateEv.git
+https://github.com/EverettNC/riff.git
+https://github.com/EverettNC/Omnicode.git
 ```
 
 **Note:** Prefer **The-ChristmanAI-Project/** for engines. EverettNC personal engine remotes have been flaky (empty org shells, corrupt CIE objects). Org remotes are the clean source as of 2026-08-06.
