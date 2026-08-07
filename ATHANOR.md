@@ -27,6 +27,16 @@ https://github.com/EverettNC/THEATHANOR.git
 **Pinned:** `main` · first commit `b5b2622` (Initial commit: THE ATHANOR compound)  
 Local workbench is this git repo; `origin` tracks THEATHANOR.
 
+## Family index
+
+**Full map of products, kids engines, care, teaching, ports, and GitHub:**  
+[`docs/CHRISTMAN_FAMILY_INDEX.md`](docs/CHRISTMAN_FAMILY_INDEX.md)
+
+Kids media engines (LIFE2 + GitHub):  
+- https://github.com/EverettNC/ChristmanVideoEngine.git  
+- https://github.com/EverettNC/ChristmanImageEngine.git  
+Clinical G2: https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git
+
 ## Engines · Christman-Sound (canonical)
 
 | Item | Value |

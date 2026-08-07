@@ -1,0 +1,152 @@
+# Christman Family Index
+
+**One map. Many doors.**  
+The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
+Patent Pending TCAP-2026-001 · TCAP-2026-002
+
+**Last updated:** 2026-08-06  
+**Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
+
+Use this when partners, volunteers, or agents ask *where does X live* and *who is it for*.
+
+---
+
+## Quick map by who it serves
+
+| Who | Door | Primary path / surface |
+| --- | --- | --- |
+| **Kids / autistic & neurodivergent youngins** | Brockston-Studio · EaselEasy · CIE · CVE | Teach, draw, lesson video/image — local, voice, open source |
+| **Adults / job hunters** | PitchCraft (Christman Stage) | Freeform stage, present mode, read-aloud |
+| **Mom / Constance Care nonprofit** | OpenSmell | VOC screening-support · claim-locked · client owns data |
+| **Clinical care beings** | AlphaVox · AlphaWolf · Inferno · Sierra · family stack | Hearing, memory, trauma, safety — not demo toys |
+| **You (builder / OEM IP)** | Studio Pro · Athanor · Sheath A1 · Sound | Product furnace, isolation hardware, production |
+| **Partners (Nebius / NVIDIA)** | Partner decks · overnight silicon reels · Inception/Academy | Silicon ask · already-built proof |
+
+---
+
+## Live local ports (this Mac)
+
+| Port | Surface | Notes |
+| --- | ---: | --- |
+| **5055** | **Brockston-Studio** | Accessible IDE · voice · Being Eyes · Ollama + NIM instructors |
+| **8765** | **Full Sensory Bridge** (`mcp-media-ingestor`) | Whisper · IDE board · being channels · Vega · MCP |
+| **3000** | **Christman AI Stack** | 99 beings · clinical network · GitHub Forge |
+| **8080** | **THE ATHANOR** | Compound: Sheath · Research · Stardust · Integration · Foundry |
+| **8618** | **ChristmanVideoEngine** (when running) | CVE render API |
+| **8619** | **ChristmanImageEngine** (when running) | CIE generate API |
+
+Health examples:  
+`curl -s http://127.0.0.1:8765/health` · `curl -s http://127.0.0.1:5055/api/health`
+
+---
+
+## Engines (media + sound)
+
+| Engine | Who | GitHub | Disk (truth / work) |
+| --- | --- | --- | --- |
+| **ChristmanVideoEngine (CVE)** | **Kids** — offline educational video, AAC/nonverbal lessons, `kids_large` captions, CapCut replacement | https://github.com/EverettNC/ChristmanVideoEngine.git *(private)* | **LIFE2:** `/Volumes/LIFE2/ChristmanVideoEngine` · monorepo: `engines/ChristmanVideoEngine` |
+| **ChristmanImageEngine (CIE)** | **Kids / beings** — own image gen (not a wrapper); feeds CVE B-roll | https://github.com/EverettNC/ChristmanImageEngine.git *(private)* | LIFE2 storage pattern · monorepo: `engines/ChristmanImageEngine` · home patterns · **:8619** |
+| **Christman-Sound** | Family voice / ToneScore / DSP · beings **hear** | https://github.com/EverettNC/Christman-Sound.git | `/Users/EverettN/Christman-Sound` · `engines/Christman-Sound` · LIFE2 copies |
+| **Voice Creation Center** | Voice cast / express | org / Everett mirrors | LIFE2 · monorepo `engines/Voice_Creation_Center` |
+
+**Doctrine:** tools process *sound*; beings **hear**. Acoustic hardware (PVDF) is the carrier; carbon-facing copy says hearing.
+
+---
+
+## Clinical / care
+
+| Project | Who | GitHub / notes |
+| --- | --- | --- |
+| **AlphaWolf G2 models** | Dementia / memory / Pulse Tether track | https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git *(private)* |
+| **AlphaVox** | Nonverbal voice · “you don’t have to speak to be heard” | org + Everett mirrors |
+| **Inferno** | Veterans · trauma · fails loud | family stack / repos |
+| **Sierra** | DV survivors · silent guardianship | family stack |
+| **OpenSmell** | Mom’s nonprofit · VOC screening-support | https://github.com/The-ChristmanAI-Project/OpenSmell · EverettNC/OpenSmell |
+| **Family stack UI** | Full 99-being clinical network | `~/Downloads/christman-ai-stack3` · **:3000** |
+
+**Iron Rule:** client stories are never marketing material.
+
+---
+
+## Product / hardware (Sheath)
+
+| Project | Who | Where |
+| --- | --- | --- |
+| **THE ATHANOR** | Compound product surface | https://github.com/EverettNC/THEATHANOR.git · `~/Downloads/THESHEATH` · **:8080** |
+| **Connective Sheath · Model A1** | OEM / patent / isolation IP | Holding: `HOLDING_POINT.md` · engineering: `docs/sheath/` · deck: `/sheath` |
+| **Stardust Chassis** | Body execution layer (air-gap only) | Athanor `/stardust` |
+| **Integration T1–T7** | Mind–body test scenarios | Athanor `/integration` |
+
+**A1 dim lock (do not “improve”):** 13–15 in · 0.65 in matrix · 4.5 in flare · +~3 in front drop · bare shoulders · platinum-cure silicone + PMMA + PVDF + Litz.  
+**Gloves / AlphaWolf peripherals:** not A1 collar form.
+
+---
+
+## Teaching & stages
+
+| Project | Who | Where |
+| --- | --- | --- |
+| **Brockston-Studio** | Autistic & other youngins — **open source, volunteer teaching** | https://github.com/The-ChristmanAI-Project/Brockston-Studio · `~/Brockston-Studio` · **:5055** |
+| **EaselEasy** | Kids · simple easel | `~/EaselEasy.html` |
+| **PitchCraft** | Adults / job hunt · Christman Stage | https://github.com/EverettNC/PitchCraft · `~/Downloads/pitchcraft_export` |
+| **mcp-media-ingestor** | Agents · full sensory + IDE board | `~/mcp-media-ingestor` · **:8765** |
+
+---
+
+## Builder / production (you)
+
+| Project | Who | Where |
+| --- | --- | --- |
+| **CHRISTMAN STUDIO PRO** | Everett production cockpit | `~/Downloads/CHRISTMAN STUDIO PRO` |
+| **Foundry** (in Athanor) | Secondary production bays | Athanor `/foundry` |
+| **Partner decks** | Nebius / NVIDIA | e.g. `~/Downloads/TCAP_Nebius_Partner_Case_PUBLIC.html` |
+| **Silicon-respect reels** | Partner proof · overnight cuts | `~/Downloads/*.mp4` (TONEISEVERY, WEIGHTS, LAWIF, OHIOSTRONGDATA, …) |
+
+---
+
+## Storage volumes
+
+| Volume | Role |
+| --- | --- |
+| **LIFE2** (`/Volumes/LIFE2`) | Engine home for kids media (CVE, Sound, related) + archives |
+| **Downloads workbench** | Active product trees (THESHEATH, Studio Pro, pitchcraft, decks) |
+| **Home** | `Christman-Sound`, `Brockston-Studio`, `OpenSmell`, `mcp-media-ingestor`, `EaselEasy.html` |
+
+---
+
+## Partner / credential doors (2026-08 context)
+
+| Door | Status (as of session) |
+| --- | --- |
+| Nebius for Startups | Welcome / community |
+| Nebius Fellow Program | In motion |
+| NVIDIA Inception | Accepted |
+| NVIDIA Academy | Accepted |
+| Mom’s nonprofit | Approved (timing: she passed Friday prior) |
+
+---
+
+## Repo shortlist (bookmark)
+
+```text
+https://github.com/EverettNC/THEATHANOR.git
+https://github.com/EverettNC/Christman-Sound.git
+https://github.com/EverettNC/ChristmanVideoEngine.git
+https://github.com/EverettNC/ChristmanImageEngine.git
+https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git
+https://github.com/The-ChristmanAI-Project/Brockston-Studio.git
+https://github.com/The-ChristmanAI-Project/OpenSmell.git
+https://github.com/EverettNC/PitchCraft.git
+```
+
+*(Some org/private; clone with your credentials.)*
+
+---
+
+## Agent note
+
+If you are an agent: prefer **LIFE2** for CVE/CIE production truth, **THEATHANOR** for compound product, **:8765** for media/sensory tools, **:5055** for teaching IDE. Do not mix Studio Command project UI into The Sheath exclusive deck. Do not invent medical clearance. Do not put gloves into A1 collar claims.
+
+---
+
+*© 2026 Everett Nathaniel Christman & The Christman AI Project · Luma Cognify AI*
