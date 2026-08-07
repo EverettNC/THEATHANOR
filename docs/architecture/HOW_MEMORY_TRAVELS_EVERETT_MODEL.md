@@ -8,7 +8,8 @@ status: CANON — governs Hinton-facing language and all memory copy
 
 > **Standing instruction:** four mechanisms, not a scale. *Leaves homeostasis, either direction.*  
 > No dial words: peak · spike · scale · level of intensity · deeper than · router.  
-> Ship-test: does the sentence say what the level **does**, or **how much** of something?
+> Ship-test: does the sentence say what the level **does**, or **how much** of something?  
+> **Extension (2026-08-02):** the homeostatic set point **moves** — see `THE_MOVING_THRESHOLD.md` / vault Doctrine *The Moving Threshold*. Departure is against the **current** baseline only. Adaptation rate **open**.
 
 # How Memory Travels and Processes (Everett's Model)
 

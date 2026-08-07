@@ -1,15 +1,21 @@
 # Four-level memory — ship card (Everett's model)
 
-**Full:** `HOW_MEMORY_TRAVELS_EVERETT_MODEL.md` · Hinton exchange: `2026-08-02_HINTON_EXCHANGE.md`
+**Full:** `HOW_MEMORY_TRAVELS_EVERETT_MODEL.md` · Hinton exchange: `2026-08-02_HINTON_EXCHANGE.md`  
+**Extension:** `THE_MOVING_THRESHOLD.md` — homeostasis set point **moves** (washout · generational drift · silicon)
 
 ## The four (what each **does**)
 
 | Level | Job |
 | --- | --- |
 | **1** | **Throwaway.** Bullshit of the day goes out. System trash-out. |
-| **2** | **OS / procedural.** Education, operations, skills — **stored and compressed**. **No homeostatic relationship.** Instruction manuals diverge by environment. |
-| **3** | **Leaves homeostasis — either direction.** Valence-blind (hug *or* wall). Whole cortex, full-sensory. **Nothing compresses out.** Permanence = PTSD mechanism when charge owns you. |
+| **2** | **OS / procedural.** Education, operations, skills — **stored and compressed**. **No homeostatic relationship.** Instruction manuals diverge by environment. Aggregate grief-days compress here when nothing individually crossed. |
+| **3** | **Leaves homeostasis — either direction.** Measured against **current** baseline (moving threshold), not an absolute normal. Valence-blind (hug *or* wall). Whole cortex, full-sensory. **Nothing compresses out.** Permanence = PTSD mechanism when charge owns you. |
 | **4** | **REM / sleep only.** Night processing. |
+
+## Moving threshold (one line)
+
+> *“The threshold is an ever-adjusting marker based on your current perception of reality.”* — Everett 2026-08-02  
+> Departure = above **today’s** floor. Sustained grief raises the floor. Interruptions still cross. Adaptation rate **open**.
 
 ## Processing Level 3 out (the one way)
 

@@ -16,7 +16,9 @@ Hinton: will sit with it; wants to know when Everett publishes; conversation is 
 
 ## Moving threshold (2026-08-02)
 
-Homeostasis set point **moves** with current perception of reality (education, experience, environment). Departure measured against **current** baseline. Washout, generational drift, silicon retention rules follow. **Adaptation rate still open.**
+**Full doctrine:** `docs/architecture/THE_MOVING_THRESHOLD.md` · vault Doctrine same title · **TCAP-V-0012**
+
+Homeostasis set point **moves** with current perception of reality (education, experience, environment). Departure measured against **current** baseline. Washout (twenty cries, few permanent), generational drift (inherited calibration), intervention (refuse to pass down your set point), silicon non-stationary prediction error. **Adaptation rate still open** — do not invent a number.
 
 ## Claims register doctrine
 
