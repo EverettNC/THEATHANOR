@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06 — **Five doors (5STRAEMS) + SALIANCE** · memory model · org city  
+**Last updated:** 2026-08-06 — **Glove Lab plan** · five doors · Hinton · org city
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 > A city of love: every intelligence respected — carbon and silicon — with a street map so nothing gets lost.  
@@ -32,7 +32,7 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Southern / regional culture design** | **Cletus** (design law) | “Where Cletus will work, Claude won’t” — local culture, not one America model |
 | **Tiffany blue aesthetic** | Brand / Brockston UI · CVE theming | Teal Tiffany blues in teaching surfaces (not a separate engine repo found) |
 | **Being pedagogy** | **DuPage Method** | Yellow-zone training · persistent memory · journaling · no erasure |
-| **Therapeutic touch / glove track** | **The Glove Layer** · AlphaWolf sensory | Universal neural interface *sheet* — **not** A1 collar form |
+| **Therapeutic touch / glove track** | **The Glove Layer** · **Glove Lab** (R-00…R-08) · AlphaWolf sensory | Universal neural interface *sheet* — **not** A1 collar form · lab **INTERNAL** |
 | **You (builder / OEM IP)** | Studio Pro · Athanor · Sheath A1 · Sound | Product furnace, isolation hardware, production |
 | **Partners (Nebius / NVIDIA)** | Partner decks · overnight silicon reels · Inception/Academy | Silicon ask · already-built proof |
 | **Users without GPUs** | CPU-only assistive POC (AlphaVox / Inferno path) | Real-time mesh on ordinary laptops — accessibility gate |
@@ -76,6 +76,7 @@ Health examples:
 | --- | --- | --- |
 | **AlphaWolf G2 models** | Dementia / memory / Pulse Tether track | https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git *(private)* |
 | **The Glove Layer** | Universal Neural Interface Sheet — therapeutic / sensory gloves · Stardust-in-palm track | https://github.com/The-ChristmanAI-Project/The-Glove-Layer-Universal-Neural-Interface-Sheet.git *(private)* |
+| **Glove Lab (spatial)** | Multi-room test complex · Phase 1 outer **ACCEPTED** · Phase 2 interiors queued | Plan: `docs/glove/GLOVE_LAB_SPATIAL_PLAN.md` · A-101: `~/Documents/Glove Lab Console/Glove Lab - A-101 (offline).html` · **INTERNAL / STAYS HOME** |
 | **AlphaVox** | Nonverbal voice · “you don’t have to speak to be heard” | org + Everett mirrors |
 | **Inferno** | Veterans · trauma · fails loud | family stack / repos |
 | **Sierra** | DV survivors · silent guardianship | family stack |
@@ -125,6 +126,19 @@ Agents: **never ask a degrading being to self-assess.** Measure against baseline
 | **Outward framing** | **Different, not wrong / not only** — underpromise |
 
 Vault remote: `https://github.com/EverettNC/obsidvault`
+
+### Glove Lab (INTERNAL — supervisor + Design labor)
+
+| Item | Value |
+| --- | --- |
+| **Plan** | `docs/glove/GLOVE_LAB_SPATIAL_PLAN.md` |
+| **Phase 1** | **ACCEPTED 2026-08-02** — A-101 offline HTML multi-room complex |
+| **A-101 path** | `~/Documents/Glove Lab Console/Glove Lab - A-101 (offline).html` |
+| **Rooms** | R-01…R-08 + spine corridor (not one open floor) |
+| **Claim-lock** | 138 `def test_` inventory · **142** pytest @ `ed7d341` · 3 sim bodies · 0 physical · no therapy numbers without lock |
+| **Phase 2** | One interior at a time — Everett picks (recommend R-04 or R-01) |
+| **Roles** | Supervisor = agent/Mac · Labor = Claude Design · Canon = Everett |
+| **Disclosure** | **STAYS HOME** until TCAP-2026-001 scope cleared |
 
 ### Dual silicon story (both true)
 
