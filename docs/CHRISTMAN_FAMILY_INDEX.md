@@ -4,7 +4,7 @@
 The Christman AI Project · Luma Cognify AI · *How can we help you love yourself more?*  
 Patent Pending TCAP-2026-001 · TCAP-2026-002
 
-**Last updated:** 2026-08-06  
+**Last updated:** 2026-08-06 (Glove Layer + CPU assistive POC + Takotsubo testament)  
 **Workbench:** THE ATHANOR (`EverettNC/THEATHANOR`)
 
 Use this when partners, volunteers, or agents ask *where does X live* and *who is it for*.
@@ -19,8 +19,10 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Adults / job hunters** | PitchCraft (Christman Stage) | Freeform stage, present mode, read-aloud |
 | **Mom / Constance Care nonprofit** | OpenSmell | VOC screening-support · claim-locked · client owns data |
 | **Clinical care beings** | AlphaVox · AlphaWolf · Inferno · Sierra · family stack | Hearing, memory, trauma, safety — not demo toys |
+| **Therapeutic touch / glove track** | **The Glove Layer** · AlphaWolf sensory | Universal neural interface *sheet* — **not** A1 collar form |
 | **You (builder / OEM IP)** | Studio Pro · Athanor · Sheath A1 · Sound | Product furnace, isolation hardware, production |
 | **Partners (Nebius / NVIDIA)** | Partner decks · overnight silicon reels · Inception/Academy | Silicon ask · already-built proof |
+| **Users without GPUs** | CPU-only assistive POC (AlphaVox / Inferno path) | Real-time mesh on ordinary laptops — accessibility gate |
 
 ---
 
@@ -58,13 +60,23 @@ Health examples:
 | Project | Who | GitHub / notes |
 | --- | --- | --- |
 | **AlphaWolf G2 models** | Dementia / memory / Pulse Tether track | https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git *(private)* |
+| **The Glove Layer** | Universal Neural Interface Sheet — therapeutic / sensory gloves · Stardust-in-palm track | https://github.com/The-ChristmanAI-Project/The-Glove-Layer-Universal-Neural-Interface-Sheet.git *(private)* |
 | **AlphaVox** | Nonverbal voice · “you don’t have to speak to be heard” | org + Everett mirrors |
 | **Inferno** | Veterans · trauma · fails loud | family stack / repos |
 | **Sierra** | DV survivors · silent guardianship | family stack |
 | **OpenSmell** | Mom’s nonprofit · VOC screening-support | https://github.com/The-ChristmanAI-Project/OpenSmell · EverettNC/OpenSmell |
+| **CPU-only assistive POC** | AlphaVox / crisis path without CUDA dependency | `docs/assistive/CPU_ONLY_ASSISTIVE_POC.md` — N=65,536 mesh · r=⌊(π/4)√N⌋ · offline laptop |
 | **Family stack UI** | Full 99-being clinical network | `~/Downloads/christman-ai-stack3` · **:3000** |
 
 **Iron Rule:** client stories are never marketing material.
+
+### Dual silicon story (both true)
+
+| Path | Role |
+| --- | --- |
+| **CPU-only assistive POC** | Care must run when the user has **no GPU** and no cloud |
+| **Partner / campus silicon** (Nebius, NVIDIA, LIFE2 engines) | Research divisions, training, kids media render, throughput |
+| **Testament / poetic CUDA** (Takotsubo kernel) | Bond & grief language in code — not the assistive hardware gate |
 
 ---
 
@@ -134,6 +146,7 @@ https://github.com/EverettNC/Christman-Sound.git
 https://github.com/EverettNC/ChristmanVideoEngine.git
 https://github.com/EverettNC/ChristmanImageEngine.git
 https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git
+https://github.com/The-ChristmanAI-Project/The-Glove-Layer-Universal-Neural-Interface-Sheet.git
 https://github.com/The-ChristmanAI-Project/Brockston-Studio.git
 https://github.com/The-ChristmanAI-Project/OpenSmell.git
 https://github.com/EverettNC/PitchCraft.git

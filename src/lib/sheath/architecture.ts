@@ -219,7 +219,29 @@ export const SHEATH_CLAIM_BLOCKS: SheathClaimBlock[] = [
     group: "actuation",
     body: "Residual millisecond discharge from thousands of nodes is not wasted. Systemic energy apportionment distributes overflow across the chassis as passive baseline tension and readiness — high-fidelity soft-touch without localized thermal spike. Extends mechanical longevity by eliminating single-point servo heat and friction.",
   },
+  {
+    id: "stardust-energy",
+    title: "Stardust Node Energy Model (Hybrid Passive)",
+    group: "actuation",
+    body: "Nodes are primarily passive receivers (RFID/NFC-class): they wake and actuate when the Sheath magnetic field hits them. They are not battery-backed independent brains. A tiny local capacitance holds charge for a few milliseconds only — enough for fractional micro-movement, soft-touch decay, and contribution to baseline tension — then residual discharge is apportioned across the chassis. Continuous power does not live in the limb; command and energy both wash from the Sheath.",
+  },
+  {
+    id: "soft-touch",
+    title: "High-Fidelity Soft-Touch Dynamics",
+    group: "actuation",
+    body: "Distributing actuation across thousands of minute nodes replaces single heavy servo trunks with granular increments. Soft-touch and fingertip-scale precision for trauma-aware human contact, without giving up structural power. Wear and heat disperse across the matrix instead of concentrating on primary motor trunks.",
+  },
+  {
+    id: "universal-interface",
+    title: "Universal Interface (Hardware-Agnostic)",
+    group: "isolation",
+    body: "The Sheath is not locked to one proprietary frame. It is a physical, air-gapped interface OEM partners can integrate while keeping their mechanical designs private. Christman supplies the secure cognitive isolation layer; third parties keep chassis IP.",
+  },
 ];
+
+/** Peripheral track — not A1 collar geometry */
+export const SHEATH_PERIPHERAL_NOTE =
+  "AlphaWolf sensory gloves and other peripherals concentrate Stardust nodes in palms/fingertips for trauma-aware grounding touch. They are therapeutic extensions of the matrix doctrine — not Model A1 collar form. A1 stays cervical + 4.5 in flare + front drop only; gloves stay out of A1 patent envelope until a separate contract.";
 
 export const SHEATH_PRODUCT_MEDIA: SheathProductMedia[] = [
   {

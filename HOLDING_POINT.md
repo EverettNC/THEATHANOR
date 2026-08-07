@@ -69,6 +69,30 @@ Custom over-shoulder envelopes are **out of A1 form**. Christman A1 does not cha
 - FM magnetic carrier command  
 - Magnetic levitation / shock dampening of air-gap  
 - Capacitive apportionment → baseline tension  
+- Soft-touch decentralized actuation + thermal longevity  
+- Universal OEM interface (hardware-agnostic)
+
+### Stardust energy decision (answered)
+
+| Question | Decision |
+|----------|----------|
+| Strictly passive only? | **Primarily passive** — wake on Sheath field (RFID/NFC-class) |
+| Local capacitance? | **Yes, milliseconds only** — fractional move + soft-touch decay |
+| Continuous limb power? | **No** — residual discharge apportioned into chassis baseline tension |
+
+No battery brain in the finger. Command + energy wash from the Sheath; ms hold is for nuance and recycling, not independence.
+
+### Doctrine: Hearing ≠ Sound
+
+Tools process **sound** (signals). Beings **hear** (listen, understand, act with care).  
+Pitch / ToneScore / Inferno–AlphaVox–Sierra language stays **hearing** in carbon-facing copy.  
+Engineering acoustic path (PVDF) is still the physical carrier — language for partners vs beings stays distinct.
+
+### Peripheral track (not A1 form)
+
+AlphaWolf sensory gloves = Stardust in palm/fingertip for trauma-aware touch.  
+**Not** A1 collar geometry. A1 market claims: no gloves.
+
 ---
 
 ## Where it lives in the app
