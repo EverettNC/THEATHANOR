@@ -14,7 +14,11 @@ import {
   DEFAULT_VOICE_DIMS,
   ENGINE_CATALOG,
 } from "./types";
-import { fetchMeshHealth, type MeshEngine } from "./bridge";
+import {
+  fetchMeshHealth,
+  type MeshEngine,
+  type StudioProHealth,
+} from "./bridge";
 import { DEFAULT_CONNECTION, type ConnectionProfile } from "./connection";
 
 function uid(prefix = "id") {
@@ -84,6 +88,8 @@ interface StudioState {
   engines: EngineHealth[];
   meshOnline: number;
   lastHealthAt: number | null;
+  /** CHRISTMAN_STUDIO_PRO probe from last refresh */
+  studioPro: StudioProHealth | null;
   connection: ConnectionProfile;
   setConnection: (partial: Partial<ConnectionProfile>) => void;
   setEngineStatus: (id: EngineId, status: EngineHealth["status"], detail?: string) => void;
@@ -156,9 +162,18 @@ export const useStudio = create<StudioState>()(
       engines: ENGINE_CATALOG,
       meshOnline: 0,
       lastHealthAt: null,
-      connection: DEFAULT_CONNECTION,
+      studioPro: null,
+      connection: {
+        ...DEFAULT_CONNECTION,
+      },
       setConnection: (partial) =>
-        set((s) => ({ connection: { ...s.connection, ...partial } })),
+        set((s) => ({
+          connection: {
+            ...DEFAULT_CONNECTION,
+            ...s.connection,
+            ...partial,
+          },
+        })),
       setEngineStatus: (id, status, detail) =>
         set((s) => ({
           engines: s.engines.map((e) =>
@@ -189,12 +204,17 @@ export const useStudio = create<StudioState>()(
         try {
           const health = await fetchMeshHealth(get().connection);
           get().applyMesh(health.engines as MeshEngine[]);
+          set({ studioPro: health.studioPro ?? null });
+          const pro = health.studioPro;
           get().pushActivity({
-            k: health.online > 0 ? "ok" : "sys",
-            s:
-              health.online > 0
-                ? `Engine APIs live · ${health.online} · LIFE2 storage ${get().connection.life2Path}`
-                : `LIFE2 storage known (${get().connection.life2Path}) · engine APIs not reachable at CIE/CVE yet`,
+            k: pro?.online ? "ok" : health.online > 0 ? "ok" : "sys",
+            s: pro
+              ? pro.online
+                ? `Studio Pro online · ${pro.detail}`
+                : `Studio Pro offline · ${pro.detail}`
+              : health.online > 0
+                ? `Engine APIs live · ${health.online}`
+                : `Engines preview · open Studio Pro for full production deck`,
           });
         } catch {
           get().pushActivity({ k: "warn", s: "Mesh health probe failed" });
@@ -555,7 +575,11 @@ export const useStudio = create<StudioState>()(
       version: 4,
       migrate: (persisted) => {
         const s = (persisted ?? {}) as Record<string, unknown>;
-        return { ...s, bay: "sheath" };
+        const conn = {
+          ...DEFAULT_CONNECTION,
+          ...((s.connection as ConnectionProfile | undefined) ?? {}),
+        };
+        return { ...s, bay: "sheath", connection: conn };
       },
       partialize: (s) => ({
         projects: s.projects,
@@ -565,7 +589,7 @@ export const useStudio = create<StudioState>()(
         activeBeing: s.activeBeing,
         voiceDims: s.voiceDims,
         bay: s.bay,
-        connection: s.connection,
+        connection: { ...DEFAULT_CONNECTION, ...s.connection },
         selectedShotId: s.selectedShotId,
       }),
     },

@@ -2,7 +2,8 @@
 
 **Date locked:** 2026-08-05  
 **Status:** Pause here. Resume from this file + The Sheath deck.  
-**Deck:** Exclusive product surface — **no studio project/beings bleed**.
+**Deck:** Exclusive product surface — **no studio project/beings bleed**.  
+**Family map (when overwhelmed):** [`docs/WORK_MAP.md`](docs/WORK_MAP.md) — Athanor vs Sound vs Studio Pro.
 
 ---
 

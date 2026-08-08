@@ -3,6 +3,20 @@ import { persist } from "zustand/middleware";
 import type { ExpertId } from "./experts";
 import type { ResearchResult } from "./synthesize";
 
+/** One-time migrate Aether Robotics Lab localStorage → Athanor Intelligence */
+function migrateAetherPersistKey(from: string, to: string) {
+  if (typeof localStorage === "undefined") return;
+  try {
+    const legacy = localStorage.getItem(from);
+    if (legacy && !localStorage.getItem(to)) {
+      localStorage.setItem(to, legacy);
+    }
+  } catch {
+    /* ignore private mode */
+  }
+}
+migrateAetherPersistKey("aether-robotics-lab-v1", "athanor-intelligence-v1");
+
 export interface ChatMessage {
   id: string;
   role: "user" | "assistant";
@@ -119,6 +133,6 @@ export const useLabStore = create<LabState>()(
         set((s) => ({ notebook: s.notebook.filter((n) => n.id !== id) }));
       },
     }),
-    { name: "aether-robotics-lab-v1" },
+    { name: "athanor-intelligence-v1" },
   ),
 );

@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { AthanorShell } from "@/components/athanor/shell";
-import { BaySheath } from "@/components/studio/bay-sheath";
+import { BaySheath } from "@/components/sheath/bay-sheath";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";

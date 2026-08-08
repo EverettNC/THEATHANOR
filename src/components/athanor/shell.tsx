@@ -1,9 +1,10 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BookOpen,
+  Clapperboard,
   Cpu,
-  FlaskConical,
   Flame,
+  FlaskConical,
   LayoutDashboard,
   Menu,
   MessageSquareText,
@@ -13,7 +14,6 @@ import {
   Volume2,
   Workflow,
   X,
-  Clapperboard,
   type LucideIcon,
 } from "lucide-react";
 import { useState } from "react";
@@ -35,6 +35,7 @@ const INTEL = [
   { to: "/voices", label: "Voices", icon: Volume2 },
 ] as const;
 
+/** Foundry = production door → tied to CHRISTMAN_STUDIO_PRO :8090 */
 const SECONDARY = [{ to: "/foundry", label: "Foundry", icon: Clapperboard }] as const;
 
 function NavLink({
@@ -122,7 +123,7 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Secondary
+        Production
       </p>
       <nav className="flex flex-col gap-0.5" aria-label="Foundry">
         {SECONDARY.map((item) => (
@@ -137,7 +138,7 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
 
       <div className="mt-auto space-y-2 border-t border-line pt-4">
         <p className="px-2 text-[11px] leading-relaxed text-fg-subtle">
-          Mind isolated in The Sheath. Body is Stardust. They marry only across the air-gap.
+          Mind isolated in The Sheath. Body is Stardust. Foundry opens Studio Pro for media.
         </p>
         <div className="flex items-center gap-2 px-2 text-[11px] text-fg-subtle">
           <Cpu className="h-3.5 w-3.5 text-teal" />

@@ -12,17 +12,27 @@ export interface MeshEngine {
   version?: string;
 }
 
+export interface StudioProHealth {
+  url: string;
+  online: boolean;
+  latencyMs: number | null;
+  mesh?: string;
+  enginesOnline?: number;
+  detail: string;
+}
+
 export interface MeshHealth {
   ok: boolean;
   mesh: "partial" | "preview" | "online";
   online: number;
   engines: MeshEngine[];
+  studioPro?: StudioProHealth;
   life2?: {
     path: string;
     role: string;
     note: string;
   };
-  targets?: { cie: string; cve: string };
+  targets?: { cie: string; cve: string; studioPro?: string };
   at: number;
 }
 
@@ -42,6 +52,7 @@ function connParams(conn?: Partial<ConnectionProfile>) {
   const q = new URLSearchParams();
   if (c.cieUrl) q.set("cie", c.cieUrl);
   if (c.cveUrl) q.set("cve", c.cveUrl);
+  if (c.studioProUrl) q.set("studioPro", c.studioProUrl);
   return q;
 }
 

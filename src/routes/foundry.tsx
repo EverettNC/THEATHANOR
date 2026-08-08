@@ -26,8 +26,20 @@ function FoundryPage() {
 
   return (
     <div className="min-h-dvh">
-      <div className="border-b border-line bg-void/90 px-4 py-2 text-center text-[11px] text-fg-subtle">
-        Foundry · secondary production engines · primary product is THE ATHANOR compound
+      <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 border-b border-teal/25 bg-teal-dim/30 px-4 py-2 text-center text-[11px] text-fg-2">
+        <span>
+          <strong className="text-teal">Foundry</strong> · Athanor door into production · tied to{" "}
+          <strong className="text-teal">CHRISTMAN_STUDIO_PRO</strong>
+        </span>
+        <a
+          href="http://127.0.0.1:8090/"
+          target="_blank"
+          rel="noreferrer"
+          className="rounded-full border border-teal/40 bg-void/50 px-2.5 py-0.5 font-semibold text-teal hover:border-teal hover:bg-teal-dim/50"
+        >
+          Open Studio Pro :8090 →
+        </a>
+        <span className="text-fg-subtle">Sheath product deck stays exclusive on /sheath</span>
       </div>
       <StudioShell>
         <BayCoach />

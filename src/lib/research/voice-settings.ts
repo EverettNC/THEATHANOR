@@ -2,6 +2,20 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { EXPERTS, LAB_NARRATOR_VOICE, type ExpertId } from "./experts";
 
+/** One-time migrate Aether voice prefs → Athanor */
+function migrateAetherVoiceKey(from: string, to: string) {
+  if (typeof localStorage === "undefined") return;
+  try {
+    const legacy = localStorage.getItem(from);
+    if (legacy && !localStorage.getItem(to)) {
+      localStorage.setItem(to, legacy);
+    }
+  } catch {
+    /* ignore */
+  }
+}
+migrateAetherVoiceKey("aether-lab-voices-v1", "athanor-voices-v1");
+
 export type VoiceEnginePref = "auto" | "neural" | "browser";
 
 export interface ExpertVoiceConfig {
@@ -92,7 +106,7 @@ export const useVoiceSettings = create<VoiceSettingsState>()(
           experts: defaultExpertVoices(),
         }),
     }),
-    { name: "aether-lab-voices-v1" },
+    { name: "athanor-voices-v1" },
   ),
 );
 

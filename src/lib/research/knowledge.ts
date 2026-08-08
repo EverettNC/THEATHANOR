@@ -328,4 +328,25 @@ export const RESEARCH_STARTERS = [
     prompt:
       "We molded a 4-DOF desktop arm mostly in PA66-GF30. Joint tracking oscillates at higher gains. Diagnose likely causes and propose control + structural fixes when the mind is air-gapped from the chassis.",
   },
+  // Absorbed from Aether Robotics Lab (standalone intelligence console)
+  {
+    title: "Soft gripper materials",
+    prompt:
+      "Design brief: soft two-finger gripper for fruit packing. Recommend TPU vs silicone, Shore hardness, actuation (tendon vs pneumatic), sensing, and washdown constraints.",
+  },
+  {
+    title: "Vision on glossy PC covers",
+    prompt:
+      "Bin picking fails on glossy black PC-ABS robot covers. Propose lighting, sensors, marking, and model training strategies.",
+  },
+  {
+    title: "Sim-to-real soft contact",
+    prompt:
+      "Outline a sim-to-real pipeline for a TPU Fin Ray gripper learning gentle placement. What to randomize, what to measure on hardware, and policy architecture?",
+  },
+  {
+    title: "EMI in plastic mobile base",
+    prompt:
+      "Our differential-drive base uses a full ABS shell and brushless hub motors. We fail radiated EMI. Give a practical mitigation stack for plastics enclosures.",
+  },
 ];

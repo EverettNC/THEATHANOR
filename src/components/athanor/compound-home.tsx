@@ -19,8 +19,8 @@ const DOORS = [
   {
     to: "/research" as const,
     label: "Intelligence",
-    subtitle: "Mind · multi-expert forge",
-    body: "Eight specialists. Isolation-aware AI systems, materials, controls, and manufacturing — consult solo, team, or full lab.",
+    subtitle: "Mind · multi-expert forge · was Aether Lab",
+    body: "Eight specialists (Aether Robotics Lab, absorbed). Isolation-aware AI systems, materials, controls, and manufacturing — consult solo, team, or full lab.",
     icon: MessageSquareText,
     accent: "text-teal border-teal/30 bg-teal-dim/40",
   },

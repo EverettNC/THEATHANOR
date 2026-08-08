@@ -51,11 +51,22 @@ export function BayCommand() {
   const pushActivity = useStudio((s) => s.pushActivity);
   const refreshHealth = useStudio((s) => s.refreshHealth);
   const meshOnline = useStudio((s) => s.meshOnline);
+  const studioPro = useStudio((s) => s.studioPro);
   const exportPackage = useStudio((s) => s.exportPackage);
   const connection = useStudio((s) => s.connection);
   const setConnection = useStudio((s) => s.setConnection);
   const activeBeing = useStudio((s) => s.activeBeing);
   const setBeing = useStudio((s) => s.setBeing);
+
+  const openStudioPro = () => {
+    const url = (connection.studioProUrl || "http://127.0.0.1:8090").replace(
+      /\/$/,
+      "",
+    );
+    window.open(`${url}/`, "_blank", "noopener,noreferrer");
+    pushActivity({ k: "sys", s: `Opened Studio Pro · ${url}` });
+    toast.success("Studio Pro — full production deck");
+  };
 
   const [brief, setBrief] = useState(
     "What are we making? One line is enough — then open a bay and work.",
@@ -199,13 +210,14 @@ export function BayCommand() {
                     />
                   </div>
                   <div className="mt-5 flex flex-wrap gap-2">
-                    <PrimaryButton
-                      onClick={() => openWork(undefined, "sheath")}
-                      className="min-w-[10rem]"
-                    >
-                      <Shield className="size-4" />
-                      Open The Sheath canvas
+                    <PrimaryButton onClick={openStudioPro} className="min-w-[10rem]">
+                      <Clapperboard className="size-4" />
+                      Open Studio Pro
                     </PrimaryButton>
+                    <GhostButton onClick={() => openWork(undefined, "image")}>
+                      <ImageIcon className="size-4" />
+                      Work here (preview)
+                    </GhostButton>
                     <GhostButton
                       onClick={() => {
                         createProject(`Production ${projects.length + 1}`);
@@ -217,10 +229,45 @@ export function BayCommand() {
                     </GhostButton>
                   </div>
                   <p className="mt-3 text-xs text-fg-3">
-                    That big button opens the real work canvas. Or hit The Sheath in the left
-                    nav (key 2).
+                    Full image/video production lives in{" "}
+                    <strong className="text-fg-2">CHRISTMAN_STUDIO_PRO</strong> (:8090).
+                    Foundry is the Athanor door + engine mesh. Product deck stays on{" "}
+                    <strong className="text-fg-2">/sheath</strong>.
                   </p>
                 </div>
+              </div>
+            </Panel>
+
+            <Panel accent="teal">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
+                    Tied production house
+                  </div>
+                  <h2 className="mt-1 font-display text-lg font-bold text-fg">
+                    CHRISTMAN_STUDIO_PRO
+                  </h2>
+                  <p className="mt-1 text-sm text-fg-2">
+                    {studioPro?.detail ??
+                      "Probe mesh to check Studio Pro · default http://127.0.0.1:8090"}
+                  </p>
+                </div>
+                <Badge tone={studioPro?.online ? "green" : "amber"}>
+                  <StatusDot status={studioPro?.online ? "online" : "preview"} />
+                  {studioPro?.online ? "Studio Pro live" : "Studio Pro check"}
+                </Badge>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <PrimaryButton onClick={openStudioPro} className="!w-auto">
+                  <Clapperboard className="size-4" /> Launch Studio Pro
+                </PrimaryButton>
+                <GhostButton
+                  onClick={() => {
+                    void refreshHealth().then(() => toast.message("Mesh + Studio Pro probed"));
+                  }}
+                >
+                  <RefreshCw className="size-4" /> Probe
+                </GhostButton>
               </div>
             </Panel>
 
@@ -310,15 +357,26 @@ export function BayCommand() {
   return (
     <div>
       <SectionTitle
-        eyebrow="Project work screen"
+        eyebrow="Foundry · tied to Studio Pro"
         title={project.name}
-        subtitle="Need The Sheath canvas? Big teal card below · or left nav · The Sheath · key 2."
+        subtitle="Full production deck → Studio Pro :8090 · Product plates → /sheath · Engines CIE/CVE when live."
         right={
           <div className="flex flex-wrap items-center gap-2">
-            <Badge tone={meshOnline > 0 ? "green" : "teal"}>
-              <StatusDot status={meshOnline > 0 ? "online" : "preview"} />
-              {meshOnline > 0 ? `${meshOnline} live` : "Studio Engine"}
+            <Badge tone={studioPro?.online ? "green" : meshOnline > 0 ? "green" : "teal"}>
+              <StatusDot
+                status={
+                  studioPro?.online ? "online" : meshOnline > 0 ? "online" : "preview"
+                }
+              />
+              {studioPro?.online
+                ? "Studio Pro live"
+                : meshOnline > 0
+                  ? `${meshOnline} engines`
+                  : "Preview"}
             </Badge>
+            <GhostButton onClick={openStudioPro}>
+              <Clapperboard className="size-4" /> Studio Pro
+            </GhostButton>
             <GhostButton onClick={() => setWorkOpen(false)}>Projects</GhostButton>
           </div>
         }
@@ -424,7 +482,14 @@ export function BayCommand() {
             </button>
             {showMesh ? (
               <div className="mt-4 space-y-3">
-                <div className="grid gap-3 md:grid-cols-3">
+                <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+                  <div>
+                    <Label>Studio Pro</Label>
+                    <TextInput
+                      value={connection.studioProUrl ?? "http://127.0.0.1:8090"}
+                      onChange={(e) => setConnection({ studioProUrl: e.target.value })}
+                    />
+                  </div>
                   <div>
                     <Label>LIFE2 path</Label>
                     <TextInput
@@ -448,8 +513,17 @@ export function BayCommand() {
                   </div>
                 </div>
                 <p className="font-mono text-[10px] text-fg-3">
-                  VCC {LIFE2_ENGINE_PATHS.voice} · CIE :8619 · CVE :8618
+                  Studio Pro :8090 · VCC {LIFE2_ENGINE_PATHS.voice} · CIE :8619 · CVE :8618
                 </p>
+                {studioPro ? (
+                  <p className="text-xs text-fg-2">
+                    <StatusDot status={studioPro.online ? "online" : "offline"} />{" "}
+                    {studioPro.detail}
+                  </p>
+                ) : null}
+                <GhostButton onClick={openStudioPro}>
+                  <Clapperboard className="size-4" /> Open Studio Pro
+                </GhostButton>
                 <GhostButton
                   onClick={() => {
                     void refreshHealth().then(() => toast.message("Mesh probed"));
