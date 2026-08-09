@@ -424,7 +424,12 @@ function evalLeo(intake: ProductIntake, text: string, evidence: number): DomainE
         "Define Shore hardness + tensile/tear targets and a collar crush/flex trauma yield test.",
       );
     } else {
+      score += 8;
       findings.push("Elastomer mechanical targets present for soft matrix.");
+    }
+    if (hasAny(text, ["trauma yield", "quasi-static crush", "cyclic flex"])) {
+      score += 6;
+      findings.push("Trauma yield protocol defined for collar (Sheath matrix only).");
     }
   }
 
@@ -552,6 +557,35 @@ function confidenceFrom(score: number, evidence: number): number {
   return clamp(evidence * 0.7 + (score > 60 ? 15 : 5));
 }
 
+/** True when engineering lock already answered the design-anchor gaps. */
+function hasEngineeringLock(text: string): boolean {
+  return (
+    hasAny(text, ["engineering lock", "design anchor"]) &&
+    hasAny(text, ["shore a", "shore a 40"]) &&
+    hasAny(text, ["isolation i/o", "malware non-path"]) &&
+    hasAny(text, ["smooth-on", "toshiba"]) &&
+    hasAny(text, ["trauma yield"])
+  );
+}
+
+/** Drop required-next lines that re-ask for locks already in the package. */
+function isAlreadyLocked(item: string, text: string): boolean {
+  const i = item.toLowerCase();
+  if (/isolation i\/o|malware non-path|optical \/ acoustic/i.test(i) && hasAny(text, ["isolation i/o", "pmma micro-fiber"]))
+    return true;
+  if (/shore|tensile|continuous-temp|durometer/i.test(i) && hasAny(text, ["shore a 40", "shore a 60", "≥ 3 mpa", "3 mpa"]))
+    return true;
+  if (/freeze a1|envelope drawing|13–15|13-15/i.test(i) && hasAny(text, ["locked for a1 mold", "frozen a1"]))
+    return true;
+  if (/litz coil turns|lto hold-up|sovereign core/i.test(i) && hasAny(text, ["toshiba scib", "2000 recharge", "planar multi-turn"]))
+    return true;
+  if (/cots silicone|supplier trio|lead time/i.test(i) && hasAny(text, ["smooth-on", "te connectivity", "new england wire"]))
+    return true;
+  if (/trauma yield|drop \/ crush|elastomer collar/i.test(i) && hasAny(text, ["trauma yield protocol", "quasi-static crush"]))
+    return true;
+  return false;
+}
+
 /** Always leave Everett with concrete moves — no empty "required next". */
 function ensureSolutions(
   intake: ProductIntake,
@@ -559,17 +593,31 @@ function ensureSolutions(
   scores: SpecialistScore[],
   sheathOnly: boolean,
 ): { scores: SpecialistScore[]; nextActions: string[] } {
+  const locked = hasEngineeringLock(text);
+
+  // When design anchors are already in the package, next steps = prove-out only
   const defaultsByExpert: Partial<Record<ExpertId, string>> = sheathOnly
-    ? {
-        mara: "Publish Sheath isolation I/O map (optical / acoustic / magnetic only) with malware non-path.",
-        kai: "Lock Shore hardness, tensile, and continuous-temp rating for the platinum-cure A1 cast grade.",
-        elena: "Freeze A1 envelope drawing: 13–15 in · 0.65 in · 4.5 in flare · +3 in front drop · bare shoulders.",
-        felix: "Specify Litz coil turns/current and LTO hold-up under body-loss for the sovereign core.",
-        rina: "Name COTS silicone + PVDF + Litz supplier trio and lead times for first mold tool.",
-        leo: "Define trauma yield test for the elastomer collar (drop / crush) — Sheath matrix only.",
-        sophia: "Set optical fiber bend radius + PVDF SNR target across the air-gap at A1 thickness.",
-        amir: "If field-modulated command is claimed, document carrier band and decode latency at the Sheath — not limb PID.",
-      }
+    ? locked
+      ? {
+          mara: "Run isolation non-path review against first-article harness (no copper path under fault injection).",
+          kai: "Pull datasheet PDF for chosen Smooth-On / Wacker grade and confirm Shore/tensile vs lock bands.",
+          elena: "Release frozen A1 CAD for mold tool; redline only with Everett sign-off.",
+          felix: "At first article: lock exact Litz turns and measure LTO hold-up under body-loss duty profile.",
+          rina: "RFQ mold tool + custom planar Litz wind; track longest-pole lead time.",
+          leo: "Execute A1 collar trauma yield protocol on cast coupons (crush / drop / cyclic flex).",
+          sophia: "Coupon: PMMA bend radius + PVDF SNR at 0.65 in matrix thickness.",
+          amir: "If FM carrier is exercised, log band + decode latency at Sheath only — not limb PID.",
+        }
+      : {
+          mara: "Publish Sheath isolation I/O map (optical / acoustic / magnetic only) with malware non-path.",
+          kai: "Lock Shore hardness, tensile, and continuous-temp rating for the platinum-cure A1 cast grade.",
+          elena: "Freeze A1 envelope drawing: 13–15 in · 0.65 in · 4.5 in flare · +3 in front drop · bare shoulders.",
+          felix: "Specify Litz coil turns/current and LTO hold-up under body-loss for the sovereign core.",
+          rina: "Name COTS silicone + PVDF + Litz supplier trio and lead times for first mold tool.",
+          leo: "Define trauma yield test for the elastomer collar (drop / crush) — Sheath matrix only.",
+          sophia: "Set optical fiber bend radius + PVDF SNR target across the air-gap at A1 thickness.",
+          amir: "If field-modulated command is claimed, document carrier band and decode latency at the Sheath — not limb PID.",
+        }
     : {
         mara: "Add system interface diagram and one high-leverage experiment before expanding scope.",
         kai: "Attach datasheet grade + Shore/modulus/temp; shortlist 2 alternates.",
@@ -583,26 +631,35 @@ function ensureSolutions(
 
   const next: string[] = [];
   const patched = scores.map((s) => {
-    let required = [...s.requiredNext];
+    let required = s.requiredNext.filter((r) => !isAlreadyLocked(r, text));
     if (required.length === 0 && s.score < 90) {
       const fallback = defaultsByExpert[s.expertId];
-      if (fallback) required = [fallback];
+      if (fallback && !isAlreadyLocked(fallback, text)) required = [fallback];
     }
     if (s.score < 75 && required.length === 0) {
-      required = [`Raise ${s.shortTitle} evidence: add measurable numbers for this domain.`];
+      required = locked
+        ? [`${s.shortTitle}: prove design anchor on coupon / first article (spec already locked).`]
+        : [`Raise ${s.shortTitle} evidence: add measurable numbers for this domain.`];
     }
     for (const r of required) next.push(r);
     return { ...s, requiredNext: required };
   });
 
-  // Sheath-only: never invent limb/pneumatic solutions
   if (sheathOnly) {
-    next.push(
-      "Keep follow-on work inside Sheath envelope — limb micro-pneumatics are a separate Stardust/chassis test.",
-    );
+    if (locked) {
+      next.push(
+        "Design anchors locked — remaining work is coupon / first-article prove-out, not re-specifying Shore or COTS.",
+      );
+      next.push(
+        "Keep follow-on work inside Sheath envelope — limb micro-pneumatics are a separate Stardust/chassis test.",
+      );
+    } else {
+      next.push(
+        "Keep follow-on work inside Sheath envelope — limb micro-pneumatics are a separate Stardust/chassis test.",
+      );
+    }
   }
 
-  // Deduplicate, prefer specific
   const nextActions = [...new Set(next)].slice(0, 10);
   return { scores: patched, nextActions };
 }
