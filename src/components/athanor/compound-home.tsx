@@ -95,6 +95,9 @@ export function CompoundHome() {
             <Button asChild size="lg" variant="ghost">
               <Link to="/research">Intelligence (research)</Link>
             </Button>
+            <Button asChild size="lg" variant="ghost">
+              <Link to="/conductor">Conductor (API)</Link>
+            </Button>
           </div>
         </div>
       </section>

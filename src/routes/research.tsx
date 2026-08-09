@@ -15,6 +15,7 @@ import { EXPERTS, getExpert, type ExpertId } from "@/lib/research/experts";
 import { RESEARCH_STARTERS } from "@/lib/research/knowledge";
 import { runResearch } from "@/lib/research/server";
 import { useLabStore } from "@/lib/research/store";
+import { useConductorStore } from "@/lib/conductor/store";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -111,6 +112,7 @@ function ResearchPage() {
           query: q,
           mode,
           expertId: mode === "solo" ? expertId : undefined,
+          conductor: useConductorStore.getState().toOverride(),
         },
       });
       appendMessage(sessionId, {

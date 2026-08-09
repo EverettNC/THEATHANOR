@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ConductorRouteImport } from './routes/conductor'
 import { Route as FoundryRouteImport } from './routes/foundry'
 import { Route as IntegrationRouteImport } from './routes/integration'
 import { Route as LabRouteImport } from './routes/lab'
@@ -31,6 +32,11 @@ import { Route as ApiStudioJobsJobIdStreamRouteImport } from './routes/api/studi
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConductorRoute = ConductorRouteImport.update({
+  id: '/conductor',
+  path: '/conductor',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FoundryRoute = FoundryRouteImport.update({
@@ -122,6 +128,7 @@ const ApiStudioJobsJobIdStreamRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/conductor': typeof ConductorRoute
   '/foundry': typeof FoundryRoute
   '/integration': typeof IntegrationRoute
   '/lab': typeof LabRoute
@@ -142,6 +149,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/conductor': typeof ConductorRoute
   '/foundry': typeof FoundryRoute
   '/integration': typeof IntegrationRoute
   '/lab': typeof LabRoute
@@ -163,6 +171,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/conductor': typeof ConductorRoute
   '/foundry': typeof FoundryRoute
   '/integration': typeof IntegrationRoute
   '/lab': typeof LabRoute
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/conductor'
     | '/foundry'
     | '/integration'
     | '/lab'
@@ -205,6 +215,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/conductor'
     | '/foundry'
     | '/integration'
     | '/lab'
@@ -225,6 +236,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/conductor'
     | '/foundry'
     | '/integration'
     | '/lab'
@@ -246,6 +258,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ConductorRoute: typeof ConductorRoute
   FoundryRoute: typeof FoundryRoute
   IntegrationRoute: typeof IntegrationRoute
   LabRoute: typeof LabRoute
@@ -271,6 +284,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conductor': {
+      id: '/conductor'
+      path: '/conductor'
+      fullPath: '/conductor'
+      preLoaderRoute: typeof ConductorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/foundry': {
@@ -409,6 +429,7 @@ const ApiStudioJobsRouteWithChildren = ApiStudioJobsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ConductorRoute: ConductorRoute,
   FoundryRoute: FoundryRoute,
   IntegrationRoute: IntegrationRoute,
   LabRoute: LabRoute,

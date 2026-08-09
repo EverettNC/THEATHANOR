@@ -19,6 +19,7 @@
 **Robotics rooms:** `/lab` · `/sheath` · `/stardust` · `/integration`  
 **Intelligence rooms:** `/research` · `/team` · `/library` · `/notebook` · `/voices`  
 **Production:** `/foundry` → Studio Pro **`http://127.0.0.1:8090`**  
+**Conductor:** `/conductor` — switch NVIDIA / xAI / custom (Ollama) API, keys, models, probe  
 **Kids / care UI:** **`http://localhost:3000`** (Christman AI Stack) — separate product  
 
 ---
@@ -55,7 +56,7 @@ CHRISTMAN_MIND · AlphaVox · AlphaWolf · Inferno · Formatting–Feeling · me
 
 ## App rooms that must return 200
 
-`/` `/lab` `/robotics` `/sheath` `/stardust` `/integration` `/research` `/team` `/library` `/notebook` `/voices` `/foundry` `/login`
+`/` `/lab` `/conductor` `/robotics` `/sheath` `/stardust` `/integration` `/research` `/team` `/library` `/notebook` `/voices` `/foundry` `/login`
 
 ---
 

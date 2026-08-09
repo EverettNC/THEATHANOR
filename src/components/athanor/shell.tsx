@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BookOpen,
   Bot,
+  Cable,
   Clapperboard,
   Cpu,
   Flame,
@@ -44,7 +45,10 @@ const INTEL = [
   { to: "/voices", label: "Voices", icon: Volume2 },
 ] as const;
 
-const SECONDARY = [{ to: "/foundry", label: "Foundry", icon: Clapperboard }] as const;
+const SECONDARY = [
+  { to: "/conductor", label: "Conductor", icon: Cable },
+  { to: "/foundry", label: "Foundry", icon: Clapperboard },
+] as const;
 
 function NavLink({
   to,
