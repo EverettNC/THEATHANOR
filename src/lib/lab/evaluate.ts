@@ -59,8 +59,9 @@ function claimsPositive(text: string, phrases: string[]): boolean {
       const idx = t.indexOf(p, from);
       if (idx < 0) break;
       const window = t.slice(Math.max(0, idx - 100), Math.min(t.length, idx + p.length + 40));
+      // Negation / prohibition windows — "must not hardwire copper" is NOT a claim
       const negated =
-        /out of scope|do not|don't|does not|without\b|avoid|exclude|never use|not evaluate|no\s+central|not a |not the |separate .*test|not require/i.test(
+        /out of scope|do not|don't|does not|must not|shall not|without\b|avoid|exclude|never use|not evaluate|no\s+central|no\s+copper|not hardwire|zero exposed|not a |not the |not the product|separate .*test|not require|do not score|must not hardwire/i.test(
           window,
         );
       if (!negated) return true;
@@ -134,12 +135,40 @@ export function scoreEmpirical(_intake: ProductIntake, text: string): number {
   return 0;
 }
 
+/**
+ * Stardust body chassis — not mind house.
+ * Wins over Sheath-only when both strings appear (e.g. "interface across Sheath air-gap").
+ */
+function isStardustOnlyScope(intake: ProductIntake, text: string): boolean {
+  if (/^STARDUST[-_]/i.test(intake.partNumber)) return true;
+  if (/\bscope:\s*stardust\s+only\b/i.test(text)) return true;
+  if (/\bstardust-only\s+test\b/i.test(text)) return true;
+  if (
+    (intake.targetSystem === "stardust" || intake.targetSystem === "pneumatics") &&
+    hasAny(text, ["chassis", "micro-node", "micro-pneumatic", "soft-touch", "body, not mind"])
+  ) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Sheath mind-house package only.
+ * Do NOT match negated phrases like "no Sheath-only scope" (substring trap).
+ */
 function isSheathOnlyScope(intake: ProductIntake, text: string): boolean {
+  // Body test explicitly wins — even if air-gap / Sheath interface is mentioned
+  if (isStardustOnlyScope(intake, text)) return false;
+
+  // Positive scope lock only (avoid "no sheath-only" / "not sheath-only")
+  if (/\bscope:\s*sheath\s+only\b/i.test(text)) return true;
+  if (/\bsheath-only\s+test\b/i.test(text) && !/\bno\s+sheath-only\b/i.test(text)) return true;
+  if (/\bsheath only test\b/i.test(text) && !/\bnot\s+a\s+sheath\b/i.test(text)) return true;
+
   return (
-    hasAny(text, ["scope: sheath only", "sheath-only", "sheath only test"]) ||
-    (intake.targetSystem === "sheath" &&
-      (hasAny(text, ["connective sheath", "model a1", "sheath-a1"]) ||
-        /^SHEATH-A1/i.test(intake.partNumber)))
+    intake.targetSystem === "sheath" &&
+    (hasAny(text, ["connective sheath", "model a1", "sheath-a1"]) ||
+      /^SHEATH-A1/i.test(intake.partNumber))
   );
 }
 
@@ -689,6 +718,7 @@ function ensureSolutions(
   text: string,
   scores: SpecialistScore[],
   sheathOnly: boolean,
+  stardustOnly: boolean,
 ): { scores: SpecialistScore[]; nextActions: string[] } {
   const locked = hasEngineeringLock(text);
 
@@ -716,20 +746,40 @@ function ensureSolutions(
           sophia: "Set optical protocol + fail-closed photoreceiver/parser requirements.",
           amir: "Authenticate FM command carrier before claiming sovereign isolation.",
         }
-    : {
-        mara: "Add system interface diagram and one high-leverage experiment before expanding scope.",
-        kai: "Attach datasheet grade + Shore/modulus/temp; shortlist 2 alternates.",
-        elena: "List envelope, loads, and duty cycle numbers on the critical load path.",
-        amir: "State control interface, bandwidth, and sensors for closed-loop use.",
-        sophia: "Name modality, sample rate, and edge DSP path.",
-        leo: "Specify compliance (Shore / yield) and contact safety under unexpected resistance.",
-        rina: "Confirm distributor, MOQ, and lead time or name COTS alternate.",
-        felix: "Specify voltage, current, bus, and EMI constraints.",
-      };
+    : stardustOnly
+      ? {
+          mara: "Map chassis I/O across material gap only (acoustic / optical / magnetic) — no copper return into AI core.",
+          kai: "Name soft-touch elastomer Shore A grade + PVDF glove film COTS for first limb coupon.",
+          elena: "Freeze joint-local micro-compressor envelope (size, flow, duty) per articulation zone — no central air trunk.",
+          felix: "Budget micro-node wake + local compressor draw; document capacitive apportionment discharge path.",
+          rina: "Name COTS mini-compressor + proportional valve + silicone bladder suppliers and lead times.",
+          leo: "Soft-touch yield protocol under unexpected resistance / crush — air compliance, not software limit only.",
+          sophia: "Specify tactile acoustic-return SNR and encoding so glove pressure never needs copper into Sheath.",
+          amir: "Define FM wake band for passive micro-nodes: fail-closed when carrier absent; no autonomous chassis brain.",
+        }
+      : {
+          mara: "Add system interface diagram and one high-leverage experiment before expanding scope.",
+          kai: "Attach datasheet grade + Shore/modulus/temp; shortlist 2 alternates.",
+          elena: "List envelope, loads, and duty cycle numbers on the critical load path.",
+          amir: "State control interface, bandwidth, and sensors for closed-loop use.",
+          sophia: "Name modality, sample rate, and edge DSP path.",
+          leo: "Specify compliance (Shore / yield) and contact safety under unexpected resistance.",
+          rina: "Confirm distributor, MOQ, and lead time or name COTS alternate.",
+          felix: "Specify voltage, current, bus, and EMI constraints.",
+        };
 
   const next: string[] = [];
   const patched = scores.map((s) => {
     let required = s.requiredNext.filter((r) => !isAlreadyLocked(r, text));
+    // Drop Sheath A1 / mind-house actions that leaked into a body test
+    if (stardustOnly) {
+      required = required.filter(
+        (r) =>
+          !/a1 envelope|freeze a1|litz turns|lto cell|sovereign-core|sheath envelope|fm command authentication|hardened core-side parser|elastomer collar|model a1/i.test(
+            r,
+          ),
+      );
+    }
     if (required.length === 0 && s.score < 90) {
       const fallback = defaultsByExpert[s.expertId];
       if (fallback && !isAlreadyLocked(fallback, text)) required = [fallback];
@@ -756,15 +806,56 @@ function ensureSolutions(
         "Keep follow-on work inside Sheath envelope — limb micro-pneumatics are a separate Stardust/chassis test.",
       );
     }
+  } else if (stardustOnly) {
+    next.push(
+      "Keep follow-on work inside Stardust body scope — Sheath isolation / A1 mold / FM auth is a separate mind-house test.",
+    );
   }
 
   const nextActions = [...new Set(next)].slice(0, 10);
   return { scores: patched, nextActions };
 }
 
-function safetyBlockers(text: string, sheathOnly: boolean): string[] {
+/**
+ * Safety blockers are scope-aware.
+ * Sheath isolation / FM auth only apply to mind-house packages — not because body text mentions the air-gap interface.
+ */
+function safetyBlockers(text: string, sheathOnly: boolean, stardustOnly: boolean): string[] {
   const b: string[] = [];
-  if (sheathOnly || hasAny(text, ["connective sheath", "sheath-a1", "material air-gap"])) {
+
+  // Universal: positive hardwire claim into the core (not "must not hardwire…")
+  if (
+    claimsPositive(text, [
+      "hardwire copper into",
+      "copper mind bus",
+      "wired into the ai core",
+      "uses copper into the core",
+      "hardwired into the core",
+    ])
+  ) {
+    b.push(
+      "Hardwire / copper path into AI core claimed — isolation law violation (reject-level for mind↔body).",
+    );
+  }
+
+  if (stardustOnly) {
+    // Body architecture safety: central industrial air trunk undercuts vascular resilience
+    if (
+      claimsPositive(text, [
+        "central industrial air trunk",
+        "single central compressor",
+        "shop air only",
+        "central compressor trunk",
+      ])
+    ) {
+      b.push(
+        "Central air trunk / shop-air dependency fights Stardust vascular resilience (joint-local micro-compressors required).",
+      );
+    }
+    return b;
+  }
+
+  if (sheathOnly) {
     // Electrical isolation untested on hardware
     if (
       !hasAny(text, [
@@ -808,6 +899,7 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   const text = blob(intake);
   const sourcing = scoreSourcing(intake);
   const empirical = scoreEmpirical(intake, text);
+  const stardustOnly = isStardustOnlyScope(intake, text);
   const sheathOnly = isSheathOnlyScope(intake, text);
   const panel = primaryExperts(intake.category, intake.targetSystem, sheathOnly);
 
@@ -829,12 +921,12 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     };
   });
 
-  const ensured = ensureSolutions(intake, text, specialistScores, sheathOnly);
+  const ensured = ensureSolutions(intake, text, specialistScores, sheathOnly, stardustOnly);
   specialistScores = ensured.scores;
 
-  // FM auth + hardened parsers as required next when sheath
+  // FM auth + hardened parsers as required next when sheath mind-house only
   const nextActions = [...ensured.nextActions];
-  if (sheathOnly) {
+  if (sheathOnly && !stardustOnly) {
     if (!hasAny(text, ["authenticated command", "signed frame", "rolling code"])) {
       nextActions.unshift(
         "Specify FM command authentication, rate limits, and fail-closed behavior for unauthenticated carriers (including external coil at flare).",
@@ -941,7 +1033,7 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   }
 
   const blockers = [
-    ...safetyBlockers(text, sheathOnly),
+    ...safetyBlockers(text, sheathOnly, stardustOnly),
     ...specialistScores.flatMap((s) => s.risks).filter(Boolean),
   ];
   // Safety closure failures are safety blockers (design stretch open is not)
@@ -960,7 +1052,16 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
 
   const { verdict, rule } = verdictFrom(overall, sourcing, empirical, uniqueBlockers);
 
-  const scopeNote = sheathOnly ? " [Sheath-only scope]" : "";
+  const scopeNote = sheathOnly
+    ? " [Sheath-only scope]"
+    : stardustOnly
+      ? " [Stardust-only scope]"
+      : "";
+  const holdWhy = sheathOnly
+    ? "Safety blockers open and/or package incomplete — do not treat isolation as proven."
+    : stardustOnly
+      ? "Chassis package incomplete and/or fit under proceed line — body not first-article proven; Sheath isolation is a separate test."
+      : "Safety blockers open and/or package incomplete.";
   const summary =
     verdict === "proceed-validated"
       ? `${intake.name || "Part"} PROCEED-VALIDATED at ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Package + measured support clear the gate.`
@@ -969,7 +1070,7 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
         : verdict === "caution"
           ? `${intake.name || "Part"} is ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Usable only with fixes — non-safety gaps remain.`
           : verdict === "hold"
-            ? `${intake.name || "Part"} HOLD at ${overall}% (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Safety blockers open and/or package incomplete — do not treat isolation as proven.`
+            ? `${intake.name || "Part"} HOLD at ${overall}% (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. ${holdWhy}`
             : `${intake.name || "Part"} rejected at ${overall}%. Architecture or isolation conflicts — do not BOM.`;
 
   return {

@@ -92,7 +92,7 @@ export function intakeFromStardust(focus: StardustFocus = "full"): ProductIntake
     targetSystem: focusToTarget(focus),
     useCase,
     specs: specsBlock,
-    datasheetNote: `Stardust architecture canon · focus ${focus} · no Sheath-only scope`,
+    datasheetNote: `Stardust architecture canon · focus ${focus} · body chassis (not mind house)`,
     claims: {
       cotsAvailable: true,
       datasheetInHand: true,
