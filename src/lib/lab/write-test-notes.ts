@@ -46,9 +46,16 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
     `**Target system:** ${target}`,
     `**Fit:** ${ev.overallPercent}% · **Sourcing:** ${sourcing}% · **Empirical:** ${empirical}% · **Verdict:** ${ev.verdict.toUpperCase()}`,
     `**Verdict rule:** ${ev.verdictRule ?? `PROCEED if fit≥${VERDICT_THRESHOLDS.proceedMinOverall} and sourcing≥${VERDICT_THRESHOLDS.proceedMinSourcing} and no safety blockers.`}`,
+    ev.closureNote
+      ? `**Closure:** ${ev.closurePass ? "PASS" : "FAIL"} — ${ev.closureNote.split("\n")[0]}`
+      : "",
     ``,
     `## Summary`,
     ev.summary,
+    ``,
+    ...(ev.closureNote
+      ? [`## Design-target Closure`, ev.closureNote, ``]
+      : []),
     ``,
     `## Use case`,
     ev.intake.useCase || "—",

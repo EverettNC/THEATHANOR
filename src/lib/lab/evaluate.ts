@@ -20,6 +20,7 @@ import type {
   Verdict,
 } from "./types";
 import { VERDICT_THRESHOLDS } from "./types";
+import { evaluatePowerClosure, intakeHasPowerBudget } from "./power-closure";
 
 function uid() {
   return `lab_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -862,10 +863,34 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   }
   overall = clamp(overall);
 
+  // Design-target Closure (power budget corners) — not empirical, not sourcing
+  let closureNote: string | undefined;
+  let closurePass: boolean | undefined;
+  let closureCornersPass: number | undefined;
+  let closureCornersTotal: number | undefined;
+  if (sheathOnly && intakeHasPowerBudget(text)) {
+    const cl = evaluatePowerClosure();
+    closureCornersPass = cl.cornersPass;
+    closureCornersTotal = cl.cornersTotal;
+    closurePass = cl.cornersPass === cl.cornersTotal && !cl.rangeInconsistent;
+    closureNote = `${cl.summary}. ${cl.rangeInconsistent ? "RANGE INCONSISTENT: scavenge floor must exceed idle ceiling with margin. " : ""}${cl.detail}`;
+    if (!closurePass) {
+      nextActions.unshift(
+        `Power Closure ${cl.cornersPass}/${cl.cornersTotal} corners — fix energy ranges so net charge and hold-up floor pass every corner (see Closure detail).`,
+      );
+    }
+  }
+
   const blockers = [
     ...safetyBlockers(text, sheathOnly),
     ...specialistScores.flatMap((s) => s.risks).filter(Boolean),
   ];
+  // Incomplete power closure is a design-consistency blocker (not empirical)
+  if (closurePass === false) {
+    blockers.unshift(
+      `Power budget Closure failed (${closureCornersPass}/${closureCornersTotal} corners) — design does not close against its own scavenge/idle/pack/hold-up targets`,
+    );
+  }
   const uniqueBlockers = [...new Set(blockers)].slice(0, 12);
   const uniqueNext = [...new Set(nextActions)].slice(0, 12);
 
@@ -898,8 +923,12 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     blockers: uniqueBlockers,
     nextActions: uniqueNext,
     engineNote:
-      "Architecture gate (local rules) · not live NVIDIA/xAI · instant by design. Fit is a weighted synthetic rubric — not six human experts. Sourcing ≠ empirical. For live prose use Research with Conductor Live.",
+      "Architecture gate (local rules) · not live NVIDIA/xAI · instant by design. Fit is a weighted synthetic rubric — not six human experts. Sourcing ≠ empirical. Closure = design-target arithmetic (e.g. power corners). For live prose use Research with Conductor Live.",
     panelNote:
       "SYNTHETIC PANEL — role rubrics only (not named human sign-off). Confidence is derived from score+sourcing, not independent specialist votes.",
+    closureNote,
+    closurePass,
+    closureCornersPass,
+    closureCornersTotal,
   };
 }

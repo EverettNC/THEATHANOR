@@ -116,6 +116,11 @@ export interface LabEvaluation {
   engineNote?: string;
   /** Panel is synthetic roles, not human experts */
   panelNote?: string;
+  /** Design-target consistency (power corners, etc.) */
+  closureNote?: string;
+  closurePass?: boolean;
+  closureCornersPass?: number;
+  closureCornersTotal?: number;
 }
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {

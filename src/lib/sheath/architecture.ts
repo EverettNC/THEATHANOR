@@ -282,55 +282,62 @@ export const SHEATH_ENGINEERING_LOCK = {
 
   /**
    * P3 power budget — DESIGN TARGETS only (not measured).
-   * Four figures required to support body-death survival claims.
-   * Node-wake budget ≠ pack-charge budget.
+   * Ranges must CLOSE arithmetically: scavenge floor > idle ceiling with margin.
+   * Structured numbers live in SHEATH_POWER_NUMBERS for the Closure check.
    */
   powerBudget: {
-    status: "DESIGN TARGETS · prove on fixture / first article",
+    status: "DESIGN TARGETS · arithmetic-closed ranges · prove on fixture / first article",
     honesty:
-      "These close the 'no energy balance' gap as locked targets. They are not coupon results. Arithmetic must close before PROCEED-VALIDATED on survival claims.",
+      "Targets are chosen so every corner of the stated ranges can charge and meet ≥4 h hold-up at idle. Not coupon results. Closure check in Product Lab evaluates corners.",
     scavengeRateW:
-      "Design target: 0.5–2 W average recoverable at nominal chassis-field coupling with flare at contact (material gap only). Peak scavenge higher for short windows — prove on induction fixture.",
+      "Design target: 1.5–4 W average recoverable at contact coupling (material gap). Floor 1.5 W ≥ 3× idle ceiling 0.5 W so all corners net-charge while chassis is alive. Peak higher for short windows — prove on induction fixture.",
     ltoPackWh:
-      "Design target: 5–15 Wh LTO pack capacity in flare volume (exact cell count/geometry first-article BOM). Sized for emergency cognition + comms, not full chassis locomotion.",
+      "Design target: 10–20 Wh LTO pack in flare volume. Floor 10 Wh covers ≥4 h at idle 0.5 W (2 Wh) with reserve for one limited emergency burst. Stretch 24 h at 0.5 W needs 12 Wh — pack floor must not be used for 24 h stretch without raising pack or cutting idle.",
     coreDrawW: {
-      idle: "Design target: 0.5–2 W idle sovereign cognition + listen",
-      active: "Design target: 3–8 W active burst (comms / emergency reasoning) — duty-cycle limited",
+      idle: "Design target: 0.2–0.5 W idle sovereign cognition + listen (ceiling 0.5 W — must stay below scavenge floor)",
+      active:
+        "Design target: 2–5 W emergency/comms burst, hard-capped ≤10 min per event and ≤1 event per hold-up window unless pack headroom proven (5 W × 0.5 h = 2.5 Wh — reserve from same pack as hold-up)",
     },
     holdUpDuration:
-      "Design target: ≥ 4 h hold-up at idle draw after body death; stretch goal 24 h if pack/scavenge allow. Prove with chosen cell + real core load profile.",
+      "Design target: ≥ 4 h hold-up at idle ceiling (0.5 W → 2 Wh min energy). Stretch 24 h only if pack≥12 Wh and idle≤0.5 W with margin after any burst reserve.",
     twoBudgets: {
       stardustNodeWake:
-        "mA-range / mW-class induction events to wake passive Stardust nodes and ride FM command — small reflected load, short bursts.",
+        "mA-range / mW-class induction events to wake passive Stardust nodes and ride FM command — small reflected load, short bursts. Not the pack-charge budget.",
       packChargeSurvival:
-        "Sustained scavenge into LTO for body-death survival — higher average watts, different thermal and chassis-reflected-load problem. Do not cover both with one 'mA-range' line.",
+        "Sustained scavenge 1.5–4 W avg into LTO for survival reserve — separate thermal and reflected-load problem from node-wake.",
     },
+    rechargeDeadZone:
+      "Named state: SURVIVAL-NOT-READY while pack is below hold-up reserve after a survival event or deep discharge. Example: refill 12 Wh at 1.5 W net ≈ 8 h chassis-alive recharge before survival-ready again. Attacker-interesting window — must be logged and not claimed 'always survival-ready.'",
+    burstVsHoldUp:
+      "Active burst and hold-up draw the SAME pack. Budget: reserve min( burst_Wh_max, 20% of pack ) for emergency; hold-up energy = pack − reserve. A single long 5 W transmission can end the hold-up window — duty-limit bursts.",
+    cycleDuty:
+      "2000 full-equivalent cycles ≈ 21 yr only at ~1 cycle / 3.8 days. Marginal net scavenge causes continuous micro-cycling to carry idle and burns cycle life in ~1–2 years. Closing net scavenge (finding: scavenge floor > idle ceiling) is required for the cycle anchor to be reachable.",
     survivalClaimGate:
-      "Do not claim 'core survives body death with full cognition and emergency comms' as proven until scavenge_W × time + pack_Wh ≥ integral(core_draw) for stated hold-up — measured or modeled with margins.",
+      "Do not claim body-death survival as proven until Closure reports all required corners pass AND measurements/models match. Product Lab Closure check runs the corners instantly on stated ranges.",
   },
 
   /**
-   * Thermal path — silicone is a good dielectric and a poor heat spreader (~0.2 W/m·K class).
-   * Coupled to LTO continuous-temp binding constraint.
+   * Thermal path — at 0.5–2 W through-silicone ΔT is often single-digit K (not binding today).
+   * Becomes binding if scavenge rises into multi-watt continuous without chassis heat path.
    */
   thermalPath: {
-    status: "DESIGN ANCHOR · prove with thermal model + first-article thermistors",
+    status: "DESIGN ANCHOR · not binding at closed 1.5–4 W scavenge if chassis contact exists · watch if power rises",
     problem:
-      "Litz I²R + LTO charge heating sealed in platinum-cure silicone (~0.2 W/m·K order). The property that makes the elastomer a good dielectric makes it a bad heat spreader. Cells in the flare are the binding continuous-temp limit.",
+      "Litz I²R + LTO heat in silicone (~0.2 W/m·K). At ~0.5–2 W dissipation, through-silicone rise is often single-digit kelvin (order-of-magnitude: Q=2 W, L=16 mm, A=60 cm² → ~27 K worst-case 1D — still manage with contact path). Thermal is NOT the binding constraint at the closed power budget; it becomes binding toward tens of watts or if scavenge floor is raised hard without heat sinking.",
     heatSources: [
-      "Planar Litz AC/I²R loss under scavenge and FM carrier",
+      "Planar Litz AC/I²R under pack-charge scavenge and FM carrier",
       "LTO pack charge/discharge heat",
       "Local core electronics in Sheath (if any in flare volume)",
     ],
     heatPathOut: [
-      "Primary: conduction at material contact interface from flare face into chassis structure (OEM contact pad geometry)",
-      "Secondary: limited lateral conduction in silicone — do not rely on bulk silicone as heat sink",
-      "Control: duty-cycle / scavenge power limit so cell stays inside datasheet continuous temp (raise scavenge for survival ↔ heat cells tradeoff)",
+      "Primary: conduction at flare contact into chassis structure (OEM pad)",
+      "Secondary: limited lateral conduction in silicone — not the heat sink",
+      "Control: duty-cycle scavenge if thermistors approach cell continuous limit",
     ],
     coupledFailure:
-      "Raising scavenge power to close the survival Wh budget without a heat path cooks the LTO that defines the assembly temp envelope. Power budget and thermal path must be designed together.",
+      "If scavenge floor is raised further to grow survival margin without a chassis heat path, you re-enter thermal risk. Power and thermal stay coupled for future power increases; at current closed targets, energy balance is the primary gap to prove.",
     firstArticle:
-      "Instrument flare LTO surface and Litz region with thermistors under max design scavenge; abort if above cell continuous limit.",
+      "Thermistors on LTO surface + Litz region under max design scavenge; abort if above cell continuous limit.",
   },
 
   /**
@@ -420,6 +427,27 @@ export const SHEATH_ENGINEERING_LOCK = {
     },
   },
 
+  /**
+   * Numeric power ranges for Product Lab Closure check (must match powerBudget prose).
+   * scavengeMin > idleMax required for all corners to net-charge.
+   */
+  powerNumbers: {
+    scavengeMinW: 1.5,
+    scavengeMaxW: 4.0,
+    idleMinW: 0.2,
+    idleMaxW: 0.5,
+    activeMinW: 2.0,
+    activeMaxW: 5.0,
+    activeMaxHours: 10 / 60, // 10 minutes
+    packMinWh: 10,
+    packMaxWh: 20,
+    holdUpFloorH: 4,
+    holdUpStretchH: 24,
+    /** Net charge margin: scavengeMin must be ≥ idleMax * this factor */
+    scavengeOverIdleFactor: 3,
+    burstReserveFraction: 0.2, // reserve 20% pack for emergency burst
+  },
+
   /** Trauma yield — Sheath collar only */
   traumaYieldTest: {
     name: "A1 collar trauma yield protocol (design)",
@@ -505,7 +533,11 @@ export function formatSheathEngineeringLock(): string {
     `- Hold-up duration: ${e.powerBudget.holdUpDuration}`,
     `- Stardust node-wake budget: ${e.powerBudget.twoBudgets.stardustNodeWake}`,
     `- Pack-charge / survival budget: ${e.powerBudget.twoBudgets.packChargeSurvival}`,
+    `- Recharge dead zone: ${e.powerBudget.rechargeDeadZone}`,
+    `- Burst vs hold-up: ${e.powerBudget.burstVsHoldUp}`,
+    `- Cycle duty: ${e.powerBudget.cycleDuty}`,
     `- Survival claim gate: ${e.powerBudget.survivalClaimGate}`,
+    `- Numeric ranges (Closure check): scavenge ${e.powerNumbers.scavengeMinW}–${e.powerNumbers.scavengeMaxW} W · idle ${e.powerNumbers.idleMinW}–${e.powerNumbers.idleMaxW} W · pack ${e.powerNumbers.packMinWh}–${e.powerNumbers.packMaxWh} Wh · hold-up floor ${e.powerNumbers.holdUpFloorH} h`,
     ``,
     `### Thermal path (flare · Litz + LTO in silicone)`,
     `Status: ${e.thermalPath.status}`,

@@ -144,6 +144,19 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
               {result.engineNote ? (
                 <p className="max-w-2xl text-[11px] leading-relaxed text-amber">{result.engineNote}</p>
               ) : null}
+              {result.closureNote ? (
+                <p
+                  className={cn(
+                    "max-w-2xl text-[11px] leading-relaxed",
+                    result.closurePass ? "text-green" : "text-red",
+                  )}
+                >
+                  <strong>Closure:</strong>{" "}
+                  {result.closurePass ? "PASS" : "FAIL"} ·{" "}
+                  {result.closureCornersPass ?? "?"}/{result.closureCornersTotal ?? "?"} corners ·{" "}
+                  {result.closureNote.split("\n")[0]}
+                </p>
+              ) : null}
             </div>
             <div className="flex flex-wrap gap-4">
               <ScoreRing percent={result.overallPercent} label="Fit score" tone="overall" />
