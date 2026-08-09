@@ -147,8 +147,8 @@ function primaryExperts(
     if (category === "pvdf-piezo") {
       sheathPanel.push("sophia");
     }
-    // Soft-matrix compliance of the collar (not limb soft robotics)
-    if (category === "silicone-elastomer") {
+    // Soft-matrix: collar elastomer OR rigid planar coils flexing in flare (P3)
+    if (category === "silicone-elastomer" || category === "litz-coil" || category === "lto-cell") {
       sheathPanel.push("leo");
     }
     return [...new Set(sheathPanel)];
@@ -682,9 +682,10 @@ function ensureSolutions(
           mara: "First-article electrical isolation fault-injection (no copper path chassis→core under stress).",
           kai: "Pull datasheet PDF for chosen Smooth-On / Wacker grade; confirm Shore/tensile vs lock; do not quote silicone max as assembly temp.",
           elena: "Release frozen A1 CAD for mold tool; redline only with Everett sign-off.",
-          felix: "Specify FM command auth + rate limits; first-article Litz turns + LTO hold-up + cell continuous temp envelope.",
+          felix:
+            "Close power-budget arithmetic (scavenge W · pack Wh · core W · hold-up h) and FM auth; first-article Litz turns + LTO hold-up + thermistors in flare.",
           rina: "RFQ mold tool + custom planar Litz wind; track longest-pole lead time.",
-          leo: "Execute A1 collar trauma yield protocol on cast coupons (crush / drop / cyclic flex).",
+          leo: "Flare coil-in-elastomer flex fatigue + trauma yield IR protocol; check delamination at Litz/silicone interface.",
           sophia: "Hardened optical frame parser design + coupon PMMA bend / PVDF SNR at 0.65 in.",
           amir: "Document FM carrier band, auth handshake, and fail-closed on unauthenticated induction.",
         }

@@ -62,6 +62,10 @@ Custom over-shoulder envelopes are **out of A1 form**. Christman A1 does not cha
 | Placement | LTO + planar Litz in **flare / lower anchor**; collar 0.65 in matrix = dielectric + sensory embeds |
 | Trauma step 5 | **IR/hipot pre/post cycle** (≥100 MΩ order target TBD); tear → fail-closed core |
 | Verdicts | **PROCEED-PAPER** vs **PROCEED-VALIDATED** (empirical gate); **safety blockers force HOLD** |
+| P3 power budget | Design targets: scavenge **0.5–2 W avg**, pack **5–15 Wh**, core idle **0.5–2 W** / active **3–8 W**, hold-up **≥4 h** (stretch 24 h) — prove arithmetic |
+| P3 thermal | Silicone ~0.2 W/m·K; heat path via chassis contact + scavenge duty limit; raise power ↔ heat LTO |
+| Coupling vs spoof | Contact scavenge + auth defense (not weak coupling alone) |
+| Reflected load | Quantify at pack-charge watts; OEM accept |
 | Frozen envelope | 13–15 in · 0.65 in · 4.5 in flare · +~3 in front drop · bare shoulders — **LOCKED for A1 mold tool** |
 | Litz + LTO | Planar Litz in flare · **Toshiba SCiB-class · ~2000 cycle anchor** · **21-year is design goal**, not derived calendar proof |
 | COTS trio | **Smooth-On** · **TE PVDF** · **New England Wire Litz** (+ Toshiba LTO class) |

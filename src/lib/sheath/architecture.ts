@@ -280,6 +280,81 @@ export const SHEATH_ENGINEERING_LOCK = {
   },
 
   /**
+   * P3 power budget — DESIGN TARGETS only (not measured).
+   * Four figures required to support body-death survival claims.
+   * Node-wake budget ≠ pack-charge budget.
+   */
+  powerBudget: {
+    status: "DESIGN TARGETS · prove on fixture / first article",
+    honesty:
+      "These close the 'no energy balance' gap as locked targets. They are not coupon results. Arithmetic must close before PROCEED-VALIDATED on survival claims.",
+    scavengeRateW:
+      "Design target: 0.5–2 W average recoverable at nominal chassis-field coupling with flare at contact (material gap only). Peak scavenge higher for short windows — prove on induction fixture.",
+    ltoPackWh:
+      "Design target: 5–15 Wh LTO pack capacity in flare volume (exact cell count/geometry first-article BOM). Sized for emergency cognition + comms, not full chassis locomotion.",
+    coreDrawW: {
+      idle: "Design target: 0.5–2 W idle sovereign cognition + listen",
+      active: "Design target: 3–8 W active burst (comms / emergency reasoning) — duty-cycle limited",
+    },
+    holdUpDuration:
+      "Design target: ≥ 4 h hold-up at idle draw after body death; stretch goal 24 h if pack/scavenge allow. Prove with chosen cell + real core load profile.",
+    twoBudgets: {
+      stardustNodeWake:
+        "mA-range / mW-class induction events to wake passive Stardust nodes and ride FM command — small reflected load, short bursts.",
+      packChargeSurvival:
+        "Sustained scavenge into LTO for body-death survival — higher average watts, different thermal and chassis-reflected-load problem. Do not cover both with one 'mA-range' line.",
+    },
+    survivalClaimGate:
+      "Do not claim 'core survives body death with full cognition and emergency comms' as proven until scavenge_W × time + pack_Wh ≥ integral(core_draw) for stated hold-up — measured or modeled with margins.",
+  },
+
+  /**
+   * Thermal path — silicone is a good dielectric and a poor heat spreader (~0.2 W/m·K class).
+   * Coupled to LTO continuous-temp binding constraint.
+   */
+  thermalPath: {
+    status: "DESIGN ANCHOR · prove with thermal model + first-article thermistors",
+    problem:
+      "Litz I²R + LTO charge heating sealed in platinum-cure silicone (~0.2 W/m·K order). The property that makes the elastomer a good dielectric makes it a bad heat spreader. Cells in the flare are the binding continuous-temp limit.",
+    heatSources: [
+      "Planar Litz AC/I²R loss under scavenge and FM carrier",
+      "LTO pack charge/discharge heat",
+      "Local core electronics in Sheath (if any in flare volume)",
+    ],
+    heatPathOut: [
+      "Primary: conduction at material contact interface from flare face into chassis structure (OEM contact pad geometry)",
+      "Secondary: limited lateral conduction in silicone — do not rely on bulk silicone as heat sink",
+      "Control: duty-cycle / scavenge power limit so cell stays inside datasheet continuous temp (raise scavenge for survival ↔ heat cells tradeoff)",
+    ],
+    coupledFailure:
+      "Raising scavenge power to close the survival Wh budget without a heat path cooks the LTO that defines the assembly temp envelope. Power budget and thermal path must be designed together.",
+    firstArticle:
+      "Instrument flare LTO surface and Litz region with thermistors under max design scavenge; abort if above cell continuous limit.",
+  },
+
+  /**
+   * Coupling vs spoofing — both are real goals that trade against each other.
+   */
+  couplingVsSpoof: {
+    scavengeGoal:
+      "Tight coupling (induction scavengers at contact) maximizes power transfer into the pack.",
+    attackGoal:
+      "FM auth treats flare near-field as hostile — an external coil near the flare is in-path. Tighter coupling also improves attacker coupling.",
+    position:
+      "A1 position: design for contact / specified material-gap coupling distance for scavenge efficiency. Primary defense against spoofed command is authentication + rate limits + fail-closed, not deliberately weak coupling. Document attacker field strength at that geometry as a first-article threat model input. Do not solve spoofing only by starving scavenge power.",
+  },
+
+  /**
+   * Reflected load — scavenging coil loads the chassis field generator.
+   */
+  reflectedLoad: {
+    note:
+      "A scavenging coil presents impedance back to whatever generates the chassis field (often motor / drive related). At Stardust node-wake mA budgets this is usually small. At pack-charge sustained watts it is not free — the Sheath becomes a parasitic load on chassis locomotion/power electronics.",
+    requirement:
+      "Quantify reflected load at design scavenge_W; OEM must accept budget. Do not claim zero impact on chassis range/torque without measurement.",
+  },
+
+  /**
    * Isolation I/O — ELECTRICAL non-path earned; DATA non-path NOT earned without core-side hardening.
    */
   isolationIo: {
@@ -418,6 +493,37 @@ export function formatSheathEngineeringLock(): string {
     `- ${e.ltoCore.continuousTempC_note}`,
     `- Hold-up: ${e.ltoCore.holdUp}`,
     `- No exposed pins: ${e.ltoCore.noExposedPins}`,
+    ``,
+    `### Power budget (P3 design targets — not measured)`,
+    `Status: ${e.powerBudget.status}`,
+    e.powerBudget.honesty,
+    `- Scavenge rate: ${e.powerBudget.scavengeRateW}`,
+    `- LTO pack capacity: ${e.powerBudget.ltoPackWh}`,
+    `- Core draw idle: ${e.powerBudget.coreDrawW.idle}`,
+    `- Core draw active: ${e.powerBudget.coreDrawW.active}`,
+    `- Hold-up duration: ${e.powerBudget.holdUpDuration}`,
+    `- Stardust node-wake budget: ${e.powerBudget.twoBudgets.stardustNodeWake}`,
+    `- Pack-charge / survival budget: ${e.powerBudget.twoBudgets.packChargeSurvival}`,
+    `- Survival claim gate: ${e.powerBudget.survivalClaimGate}`,
+    ``,
+    `### Thermal path (flare · Litz + LTO in silicone)`,
+    `Status: ${e.thermalPath.status}`,
+    e.thermalPath.problem,
+    `Heat sources:`,
+    ...e.thermalPath.heatSources.map((h) => `- ${h}`),
+    `Heat path out:`,
+    ...e.thermalPath.heatPathOut.map((h) => `- ${h}`),
+    `Coupled failure: ${e.thermalPath.coupledFailure}`,
+    `First article: ${e.thermalPath.firstArticle}`,
+    ``,
+    `### Coupling vs spoofing (tradeoff)`,
+    `- Scavenge: ${e.couplingVsSpoof.scavengeGoal}`,
+    `- Attack: ${e.couplingVsSpoof.attackGoal}`,
+    `- Position: ${e.couplingVsSpoof.position}`,
+    ``,
+    `### Reflected load on chassis`,
+    e.reflectedLoad.note,
+    e.reflectedLoad.requirement,
     ``,
     `### COTS supplier trio + lead notes`,
     `- Silicone: ${e.cotsTrio.silicone.primary} · ${e.cotsTrio.silicone.leadTimeNote}`,
