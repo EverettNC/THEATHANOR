@@ -1,6 +1,7 @@
 /**
- * Pull Product Lab intake from the Sheath work canvas — no manual form.
- * Uses live phase + Model A1 architecture already on the deck.
+ * Pull Product Lab intake from the Sheath work canvas — Sheath-only scope.
+ * P1–P4 are phases of the Connective Sheath product, not a free pass to
+ * score the whole robot chassis.
  */
 
 import {
@@ -14,7 +15,7 @@ import {
 } from "@/lib/sheath/architecture";
 import type { SheathCanvasMode } from "@/lib/sheath/canvas";
 import { evaluateProduct } from "./evaluate";
-import type { LabEvaluation, ProductCategory, ProductIntake, TargetSystem } from "./types";
+import type { ProductCategory, ProductIntake } from "./types";
 import { buildTestNotebookEntries } from "./write-test-notes";
 
 export interface SheathCanvasTestContext {
@@ -27,66 +28,80 @@ export interface SheathCanvasTestContext {
   showSpecs: boolean;
 }
 
-function phaseToTarget(phaseId: SheathPhaseId): TargetSystem {
-  if (phaseId === 4) return "stardust";
-  if (phaseId === 3) return "scavenge";
-  return "sheath";
-}
-
+/** Phase names what layer of the Sheath stack is under review — still Sheath. */
 function phaseToCategory(phaseId: SheathPhaseId): ProductCategory {
   if (phaseId === 1) return "silicone-elastomer";
   if (phaseId === 2) return "pvdf-piezo";
   if (phaseId === 3) return "litz-coil";
-  if (phaseId === 4) return "actuator-other";
-  return "other";
+  // P4 = Sheath interface to field / readiness — electronics + isolation, not limb actuator BOM
+  if (phaseId === 4) return "electronics";
+  return "silicone-elastomer";
 }
 
-/** Build a full Product Lab intake from whatever is on the Sheath canvas. */
+function phaseLayerLabel(phaseId: SheathPhaseId): string {
+  if (phaseId === 1) return "barrier / dielectric matrix";
+  if (phaseId === 2) return "sensory highways (PMMA + PVDF in Sheath)";
+  if (phaseId === 3) return "parasitic power / Litz in lower anchor";
+  return "Sheath-side field interface (Stardust wake — housing only)";
+}
+
+/** Build intake locked to Connective Sheath Model A1. */
 export function intakeFromSheathCanvas(ctx: SheathCanvasTestContext): ProductIntake {
   const phase = phaseById(ctx.phaseId);
   const plateNote = ctx.plateOverride
     ? SHEATH_PATENT_PLATES.find((p) => p.src === ctx.plateOverride)
     : null;
+  const layer = phaseLayerLabel(ctx.phaseId);
 
   const specsBlock = [
+    `## SCOPE LOCK`,
+    `SHEATH-ONLY TEST. Product under test: ${SHEATH_META.name} Model A1.`,
+    `Do NOT evaluate full robot limbs, shop-air trunks, or third-party chassis BOM.`,
+    `Phase ${phase.code} is a layer of the Sheath stack (${layer}), not a free redesign of the body.`,
+    ``,
     `## Model`,
     `${SHEATH_MODEL_A1.name} · ${SHEATH_MODEL_A1.class}`,
     SHEATH_MODEL_A1.summary,
     ``,
     `## Canvas frame`,
     `Phase: ${phase.code} — ${phase.title} (${phase.subtitle})`,
+    `Layer under review: ${layer}`,
     `Mode: ${ctx.mode}`,
     `Upper type: ${ctx.upperText}`,
     `Lower type: ${ctx.lowerText}`,
-    plateNote ? `Plate: ${plateNote.fig} · ${plateNote.title} · ${plateNote.note}` : `Plate: phase default ${phase.plate}`,
+    plateNote
+      ? `Plate: ${plateNote.fig} · ${plateNote.title} · ${plateNote.note}`
+      : `Plate: phase default ${phase.plate}`,
     `Dims overlay: ${ctx.showDimensions ? "on" : "off"} · Specs overlay: ${ctx.showSpecs ? "on" : "off"}`,
     ``,
-    `## Physical specs (Model A1)`,
+    `## Physical specs (Model A1 — Sheath envelope)`,
     ...SHEATH_PHYSICAL_SPECS.map((s) => `- ${s.label}: ${s.value} — ${s.detail}`),
     ``,
-    `## Materials`,
+    `## Materials (Sheath composite)`,
     ...SHEATH_MATERIALS.map((m) => `- ${m.name}: ${m.role}. ${m.why}`),
     ``,
-    `## Phase stack`,
+    `## Phase stack (this layer only)`,
     ...phase.stack.map((s) => `- ${s}`),
     ``,
     `## Phase claim`,
     phase.claim,
     ``,
-    `## Visual`,
+    `## Visual (Sheath product)`,
     phase.visual,
   ].join("\n");
 
   const useCase = [
-    `Canvas test of ${SHEATH_META.name} · Progressive Compounding Architecture.`,
-    `Active phase ${phase.code}: ${phase.title}. ${phase.pitch}`,
-    `Protects: ${phase.protects.join("; ")}.`,
-    `Compounds into: ${phase.compoundsInto}`,
+    `SCOPE: SHEATH ONLY. Canvas test of ${SHEATH_META.name} Model A1 — mind house / physical firewall.`,
+    `Layer under review: phase ${phase.code} (${layer}).`,
+    phase.pitch,
+    `Protects (Sheath): ${phase.protects.join("; ")}.`,
+    `Compounds into next Sheath layer: ${phase.compoundsInto}`,
+    `Out of scope for this run: full limb micro-pneumatics, central compressors, chassis motor selection, patient-contact end-effectors.`,
     ctx.mode === "blueprint"
-      ? "Review mode: blueprint — dimensional / construction fitness."
+      ? "Review mode: blueprint — dimensional / construction fitness of the Sheath."
       : ctx.mode === "pitch"
-        ? "Review mode: pitch — claim integrity for distribution."
-        : "Review mode: product — plate as shipped on canvas.",
+        ? "Review mode: pitch — Sheath claim integrity for distribution."
+        : "Review mode: product — Sheath plate as shown on canvas.",
   ].join(" ");
 
   return {
@@ -94,25 +109,24 @@ export function intakeFromSheathCanvas(ctx: SheathCanvasTestContext): ProductInt
     vendor: "Christman · THE ATHANOR",
     partNumber: `SHEATH-A1-${phase.code}`,
     category: phaseToCategory(ctx.phaseId),
-    targetSystem: phaseToTarget(ctx.phaseId),
+    // Always Sheath — P4 is still the collar/interface, not "test Stardust chassis"
+    targetSystem: "sheath",
     useCase,
     specs: specsBlock,
-    datasheetNote: `Canvas · phase ${phase.code} · plate ${plateNote?.src ?? phase.plate}`,
+    datasheetNote: `Canvas · SHEATH-ONLY · phase ${phase.code} · plate ${plateNote?.src ?? phase.plate}`,
     claims: {
       cotsAvailable: true,
       datasheetInHand: true,
       traumaAwareCompliance: true,
-      decentralizedFriendly: phase.id === 4 || phase.id === 3,
+      // Sheath is sovereign / isolation-first; decentralized body is out of scope
+      decentralizedFriendly: false,
       offlineEdgeOk: true,
       isolationSafe: true,
     },
   };
 }
 
-export function runTestFromSheathCanvas(ctx: SheathCanvasTestContext): {
-  evaluation: LabEvaluation;
-  notebookEntries: ReturnType<typeof buildTestNotebookEntries>;
-} {
+export function runTestFromSheathCanvas(ctx: SheathCanvasTestContext) {
   const intake = intakeFromSheathCanvas(ctx);
   const evaluation = evaluateProduct(intake);
   const notebookEntries = buildTestNotebookEntries(evaluation);

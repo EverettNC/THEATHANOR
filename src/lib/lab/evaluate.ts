@@ -63,8 +63,38 @@ export function scoreEvidence(intake: ProductIntake): number {
   return clamp(s);
 }
 
-/** Which specialists must always weigh in for a category */
-function primaryExperts(category: ProductCategory, target: TargetSystem): ExpertId[] {
+function isSheathOnlyScope(intake: ProductIntake, text: string): boolean {
+  return (
+    hasAny(text, ["scope: sheath only", "sheath-only", "sheath only test"]) ||
+    (intake.targetSystem === "sheath" &&
+      (hasAny(text, ["connective sheath", "model a1", "sheath-a1"]) ||
+        /^SHEATH-A1/i.test(intake.partNumber)))
+  );
+}
+
+/**
+ * Which specialists weigh in.
+ * Sheath-only tests stay on mind-house panel — not limb controls / full soft chassis.
+ */
+function primaryExperts(
+  category: ProductCategory,
+  target: TargetSystem,
+  sheathOnly: boolean,
+): ExpertId[] {
+  // Sheath product panel: isolation, materials, geometry, power/electronics, procurement
+  if (sheathOnly || target === "sheath") {
+    const sheathPanel: ExpertId[] = ["mara", "kai", "elena", "felix", "rina"];
+    // Sensory highways layer of the Sheath
+    if (category === "pvdf-piezo") {
+      sheathPanel.push("sophia");
+    }
+    // Soft-matrix compliance of the collar (not limb soft robotics)
+    if (category === "silicone-elastomer") {
+      sheathPanel.push("leo");
+    }
+    return [...new Set(sheathPanel)];
+  }
+
   const map: Record<ProductCategory, ExpertId[]> = {
     "micro-compressor": ["elena", "leo", "amir", "rina", "kai"],
     "proportional-valve": ["elena", "amir", "leo", "felix", "rina"],
@@ -81,11 +111,6 @@ function primaryExperts(category: ProductCategory, target: TargetSystem): Expert
   };
 
   const base = new Set(map[category]);
-  if (target === "sheath") {
-    base.add("mara");
-    base.add("kai");
-    base.add("felix");
-  }
   if (target === "stardust") {
     base.add("felix");
     base.add("mara");
@@ -99,14 +124,12 @@ function primaryExperts(category: ProductCategory, target: TargetSystem): Expert
   if (target === "scavenge") {
     base.add("kai");
     base.add("felix");
-    base.add("leo");
   }
   if (target === "sensory") {
     base.add("sophia");
     base.add("felix");
   }
 
-  // Full panel always for "other"; otherwise primaries + Mara as systems lead
   base.add("mara");
   return EXPERTS.map((e) => e.id).filter((id) => base.has(id));
 }
@@ -123,14 +146,21 @@ function evalMara(intake: ProductIntake, text: string, evidence: number): Domain
   const findings: string[] = [];
   const risks: string[] = [];
   const requiredNext: string[] = [];
+  const sheathOnly = isSheathOnlyScope(intake, text);
 
   if (intake.claims.isolationSafe || hasAny(text, ["air-gap", "air gap", "isolation", "sheath", "decoupl"])) {
     score += 12;
-    findings.push("Aligns with command decoupling / isolation doctrine.");
+    findings.push(
+      sheathOnly
+        ? "Sheath isolation / command decoupling is stated — mind house scope respected."
+        : "Aligns with command decoupling / isolation doctrine.",
+    );
   } else if (intake.targetSystem === "sheath") {
     score -= 15;
     risks.push("Sheath-target part with no isolation claim — mind must not hardwire into body.");
-    requiredNext.push("Document how this preserves sovereign core isolation.");
+    requiredNext.push(
+      "Write a one-page isolation diagram: optical / acoustic / magnetic only — no copper mind bus.",
+    );
   }
 
   if (intake.claims.offlineEdgeOk || hasAny(text, ["ollama", "edge", "offline", "local", "isaac"])) {
@@ -138,22 +168,37 @@ function evalMara(intake: ProductIntake, text: string, evidence: number): Domain
     findings.push("Supports offline / edge command path.");
   }
 
-  if (intake.claims.decentralizedFriendly || hasAny(text, ["decentral", "distributed", "no single", "mesh", "stardust"])) {
-    score += 8;
-    findings.push("Compatible with no-single-point-of-failure posture.");
-  } else if (hasAny(text, ["central compressor", "single master", "centralized server only"])) {
-    score -= 18;
-    risks.push("Centralized architecture fights Stardust / proximity principle.");
+  // Do not score full-body decentralization on a Sheath-only test
+  if (!sheathOnly) {
+    if (
+      intake.claims.decentralizedFriendly ||
+      hasAny(text, ["decentral", "distributed", "no single", "mesh", "stardust"])
+    ) {
+      score += 8;
+      findings.push("Compatible with no-single-point-of-failure posture.");
+    } else if (hasAny(text, ["central compressor", "single master", "centralized server only"])) {
+      score -= 18;
+      risks.push("Centralized architecture fights Stardust / proximity principle.");
+      requiredNext.push("Replace central trunk with joint-local actuation or justify exception.");
+    }
+  } else {
+    findings.push("Scope lock: body decentralization out of scope — scoring Sheath system architecture only.");
+    if (!hasAny(text, ["sovereign", "lto", "independent power", "21-year", "2000"])) {
+      requiredNext.push(
+        "State sovereign-core power budget (LTO-class cycles / hold-up) for body-loss survival claim.",
+      );
+    }
   }
 
   if (hasAny(text, ["cloud only", "requires cloud", "saas only"])) {
     score -= 12;
     risks.push("Cloud-only dependency conflicts with offline edge law.");
+    requiredNext.push("Define offline command path that does not require cloud round-trip.");
   }
 
   if (evidence < 40) {
     score -= 10;
-    requiredNext.push("Systems need fuller use-case and interface diagram before greenlight.");
+    requiredNext.push("Add interface diagram + failure modes before greenlight.");
   }
 
   return { score: clamp(score), findings, risks, requiredNext };
@@ -466,12 +511,68 @@ function confidenceFrom(score: number, evidence: number): number {
   return clamp(evidence * 0.7 + (score > 60 ? 15 : 5));
 }
 
+/** Always leave Everett with concrete moves — no empty "required next". */
+function ensureSolutions(
+  intake: ProductIntake,
+  text: string,
+  scores: SpecialistScore[],
+  sheathOnly: boolean,
+): { scores: SpecialistScore[]; nextActions: string[] } {
+  const defaultsByExpert: Partial<Record<ExpertId, string>> = sheathOnly
+    ? {
+        mara: "Publish Sheath isolation I/O map (optical / acoustic / magnetic only) with malware non-path.",
+        kai: "Lock Shore hardness, tensile, and continuous-temp rating for the platinum-cure A1 cast grade.",
+        elena: "Freeze A1 envelope drawing: 13–15 in · 0.65 in · 4.5 in flare · +3 in front drop · bare shoulders.",
+        felix: "Specify Litz coil turns/current and LTO hold-up under body-loss for the sovereign core.",
+        rina: "Name COTS silicone + PVDF + Litz supplier trio and lead times for first mold tool.",
+        leo: "Define trauma yield test for the elastomer collar (drop / crush) — Sheath matrix only.",
+        sophia: "Set optical fiber bend radius + PVDF SNR target across the air-gap at A1 thickness.",
+        amir: "If field-modulated command is claimed, document carrier band and decode latency at the Sheath — not limb PID.",
+      }
+    : {
+        mara: "Add system interface diagram and one high-leverage experiment before expanding scope.",
+        kai: "Attach datasheet grade + Shore/modulus/temp; shortlist 2 alternates.",
+        elena: "List envelope, loads, and duty cycle numbers on the critical load path.",
+        amir: "State control interface, bandwidth, and sensors for closed-loop use.",
+        sophia: "Name modality, sample rate, and edge DSP path.",
+        leo: "Specify compliance (Shore / yield) and contact safety under unexpected resistance.",
+        rina: "Confirm distributor, MOQ, and lead time or name COTS alternate.",
+        felix: "Specify voltage, current, bus, and EMI constraints.",
+      };
+
+  const next: string[] = [];
+  const patched = scores.map((s) => {
+    let required = [...s.requiredNext];
+    if (required.length === 0 && s.score < 90) {
+      const fallback = defaultsByExpert[s.expertId];
+      if (fallback) required = [fallback];
+    }
+    if (s.score < 75 && required.length === 0) {
+      required = [`Raise ${s.shortTitle} evidence: add measurable numbers for this domain.`];
+    }
+    for (const r of required) next.push(r);
+    return { ...s, requiredNext: required };
+  });
+
+  // Sheath-only: never invent limb/pneumatic solutions
+  if (sheathOnly) {
+    next.push(
+      "Keep follow-on work inside Sheath envelope — limb micro-pneumatics are a separate Stardust/chassis test.",
+    );
+  }
+
+  // Deduplicate, prefer specific
+  const nextActions = [...new Set(next)].slice(0, 10);
+  return { scores: patched, nextActions };
+}
+
 export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   const text = blob(intake);
   const evidence = scoreEvidence(intake);
-  const panel = primaryExperts(intake.category, intake.targetSystem);
+  const sheathOnly = isSheathOnlyScope(intake, text);
+  const panel = primaryExperts(intake.category, intake.targetSystem, sheathOnly);
 
-  const specialistScores: SpecialistScore[] = panel.map((id) => {
+  let specialistScores: SpecialistScore[] = panel.map((id) => {
     const expert = EXPERTS.find((e) => e.id === id)!;
     const raw = EVALUATORS[id](intake, text, evidence);
     // Cap score by evidence: you can't get 95% with empty specs
@@ -489,6 +590,9 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     };
   });
 
+  const ensured = ensureSolutions(intake, text, specialistScores, sheathOnly);
+  specialistScores = ensured.scores;
+
   let weightSum = 0;
   let scoreSum = 0;
   for (const s of specialistScores) {
@@ -504,18 +608,17 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   overall = clamp(overall);
 
   const blockers = specialistScores.flatMap((s) => s.risks).filter(Boolean);
-  const nextActions = [
-    ...new Set(specialistScores.flatMap((s) => s.requiredNext).filter(Boolean)),
-  ].slice(0, 8);
+  const nextActions = ensured.nextActions;
 
   const verdict = verdictFrom(overall, evidence, blockers);
 
   const failed = specialistScores.filter((s) => !s.pass).map((s) => s.shortTitle);
+  const scopeNote = sheathOnly ? " [Sheath-only scope]" : "";
   const summary =
     verdict === "proceed"
-      ? `${intake.name || "Part"} clears the lab at ${overall}% overall (${evidence}% evidence). Proceed with listed conditions.`
+      ? `${intake.name || "Part"} clears the lab at ${overall}% overall (${evidence}% evidence)${scopeNote}. Proceed with listed conditions.`
       : verdict === "caution"
-        ? `${intake.name || "Part"} is ${overall}% fit with ${evidence}% evidence. Usable only with fixes — watch: ${failed.slice(0, 3).join(", ") || "gaps"}.`
+        ? `${intake.name || "Part"} is ${overall}% fit with ${evidence}% evidence${scopeNote}. Usable only with fixes — watch: ${failed.slice(0, 3).join(", ") || "gaps"}.`
         : verdict === "hold"
           ? `${intake.name || "Part"} held at ${overall}%. Not enough evidence or too many domain gaps to greenlight.`
           : `${intake.name || "Part"} rejected at ${overall}%. Architecture or isolation conflicts — do not BOM.`;
