@@ -686,16 +686,16 @@ export const SHEATH_PHASES: SheathPhase[] = [
     title: "The Parasitic Power Grid",
     subtitle: "Scavenging + Independence",
     claim:
-      "Magnetic scavenge → 21-year LTO. No exposed pins. Core survives body death.",
+      "Magnetic scavenge → LTO-class sovereign pack (~2000-cycle anchor; calendar life is a goal). No exposed pins. Core can survive body death if hold-up is proven.",
     visual:
-      "Breastplate flare with real parasitic grid: sealed planar Litz micro-coil array visible through the pliable silicone. Induction scavengers at contact. Flare depth ~4.5 in — seats, retains, and houses power.",
+      "Breastplate flare with real parasitic grid: sealed planar Litz micro-coil array visible through the pliable silicone. Induction scavengers at contact. Flare depth ~4.5 in — seats, retains, and houses power + LTO pack (not bulk cells in the full collar ring).",
     pitch:
-      "The Sheath scavenges chassis magnetic field to charge the internal 21-year LTO matrix. No exposed charging pins — no physical inject surface. If the chassis is destroyed, the Sheath remains powered with full cognition and emergency comms.",
+      "The Sheath scavenges chassis magnetic field to charge the internal LTO-class pack in the lower-anchor / flare volume. No exposed charging pins — no physical inject surface. FM command rides the same induction path and stays OPEN until authenticated (rolling code / signed frame preferred). If the chassis is destroyed, the Sheath remains powered for cognition and emergency comms only after hold-up is proven on the chosen cell.",
     stack: [
-      "Planar Litz coils",
+      "Planar Litz coils (flare)",
       "4.5 in lower anchor",
-      "21-year LTO matrix",
-      "Sealed induction",
+      "LTO-class pack (~2000-cycle anchor)",
+      "Sealed induction · FM auth OPEN",
     ],
     protects: [
       "No charging-port attack surface",
