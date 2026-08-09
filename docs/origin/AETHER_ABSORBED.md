@@ -25,7 +25,9 @@ Archive snapshot: `archive/aether-robotics-lab/` (source only)
 | Notebook | `/notebook` |
 | Voices | `/voices` |
 
-Athanor **supersets** Aether: same intelligence lab **plus** Sheath, Stardust, Integration, Foundry → Studio Pro.
+Athanor **supersets** Aether: same intelligence lab **plus** Sheath, Stardust, Integration, **Product Lab** (`/lab`), Foundry → Studio Pro.
+
+Full compound merge (Aether + THESHEATH): [`COMPOUND_MERGE.md`](COMPOUND_MERGE.md).
 
 ## What we kept from Aether
 

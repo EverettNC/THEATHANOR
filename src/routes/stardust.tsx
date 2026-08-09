@@ -32,10 +32,13 @@ function StardustPage() {
             <p className="font-mono text-sm text-violet">{STARDUST_META.mandate}</p>
             <div className="flex flex-wrap gap-2 pt-2">
               <Button asChild variant="accent">
-                <Link to="/integration">
-                  Marry to Sheath in Integration
+                <Link to="/lab">
+                  Score parts in Product Lab
                   <ArrowRight className="h-4 w-4" />
                 </Link>
+              </Button>
+              <Button asChild variant="secondary">
+                <Link to="/integration">Marry to Sheath in Integration</Link>
               </Button>
               <Button asChild variant="secondary">
                 <Link

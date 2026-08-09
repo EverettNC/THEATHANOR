@@ -28,6 +28,9 @@ function SheathPage() {
           </p>
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm" variant="accent">
+              <Link to="/lab">Score a part in Product Lab</Link>
+            </Button>
+            <Button asChild size="sm" variant="secondary">
               <Link to="/integration">Test marriage in Integration</Link>
             </Button>
             <Button asChild size="sm" variant="secondary">

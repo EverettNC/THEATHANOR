@@ -4,7 +4,6 @@ import {
   Flame,
   MessageSquareText,
   Shield,
-  Workflow,
   FlaskConical,
   BookOpen,
 } from "lucide-react";
@@ -16,18 +15,26 @@ import { RESEARCH_STARTERS } from "@/lib/research/knowledge";
 
 const DOORS = [
   {
+    to: "/lab" as const,
+    label: "Product Lab",
+    subtitle: "Real gate · score parts",
+    body: "Enter COTS / products. Specialists score fit %. Proceed / caution / hold / reject. This is the working lab.",
+    icon: FlaskConical,
+    accent: "text-green border-green/30 bg-green/10",
+  },
+  {
     to: "/robotics" as const,
     label: "Robotics Division",
-    subtitle: "Physical infrastructure & mechanics",
-    body: "Sheath · Stardust · Integration · micro-pneumatics · kinetic scavenge. This is the physical chassis work — not the research roster.",
+    subtitle: "Physical · was THESHEATH + body",
+    body: "Sheath · Stardust · Integration · micro-pneumatics · kinetic scavenge. Full product deck and media live here.",
     icon: Shield,
     accent: "text-amber border-amber/30 bg-amber-dim/50",
   },
   {
     to: "/research" as const,
     label: "Intelligence Division",
-    subtitle: "Research · specialists (ex-Aether)",
-    body: "Completed mind systems (CHRISTMAN_MIND, Alpha beings tracks, shared cognition) plus research specialists. Not Robotics staff.",
+    subtitle: "Mind · was Aether lab",
+    body: "Completed mind systems plus 8 specialists. Research briefs on /research; part scoring on /lab.",
     icon: MessageSquareText,
     accent: "text-teal border-teal/30 bg-teal-dim/40",
   },
@@ -35,17 +42,9 @@ const DOORS = [
     to: "/sheath" as const,
     label: "The Sheath",
     subtitle: "House of the brain",
-    body: "Physical firewall. Command decoupling. Material is the air-gap. Exclusive product deck.",
+    body: "Physical firewall. Command decoupling. Material is the air-gap. Exclusive product deck + plates.",
     icon: Shield,
     accent: "text-amber border-amber/30 bg-amber-dim/40",
-  },
-  {
-    to: "/integration" as const,
-    label: "Integration",
-    subtitle: "Robotics · marriage under test",
-    body: "Cognitive-physical bridge. T1–T7. Prove Sheath and Stardust work together.",
-    icon: Workflow,
-    accent: "text-blue border-blue/30 bg-blue/10",
   },
 ];
 
@@ -65,9 +64,14 @@ export function CompoundHome() {
             Where tech meets the crucible
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-fg-muted md:text-lg">
+            <strong className="font-medium text-fg">One compound.</strong> Aether (Intelligence) +
+            The Sheath / Stardust (Robotics) live here as THE ATHANOR — not two retired apps.
+            Score parts in Product Lab. Protect the mind in the Sheath. Move the body on Stardust.
+          </p>
+          <p className="max-w-2xl text-sm leading-relaxed text-fg-subtle">
             Intelligence is isolated and protected inside{" "}
-            <strong className="font-medium text-fg">The Sheath</strong>. The{" "}
-            <strong className="font-medium text-fg">Stardust Chassis</strong> executes without a
+            <strong className="font-medium text-fg-muted">The Sheath</strong>. The{" "}
+            <strong className="font-medium text-fg-muted">Stardust Chassis</strong> executes without a
             central brain. They marry only across the air-gap — under test, in the real world.
           </p>
           <p className="max-w-2xl text-sm leading-relaxed text-fg-subtle">

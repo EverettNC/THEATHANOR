@@ -1,8 +1,9 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { AthanorShell } from "@/components/athanor/shell";
 import { ExpertCard } from "@/components/research/expert-card";
 import { EXPERTS } from "@/lib/research/experts";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/team")({ component: TeamPage });
 
@@ -19,13 +20,29 @@ function TeamPage() {
             Intelligence owns two things:{" "}
             <strong className="text-fg">completed mind systems</strong> (CHRISTMAN_MIND, AlphaVox,
             AlphaWolf, Inferno, shared cognition — already built in the family stack) and this{" "}
-            <strong className="text-fg">research consult roster</strong>. These eight are research
-            personas only — not Robotics staff. Physical chassis work lives under{" "}
-            <a href="/robotics" className="text-teal underline-offset-2 hover:underline">
+            <strong className="text-fg">specialist roster</strong>. Roles are defined here;
+            when you need them to <strong className="text-fg">score a real part</strong>, use{" "}
+            <Link to="/lab" className="text-teal underline-offset-2 hover:underline">
+              Product Lab
+            </Link>
+            . Research briefs stay on{" "}
+            <Link to="/research" className="text-teal underline-offset-2 hover:underline">
+              /research
+            </Link>
+            . Physical chassis work lives under{" "}
+            <Link to="/robotics" className="text-teal underline-offset-2 hover:underline">
               Robotics
-            </a>
+            </Link>
             .
           </p>
+          <div className="flex flex-wrap gap-2 pt-1">
+            <Button asChild size="sm" variant="accent">
+              <Link to="/lab">Open Product Lab</Link>
+            </Button>
+            <Button asChild size="sm" variant="secondary">
+              <Link to="/research">Research briefs</Link>
+            </Button>
+          </div>
         </header>
 
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

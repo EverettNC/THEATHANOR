@@ -1,9 +1,11 @@
-# SESSION HANDOFF — THE ATHANOR (accurate as of 2026-08-08)
+# SESSION HANDOFF — THE ATHANOR (accurate as of 2026-08-09)
 
 **Use this when opening a new chat under the correct name.**  
 **Local:** `/Users/EverettN/Downloads/THEATHANOR`  
-**GitHub:** `https://github.com/EverettNC/THEATHANOR` · branch `main` · tip **`2cf7128`** (plus any later commits on handoff day)  
+**GitHub:** `https://github.com/EverettNC/THEATHANOR` · branch `main`  
 **Dev:** `http://localhost:8080` · `npm run dev` / `sh startup.sh`
+
+**Merge law:** Aether + THESHEATH are **combined here**. Retired folders are archives only. See `docs/origin/COMPOUND_MERGE.md`.
 
 ---
 
@@ -14,10 +16,17 @@
 | **Robotics** | Physical infrastructure & mechanics | **`/robotics`** | `docs/architecture/ROBOTICS_DIVISION.md` |
 | **Intelligence** | Mind systems **already built** + research | **`/research`** | `docs/architecture/INTELLIGENCE_DIVISION.md` |
 
-**Robotics rooms:** `/sheath` · `/stardust` · `/integration`  
+**Robotics rooms:** `/lab` · `/sheath` · `/stardust` · `/integration`  
 **Intelligence rooms:** `/research` · `/team` · `/library` · `/notebook` · `/voices`  
 **Production:** `/foundry` → Studio Pro **`http://127.0.0.1:8090`**  
 **Kids / care UI:** **`http://localhost:3000`** (Christman AI Stack) — separate product  
+
+---
+
+## Product Lab (real gate)
+
+**`/lab`** — enter a part/product → specialists score → **fit %** + **evidence %** + verdict (proceed / caution / hold / reject).  
+Persists in browser (`athanor-product-lab-v1`). Not research theater; not a hardware bench.
 
 ---
 
@@ -28,10 +37,9 @@
 - **Micro-pneumatics** = **muscle at the joints** · proximity · air yields (trauma-aware)  
 - **Kinetic scavenging** = motion → PVDF stress → Stardust → **Sheath sovereign core**  
 - **Power anchor:** LTO-class lithium core · **~2000 recharges** (design; BOM TBD)  
-- **Gap:** material-defined spacing · magnetics assist  
 - **Software locked for distribution:** NVIDIA Isaac Sim · Isaac ROS · Ollama on edge  
 - **COTS named** (Parker/Nitto, Festo/Clippard, Smooth-On/Wacker, TE PVDF, Toshiba LTO-class) — final BOM still open  
-- **Sheath deck exclusive** — no studio project/beings bleed (`HOLDING_POINT.md`)
+- **Sheath deck exclusive** — media under `public/media/sheath/` · no studio project/beings bleed (`HOLDING_POINT.md`)
 
 ---
 
@@ -41,13 +49,13 @@
 CHRISTMAN_MIND · AlphaVox · AlphaWolf · Inferno · Formatting–Feeling · memory/lived-truth doctrine · Ollama edge · Aether console absorbed into research UI  
 
 ### Research wing (in app)
-8 **consult specialists** (Mara, Kai, Elena, Amir, Sophia, Leo, Rina, Felix) on `/team` — **research only, not Robotics staff**
+8 specialists (Mara, Kai, Elena, Amir, Sophia, Leo, Rina, Felix) on `/team` — roles for research **and** Product Lab scoring. Not Robotics staff roster.
 
 ---
 
 ## App rooms that must return 200
 
-`/` `/robotics` `/sheath` `/stardust` `/integration` `/research` `/team` `/library` `/notebook` `/voices` `/foundry` `/login`
+`/` `/lab` `/robotics` `/sheath` `/stardust` `/integration` `/research` `/team` `/library` `/notebook` `/voices` `/foundry` `/login`
 
 ---
 
@@ -65,10 +73,12 @@ CHRISTMAN_MIND · AlphaVox · AlphaWolf · Inferno · Formatting–Feeling · me
 ## What is NOT true (do not re-introduce)
 
 - Folder name is not THESHEATH for daily work — use **THEATHANOR**  
-- `/team` is not the Robotics roster  
+- Do not run retired Aether or THESHEATH as the daily app  
+- `/team` is not the Robotics staff roster  
 - Foundry is not a second full Studio; it **ties to** Studio Pro  
 - Sheath is not “research” and not “the whole robot” — it is the **mind house**  
 - Stardust is not a vague “body label” — it is the **energy web / readiness**  
+- Product Lab is architecture-fit scoring, not a physical Isaac/bench certificate  
 
 ---
 
@@ -77,10 +87,11 @@ CHRISTMAN_MIND · AlphaVox · AlphaWolf · Inferno · Formatting–Feeling · me
 ```text
 Work in /Users/EverettN/Downloads/THEATHANOR (repo EverettNC/THEATHANOR).
 Read docs/SESSION_HANDOFF.md and docs/architecture/ROBOTICS_DIVISION.md + INTELLIGENCE_DIVISION.md.
-Robotics = physical (/robotics). Intelligence = completed mind systems + research (/research).
+Robotics = physical (/robotics + /lab). Intelligence = completed mind systems + research (/research).
+Aether + THESHEATH are merged here — retired folders are archives only.
 Call me Everett. Keep answers short unless I ask for detail. Prefer male Mac voice if speaking.
 ```
 
 ---
 
-*Verified live: typecheck clean · all listed routes 200 · origin/main at 2cf7128 when this handoff was written. Re-run curl + git log when reopening if unsure.*
+*Compound merge + Product Lab live. Re-run curl + git log when reopening if unsure.*
