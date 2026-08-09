@@ -4,7 +4,6 @@ import {
   Flame,
   MessageSquareText,
   Shield,
-  Sparkles,
   Workflow,
   FlaskConical,
   BookOpen,
@@ -17,34 +16,34 @@ import { RESEARCH_STARTERS } from "@/lib/research/knowledge";
 
 const DOORS = [
   {
+    to: "/robotics" as const,
+    label: "Robotics Division",
+    subtitle: "Physical infrastructure & mechanics",
+    body: "Sheath · Stardust · Integration · micro-pneumatics · kinetic scavenge. This is the physical chassis work — not the research roster.",
+    icon: Shield,
+    accent: "text-amber border-amber/30 bg-amber-dim/50",
+  },
+  {
     to: "/research" as const,
-    label: "Intelligence",
-    subtitle: "Mind · multi-expert forge · was Aether Lab",
-    body: "Eight specialists (Aether Robotics Lab, absorbed). Isolation-aware AI systems, materials, controls, and manufacturing — consult solo, team, or full lab.",
+    label: "Intelligence Division",
+    subtitle: "Research · specialists (ex-Aether)",
+    body: "Completed mind systems (CHRISTMAN_MIND, Alpha beings tracks, shared cognition) plus research specialists. Not Robotics staff.",
     icon: MessageSquareText,
     accent: "text-teal border-teal/30 bg-teal-dim/40",
   },
   {
     to: "/sheath" as const,
     label: "The Sheath",
-    subtitle: "Where intelligence is kept",
-    body: "Air-gapped, shock-absorbing, dielectric housing. Physical firewall and master command layer. Completely decouples mind from body.",
+    subtitle: "House of the brain",
+    body: "Physical firewall. Command decoupling. Material is the air-gap. Exclusive product deck.",
     icon: Shield,
-    accent: "text-amber border-amber/30 bg-amber-dim/50",
-  },
-  {
-    to: "/stardust" as const,
-    label: "Stardust Chassis",
-    subtitle: "Body · pneumatic matrix",
-    body: "Decentralized, pneumatically driven execution layer. No central brain. Soft-touch trauma-aware limbs. Reality over theory.",
-    icon: Sparkles,
-    accent: "text-violet border-violet/30 bg-violet/10",
+    accent: "text-amber border-amber/30 bg-amber-dim/40",
   },
   {
     to: "/integration" as const,
     label: "Integration",
-    subtitle: "Where mind and body marry",
-    body: "Air-gap coupling range. Command drop, tactile return, kinetic trauma, body-loss protocol — instrumented test scenarios T1–T7.",
+    subtitle: "Robotics · marriage under test",
+    body: "Cognitive-physical bridge. T1–T7. Prove Sheath and Stardust work together.",
     icon: Workflow,
     accent: "text-blue border-blue/30 bg-blue/10",
   },
@@ -78,16 +77,16 @@ export function CompoundHome() {
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Button asChild size="lg" variant="accent">
-              <Link to="/integration">
-                Open Integration
+              <Link to="/robotics">
+                Open Robotics Division
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
             <Button asChild size="lg" variant="secondary">
-              <Link to="/research">Consult Intelligence</Link>
+              <Link to="/sheath">The Sheath A1</Link>
             </Button>
             <Button asChild size="lg" variant="ghost">
-              <Link to="/sheath">The Sheath A1</Link>
+              <Link to="/research">Intelligence (research)</Link>
             </Button>
           </div>
         </div>

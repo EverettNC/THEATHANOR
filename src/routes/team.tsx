@@ -11,12 +11,20 @@ function TeamPage() {
     <AthanorShell>
       <div className="space-y-6">
         <header className="space-y-2">
-          <Badge variant="default">Research roster</Badge>
-          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Expert team</h1>
+          <Badge variant="default">Intelligence Division only</Badge>
+          <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
+            Research specialists
+          </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-fg-muted md:text-base">
-            Eight specialists spanning materials (plastics & polymers), soft robotics, mechanical
-            design, controls, perception, electronics, manufacturing, and AI systems. Consult one
-            expert or run a full team brief from Research.
+            Intelligence owns two things:{" "}
+            <strong className="text-fg">completed mind systems</strong> (CHRISTMAN_MIND, AlphaVox,
+            AlphaWolf, Inferno, shared cognition — already built in the family stack) and this{" "}
+            <strong className="text-fg">research consult roster</strong>. These eight are research
+            personas only — not Robotics staff. Physical chassis work lives under{" "}
+            <a href="/robotics" className="text-teal underline-offset-2 hover:underline">
+              Robotics
+            </a>
+            .
           </p>
         </header>
 

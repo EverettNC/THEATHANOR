@@ -16,6 +16,7 @@ import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as RoboticsRouteImport } from './routes/robotics'
 import { Route as SheathRouteImport } from './routes/sheath'
 import { Route as StardustRouteImport } from './routes/stardust'
 import { Route as TeamRouteImport } from './routes/team'
@@ -59,6 +60,11 @@ const NotebookRoute = NotebookRouteImport.update({
 const ResearchRoute = ResearchRouteImport.update({
   id: '/research',
   path: '/research',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoboticsRoute = RoboticsRouteImport.update({
+  id: '/robotics',
+  path: '/robotics',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SheathRoute = SheathRouteImport.update({
@@ -116,6 +122,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/notebook': typeof NotebookRoute
   '/research': typeof ResearchRoute
+  '/robotics': typeof RoboticsRoute
   '/sheath': typeof SheathRoute
   '/stardust': typeof StardustRoute
   '/team': typeof TeamRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/notebook': typeof NotebookRoute
   '/research': typeof ResearchRoute
+  '/robotics': typeof RoboticsRoute
   '/sheath': typeof SheathRoute
   '/stardust': typeof StardustRoute
   '/team': typeof TeamRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/notebook': typeof NotebookRoute
   '/research': typeof ResearchRoute
+  '/robotics': typeof RoboticsRoute
   '/sheath': typeof SheathRoute
   '/stardust': typeof StardustRoute
   '/team': typeof TeamRoute
@@ -173,6 +182,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/notebook'
     | '/research'
+    | '/robotics'
     | '/sheath'
     | '/stardust'
     | '/team'
@@ -191,6 +201,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/notebook'
     | '/research'
+    | '/robotics'
     | '/sheath'
     | '/stardust'
     | '/team'
@@ -209,6 +220,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/notebook'
     | '/research'
+    | '/robotics'
     | '/sheath'
     | '/stardust'
     | '/team'
@@ -228,6 +240,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   NotebookRoute: typeof NotebookRoute
   ResearchRoute: typeof ResearchRoute
+  RoboticsRoute: typeof RoboticsRoute
   SheathRoute: typeof SheathRoute
   StardustRoute: typeof StardustRoute
   TeamRoute: typeof TeamRoute
@@ -287,6 +300,13 @@ declare module '@tanstack/react-router' {
       path: '/research'
       fullPath: '/research'
       preLoaderRoute: typeof ResearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robotics': {
+      id: '/robotics'
+      path: '/robotics'
+      fullPath: '/robotics'
+      preLoaderRoute: typeof RoboticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sheath': {
@@ -375,6 +395,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   NotebookRoute: NotebookRoute,
   ResearchRoute: ResearchRoute,
+  RoboticsRoute: RoboticsRoute,
   SheathRoute: SheathRoute,
   StardustRoute: StardustRoute,
   TeamRoute: TeamRoute,

@@ -1,6 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BookOpen,
+  Bot,
   Clapperboard,
   Cpu,
   Flame,
@@ -20,22 +21,28 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { SpeechDock } from "@/components/research/read-aloud";
 
+/** Top-level compound doors */
 const PRIMARY = [
   { to: "/", label: "Compound", icon: LayoutDashboard, exact: true },
-  { to: "/research", label: "Intelligence", icon: MessageSquareText },
+  { to: "/robotics", label: "Robotics", icon: Bot, exact: false },
+  { to: "/research", label: "Intelligence", icon: MessageSquareText, exact: false },
+] as const;
+
+/** Robotics Division — physical infrastructure */
+const ROBOTICS = [
   { to: "/sheath", label: "The Sheath", icon: Shield },
   { to: "/stardust", label: "Stardust", icon: Sparkles },
   { to: "/integration", label: "Integration", icon: Workflow },
 ] as const;
 
+/** Intelligence Division — research only (not Robotics staff) */
 const INTEL = [
-  { to: "/team", label: "Team", icon: Users },
+  { to: "/team", label: "Specialists", icon: Users },
   { to: "/library", label: "Library", icon: BookOpen },
   { to: "/notebook", label: "Notebook", icon: FlaskConical },
   { to: "/voices", label: "Voices", icon: Volume2 },
 ] as const;
 
-/** Foundry = production door → tied to CHRISTMAN_STUDIO_PRO :8090 */
 const SECONDARY = [{ to: "/foundry", label: "Foundry", icon: Clapperboard }] as const;
 
 function NavLink({
@@ -76,6 +83,12 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
   const isActive = (to: string, exact?: boolean) =>
     exact ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
 
+  const roboticsActive =
+    isActive("/robotics") ||
+    isActive("/sheath") ||
+    isActive("/stardust") ||
+    isActive("/integration");
+
   const nav = (
     <>
       <Link to="/" className="mb-5 block px-2" onClick={() => setOpen(false)}>
@@ -95,23 +108,41 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </Link>
 
       <p className="mb-3 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Chambers
+        Compound
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Primary chambers">
+      <nav className="flex flex-col gap-0.5" aria-label="Compound">
         {PRIMARY.map((item) => (
           <NavLink
             key={item.to}
             {...item}
-            active={isActive(item.to, "exact" in item && item.exact)}
+            active={
+              item.to === "/robotics"
+                ? roboticsActive
+                : isActive(item.to, "exact" in item && item.exact)
+            }
             onClick={() => setOpen(false)}
           />
         ))}
       </nav>
 
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Intelligence lab
+        Robotics Division
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Intelligence">
+      <nav className="flex flex-col gap-0.5" aria-label="Robotics Division">
+        {ROBOTICS.map((item) => (
+          <NavLink
+            key={item.to}
+            {...item}
+            active={isActive(item.to)}
+            onClick={() => setOpen(false)}
+          />
+        ))}
+      </nav>
+
+      <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
+        Intelligence Division
+      </p>
+      <nav className="flex flex-col gap-0.5" aria-label="Intelligence Division">
         {INTEL.map((item) => (
           <NavLink
             key={item.to}
@@ -138,7 +169,7 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
 
       <div className="mt-auto space-y-2 border-t border-line pt-4">
         <p className="px-2 text-[11px] leading-relaxed text-fg-subtle">
-          Mind isolated in The Sheath. Body is Stardust. Foundry opens Studio Pro for media.
+          Robotics = physical. Intelligence = research. Do not mix.
         </p>
         <div className="flex items-center gap-2 px-2 text-[11px] text-fg-subtle">
           <Cpu className="h-3.5 w-3.5 text-teal" />
@@ -166,11 +197,11 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-line bg-night/90 px-4 py-3 backdrop-blur-xl md:hidden">
-            <div className="flex items-center gap-2">
+          <header className="flex items-center justify-between border-b border-line bg-void/70 px-4 py-3 backdrop-blur-xl md:hidden">
+            <Link to="/" className="flex items-center gap-2">
               <Flame className="h-4 w-4 text-amber" />
               <span className="font-display text-sm font-bold text-fg">THE ATHANOR</span>
-            </div>
+            </Link>
             <button
               type="button"
               className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-panel"
@@ -181,26 +212,17 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
             </button>
           </header>
 
-          {open && (
-            <div className="fixed inset-0 z-30 md:hidden">
-              <button
-                type="button"
-                className="absolute inset-0 bg-void/70"
-                aria-label="Close menu"
-                onClick={() => setOpen(false)}
-              />
-              <div className="absolute left-0 top-0 flex h-full w-72 flex-col border-r border-line bg-night p-4 shadow-elevated">
-                {nav}
-              </div>
-            </div>
-          )}
+          {open ? (
+            <div className="border-b border-line bg-void p-4 md:hidden">{nav}</div>
+          ) : null}
 
           <main id="main-content" className="flex-1 px-4 py-6 md:px-8 md:py-8">
             {children}
           </main>
-          <SpeechDock />
         </div>
       </div>
+
+      <SpeechDock />
     </div>
   );
 }

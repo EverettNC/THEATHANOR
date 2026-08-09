@@ -25,11 +25,16 @@ Compound where tech meets the crucible.
 
 ## Canon
 
-**The Sheath** isolates and protects the autonomous AI intelligence core (mind) from physical destruction, kinetic trauma, and hardware-level malware. Master command layer + physical firewall. Completely decouples mind from body.
+**Robotics Division** (physical infrastructure & integration) — full canon:
+[`docs/architecture/ROBOTICS_DIVISION.md`](docs/architecture/ROBOTICS_DIVISION.md)
 
-**Stardust Chassis** is the physical execution layer — no central brain; air-gap only.
+**The Connective Sheath** — house of the brain; hardware firewall; command decoupled from the body. Material stack *is* the air-gap (silicone · PMMA · PVDF · Litz).
 
-**Integration** instrumented scenarios T1–T7: command, tactile return, vascular isolation, body-loss survival, malware hold, kinetic slam, universal interface.
+**Stardust Matrix** — physical energy web of the chassis; readiness; energy apportionment; wear dispersed.
+
+**Micro-pneumatics** — muscle at the joints (proximity principle). Sensory edge — Silicon Cochlea · Christman_Sound · OpenSmell.
+
+**Integration** — cognitive-physical bridge under test (T1–T7).
 
 ## Destination repo
 

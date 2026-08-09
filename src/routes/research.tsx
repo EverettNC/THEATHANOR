@@ -193,15 +193,30 @@ function ResearchPage() {
         <div className="min-w-0 flex-1 space-y-4">
           <header className="space-y-3">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="accent">Research console</Badge>
+              <Badge variant="accent">Intelligence Division</Badge>
               <Badge variant="default">{modeLabel}</Badge>
             </div>
             <h1 className="text-2xl font-semibold tracking-tight">Consult the lab</h1>
             <p className="max-w-2xl text-sm text-fg-muted">
-              Ask anything across AI robotics and plastics — materials selection, soft systems,
-              control under compliance, perception of polymers, manufacturing scale-up, or
-              autonomy.
+              Intelligence owns completed mind systems (CHRISTMAN_MIND, AlphaVox, AlphaWolf,
+              Inferno, shared cognition) plus this research console. Not Robotics — physical
+              chassis work is under Robotics. Ask materials, controls, soft systems, perception,
+              manufacturing, autonomy.
             </p>
+            <div className="flex flex-wrap gap-1.5">
+              {[
+                "CHRISTMAN_MIND",
+                "AlphaVox",
+                "AlphaWolf",
+                "Inferno",
+                "Formatting–Feeling",
+                "Ollama edge",
+              ].map((s) => (
+                <Badge key={s} variant="default">
+                  {s}
+                </Badge>
+              ))}
+            </div>
           </header>
 
           {/* Mode controls */}

@@ -10,10 +10,14 @@
 ## What this is
 
 **The Connective Sheath** — Progressive Compounding Architecture  
-Hardware-level AI isolation & resilience between robotic chassis and AI core.
+**House of the brain.** Hardware-level firewall. Command logic (mind) strictly decoupled from chassis execution (body).
+
+Part of the **Robotics Division** (Sheath + Stardust Matrix + micro-pneumatics + sensory edge). Full write-up:  
+[`docs/architecture/ROBOTICS_DIVISION.md`](docs/architecture/ROBOTICS_DIVISION.md)
 
 Christman builds its own robotics on this architecture.  
-**A1 product form is dimension-strict for kinetic longevity** — not fashion.
+**A1 product form is dimension-strict for kinetic longevity** — not fashion.  
+**The material stack is the air-gap** (platinum-cure silicone · PMMA · PVDF · Litz).
 
 ---
 
@@ -82,6 +86,24 @@ Custom over-shoulder envelopes are **out of A1 form**. Christman A1 does not cha
 | Continuous limb power? | **No** — residual discharge apportioned into chassis baseline tension |
 
 No battery brain in the finger. Command + energy wash from the Sheath; ms hold is for nuance and recycling, not independence.
+
+### Sheath independent power (answered · Everett 2026-08-08)
+
+| Question | Decision |
+|----------|----------|
+| What is the “21-year” power story based on? | **New lithium core (LTO-class)** in the Sheath matrix — independent of chassis power |
+| Cycle life | **~2000 recharges** as the design anchor for core longevity (datasheet-backed class; prove with chosen cell) |
+| Survives body death? | **Yes** — mind power lives in the Sheath, not the chassis bus |
+
+### Air-gap / “levitation” spacing (answered · Everett 2026-08-08)
+
+| Question | Decision |
+|----------|----------|
+| How is the gap maintained? | **Material of the Sheath itself provides the gap** — dielectric elastomer geometry / stack sets and holds physical spacing |
+| Not | Sci-fi free-float maglev as the primary story |
+| Role of magnetics | Field for power scavenge + command + dampening assist — **spacing foundation is material**, not pure hover |
+
+Engineering language for partners: **material-defined air-gap** with magnetic assist. Carbon-facing: still isolation, still no copper mind path.
 
 ### Doctrine: Hearing ≠ Sound
 

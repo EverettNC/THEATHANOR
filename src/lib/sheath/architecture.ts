@@ -199,7 +199,7 @@ export const SHEATH_CLAIM_BLOCKS: SheathClaimBlock[] = [
     id: "resilience",
     title: "Catastrophic Hardware Resilience & Independent Power",
     group: "power",
-    body: "Software must account for physical destruction. If the robotic chassis suffers catastrophic failure — high-speed collision included — the autonomous intelligence must survive. The Sheath carries an independent, integrated 21-year power matrix. If the body is destroyed, the Sheath remains powered and operationally independent. The AI retains 100% of its data, full cognitive function, and can execute external emergency communications without the compromised chassis.",
+    body: "Software must account for physical destruction. If the robotic chassis suffers catastrophic failure — high-speed collision included — the autonomous intelligence must survive. The Sheath carries an independent lithium-core (LTO-class) power matrix designed around long calendar life and ~2000 recharge cycles as the engineering anchor. If the body is destroyed, the Sheath remains powered and operationally independent. The AI retains 100% of its data, full cognitive function, and can execute external emergency communications without the compromised chassis.",
   },
   {
     id: "modulation",
@@ -209,9 +209,9 @@ export const SHEATH_CLAIM_BLOCKS: SheathClaimBlock[] = [
   },
   {
     id: "levitation",
-    title: "Magnetic Levitation & Shock Dampening",
+    title: "Material-Defined Air-Gap & Magnetic Assist",
     group: "isolation",
-    body: "Opposing magnetic polarities between chassis and Sheath maintain frictionless spacing. Under kinetic impact the field compresses and pushes back — an invisible shock absorber — so the air-gap remains unbroken during running, jumping, or collision. A localized self-powered micro-environment where the Sheath dictates below without hard contact.",
+    body: "The physical air-gap is first established by the Sheath’s dielectric elastomer geometry and stack — the material itself provides and holds the spacing. Magnetic field assists with power scavenge, command carrier, and shock dampening under impact so the gap is not crushed into hard copper contact. Under kinetic load the matrix flexes and the field assists recovery; the isolation foundation is material, not free-float maglev fantasy. The Sheath still dictates to the body without a hardwired mind bus.",
   },
   {
     id: "apportionment",
