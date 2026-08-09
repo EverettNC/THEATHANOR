@@ -20,7 +20,8 @@ import type {
   Verdict,
 } from "./types";
 import { VERDICT_THRESHOLDS } from "./types";
-import { evaluatePowerClosure, intakeHasPowerBudget } from "./power-closure";
+import { checkClosure, checkInheritance, type PhaseReport } from "./gates";
+import { SHEATH_A1_POWER_GATES, SHEATH_A1_POWER_TARGETS } from "./sheath-power-gates";
 
 function uid() {
   return `lab_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -863,21 +864,79 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   }
   overall = clamp(overall);
 
-  // Design-target Closure (power budget corners) — not empirical, not sourcing
+  // Design-target Closure (multi-gate corner/grid sweep) — not empirical, not sourcing
   let closureNote: string | undefined;
   let closurePass: boolean | undefined;
   let closureCornersPass: number | undefined;
   let closureCornersTotal: number | undefined;
-  if (sheathOnly && intakeHasPowerBudget(text)) {
-    const cl = evaluatePowerClosure();
-    closureCornersPass = cl.cornersPass;
-    closureCornersTotal = cl.cornersTotal;
-    closurePass = cl.cornersPass === cl.cornersTotal && !cl.rangeInconsistent;
-    closureNote = `${cl.summary}. ${cl.rangeInconsistent ? "RANGE INCONSISTENT: scavenge floor must exceed idle ceiling with margin. " : ""}${cl.detail}`;
-    if (!closurePass) {
-      nextActions.unshift(
-        `Power Closure ${cl.cornersPass}/${cl.cornersTotal} corners — fix energy ranges so net charge and hold-up floor pass every corner (see Closure detail).`,
+  if (sheathOnly && hasAny(text, ["power budget", "scavenge rate", "numeric ranges (closure"])) {
+    const cl = checkClosure(SHEATH_A1_POWER_TARGETS, SHEATH_A1_POWER_GATES);
+    const closedGates = cl.gates.filter((g) => g.closed).length;
+    closureCornersPass = closedGates;
+    closureCornersTotal = cl.gates.length;
+    closurePass = cl.safetyOpen.length === 0; // safety gates must all close; design stretch may remain open
+    const failLines = cl.gates
+      .filter((g) => !g.closed)
+      .flatMap((g) =>
+        g.failingCorners.slice(0, 2).map((f) => {
+          const pairs = Object.entries(f)
+            .map(([k, v]) => `${k}=${Number(v.toFixed(3))}`)
+            .join(", ");
+          return `${g.gateId} FAILS at ${pairs} (${g.sweepMode})`;
+        }),
       );
+    closureNote = [
+      cl.summary,
+      ...cl.gates.map(
+        (g) =>
+          `${g.closed ? "CLOSED" : "OPEN"} ${g.label} · ${g.passed}/${g.evaluated} · ${g.severity} · ${g.requirement}`,
+      ),
+      ...failLines,
+    ].join("\n");
+    if (cl.safetyOpen.length) {
+      nextActions.unshift(
+        `Power Closure SAFETY open: ${cl.safetyOpen.join(", ")} — fix ranges until every safety gate passes all corners/grid points.`,
+      );
+    }
+    if (cl.designOpen.length) {
+      nextActions.push(
+        `Power Closure design open: ${cl.designOpen.join(", ")} — optional for PROCEED-PAPER; required for full Closure % on stretch goals.`,
+      );
+    }
+  }
+
+  // Inheritance: foreign phase labels in phase-specific titles (e.g. "P3" under P4 test)
+  const phaseMatch = intake.partNumber.match(/P(\d+)/i) || intake.name.match(/\bP(\d+)\b/i);
+  const phase = phaseMatch ? `P${phaseMatch[1]}` : "P?";
+  const phaseReport: PhaseReport = {
+    phase,
+    mpn: intake.partNumber,
+    category: intake.category,
+    blocks: [
+      {
+        key: "powerBudget",
+        title: text.includes("power budget (a1")
+          ? "Power budget (A1 design targets)"
+          : text.match(/power budget \([^)]*p\d/i)?.[0] ?? "Power budget",
+        body: text.slice(0, 2000),
+        phaseSpecific: false, // A1 shared lock — not phase-authored body
+      },
+      {
+        key: "phaseClaim",
+        title: "Phase claim",
+        body: intake.useCase.slice(0, 800),
+        phaseSpecific: true,
+      },
+    ],
+    panel: Object.fromEntries(
+      specialistScores.map((s) => [s.shortTitle, s.score]),
+    ),
+  };
+  const inh = checkInheritance(phaseReport, []);
+  // Only foreign-phase-label in titles of power budget (shared lock titled P3 under P4)
+  for (const f of inh.findings) {
+    if (f.code === "foreign-phase-label") {
+      nextActions.unshift(f.detail);
     }
   }
 
@@ -885,11 +944,16 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     ...safetyBlockers(text, sheathOnly),
     ...specialistScores.flatMap((s) => s.risks).filter(Boolean),
   ];
-  // Incomplete power closure is a design-consistency blocker (not empirical)
-  if (closurePass === false) {
+  // Safety closure failures are safety blockers (design stretch open is not)
+  if (closurePass === false && closureNote?.includes("SAFETY OPEN")) {
     blockers.unshift(
-      `Power budget Closure failed (${closureCornersPass}/${closureCornersTotal} corners) — design does not close against its own scavenge/idle/pack/hold-up targets`,
+      `Power budget Closure SAFETY failed — design does not close against survival gates at all corners (${closureCornersPass}/${closureCornersTotal} gates closed)`,
     );
+  }
+  for (const f of inh.blockers) {
+    if (f.code === "foreign-phase-label") {
+      blockers.push(`Inheritance: ${f.detail}`);
+    }
   }
   const uniqueBlockers = [...new Set(blockers)].slice(0, 12);
   const uniqueNext = [...new Set(nextActions)].slice(0, 12);
