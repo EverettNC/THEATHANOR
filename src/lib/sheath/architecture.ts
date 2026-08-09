@@ -657,24 +657,24 @@ export const SHEATH_PHASES: SheathPhase[] = [
     title: "The Sensory Highways",
     subtitle: "Bridging the Gap",
     claim:
-      "Optical + acoustic triad. Viruses cannot ride a photon or a soundwave.",
+      "Optical + acoustic carriers across the material gap. Electrical non-path earned; data isolation needs hardened core parsers.",
     visual:
-      "Thousands of flexible PMMA optical filaments and PVDF piezoelectric acoustic threads cast through the silicone blanket — multimodal synaptic transmission across the physical gap.",
+      "Thousands of flexible PMMA optical filaments and PVDF piezoelectric acoustic threads cast through the silicone blanket — multimodal synaptic transmission across the physical gap. Latency is decode-bound.",
     pitch:
-      "Data only crosses via light, electromagnetic path, and high-frequency sound. Malware has no electrical carrier into the core. PMMA catches optical pulses; PVDF translates acoustic vibration into core-side voltage for DSP.",
+      "Data only crosses via light, electromagnetic path, and high-frequency sound — not copper. That earns electrical non-path (no surge/shared-ground bus into the core). It does not mean malware cannot ride frames: PMMA and PVDF still deliver content a buggy photoreceiver or C DSP could parse. Harden parsers before stronger claims. Acoustic path is one-way chassis→core.",
     stack: [
       "PMMA optical fiber",
       "PVDF piezoelectric",
-      "Optical + acoustic + EM",
-      "C-based DSP path",
+      "Optical + acoustic carriers",
+      "C-based DSP (parser surface)",
     ],
     protects: [
-      "No conductive data bus across the gap",
-      "Photon / acoustic isolation from chassis malware",
-      "One-way physically decoupled transfer",
+      "No copper / conductive electrical bus across the gap",
+      "Electrical isolation from chassis surge and copper implants",
+      "One-way acoustic transfer (chassis→core) — data still needs fail-closed decode",
     ],
     compoundsInto:
-      "Power and command ride sealed Litz induction without pins.",
+      "Power and command ride sealed Litz induction without pins (FM auth still OPEN).",
     accent: "blue",
     plate: "/media/sheath/patent/a1_dim_highway_neck.jpg",
     visionPlate: "/media/sheath/g2/f_06.jpg",
