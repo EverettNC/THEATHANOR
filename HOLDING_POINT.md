@@ -89,7 +89,7 @@ Custom over-shoulder envelopes are **out of A1 form**. Christman A1 does not cha
 - Multimodal air-gap (optical + EM + acoustic)  
 - 21-year independent power / core survives body death  
 - FM magnetic carrier command  
-- Magnetic levitation / shock dampening of air-gap  
+- Material-defined air-gap (Sheath dielectric is the gap) · magnetic assist for power/command/shock — not free-float maglev  
 - Capacitive apportionment → baseline tension  
 - Soft-touch decentralized actuation + thermal longevity  
 - Universal OEM interface (hardware-agnostic)
@@ -112,15 +112,15 @@ No battery brain in the finger. Command + energy wash from the Sheath; ms hold i
 | Cycle life | **~2000 recharges** as the design anchor for core longevity (datasheet-backed class; prove with chosen cell) |
 | Survives body death? | **Yes** — mind power lives in the Sheath, not the chassis bus |
 
-### Air-gap / “levitation” spacing (answered · Everett 2026-08-08)
+### Air-gap spacing (answered · Everett 2026-08-08 · reaffirmed 2026-08-09)
 
 | Question | Decision |
 |----------|----------|
-| How is the gap maintained? | **Material of the Sheath itself provides the gap** — dielectric elastomer geometry / stack sets and holds physical spacing |
-| Not | Sci-fi free-float maglev as the primary story |
-| Role of magnetics | Field for power scavenge + command + dampening assist — **spacing foundation is material**, not pure hover |
+| How is the gap maintained? | **The Sheath provides the gap** — dielectric elastomer geometry / stack **is** the isolation spacing |
+| Not | Free-float maglev / levitating collar as the story |
+| Role of magnetics | Power scavenge + FM command + shock assist only — **not** what creates the gap |
 
-Engineering language for partners: **material-defined air-gap** with magnetic assist. Carbon-facing: still isolation, still no copper mind path.
+Engineering language: **material-defined air-gap** (Sheath is the gap). Magnets assist. No levitation theater.
 
 ### Doctrine: Hearing ≠ Sound
 

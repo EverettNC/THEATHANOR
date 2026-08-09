@@ -22,7 +22,8 @@ export interface CoupleState {
   sheathPower: boolean;
   chassisPower: boolean;
   airGapMm: number;
-  levitation: "stable" | "compressed" | "risk";
+  /** Material-defined gap state — not free-float maglev */
+  gapState: "nominal" | "compressed" | "risk";
   coreIntegrity: boolean;
   paths: PathState[];
   zoneAlive: Record<string, boolean>;
@@ -60,7 +61,7 @@ export function createCoupleState(): CoupleState {
     sheathPower: true,
     chassisPower: true,
     airGapMm: 2.4,
-    levitation: "stable",
+    gapState: "nominal",
     coreIntegrity: true,
     paths: BASE_PATHS.map((p) => ({ ...p })),
     zoneAlive: {
@@ -75,7 +76,7 @@ export function createCoupleState(): CoupleState {
       {
         t: Date.now(),
         level: "info",
-        message: "Couple ready · triad air-gap nominal · Sheath sovereign",
+        message: "Couple ready · material air-gap nominal (Sheath dielectric) · sovereign core",
       },
     ],
     lastScenario: null,
@@ -206,17 +207,21 @@ function runT5(s: CoupleState, sc: TestScenario) {
 }
 
 function runT6(s: CoupleState, sc: TestScenario) {
-  s.levitation = "compressed";
+  s.gapState = "compressed";
   s.airGapMm = 0.9;
-  pushLog(s, "warn", "Kinetic impulse · field compress");
+  pushLog(s, "warn", "Kinetic impulse · dielectric matrix compresses (material gap, not maglev)");
   mark(s, 1, true);
   mark(s, 2, s.airGapMm > 0.3);
-  pushLog(s, "info", `Air-gap min ${s.airGapMm.toFixed(1)} mm · push-back engaged`);
+  pushLog(
+    s,
+    "info",
+    `Material spacing min ${s.airGapMm.toFixed(1)} mm · elastomer + magnetic assist recover`,
+  );
   mark(s, 3, true);
-  s.levitation = "stable";
+  s.gapState = "nominal";
   s.airGapMm = 2.4;
-  pushLog(s, "pass", "No hard-dock · silicone flexed · frame never struck core housing");
-  return finish(s, true, `${sc.id} PASS · kinetic dampening`);
+  pushLog(s, "pass", "No hard copper dock · Sheath silicone held isolation geometry");
+  return finish(s, true, `${sc.id} PASS · material gap kinetic dampening`);
 }
 
 function runT7(s: CoupleState, sc: TestScenario) {
@@ -243,7 +248,7 @@ export function exportCoupleReport(state: CoupleState): string {
         sheathPower: state.sheathPower,
         chassisPower: state.chassisPower,
         airGapMm: state.airGapMm,
-        levitation: state.levitation,
+        gapState: state.gapState,
         coreIntegrity: state.coreIntegrity,
         paths: state.paths,
         zoneAlive: state.zoneAlive,

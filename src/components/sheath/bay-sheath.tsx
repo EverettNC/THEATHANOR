@@ -730,15 +730,16 @@ export function BaySheath() {
             <div className="space-y-3 font-mono text-[11px] leading-relaxed text-fg-3">
               <div className="rounded-lg border border-line bg-void/50 p-3">
                 <div className="text-fg-2">CHASSIS</div>
-                <div>structure · stardust nodes · magnetic field · malware surface</div>
+                <div>structure · stardust nodes · malware surface</div>
               </div>
-              <div className="text-center text-teal">↓ PHYSICAL AIR-GAP ↓</div>
+              <div className="text-center text-teal">↓ MATERIAL AIR-GAP (Sheath is the gap) ↓</div>
               <div className="rounded-lg border border-teal/30 bg-teal-dim/20 p-3">
                 <div className="text-teal">
-                  PLIABLE SILICONE · PMMA · PVDF · LITZ · 21-YR LTO
+                  PLIABLE SILICONE · PMMA · PVDF · LITZ · LTO CORE
                 </div>
                 <div>
-                  optical + acoustic + magnetic · levitated spacing · no copper mind path
+                  dielectric geometry holds spacing · triad paths only · magnets assist
+                  power/command — no free-float maglev · no copper mind path
                 </div>
               </div>
               <div className="text-center text-teal">↓</div>

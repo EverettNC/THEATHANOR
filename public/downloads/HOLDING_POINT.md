@@ -67,7 +67,7 @@ Custom over-shoulder envelopes are **out of A1 form**. Christman A1 does not cha
 - Multimodal air-gap (optical + EM + acoustic)  
 - 21-year independent power / core survives body death  
 - FM magnetic carrier command  
-- Magnetic levitation / shock dampening of air-gap  
+- Material-defined air-gap (Sheath is the gap) · magnetic assist only — not free-float maglev  
 - Capacitive apportionment → baseline tension  
 ---
 

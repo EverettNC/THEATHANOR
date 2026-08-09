@@ -261,7 +261,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
     ],
     summary:
       "Real-world product exists only when Sheath and Stardust couple across the air-gap under instrumented test scenarios.",
-    detail: `**Scenarios (examples):** Quiet mm motion; handshake pressure map; arm crush vascular isolation; chassis power kill with Sheath survival; body-bus malware blocked; kinetic slam levitation; being swap under universal umbrella.
+    detail: `**Scenarios (examples):** Quiet mm motion; handshake pressure map; arm crush vascular isolation; chassis power kill with Sheath survival; body-bus malware blocked; kinetic slam on material air-gap (dielectric compress, not maglev); being swap under universal umbrella.
 **Pass signals:** Path health (optical/acoustic/magnetic), zone aliveness, core integrity, no hard-dock, no core memory leak.
 **Lab practice:** Export couple reports as JSON artifacts; consult specialists on failure modes before hardware spin.`,
   },

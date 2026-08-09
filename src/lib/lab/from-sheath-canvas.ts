@@ -95,6 +95,7 @@ export function intakeFromSheathCanvas(ctx: SheathCanvasTestContext): ProductInt
 
   const useCase = [
     `SCOPE: SHEATH ONLY. Canvas test of ${SHEATH_META.name} Model A1 — mind house / physical firewall.`,
+    `Air-gap law: the Sheath dielectric material provides the gap — not free-float magnetic levitation. Magnets assist power/command/shock only.`,
     `Layer under review: phase ${phase.code} (${layer}).`,
     phase.pitch,
     `Protects (Sheath): ${phase.protects.join("; ")}.`,

@@ -714,7 +714,7 @@ export function BaySheath() {
                   PLIABLE SILICONE · PMMA · PVDF · LITZ · 21-YR LTO
                 </div>
                 <div>
-                  optical + acoustic + magnetic · levitated spacing · no copper mind path
+                  dielectric geometry is the gap · triad paths · magnets assist only · no maglev · no copper mind path
                 </div>
               </div>
               <div className="text-center text-teal">↓</div>

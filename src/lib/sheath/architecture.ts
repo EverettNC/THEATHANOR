@@ -395,10 +395,10 @@ export const SHEATH_CLAIM_BLOCKS: SheathClaimBlock[] = [
     body: "Stardust nodes operate like microscopic passive RFID / NFC receivers. The Sheath’s magnetic field temporarily wakes and powers them. Frequency modulation of the power field embeds binary command into the power stream. Nodes absorb power, read fluctuations, and execute physical movement — no separate hardwired bus.",
   },
   {
-    id: "levitation",
-    title: "Material-Defined Air-Gap & Magnetic Assist",
+    id: "material-airgap",
+    title: "Material-Defined Air-Gap (Sheath Is the Gap)",
     group: "isolation",
-    body: "The physical air-gap is first established by the Sheath’s dielectric elastomer geometry and stack — the material itself provides and holds the spacing. Magnetic field assists with power scavenge, command carrier, and shock dampening under impact so the gap is not crushed into hard copper contact. Under kinetic load the matrix flexes and the field assists recovery; the isolation foundation is material, not free-float maglev fantasy. The Sheath still dictates to the body without a hardwired mind bus.",
+    body: "There is no free-float maglev. The air-gap is the Sheath itself — platinum-cure dielectric elastomer geometry and stack that provides and holds isolation spacing. Magnetic fields assist only: power scavenge, FM command carrier, and shock assist under impact so the matrix is not crushed into hard copper contact. Under kinetic load the elastomer flexes; magnets help recovery. Isolation foundation is material, not levitation theater. The Sheath dictates to the body without a hardwired mind bus.",
   },
   {
     id: "apportionment",
@@ -636,7 +636,7 @@ export const SHEATH_PHASES: SheathPhase[] = [
       "Zero exposed copper at contact",
     ],
     compoundsInto:
-      "Same magnetic field drives Stardust and maintains levitated air-gap.",
+      "Same magnetic field drives Stardust wake/scavenge; the dielectric Sheath material remains the air-gap — magnets assist, they do not free-float the collar.",
     accent: "amber",
     plate: "/media/sheath/patent/a1_dim_parasitic_p3.jpg",
     visionPlate: "/media/sheath/product/connector.jpg",

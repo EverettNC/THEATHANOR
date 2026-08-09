@@ -35,7 +35,7 @@ function IntegrationPage() {
     sheathPower,
     chassisPower,
     airGapMm,
-    levitation,
+    gapState,
     coreIntegrity,
     paths,
     zoneAlive,
@@ -115,7 +115,7 @@ function IntegrationPage() {
               <p className="mt-1 font-mono text-2xl font-bold text-teal">
                 {airGapMm.toFixed(1)} mm
               </p>
-              <p className="text-xs text-fg-muted">Levitation · {levitation}</p>
+              <p className="text-xs text-fg-muted">Material gap · {gapState}</p>
               <div className="mt-3 flex flex-wrap justify-center gap-1.5">
                 {paths.map((p) => (
                   <span
@@ -342,7 +342,7 @@ function IntegrationPage() {
             <Link
               to="/research"
               search={{
-                q: "Air-gap integration failure modes: malware on body bus, kinetic slam on magnetic levitation, catastrophic chassis power loss with Sheath survival.",
+                q: "Sheath material air-gap failure modes: malware on body bus, kinetic slam compressing dielectric matrix (not maglev), catastrophic chassis power loss with Sheath survival.",
                 mode: "team",
               }}
             >

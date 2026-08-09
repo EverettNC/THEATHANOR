@@ -372,7 +372,7 @@ export function rankExpertsForQuery(query: string): Expert[] {
     if (expert.id === "leo" && /(soft|pneumatic|stardust|compliant|tactile|alphawolf)/.test(q))
       score += 3;
     if (expert.id === "felix" && /(litz|emi|magnetic|optical|malware|bus)/.test(q)) score += 2;
-    if (expert.id === "elena" && /(chassis|frame|kinetic|levitation|mount)/.test(q)) score += 2;
+    if (expert.id === "elena" && /(chassis|frame|kinetic|mount|envelope|flare)/.test(q)) score += 2;
     return { expert, score };
   });
   scored.sort((a, b) => b.score - a.score);

@@ -78,7 +78,8 @@ export const INTEGRATION_SCENARIOS: TestScenario[] = [
   {
     id: "T6",
     title: "Heavy fall / kinetic slam",
-    summary: "Impact compresses magnetic levitation field; Sheath must not hard-dock to metal.",
+    summary:
+      "Impact compresses the dielectric Sheath matrix (material-defined spacing); magnets assist recovery — must not hard-dock copper to core.",
     passSignal: "Mag field compresses and recovers; no metal strike on Sheath.",
     focus: "resilience",
     steps: [
