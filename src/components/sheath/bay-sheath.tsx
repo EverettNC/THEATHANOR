@@ -336,15 +336,15 @@ export function BaySheath() {
           <div className="rounded-lg border border-line bg-void/40 p-3">
             <div className="font-mono text-[10px] uppercase text-fg-3">Isolation I/O</div>
             <p className="mt-1 text-xs leading-relaxed text-fg-2">
-              Optical PMMA · acoustic PVDF · magnetic Litz only. No copper mind bus. No shared ground
-              that kills the air-gap.
+              Electrical non-path earned (no copper bus). Optical/acoustic still carry data — harden
+              parsers. FM command needs auth (external coil risk).
             </p>
           </div>
           <div className="rounded-lg border border-line bg-void/40 p-3">
             <div className="font-mono text-[10px] uppercase text-fg-3">COTS trio + LTO</div>
             <p className="mt-1 text-xs leading-relaxed text-fg-2">
               Smooth-On · TE PVDF · New England Wire Litz · Toshiba SCiB LTO-class (~2000 cycle
-              anchor).
+              anchor). Assembly temp = cell-limited, not silicone 150 °C.
             </p>
           </div>
           <div className="rounded-lg border border-line bg-void/40 p-3 sm:col-span-2 lg:col-span-3">

@@ -134,7 +134,7 @@ export const SHEATH_MATERIALS: SheathMaterial[] = [
     name: "PMMA Micro-Fiber Optics",
     short: "Light path",
     role: "Optical data across the synaptic gap",
-    why: "Flexible acrylic threads woven into silicone by the thousands. Light cannot carry an electrical payload — malware cannot traverse a photon.",
+    why: "Flexible acrylic threads woven into silicone by the thousands. Light is not a copper surge path — electrical non-path. Data frames can still ride light; harden core parsers.",
     form: "Polymethyl methacrylate flexible optical filaments → photoreceivers at the core.",
   },
   {
@@ -209,7 +209,9 @@ export const SHEATH_ENGINEERING_LOCK = {
     shoreA_flareSeat: "Shore A 60–75 (flare seat / retain — higher modulus)",
     tensile: "≥ 3 MPa tensile design floor (datasheet grade before first mold)",
     elongation: "≥ 300% elongation at break (matrix grade)",
-    continuousTempC: "−40 °C to +150 °C continuous design envelope (grade-dependent)",
+    continuousTempC_elastomer: "−40 °C to +150 °C elastomer grade envelope (grade-dependent) — silicone only",
+    continuousTempC_assembly:
+      "Whole-Sheath continuous rating is BINDING on LTO + local electronics, not silicone max. Quote cell datasheet for assembly.",
     dielectric: "Fully dielectric substrate — no copper mind bus through matrix",
   },
 
@@ -221,7 +223,7 @@ export const SHEATH_ENGINEERING_LOCK = {
 
   pmma: {
     class: "PMMA / industrial POF micro-fiber",
-    role: "Optical data across air-gap — light cannot carry electrical malware payload",
+    role: "Optical data path across material gap — electrical non-path only (not data non-path)",
   },
 
   litz: {
@@ -231,45 +233,78 @@ export const SHEATH_ENGINEERING_LOCK = {
     designTurns: "Multi-turn planar pack (tooling BOM locks exact turns at first article)",
     designCurrent: "Scavenge + FM carrier class — mA-range node wake; no exposed pins",
     isolation: "Zero exposed copper at skin — sealed in silicone",
+    /** Highest-value open surface — must not ship vague */
+    fmCommandAuth: {
+      threat:
+        "FM magnetic carrier is a command path into the sovereign plane. A compromised chassis — or an external coil near the breastplate flare outside the trust boundary — can inject carriers unless authenticated.",
+      requiredBeforeClaim: [
+        "Command authentication: what proves a carrier is legitimate (keyed challenge, rolling code, signed frame — pick and prove)",
+        "Rate limits: max command rate / energy per window from induction path",
+        "Unauthenticated carrier: core must refuse or fail-closed (no actuate, no trust elevation)",
+        "External-coil attack: treat flare near-field as hostile until auth holds under spoofed induction",
+      ],
+      status: "OPEN — design anchor only; not claimed secure until auth stack is specified and tested",
+    },
   },
 
   ltoCore: {
     primaryCots: "Toshiba SCiB (LTO) class cells",
     alternateCots: "Other LTO suppliers ~2000+ cycle class",
     cycleAnchor: "~2000 recharges design anchor (datasheet-class)",
-    calendarStory: "Long calendar life / body-loss survival — independent of chassis power",
+    /**
+     * 21-year is a design goal, not a derived calendar proof.
+     * Binding thermal envelope is the CELL, not the silicone.
+     */
+    calendarStory:
+      "Long calendar life / body-loss survival is a design goal. Cycle count alone does not prove 21 years — calendar aging is temperature-dependent and binds the envelope.",
+    continuousTempC_cell: "LTO continuous envelope is cell-limited (typically far below silicone max — use chosen cell datasheet; often ~0–45 °C pack design unless high-temp LTO proven)",
+    continuousTempC_note:
+      "Do not quote silicone −40 to +150 °C as whole-Sheath continuous rating. Binding continuous temp = LTO pack + local electronics, not elastomer alone.",
     holdUp:
       "Sovereign core remains powered for emergency cognition + comms after chassis death (duty-profile prove-out on chosen cell)",
     noExposedPins: true,
+    year21:
+      "“21-year” is aspirational packaging language until calendar aging + duty + temp profile are modeled for the chosen LTO pack. ~2000 cycles is the cycle-life anchor only.",
   },
 
-  /** Isolation I/O map — malware non-path */
+  /**
+   * Isolation I/O — ELECTRICAL non-path earned; DATA non-path NOT earned without core-side hardening.
+   */
   isolationIo: {
-    title: "Sheath isolation I/O map (mind house)",
+    title: "Sheath isolation I/O map (electrical non-path)",
+    electricalGuarantee:
+      "Earned today: no copper / shared-ground / charging-pin electrical path from chassis domain into AI core. Defeats rogue surge, shared-ground injection, hardware implant on a copper bus.",
+    dataGuarantee:
+      "NOT earned as absolute malware non-path: optical and acoustic paths still carry frames. A malicious payload can arrive as light or sound if the core photoreceiver / C DSP parses it. Parsers have bugs. Claim electrical isolation now; claim data isolation only after hardened core-side parsers + auth.",
     paths: [
       {
         id: "optical",
         medium: "PMMA micro-fiber optics",
-        direction: "Chassis → gap → core photoreceivers (and reverse as designed)",
-        malwareNote: "Photons carry no electrical payload — no copper bridge for chassis malware",
+        direction: "Chassis → material gap → core photoreceivers (and reverse as designed)",
+        electricalNote: "No electrical continuity — photons are not a copper bridge for surge/implant voltage",
+        dataNote: "Frames can still carry malicious content — requires hardened optical protocol + parser on core",
       },
       {
         id: "acoustic",
         medium: "PVDF piezoelectric filaments + HF sound",
         direction: "Chassis acoustic pulse → gap → PVDF voltage → C DSP at core",
-        malwareNote: "One-way physically decoupled acoustic path — no hardwired data bus",
+        electricalNote: "No hardwired electrical data bus; physically decoupled carrier",
+        dataNote: "DSP decode is a parser surface — must be fail-closed and audited before “malware can’t cross” claims",
       },
       {
         id: "magnetic",
         medium: "Planar Litz micro-coils",
         direction: "Induction power scavenge + FM command carrier across gap",
-        malwareNote: "No galvanic pin to core — sealed coils only",
+        electricalNote: "No galvanic pin to core — sealed coils only",
+        dataNote:
+          "FM command is an open control channel until authenticated — highest-value attack surface; external coil near flare is in-path",
       },
     ],
     forbidden: [
       "No copper / GPIO / USB / Ethernet hardwire from chassis CPU into AI core",
       "No shared ground that defeats the dielectric air-gap",
       "No charging port into the sovereign core (scavenge + sealed LTO only)",
+      "Do not claim “malware cannot traverse a photon” — claim electrical non-path, not absolute data non-path",
     ],
   },
 
@@ -332,17 +367,25 @@ export function formatSheathEngineeringLock(): string {
     `- Flare seat: ${e.elastomer.shoreA_flareSeat}`,
     `- Tensile design floor: ${e.elastomer.tensile}`,
     `- Elongation: ${e.elastomer.elongation}`,
-    `- Continuous temp: ${e.elastomer.continuousTempC}`,
+    `- Silicone continuous temp (material only): ${e.elastomer.continuousTempC_elastomer}`,
+    `- Assembly continuous temp: ${e.elastomer.continuousTempC_assembly}`,
     `- Dielectric: ${e.elastomer.dielectric}`,
     ``,
-    `### Isolation I/O map (malware non-path)`,
+    `### Isolation I/O map (electrical non-path — not absolute data malware non-path)`,
     `Title: ${e.isolationIo.title}`,
+    `Electrical guarantee: ${e.isolationIo.electricalGuarantee}`,
+    `Data guarantee: ${e.isolationIo.dataGuarantee}`,
     ...e.isolationIo.paths.map(
       (p) =>
-        `- **${p.id}** · ${p.medium} · ${p.direction}. ${p.malwareNote}`,
+        `- **${p.id}** · ${p.medium} · ${p.direction}. Electrical: ${p.electricalNote}. Data: ${p.dataNote}`,
     ),
     `Forbidden:`,
     ...e.isolationIo.forbidden.map((f) => `- ${f}`),
+    ``,
+    `### FM command auth (OPEN — highest-value attack surface)`,
+    `Threat: ${e.litz.fmCommandAuth.threat}`,
+    `Status: ${e.litz.fmCommandAuth.status}`,
+    ...e.litz.fmCommandAuth.requiredBeforeClaim.map((r) => `- ${r}`),
     ``,
     `### Litz + LTO (sovereign core)`,
     `- Litz COTS: ${e.litz.primaryCots} (alt ${e.litz.alternateCots})`,
@@ -351,6 +394,9 @@ export function formatSheathEngineeringLock(): string {
     `- Current class: ${e.litz.designCurrent}`,
     `- LTO COTS: ${e.ltoCore.primaryCots} (alt ${e.ltoCore.alternateCots})`,
     `- Cycle anchor: ${e.ltoCore.cycleAnchor}`,
+    `- Calendar / 21-year: ${e.ltoCore.year21}`,
+    `- Cell continuous temp (binding): ${e.ltoCore.continuousTempC_cell}`,
+    `- ${e.ltoCore.continuousTempC_note}`,
     `- Hold-up: ${e.ltoCore.holdUp}`,
     `- No exposed pins: ${e.ltoCore.noExposedPins}`,
     ``,
@@ -378,15 +424,15 @@ export const SHEATH_CLAIM_BLOCKS: SheathClaimBlock[] = [
   },
   {
     id: "airgap",
-    title: "Multi-Modal Synaptic Transmission (The Air-Gap)",
+    title: "Material Air-Gap · Electrical Non-Path (Triad Carriers)",
     group: "isolation",
-    body: "To guarantee absolute core isolation, the Sheath communicates with the Stardust matrix across a physical synaptic gap using a triad of transmission protocols: optical, electromagnetic, and acoustic soundwaves. Advanced DSP translates commands into high-frequency acoustic data transfers. It is physically impossible for chassis-level malware to bridge an acoustic or optical gap to infect the AI core.",
+    body: "The Sheath dielectric is the air-gap. Communication to the body uses optical (PMMA), acoustic (PVDF), and magnetic (Litz) carriers — no copper mind bus. That earns an electrical non-path against surge, shared-ground injection, and copper implants. It does not earn absolute data isolation: frames can still arrive as light or sound. Core-side parsers must be hardened and FM command must be authenticated before stronger malware claims.",
   },
   {
     id: "resilience",
     title: "Catastrophic Hardware Resilience & Independent Power",
     group: "power",
-    body: "Software must account for physical destruction. If the robotic chassis suffers catastrophic failure — high-speed collision included — the autonomous intelligence must survive. The Sheath carries an independent lithium-core (LTO-class) power matrix designed around long calendar life and ~2000 recharge cycles as the engineering anchor. If the body is destroyed, the Sheath remains powered and operationally independent. The AI retains 100% of its data, full cognitive function, and can execute external emergency communications without the compromised chassis.",
+    body: "Software must account for physical destruction. If the robotic chassis suffers catastrophic failure — high-speed collision included — the autonomous intelligence must survive. The Sheath carries an independent LTO-class power matrix: ~2000-cycle design anchor, calendar life as a design goal (not a derived 21-year proof until temp/duty aging is modeled for the chosen cell). Continuous thermal rating of the assembly is cell-limited, not silicone-limited. If the body is destroyed, the Sheath remains powered and operationally independent for cognition and emergency comms — prove hold-up on the chosen pack.",
   },
   {
     id: "modulation",

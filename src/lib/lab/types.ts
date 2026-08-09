@@ -27,6 +27,15 @@ export type ProductCategory =
 
 export type Verdict = "proceed" | "caution" | "hold" | "reject";
 
+/** Published cut lines — auditable */
+export const VERDICT_THRESHOLDS = {
+  proceedMinOverall: 75,
+  proceedMinSourcing: 50,
+  proceedRequiresNoSafetyBlockers: true,
+  cautionMinOverall: 55,
+  holdMinOverall: 40,
+} as const;
+
 export interface ProductIntake {
   name: string;
   vendor: string;
@@ -52,11 +61,12 @@ export interface ProductIntake {
 
 export interface SpecialistScore {
   expertId: ExpertId;
+  /** Display: role only outward — synthetic rubric, not a named human sign-off */
   expertName: string;
   shortTitle: string;
   /** 0–100 fitness for this product in its role */
   score: number;
-  /** How sure the specialist is given the evidence you provided */
+  /** How sure this rubric axis is — derived, not a fake multi-expert vote */
   confidence: number;
   pass: boolean;
   findings: string[];
@@ -71,9 +81,17 @@ export interface LabEvaluation {
   specialistScores: SpecialistScore[];
   /** Weighted overall 0–100 — “will this work for us” */
   overallPercent: number;
-  /** Evidence quality 0–100 — low if you left fields empty */
+  /**
+   * @deprecated Prefer sourcingPercent — kept so old notebook UI does not break
+   */
   evidencePercent: number;
+  /** Citation / package completeness 0–100 (not coupons) */
+  sourcingPercent: number;
+  /** Measured / first-article 0–100 — usually 0 until coupons claim results */
+  empiricalPercent: number;
   verdict: Verdict;
+  /** Published cut line text for audit */
+  verdictRule: string;
   summary: string;
   blockers: string[];
   nextActions: string[];
@@ -82,6 +100,8 @@ export interface LabEvaluation {
    * live model consults are Research via Conductor.
    */
   engineNote?: string;
+  /** Panel is synthetic roles, not human experts */
+  panelNote?: string;
 }
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {

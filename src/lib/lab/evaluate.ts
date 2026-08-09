@@ -19,6 +19,7 @@ import type {
   TargetSystem,
   Verdict,
 } from "./types";
+import { VERDICT_THRESHOLDS } from "./types";
 
 function uid() {
   return `lab_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -71,8 +72,8 @@ function clamp(n: number, lo = 0, hi = 100) {
   return Math.max(lo, Math.min(hi, Math.round(n)));
 }
 
-/** Evidence quality from how complete the submission is */
-export function scoreEvidence(intake: ProductIntake): number {
+/** Citation / package completeness — NOT measured coupons */
+export function scoreSourcing(intake: ProductIntake): number {
   let s = 0;
   if (intake.name.trim().length >= 2) s += 12;
   if (intake.vendor.trim().length >= 2) s += 10;
@@ -85,6 +86,40 @@ export function scoreEvidence(intake: ProductIntake): number {
   if (intake.category !== "other") s += 8;
   if (intake.targetSystem !== "general") s += 5;
   return clamp(s);
+}
+
+/** @deprecated alias — use scoreSourcing */
+export function scoreEvidence(intake: ProductIntake): number {
+  return scoreSourcing(intake);
+}
+
+/**
+ * Empirical support 0–100.
+ * Design anchors and "before first mold" language keep this near 0.
+ * Only rises if intake claims measured coupon / first-article results.
+ */
+export function scoreEmpirical(intake: ProductIntake, text: string): number {
+  if (
+    hasAny(text, [
+      "design anchor",
+      "not claimed as measured",
+      "before first mold",
+      "bom tbd at first article",
+      "prove-out on chosen",
+      "datasheet grade before",
+    ])
+  ) {
+    // Package admits no coupons yet
+    let base = 0;
+    if (hasAny(text, ["coupon result", "measured shore", "first-article pass", "lab report"])) {
+      base = 40;
+    }
+    return clamp(base);
+  }
+  if (hasAny(text, ["coupon result", "measured", "first-article", "lab report", "test data"])) {
+    return 55;
+  }
+  return 0;
 }
 
 function isSheathOnlyScope(intake: ProductIntake, text: string): boolean {
@@ -533,28 +568,58 @@ const WEIGHTS: Record<ExpertId, number> = {
   felix: 1.1,
 };
 
-function verdictFrom(overall: number, evidence: number, blockers: string[]): Verdict {
-  // Hard reject only for mind-house isolation crimes — not every architecture note
+function verdictFrom(
+  overall: number,
+  sourcing: number,
+  blockers: string[],
+): { verdict: Verdict; rule: string } {
+  const T = VERDICT_THRESHOLDS;
+  const rule = `PROCEED if overall≥${T.proceedMinOverall} AND sourcing≥${T.proceedMinSourcing} AND no safety blockers; CAUTION if overall≥${T.cautionMinOverall}; HOLD if overall≥${T.holdMinOverall}; else REJECT. Safety blockers include hardwire, untested electrical isolation assumption, open FM auth on command path.`;
+
   if (blockers.some((b) => /hardwire|isolation law/i.test(b))) {
-    return "reject";
+    return { verdict: "reject", rule };
   }
-  // Real shop-air dependency (not false-positive text) blocks BOM if score is weak
+  if (blockers.some((b) => /shop-air|central compressor/i.test(b)) && overall < 65) {
+    return { verdict: "reject", rule };
+  }
+  // Safety-critical open items: cannot PROCEED clean even if fit is high
+  const safetyOpen = blockers.some((b) =>
+    /untested electrical isolation|fm command auth open|external-coil|parser not hardened/i.test(b),
+  );
+  if (sourcing < 30) return { verdict: "hold", rule };
   if (
-    blockers.some((b) => /shop-air|central compressor/i.test(b)) &&
-    overall < 65
+    overall >= T.proceedMinOverall &&
+    sourcing >= T.proceedMinSourcing &&
+    !safetyOpen
   ) {
-    return "reject";
+    return { verdict: "proceed", rule };
   }
-  if (evidence < 30) return "hold";
-  if (overall >= 75 && evidence >= 50) return "proceed";
-  if (overall >= 55) return "caution";
-  if (overall >= 40) return "hold";
-  return "reject";
+  if (safetyOpen && overall >= T.proceedMinOverall) {
+    return { verdict: "caution", rule };
+  }
+  if (overall >= T.cautionMinOverall) return { verdict: "caution", rule };
+  if (overall >= T.holdMinOverall) return { verdict: "hold", rule };
+  return { verdict: "reject", rule };
 }
 
-function confidenceFrom(score: number, evidence: number): number {
-  // Confidence tracks evidence more than raw score
-  return clamp(evidence * 0.7 + (score > 60 ? 15 : 5));
+/** Confidence is a function of score + sourcing — not a flat multi-expert vote */
+function confidenceFrom(score: number, sourcing: number, expertId: ExpertId): number {
+  const roleBias: Partial<Record<ExpertId, number>> = {
+    mara: 2,
+    kai: 0,
+    elena: 1,
+    felix: -1,
+    rina: 0,
+    leo: -2,
+    sophia: 1,
+    amir: -1,
+  };
+  return clamp(sourcing * 0.45 + score * 0.4 + (roleBias[expertId] ?? 0) + 8);
+}
+
+/** Outward-facing role label — not a named human expert */
+function roleLabel(expertId: ExpertId, shortTitle: string): string {
+  return `${shortTitle} rubric`;
 }
 
 /** True when engineering lock already answered the design-anchor gaps. */
@@ -599,24 +664,24 @@ function ensureSolutions(
   const defaultsByExpert: Partial<Record<ExpertId, string>> = sheathOnly
     ? locked
       ? {
-          mara: "Run isolation non-path review against first-article harness (no copper path under fault injection).",
-          kai: "Pull datasheet PDF for chosen Smooth-On / Wacker grade and confirm Shore/tensile vs lock bands.",
+          mara: "First-article electrical isolation fault-injection (no copper path chassis→core under stress).",
+          kai: "Pull datasheet PDF for chosen Smooth-On / Wacker grade; confirm Shore/tensile vs lock; do not quote silicone max as assembly temp.",
           elena: "Release frozen A1 CAD for mold tool; redline only with Everett sign-off.",
-          felix: "At first article: lock exact Litz turns and measure LTO hold-up under body-loss duty profile.",
+          felix: "Specify FM command auth + rate limits; first-article Litz turns + LTO hold-up + cell continuous temp envelope.",
           rina: "RFQ mold tool + custom planar Litz wind; track longest-pole lead time.",
           leo: "Execute A1 collar trauma yield protocol on cast coupons (crush / drop / cyclic flex).",
-          sophia: "Coupon: PMMA bend radius + PVDF SNR at 0.65 in matrix thickness.",
-          amir: "If FM carrier is exercised, log band + decode latency at Sheath only — not limb PID.",
+          sophia: "Hardened optical frame parser design + coupon PMMA bend / PVDF SNR at 0.65 in.",
+          amir: "Document FM carrier band, auth handshake, and fail-closed on unauthenticated induction.",
         }
       : {
-          mara: "Publish Sheath isolation I/O map (optical / acoustic / magnetic only) with malware non-path.",
-          kai: "Lock Shore hardness, tensile, and continuous-temp rating for the platinum-cure A1 cast grade.",
+          mara: "Publish electrical isolation I/O map; separate electrical vs data guarantees; no absolute photon malware claim.",
+          kai: "Lock Shore hardness, tensile, and split elastomer vs LTO continuous-temp envelopes.",
           elena: "Freeze A1 envelope drawing: 13–15 in · 0.65 in · 4.5 in flare · +3 in front drop · bare shoulders.",
-          felix: "Specify Litz coil turns/current and LTO hold-up under body-loss for the sovereign core.",
+          felix: "Specify Litz turns, LTO cell temp envelope, FM auth — not just “sealed coils.”",
           rina: "Name COTS silicone + PVDF + Litz supplier trio and lead times for first mold tool.",
           leo: "Define trauma yield test for the elastomer collar (drop / crush) — Sheath matrix only.",
-          sophia: "Set optical fiber bend radius + PVDF SNR target across the air-gap at A1 thickness.",
-          amir: "If field-modulated command is claimed, document carrier band and decode latency at the Sheath — not limb PID.",
+          sophia: "Set optical protocol + fail-closed photoreceiver/parser requirements.",
+          amir: "Authenticate FM command carrier before claiming sovereign isolation.",
         }
     : {
         mara: "Add system interface diagram and one high-leverage experiment before expanding scope.",
@@ -664,24 +729,61 @@ function ensureSolutions(
   return { scores: patched, nextActions };
 }
 
+function safetyBlockers(text: string, sheathOnly: boolean): string[] {
+  const b: string[] = [];
+  if (sheathOnly || hasAny(text, ["connective sheath", "sheath-a1", "material air-gap"])) {
+    // Electrical isolation untested on hardware
+    if (
+      !hasAny(text, [
+        "fault injection pass",
+        "first-article isolation pass",
+        "copper path verified open",
+        "isolation test passed",
+      ])
+    ) {
+      b.push(
+        "Untested electrical isolation assumption — no first-article fault-injection proof that chassis→core copper path is absent under stress",
+      );
+    }
+    // FM auth open
+    if (
+      hasAny(text, ["fm command", "fm carrier", "command carrier"]) &&
+      (hasAny(text, ["fm command auth (open", "status: open", "not claimed secure"]) ||
+        !hasAny(text, ["authenticated command", "signed frame", "rolling code verified"]))
+    ) {
+      b.push(
+        "FM command auth OPEN — induction/command path into sovereign plane not authenticated; external coil near flare is in-path",
+      );
+    }
+    // Absolute malware claim still present
+    if (hasAny(text, ["malware cannot traverse a photon", "physically impossible for chassis-level malware"])) {
+      b.push(
+        "Overclaim: absolute data malware non-path on optical/acoustic — only electrical non-path is earned until core parsers are hardened",
+      );
+    }
+  }
+  return b;
+}
+
 export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   const text = blob(intake);
-  const evidence = scoreEvidence(intake);
+  const sourcing = scoreSourcing(intake);
+  const empirical = scoreEmpirical(intake, text);
   const sheathOnly = isSheathOnlyScope(intake, text);
   const panel = primaryExperts(intake.category, intake.targetSystem, sheathOnly);
 
   let specialistScores: SpecialistScore[] = panel.map((id) => {
     const expert = EXPERTS.find((e) => e.id === id)!;
-    const raw = EVALUATORS[id](intake, text, evidence);
-    // Cap score by evidence: you can't get 95% with empty specs
-    const capped = clamp(raw.score * (0.55 + (evidence / 100) * 0.45));
+    const raw = EVALUATORS[id](intake, text, sourcing);
+    // Cap score by sourcing completeness — not by fake empirical 100
+    const capped = clamp(raw.score * (0.55 + (sourcing / 100) * 0.45));
     return {
       expertId: id,
-      expertName: expert.name,
+      expertName: roleLabel(id, expert.shortTitle),
       shortTitle: expert.shortTitle,
       score: capped,
-      confidence: confidenceFrom(capped, evidence),
-      pass: capped >= 60 && evidence >= 35,
+      confidence: confidenceFrom(capped, sourcing, id),
+      pass: capped >= 60 && sourcing >= 35,
       findings: raw.findings,
       risks: raw.risks,
       requiredNext: raw.requiredNext,
@@ -690,6 +792,21 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
 
   const ensured = ensureSolutions(intake, text, specialistScores, sheathOnly);
   specialistScores = ensured.scores;
+
+  // FM auth + hardened parsers as required next when sheath
+  const nextActions = [...ensured.nextActions];
+  if (sheathOnly) {
+    if (!hasAny(text, ["authenticated command", "signed frame", "rolling code"])) {
+      nextActions.unshift(
+        "Specify FM command authentication, rate limits, and fail-closed behavior for unauthenticated carriers (including external coil at flare).",
+      );
+    }
+    if (!hasAny(text, ["hardened parser", "optical protocol audited", "dsp fail-closed"])) {
+      nextActions.unshift(
+        "Hardened core-side parsers for optical + acoustic frames before any absolute data-malware claim.",
+      );
+    }
+  }
 
   let weightSum = 0;
   let scoreSum = 0;
@@ -700,25 +817,32 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   }
   let overall = weightSum ? scoreSum / weightSum : 0;
 
-  // Evidence floor: weak submissions cannot claim high overall
-  if (evidence < 45) overall = Math.min(overall, 55 + evidence * 0.2);
-  if (evidence < 30) overall = Math.min(overall, 42);
+  if (sourcing < 45) overall = Math.min(overall, 55 + sourcing * 0.2);
+  if (sourcing < 30) overall = Math.min(overall, 42);
+  // Empirical 0 cannot secretly boost fit
+  if (empirical < 10) {
+    /* fit stays architecture-only — no penalty spam, just honest axes */
+  }
   overall = clamp(overall);
 
-  const blockers = specialistScores.flatMap((s) => s.risks).filter(Boolean);
-  const nextActions = ensured.nextActions;
+  const blockers = [
+    ...safetyBlockers(text, sheathOnly),
+    ...specialistScores.flatMap((s) => s.risks).filter(Boolean),
+  ];
+  const uniqueBlockers = [...new Set(blockers)].slice(0, 12);
+  const uniqueNext = [...new Set(nextActions)].slice(0, 12);
 
-  const verdict = verdictFrom(overall, evidence, blockers);
+  const { verdict, rule } = verdictFrom(overall, sourcing, uniqueBlockers);
 
   const failed = specialistScores.filter((s) => !s.pass).map((s) => s.shortTitle);
   const scopeNote = sheathOnly ? " [Sheath-only scope]" : "";
   const summary =
     verdict === "proceed"
-      ? `${intake.name || "Part"} clears the lab at ${overall}% overall (${evidence}% evidence)${scopeNote}. Proceed with listed conditions.`
+      ? `${intake.name || "Part"} clears the lab at ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Proceed with listed conditions.`
       : verdict === "caution"
-        ? `${intake.name || "Part"} is ${overall}% fit with ${evidence}% evidence${scopeNote}. Usable only with fixes — watch: ${failed.slice(0, 3).join(", ") || "gaps"}.`
+        ? `${intake.name || "Part"} is ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Usable only with fixes — blockers or open safety items remain.`
         : verdict === "hold"
-          ? `${intake.name || "Part"} held at ${overall}%. Not enough evidence or too many domain gaps to greenlight.`
+          ? `${intake.name || "Part"} held at ${overall}%. Not enough package completeness or too many domain gaps.`
           : `${intake.name || "Part"} rejected at ${overall}%. Architecture or isolation conflicts — do not BOM.`;
 
   return {
@@ -727,12 +851,17 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     intake: { ...intake, claims: { ...intake.claims } },
     specialistScores,
     overallPercent: overall,
-    evidencePercent: evidence,
+    evidencePercent: sourcing,
+    sourcingPercent: sourcing,
+    empiricalPercent: empirical,
     verdict,
+    verdictRule: rule,
     summary,
-    blockers: [...new Set(blockers)].slice(0, 10),
-    nextActions,
+    blockers: uniqueBlockers,
+    nextActions: uniqueNext,
     engineNote:
-      "Architecture gate (local rules) · not live NVIDIA/xAI · instant by design. For live specialist prose use Research with Conductor Live.",
+      "Architecture gate (local rules) · not live NVIDIA/xAI · instant by design. Fit is a weighted synthetic rubric — not six human experts. Sourcing ≠ empirical. For live prose use Research with Conductor Live.",
+    panelNote:
+      "SYNTHETIC PANEL — role rubrics only (not named human sign-off). Confidence is derived from score+sourcing, not independent specialist votes.",
   };
 }

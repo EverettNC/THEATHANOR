@@ -123,16 +123,34 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
                   <Icon className="mr-1 h-3.5 w-3.5" />
                   {meta.label}
                 </Badge>
-                <Badge variant="default">Product Lab gate</Badge>
+                <Badge variant="default">Architecture gate</Badge>
+                <Badge variant="warn">Synthetic panel</Badge>
               </div>
               <h2 className="font-display text-xl font-semibold text-fg md:text-2xl">
                 {result.intake.name || "Unnamed part"}
               </h2>
               <p className="max-w-2xl text-sm leading-relaxed text-fg-muted">{result.summary}</p>
+              {result.verdictRule ? (
+                <p className="max-w-2xl text-[11px] leading-relaxed text-fg-subtle">
+                  {result.verdictRule}
+                </p>
+              ) : null}
+              {result.engineNote ? (
+                <p className="max-w-2xl text-[11px] leading-relaxed text-amber">{result.engineNote}</p>
+              ) : null}
             </div>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap gap-4">
               <ScoreRing percent={result.overallPercent} label="Fit score" tone="overall" />
-              <ScoreRing percent={result.evidencePercent} label="Evidence" tone="evidence" />
+              <ScoreRing
+                percent={result.sourcingPercent ?? result.evidencePercent}
+                label="Sourcing"
+                tone="evidence"
+              />
+              <ScoreRing
+                percent={result.empiricalPercent ?? 0}
+                label="Empirical"
+                tone="evidence"
+              />
             </div>
           </div>
 
@@ -174,8 +192,11 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
 
       <div className="space-y-2">
         <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-fg-subtle">
-          Specialist panel ({result.specialistScores.length})
+          Synthetic role panel ({result.specialistScores.length})
         </h3>
+        {result.panelNote ? (
+          <p className="text-[11px] text-amber">{result.panelNote}</p>
+        ) : null}
         <div className="grid gap-3 sm:grid-cols-2">
           {result.specialistScores.map((s) => (
             <Card key={s.expertId} className="border-line bg-panel">
@@ -183,7 +204,7 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <p className="font-medium text-fg">{s.expertName}</p>
-                    <p className="text-xs text-fg-subtle">{s.shortTitle}</p>
+                    <p className="text-xs text-fg-subtle">Local rubric · not human sign-off</p>
                   </div>
                   <div className="text-right">
                     <p

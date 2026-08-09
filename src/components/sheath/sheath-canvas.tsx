@@ -185,7 +185,8 @@ export function SheathCanvas({
               <span className="uppercase tracking-wide text-amber">{lastTest.verdict}</span>
               <span className="text-fg-3">
                 {" "}
-                · evidence {lastTest.evidencePercent}% · {lastTest.specialistScores.length} specialists
+                · sourcing {lastTest.sourcingPercent ?? lastTest.evidencePercent}% · empirical{" "}
+                {lastTest.empiricalPercent ?? 0}% · {lastTest.specialistScores.length} rubrics
               </span>
             </div>
             <div className="flex flex-wrap gap-2">
