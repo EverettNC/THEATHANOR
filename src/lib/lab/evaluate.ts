@@ -755,8 +755,14 @@ function safetyBlockers(text: string, sheathOnly: boolean): string[] {
         "FM command auth OPEN — induction/command path into sovereign plane not authenticated; external coil near flare is in-path",
       );
     }
-    // Absolute malware claim still present
-    if (hasAny(text, ["malware cannot traverse a photon", "physically impossible for chassis-level malware"])) {
+    // Absolute malware claim still present as a positive claim (not "do not claim …")
+    if (
+      claimsPositive(text, [
+        "malware cannot traverse a photon",
+        "physically impossible for chassis-level malware",
+        "it is physically impossible for chassis-level malware",
+      ])
+    ) {
       b.push(
         "Overclaim: absolute data malware non-path on optical/acoustic — only electrical non-path is earned until core parsers are hardened",
       );
