@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import {
   paintSheathCanvas,
   sheathCanvasToDataUrl,
@@ -6,11 +7,16 @@ import {
   type SheathCanvasState,
 } from "@/lib/sheath/canvas";
 import { SHEATH_PHASES, SHEATH_PATENT_PLATES, type SheathPhaseId } from "@/lib/sheath/architecture";
+import { runTestFromSheathCanvas } from "@/lib/lab/from-sheath-canvas";
+import { useProductLabStore } from "@/lib/lab/store";
+import { useLabStore } from "@/lib/research/store";
+import type { LabEvaluation } from "@/lib/lab/types";
 import { toast } from "sonner";
 import {
   Download,
   Eye,
   EyeOff,
+  FlaskConical,
   Ruler,
   ZoomIn,
   ZoomOut,
@@ -47,6 +53,10 @@ export function SheathCanvas({
   const [lowerText, setLowerText] = useState("Model A1 · Air-gap gateway");
   const [painting, setPainting] = useState(false);
   const [plateOverride, setPlateOverride] = useState<string | null>(null);
+  const [lastTest, setLastTest] = useState<LabEvaluation | null>(null);
+  const [testing, setTesting] = useState(false);
+  const addEvaluation = useProductLabStore((s) => s.addEvaluation);
+  const addNotebook = useLabStore((s) => s.addNotebook);
 
   const state: SheathCanvasState = {
     phaseId,
@@ -102,13 +112,42 @@ export function SheathCanvas({
     toast.success("Canvas PNG downloaded");
   };
 
+  /** One button: pull phase / A1 / plate / type from canvas → Product Lab → Notebook */
+  const runCanvasTest = () => {
+    setTesting(true);
+    try {
+      const { evaluation, notebookEntries } = runTestFromSheathCanvas({
+        phaseId,
+        mode,
+        upperText,
+        lowerText,
+        plateOverride,
+        showDimensions,
+        showSpecs,
+      });
+      addEvaluation(evaluation);
+      for (const n of notebookEntries) {
+        addNotebook(n);
+      }
+      setLastTest(evaluation);
+      toast.success(
+        `Canvas test · ${evaluation.overallPercent}% ${evaluation.verdict} · notes → Notebook`,
+      );
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "Test failed";
+      toast.error(msg);
+    } finally {
+      setTesting(false);
+    }
+  };
+
   return (
     <Panel className="overflow-hidden" accent="teal">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
           <Label className="mb-0">Work canvas</Label>
           <p className="text-[11px] text-fg-3">
-            Product plate on canvas · A1 dimensions · upper/lower type · export PNG
+            Product plate · A1 dims · Run test pulls everything on this canvas
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -126,11 +165,43 @@ export function SheathCanvas({
             {showSpecs ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
             Specs
           </GhostButton>
-          <PrimaryButton onClick={exportPng}>
-            <Download className="size-4" /> Export PNG
+          <PrimaryButton onClick={runCanvasTest} disabled={testing}>
+            <FlaskConical className="size-4" />
+            {testing ? "Testing…" : "Run test"}
           </PrimaryButton>
+          <GhostButton onClick={exportPng}>
+            <Download className="size-4" /> Export PNG
+          </GhostButton>
         </div>
       </div>
+
+      {lastTest ? (
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal/30 bg-teal-dim/30 px-3 py-2.5 text-sm">
+          <div className="text-fg-2">
+            <span className="font-semibold text-fg">Last canvas test:</span>{" "}
+            <span className="font-mono text-teal">{lastTest.overallPercent}%</span> ·{" "}
+            <span className="uppercase tracking-wide text-amber">{lastTest.verdict}</span>
+            <span className="text-fg-3">
+              {" "}
+              · evidence {lastTest.evidencePercent}% · {lastTest.specialistScores.length} specialists
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to="/notebook"
+              className="rounded-lg border border-line bg-panel px-2.5 py-1 text-xs font-medium text-teal hover:border-teal/50"
+            >
+              Open notes
+            </Link>
+            <Link
+              to="/lab"
+              className="rounded-lg border border-line bg-panel px-2.5 py-1 text-xs font-medium text-fg-2 hover:border-line-2"
+            >
+              Full lab
+            </Link>
+          </div>
+        </div>
+      ) : null}
 
       <div className="relative overflow-hidden rounded-xl border border-line bg-void">
         <canvas
