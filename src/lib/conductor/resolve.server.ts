@@ -10,6 +10,7 @@ import {
   DEFAULT_XAI_MODEL,
   DEFAULT_XAI_URL,
 } from "./types";
+import { ensureServerEnv, sanitizeApiKey } from "./load-env.server";
 
 export interface ResolvedProvider {
   name: string;
@@ -20,22 +21,22 @@ export interface ResolvedProvider {
   maxTokens: number;
 }
 
-const NVIDIA_THINKING = process.env.NVIDIA_THINKING === "on";
-
 function envProviders(): ResolvedProvider[] {
+  ensureServerEnv();
+  const thinkingOn = process.env.NVIDIA_THINKING === "on";
   return [
     {
       name: "nvidia",
       baseUrl: process.env.NVIDIA_BASE_URL ?? DEFAULT_NVIDIA_URL,
-      apiKey: process.env.NVIDIA_API_KEY,
+      apiKey: sanitizeApiKey(process.env.NVIDIA_API_KEY),
       model: process.env.NVIDIA_MODEL ?? DEFAULT_NVIDIA_MODEL,
-      noThink: !NVIDIA_THINKING,
-      maxTokens: Number(process.env.NVIDIA_MAX_TOKENS) || (NVIDIA_THINKING ? 12000 : 8000),
+      noThink: !thinkingOn,
+      maxTokens: Number(process.env.NVIDIA_MAX_TOKENS) || (thinkingOn ? 12000 : 8000),
     },
     {
       name: "xai",
       baseUrl: process.env.XAI_BASE_URL ?? DEFAULT_XAI_URL,
-      apiKey: process.env.XAI_API_KEY,
+      apiKey: sanitizeApiKey(process.env.XAI_API_KEY),
       model: process.env.XAI_MODEL ?? DEFAULT_XAI_MODEL,
       noThink: false,
       maxTokens: 2800,
@@ -44,6 +45,7 @@ function envProviders(): ResolvedProvider[] {
 }
 
 export function resolveProviders(override?: ConductorOverride | null): ResolvedProvider[] {
+  ensureServerEnv();
   if (override?.forceOffline) return [];
 
   const env = envProviders();
@@ -69,7 +71,8 @@ export function resolveProviders(override?: ConductorOverride | null): ResolvedP
     if (!slot) continue;
 
     const envFallback = envByName.get(id === "custom" ? "" : id);
-    const apiKey = (slot.apiKey?.trim() || envFallback?.apiKey || "").trim() || undefined;
+    const apiKey =
+      sanitizeApiKey(slot.apiKey) || sanitizeApiKey(envFallback?.apiKey) || undefined;
     if (!apiKey) continue;
 
     resolved.push({
@@ -82,7 +85,6 @@ export function resolveProviders(override?: ConductorOverride | null): ResolvedP
     });
   }
 
-  // If override left nothing usable, fall back to env
   if (!resolved.length) {
     return env.filter((p) => p.apiKey);
   }
@@ -91,9 +93,10 @@ export function resolveProviders(override?: ConductorOverride | null): ResolvedP
 }
 
 export function envKeyStatus() {
+  ensureServerEnv();
   return {
-    nvidiaEnv: Boolean(process.env.NVIDIA_API_KEY),
-    xaiEnv: Boolean(process.env.XAI_API_KEY),
+    nvidiaEnv: Boolean(sanitizeApiKey(process.env.NVIDIA_API_KEY)),
+    xaiEnv: Boolean(sanitizeApiKey(process.env.XAI_API_KEY)),
     nvidiaModel: process.env.NVIDIA_MODEL ?? DEFAULT_NVIDIA_MODEL,
     xaiModel: process.env.XAI_MODEL ?? DEFAULT_XAI_MODEL,
   };

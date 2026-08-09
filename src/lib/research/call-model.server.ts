@@ -23,22 +23,27 @@ export async function callProvider(
 ): Promise<ModelReply | null> {
   const tokens = maxTokens ?? p.maxTokens;
   try {
+    const payload: Record<string, unknown> = {
+      model: p.model,
+      temperature: 0.4,
+      max_tokens: tokens,
+      messages: [
+        ...(p.noThink ? [{ role: "system", content: "/no_think" }] : []),
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+    };
+    if (p.name === "nvidia" || p.baseUrl.includes("nvidia.com")) {
+      payload.chat_template_kwargs = { enable_thinking: p.noThink ? false : true };
+    }
+
     const res = await fetch(`${p.baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${p.apiKey}`,
       },
-      body: JSON.stringify({
-        model: p.model,
-        temperature: 0.4,
-        max_tokens: tokens,
-        messages: [
-          ...(p.noThink ? [{ role: "system", content: "/no_think" }] : []),
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-      }),
+      body: JSON.stringify(payload),
     });
 
     if (!res.ok) {

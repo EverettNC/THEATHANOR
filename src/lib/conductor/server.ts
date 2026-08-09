@@ -15,53 +15,92 @@ export type ProbeResult =
       provider?: string;
       error: string;
       tried: string[];
+      /** Last failure detail (HTTP body snippet) — safe, no secrets */
+      detail?: string;
     };
+
+type CallOk = { content: string; truncated: boolean };
+type CallErr = { error: string; status?: number };
 
 async function callChat(
   p: ResolvedProvider,
   system: string,
   user: string,
-): Promise<{ content: string; truncated: boolean } | null> {
+): Promise<{ ok: true; data: CallOk } | { ok: false; err: CallErr }> {
   try {
+    const body: Record<string, unknown> = {
+      model: p.model,
+      temperature: 0.2,
+      max_tokens: Math.min(Math.max(p.maxTokens, 64), 256),
+      messages: [
+        ...(p.noThink ? [{ role: "system", content: "/no_think" }] : []),
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+    };
+
+    // Nemotron / NVIDIA thinking models: prefer clean content for probes
+    if (p.name === "nvidia" || p.baseUrl.includes("nvidia.com")) {
+      body.chat_template_kwargs = { enable_thinking: !p.noThink ? true : false };
+    }
+
     const res = await fetch(`${p.baseUrl}/chat/completions`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Authorization: `Bearer ${p.apiKey}`,
       },
-      body: JSON.stringify({
-        model: p.model,
-        temperature: 0.2,
-        max_tokens: Math.min(p.maxTokens, 256),
-        messages: [
-          ...(p.noThink ? [{ role: "system", content: "/no_think" }] : []),
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-      }),
+      body: JSON.stringify(body),
     });
 
+    const raw = await res.text();
     if (!res.ok) {
-      const detail = await res.text().catch(() => "");
-      console.error(`[conductor] ${p.name} probe HTTP ${res.status}`, detail.slice(0, 300));
-      return null;
+      return {
+        ok: false,
+        err: {
+          status: res.status,
+          error: `HTTP ${res.status}: ${raw.slice(0, 280).replace(/\s+/g, " ")}`,
+        },
+      };
     }
 
-    const body = (await res.json()) as {
+    let parsed: {
       choices?: {
-        message?: { content?: string };
+        message?: { content?: string; reasoning_content?: string };
         finish_reason?: string;
       }[];
     };
-    const content = body.choices?.[0]?.message?.content?.trim() ?? "";
-    if (!content) return null;
+    try {
+      parsed = JSON.parse(raw) as typeof parsed;
+    } catch {
+      return { ok: false, err: { error: "Invalid JSON from provider" } };
+    }
+
+    const choice = parsed.choices?.[0];
+    const content =
+      choice?.message?.content?.trim() ||
+      choice?.message?.reasoning_content?.trim() ||
+      "";
+    if (!content) {
+      return {
+        ok: false,
+        err: {
+          error:
+            "Empty model content (and no reasoning). Check model name and key scope.",
+        },
+      };
+    }
     return {
-      content,
-      truncated: body.choices?.[0]?.finish_reason === "length",
+      ok: true,
+      data: {
+        content,
+        truncated: choice?.finish_reason === "length",
+      },
     };
   } catch (err) {
-    console.error(`[conductor] ${p.name} probe failed`, err);
-    return null;
+    const msg = err instanceof Error ? err.message : String(err);
+    console.error(`[conductor] ${p.name} probe failed`, msg);
+    return { ok: false, err: { error: `Network/fetch: ${msg}` } };
   }
 }
 
@@ -76,13 +115,16 @@ export const probeConductor = createServerFn({ method: "POST" })
   .handler(async ({ data }): Promise<ProbeResult> => {
     const providers = resolveProviders(data.conductor);
     const tried: string[] = [];
+    const failures: string[] = [];
 
     if (!providers.length) {
+      const env = envKeyStatus();
       return {
         ok: false,
         error:
-          "No provider has an API key. Paste a key in Conductor or set NVIDIA_API_KEY / XAI_API_KEY on the server.",
+          "No provider has a usable API key. Paste a real key in Conductor (not $NVIDIA_API_KEY), or put NVIDIA_API_KEY in project .env and restart the app.",
         tried,
+        detail: `env nvidia=${env.nvidiaEnv} xai=${env.xaiEnv}`,
       };
     }
 
@@ -94,20 +136,22 @@ export const probeConductor = createServerFn({ method: "POST" })
         "You are the Athanor Conductor probe. Reply in one short sentence.",
         "Confirm you are online for THE ATHANOR Product Lab. Say ready.",
       );
-      if (out) {
+      if (out.ok) {
         return {
           ok: true,
           provider: p.name,
           model: p.model,
           latencyMs: Date.now() - t0,
-          sample: out.content.slice(0, 240),
+          sample: out.data.content.slice(0, 240),
         };
       }
+      failures.push(`${p.name}: ${out.err.error}`);
     }
 
     return {
       ok: false,
       error: "All configured providers failed the probe.",
       tried,
+      detail: failures.join(" · ").slice(0, 600),
     };
   });

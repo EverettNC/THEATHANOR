@@ -144,8 +144,11 @@ function ConductorPage() {
         setProbeNote(msg);
         toast.success("Conductor probe OK");
       } else {
-        setProbeNote(`Failed: ${result.error}${result.tried?.length ? ` (tried ${result.tried.join(", ")})` : ""}`);
-        toast.error("Probe failed");
+        const detail = "detail" in result && result.detail ? ` — ${result.detail}` : "";
+        setProbeNote(
+          `Failed: ${result.error}${result.tried?.length ? ` (tried ${result.tried.join(", ")})` : ""}${detail}`,
+        );
+        toast.error("Probe failed — see detail under Test");
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Probe error";
