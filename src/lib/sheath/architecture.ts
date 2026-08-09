@@ -91,7 +91,7 @@ export const SHEATH_PHYSICAL_SPECS: SheathPhysicalSpec[] = [
     label: "Matrix Thickness",
     value: "0.65 in",
     detail:
-      "Houses LTO cells, Litz coils, and sensory filaments. Thin enough for 100% unrestricted cervical articulation. Pliable elastomer — flexes under trauma; does not shatter.",
+      "Pliable dielectric body thickness at cervical collar — sensory embeds (PMMA/PVDF) live in this matrix. LTO pack + planar Litz live in the 4.5 in lower-anchor / breastplate flare volume, not distributed as bulk cells through the full collar. Thin enough for unrestricted cervical articulation; flexes under trauma, does not shatter.",
     group: "geometry",
   },
   {
@@ -115,7 +115,7 @@ export const SHEATH_PHYSICAL_SPECS: SheathPhysicalSpec[] = [
     label: "Synaptic Web Density",
     value: "Thousands PMMA + PVDF filaments",
     detail:
-      "Embedded flexible optical and piezoelectric acoustic filaments throughout the pliable substrate — zero-latency multimodal path across the physical gap.",
+      "Embedded flexible optical and piezoelectric acoustic filaments throughout the pliable substrate. Propagation delay over ~16 mm matrix is negligible; end-to-end latency is decode-bound (photoreceiver + C DSP), not 'zero-latency.'",
     group: "matrix",
   },
 ];
@@ -126,7 +126,7 @@ export const SHEATH_MATERIALS: SheathMaterial[] = [
     name: "Platinum-Cure Silicone Elastomer",
     short: "Substrate",
     role: "Body of the Sheath — rubberized, pliable, flexible matrix",
-    why: "Completely dielectric: enforces the physical air-gap; will not conduct a rogue surge from a compromised chassis. Absorbs massive trauma — flexes rather than shatters — protecting core and 21-year power matrix in collision.",
+    why: "Completely dielectric: enforces the physical air-gap; will not conduct a rogue surge from a compromised chassis. Absorbs massive trauma — flexes rather than shatters — protecting the sovereign core and LTO pack (cycle-life design anchor; calendar life is a goal, not a derived 21-year proof).",
     form: "High-tensile industrial mold / drag-skin class silicone. Cast as a living blanket. Not hard plastic.",
   },
   {
@@ -160,7 +160,7 @@ export const SHEATH_META = {
   architecture: "Progressive Compounding Architecture",
   tagline: "Hardware-level AI isolation & resilience",
   close:
-    "Pliable dielectric fortress. Photon + acoustic + magnetic triad. Independent 21-year power. Stardust soft-touch.",
+    "Pliable dielectric fortress. Material air-gap. Optical + acoustic + magnetic triad (electrical non-path). LTO-class independent power (cycle anchor; calendar goal). Stardust soft-touch.",
   formationVideo: "/media/sheath/product/formation.mp4",
   formationPoster: "/media/board-frames/shot_05.jpg",
   installHero: "/media/sheath/patent/a1_dim_strict_collar.jpg",
@@ -237,11 +237,20 @@ export const SHEATH_ENGINEERING_LOCK = {
     fmCommandAuth: {
       threat:
         "FM magnetic carrier is a command path into the sovereign plane. A compromised chassis — or an external coil near the breastplate flare outside the trust boundary — can inject carriers unless authenticated.",
+      /**
+       * Return path resolved: prefer one-way schemes so we do not force a new core→chassis emitter.
+       * Challenge-response needs a return path; optical reverse is optional and must not be assumed.
+       */
+      returnPath:
+        "No required core→chassis return path for command auth. Challenge-response is NOT the default — it would need a core emitter (optical reverse or other), which opens a new surface and is not assumed in the I/O map. Acoustic is one-way (chassis→core). Magnetic command is chassis→core / external near-field.",
+      preferredScheme:
+        "Primary: rolling code or pre-shared signed frames on the FM carrier (one-way, no challenge return). Secondary (optional later): optical reverse for challenge-response only if a core→chassis emitter is deliberately added and threat-modeled — not required for A1 paper lock.",
       requiredBeforeClaim: [
-        "Command authentication: what proves a carrier is legitimate (keyed challenge, rolling code, signed frame — pick and prove)",
+        "Pick rolling code XOR signed frame as A1 primary; document key provisioning and replay window",
         "Rate limits: max command rate / energy per window from induction path",
         "Unauthenticated carrier: core must refuse or fail-closed (no actuate, no trust elevation)",
         "External-coil attack: treat flare near-field as hostile until auth holds under spoofed induction",
+        "Do not assume keyed challenge-response until a return path is explicitly designed",
       ],
       status: "OPEN — design anchor only; not claimed secure until auth stack is specified and tested",
     },
@@ -250,6 +259,8 @@ export const SHEATH_ENGINEERING_LOCK = {
   ltoCore: {
     primaryCots: "Toshiba SCiB (LTO) class cells",
     alternateCots: "Other LTO suppliers ~2000+ cycle class",
+    placement:
+      "LTO pack geometry in lower-anchor / breastplate flare volume (with planar Litz) — not bulk cells filling the full 0.65 in cervical collar ring",
     cycleAnchor: "~2000 recharges design anchor (datasheet-class)",
     /**
      * 21-year is a design goal, not a derived calendar proof.
@@ -257,9 +268,10 @@ export const SHEATH_ENGINEERING_LOCK = {
      */
     calendarStory:
       "Long calendar life / body-loss survival is a design goal. Cycle count alone does not prove 21 years — calendar aging is temperature-dependent and binds the envelope.",
-    continuousTempC_cell: "LTO continuous envelope is cell-limited (typically far below silicone max — use chosen cell datasheet; often ~0–45 °C pack design unless high-temp LTO proven)",
+    continuousTempC_cell:
+      "Binding continuous temp = chosen cell + pack datasheet. SCiB/LTO is often wider-range than consumer Li-ion — do not use a generic 0–45 °C placeholder if the selected SCiB grade allows more; pull exact range from the chosen datasheet. Still never quote silicone −40…+150 °C as whole-Sheath continuous rating.",
     continuousTempC_note:
-      "Do not quote silicone −40 to +150 °C as whole-Sheath continuous rating. Binding continuous temp = LTO pack + local electronics, not elastomer alone.",
+      "Assembly continuous rating is cell/electronics-limited. Silicone max is material-only.",
     holdUp:
       "Sovereign core remains powered for emergency cognition + comms after chassis death (duty-profile prove-out on chosen cell)",
     noExposedPins: true,
@@ -341,8 +353,12 @@ export const SHEATH_ENGINEERING_LOCK = {
       "Quasi-static crush: load to design flex; record residual set and crack initiation",
       "Drop/impact: instrumented strike on collar outer surface; verify no shatter, core cavity intact",
       "Cyclic flex: cervical bend cycles at design angle; check delamination of PMMA/PVDF embeds",
-      "Pass: flex without conductive path creation; no hard-plastic fracture mode",
+      "Dielectric isolation measurement (safety-critical): insulation resistance (IR) or dielectric withstand across matrix / core-cavity boundary, measured pre- and post-cycling at a specified test voltage (e.g. 100–500 V DC IR or datasheet-equivalent); pass floor TBD at first article (order-of-magnitude target ≥ 100 MΩ unless cell/pack requires tighter method) — qualitative 'no conductive path' is not sufficient",
     ],
+    dielectricMethod:
+      "Instrument: megohmmeter / hipot per lab SOP. Points: chassis-side outer conductor mock vs core-cavity electrode through elastomer. Pre-cycle baseline, post-crush, post-drop, post-cyclic. Fail if IR collapses below floor or hipot trips.",
+    tearBehavior:
+      "If elastomer tears through and a chassis conductor can reach the core cavity, the dielectric guarantee is gone. A1 design intent: (1) no secondary metallic shield that becomes a copper bridge, (2) core cavity geometry + remaining dielectric thickness as last barrier, (3) on tear detection or IR collapse — core fails closed (no trust elevation, no actuation, emergency-only if power remains). Tear detection method TBD at first article (IR continuous monitor preferred over hope).",
   },
 } as const;
 
@@ -384,12 +400,15 @@ export function formatSheathEngineeringLock(): string {
     ``,
     `### FM command auth (OPEN — highest-value attack surface)`,
     `Threat: ${e.litz.fmCommandAuth.threat}`,
+    `Return path: ${e.litz.fmCommandAuth.returnPath}`,
+    `Preferred scheme: ${e.litz.fmCommandAuth.preferredScheme}`,
     `Status: ${e.litz.fmCommandAuth.status}`,
     ...e.litz.fmCommandAuth.requiredBeforeClaim.map((r) => `- ${r}`),
     ``,
     `### Litz + LTO (sovereign core)`,
     `- Litz COTS: ${e.litz.primaryCots} (alt ${e.litz.alternateCots})`,
-    `- Placement: ${e.litz.placement}`,
+    `- Litz placement: ${e.litz.placement}`,
+    `- LTO placement: ${e.ltoCore.placement}`,
     `- Turns: ${e.litz.designTurns}`,
     `- Current class: ${e.litz.designCurrent}`,
     `- LTO COTS: ${e.ltoCore.primaryCots} (alt ${e.ltoCore.alternateCots})`,
@@ -409,6 +428,8 @@ export function formatSheathEngineeringLock(): string {
     `### Trauma yield test (Sheath matrix only)`,
     `${e.traumaYieldTest.name} — ${e.traumaYieldTest.scope}`,
     ...e.traumaYieldTest.steps.map((s, i) => `${i + 1}. ${s}`),
+    `Dielectric method: ${e.traumaYieldTest.dielectricMethod}`,
+    `Tear behavior: ${e.traumaYieldTest.tearBehavior}`,
   ].join("\n");
 }
 

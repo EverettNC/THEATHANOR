@@ -568,13 +568,27 @@ const WEIGHTS: Record<ExpertId, number> = {
   felix: 1.1,
 };
 
+function isSafetyBlocker(b: string): boolean {
+  return /hardwire|isolation law|untested electrical isolation|fm command auth open|external-coil|parser not hardened|overclaim: absolute data malware/i.test(
+    b,
+  );
+}
+
 function verdictFrom(
   overall: number,
   sourcing: number,
+  empirical: number,
   blockers: string[],
 ): { verdict: Verdict; rule: string } {
   const T = VERDICT_THRESHOLDS;
-  const rule = `PROCEED if overall≥${T.proceedMinOverall} AND sourcing≥${T.proceedMinSourcing} AND no safety blockers; CAUTION if overall≥${T.cautionMinOverall}; HOLD if overall≥${T.holdMinOverall}; else REJECT. Safety blockers include hardwire, untested electrical isolation assumption, open FM auth on command path.`;
+  const rule = [
+    `PROCEED-VALIDATED if overall≥${T.proceedMinOverall} AND sourcing≥${T.proceedMinSourcing} AND empirical≥${T.proceedMinEmpirical} AND no safety blockers.`,
+    `PROCEED-PAPER if overall≥${T.proceedMinOverall} AND sourcing≥${T.proceedMinSourcing} AND no safety blockers (empirical may be 0).`,
+    `Safety blockers force HOLD (not one-step demotion).`,
+    `CAUTION if overall≥${T.cautionMinOverall} and no safety blockers.`,
+    `HOLD if overall≥${T.holdMinOverall} or safety open; else REJECT.`,
+    `Safety includes: hardwire, untested electrical isolation, open FM auth, absolute data-malware overclaim.`,
+  ].join(" ");
 
   if (blockers.some((b) => /hardwire|isolation law/i.test(b))) {
     return { verdict: "reject", rule };
@@ -582,21 +596,22 @@ function verdictFrom(
   if (blockers.some((b) => /shop-air|central compressor/i.test(b)) && overall < 65) {
     return { verdict: "reject", rule };
   }
-  // Safety-critical open items: cannot PROCEED clean even if fit is high
-  const safetyOpen = blockers.some((b) =>
-    /untested electrical isolation|fm command auth open|external-coil|parser not hardened/i.test(b),
-  );
+
+  const safetyOpen = blockers.some(isSafetyBlocker);
+  // Safety-critical open items: HOLD regardless of high fit (not mere CAUTION)
+  if (safetyOpen && T.safetyForcesHold) {
+    return { verdict: "hold", rule };
+  }
+
   if (sourcing < 30) return { verdict: "hold", rule };
-  if (
-    overall >= T.proceedMinOverall &&
-    sourcing >= T.proceedMinSourcing &&
-    !safetyOpen
-  ) {
-    return { verdict: "proceed", rule };
+
+  if (overall >= T.proceedMinOverall && sourcing >= T.proceedMinSourcing) {
+    if (empirical >= T.proceedMinEmpirical) {
+      return { verdict: "proceed-validated", rule };
+    }
+    return { verdict: "proceed-paper", rule };
   }
-  if (safetyOpen && overall >= T.proceedMinOverall) {
-    return { verdict: "caution", rule };
-  }
+
   if (overall >= T.cautionMinOverall) return { verdict: "caution", rule };
   if (overall >= T.holdMinOverall) return { verdict: "hold", rule };
   return { verdict: "reject", rule };
@@ -838,18 +853,19 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   const uniqueBlockers = [...new Set(blockers)].slice(0, 12);
   const uniqueNext = [...new Set(nextActions)].slice(0, 12);
 
-  const { verdict, rule } = verdictFrom(overall, sourcing, uniqueBlockers);
+  const { verdict, rule } = verdictFrom(overall, sourcing, empirical, uniqueBlockers);
 
-  const failed = specialistScores.filter((s) => !s.pass).map((s) => s.shortTitle);
   const scopeNote = sheathOnly ? " [Sheath-only scope]" : "";
   const summary =
-    verdict === "proceed"
-      ? `${intake.name || "Part"} clears the lab at ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Proceed with listed conditions.`
-      : verdict === "caution"
-        ? `${intake.name || "Part"} is ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Usable only with fixes — blockers or open safety items remain.`
-        : verdict === "hold"
-          ? `${intake.name || "Part"} held at ${overall}%. Not enough package completeness or too many domain gaps.`
-          : `${intake.name || "Part"} rejected at ${overall}%. Architecture or isolation conflicts — do not BOM.`;
+    verdict === "proceed-validated"
+      ? `${intake.name || "Part"} PROCEED-VALIDATED at ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Package + measured support clear the gate.`
+      : verdict === "proceed-paper"
+        ? `${intake.name || "Part"} PROCEED-PAPER at ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Architecture package complete; coupons/first-article still open.`
+        : verdict === "caution"
+          ? `${intake.name || "Part"} is ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Usable only with fixes — non-safety gaps remain.`
+          : verdict === "hold"
+            ? `${intake.name || "Part"} HOLD at ${overall}% (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Safety blockers open and/or package incomplete — do not treat isolation as proven.`
+            : `${intake.name || "Part"} rejected at ${overall}%. Architecture or isolation conflicts — do not BOM.`;
 
   return {
     id: uid(),

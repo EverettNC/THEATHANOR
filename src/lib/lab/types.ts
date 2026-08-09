@@ -25,13 +25,27 @@ export type ProductCategory =
   | "software-framework"
   | "other";
 
-export type Verdict = "proceed" | "caution" | "hold" | "reject";
+/**
+ * proceed-paper = architecture package complete, no safety blockers, empirical may be 0
+ * proceed-validated = same + empirical gate (coupons / first-article)
+ * Safety blockers force HOLD (not one-step demotion to CAUTION)
+ */
+export type Verdict =
+  | "proceed-validated"
+  | "proceed-paper"
+  | "caution"
+  | "hold"
+  | "reject";
 
 /** Published cut lines — auditable */
 export const VERDICT_THRESHOLDS = {
   proceedMinOverall: 75,
   proceedMinSourcing: 50,
+  /** Coupons / first-article measurements — gates validated tier only */
+  proceedMinEmpirical: 40,
   proceedRequiresNoSafetyBlockers: true,
+  /** Safety blockers force HOLD regardless of fit score */
+  safetyForcesHold: true,
   cautionMinOverall: 55,
   holdMinOverall: 40,
 } as const;

@@ -37,10 +37,16 @@ export const Route = createFileRoute("/lab")({ component: ProductLabPage });
 
 function verdictMeta(v: Verdict) {
   switch (v) {
-    case "proceed":
+    case "proceed-validated":
       return {
-        label: "PROCEED",
+        label: "PROCEED · VALIDATED",
         className: "border-green/40 bg-green/10 text-green",
+        Icon: CheckCircle2,
+      };
+    case "proceed-paper":
+      return {
+        label: "PROCEED · PAPER",
+        className: "border-teal/40 bg-teal-dim/40 text-teal",
         Icon: CheckCircle2,
       };
     case "caution":
