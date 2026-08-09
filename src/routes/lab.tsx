@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { evaluateProduct } from "@/lib/lab/evaluate";
 import { useProductLabStore } from "@/lib/lab/store";
+import { buildTestNotebookEntries } from "@/lib/lab/write-test-notes";
 import {
   CATEGORY_LABELS,
   TARGET_LABELS,
@@ -28,7 +29,9 @@ import {
   type TargetSystem,
   type Verdict,
 } from "@/lib/lab/types";
+import { useLabStore } from "@/lib/research/store";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/lab")({ component: ProductLabPage });
 
@@ -239,6 +242,7 @@ function ProductLabPage() {
   const addEvaluation = useProductLabStore((s) => s.addEvaluation);
   const history = useProductLabStore((s) => s.history);
   const removeEvaluation = useProductLabStore((s) => s.removeEvaluation);
+  const addNotebook = useLabStore((s) => s.addNotebook);
 
   const categories = useMemo(
     () => Object.entries(CATEGORY_LABELS) as [ProductCategory, string][],
@@ -273,6 +277,15 @@ function ProductLabPage() {
     const ev = evaluateProduct(intake);
     setResult(ev);
     addEvaluation(ev);
+
+    // Notebook = their test notes (panel summary + each specialist)
+    const notes = buildTestNotebookEntries(ev);
+    for (const n of notes) {
+      addNotebook(n);
+    }
+    toast.success(
+      `Test complete · ${ev.overallPercent}% ${ev.verdict} · ${notes.length} notes → Notebook`,
+    );
   }
 
   function loadHistory(ev: LabEvaluation) {
@@ -298,20 +311,25 @@ function ProductLabPage() {
             Product Lab
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
-            Enter a part or product you want to use. Specialists score it against Sheath, Stardust,
-            micro-pneumatics, scavenge, and sensory edge law. You get a{" "}
-            <strong className="text-fg">fit %</strong>, <strong className="text-fg">evidence %</strong>,
-            and a verdict: proceed / caution / hold / reject.
+            <strong className="text-fg">Your test desk.</strong> Enter a part, theory, or product.
+            Hit run — specialists score fit % and write their notes into the{" "}
+            <Link to="/notebook" className="text-teal underline-offset-2 hover:underline">
+              Notebook
+            </Link>
+            . Conductor API key powers deeper Research consults; this gate runs even offline.
           </p>
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm" variant="secondary">
-              <Link to="/robotics">
-                Robotics Division
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
+              <Link to="/notebook">Open their notes</Link>
+            </Button>
+            <Button asChild size="sm" variant="secondary">
+              <Link to="/conductor">Conductor (API)</Link>
             </Button>
             <Button asChild size="sm" variant="ghost">
-              <Link to="/team">Specialist roles</Link>
+              <Link to="/robotics">
+                Robotics
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </Button>
           </div>
         </header>
@@ -453,7 +471,7 @@ function ProductLabPage() {
               <div className="flex flex-wrap gap-2 pt-1">
                 <Button type="button" variant="accent" onClick={runLab}>
                   <FlaskConical className="h-4 w-4" />
-                  Run specialist panel
+                  Run test
                 </Button>
                 <Button type="button" variant="ghost" onClick={resetForm}>
                   Clear

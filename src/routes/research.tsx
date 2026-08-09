@@ -44,6 +44,7 @@ function ResearchPage() {
   const setActiveSession = useLabStore((s) => s.setActiveSession);
   const appendMessage = useLabStore((s) => s.appendMessage);
   const deleteSession = useLabStore((s) => s.deleteSession);
+  const addNotebook = useLabStore((s) => s.addNotebook);
 
   const [mode, setMode] = useState<"solo" | "team" | "full">(search.mode ?? "team");
   const [expertId, setExpertId] = useState<ExpertId>(
@@ -122,6 +123,38 @@ function ResearchPage() {
         createdAt: Date.now(),
         result,
       });
+
+      // Notebook = their test notes from this consult
+      const sectionMd = result.sections
+        .map((s) => `## ${s.expertName} — ${s.shortTitle}\n\n${s.content}`)
+        .join("\n\n");
+      addNotebook({
+        title: `Research · ${result.title.slice(0, 72)}`,
+        body: [
+          `# ${result.title}`,
+          ``,
+          result.modelNote ? `*${result.modelNote}*` : "",
+          ``,
+          `## Summary`,
+          result.summary,
+          ``,
+          sectionMd,
+          ``,
+          `## Open questions`,
+          ...(result.openQuestions.length
+            ? result.openQuestions.map((q) => `- ${q}`)
+            : ["- —"]),
+          ``,
+          `## Experiments`,
+          ...(result.experiments.length
+            ? result.experiments.map((e) => `- ${e}`)
+            : ["- —"]),
+        ]
+          .filter(Boolean)
+          .join("\n"),
+        tags: ["research", "specialist-note", mode],
+      });
+      toast.success("Specialists wrote notes → Notebook");
     } catch (err) {
       const msg = err instanceof Error ? err.message : "Research failed";
       toast.error(msg);
