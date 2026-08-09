@@ -22,8 +22,15 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
   const cat = CATEGORY_LABELS[ev.intake.category] ?? ev.intake.category;
   const target = TARGET_LABELS[ev.intake.targetSystem] ?? ev.intake.targetSystem;
 
+  const engineLine = `**Engine:** ${
+    ev.engineNote ??
+    "Architecture gate (local rules) · not a live NVIDIA/xAI call · results are instant by design."
+  }`;
+
   const summaryBody = [
     `# Product Lab test — ${part}`,
+    ``,
+    engineLine,
     ``,
     `**When:** ${when}`,
     `**Vendor:** ${ev.intake.vendor || "—"} · **MPN:** ${ev.intake.partNumber || "—"}`,

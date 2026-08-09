@@ -675,5 +675,7 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     summary,
     blockers: [...new Set(blockers)].slice(0, 10),
     nextActions,
+    engineNote:
+      "Architecture gate (local rules) · not live NVIDIA/xAI · instant by design. For live specialist prose use Research with Conductor Live.",
   };
 }

@@ -131,7 +131,7 @@ export function SheathCanvas({
       }
       setLastTest(evaluation);
       toast.success(
-        `Canvas test · ${evaluation.overallPercent}% ${evaluation.verdict} · notes → Notebook`,
+        `Architecture gate · ${evaluation.overallPercent}% ${evaluation.verdict} · not live AI · notes → Notebook`,
       );
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Test failed";
@@ -177,30 +177,36 @@ export function SheathCanvas({
       </div>
 
       {lastTest ? (
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-teal/30 bg-teal-dim/30 px-3 py-2.5 text-sm">
-          <div className="text-fg-2">
-            <span className="font-semibold text-fg">Last canvas test:</span>{" "}
-            <span className="font-mono text-teal">{lastTest.overallPercent}%</span> ·{" "}
-            <span className="uppercase tracking-wide text-amber">{lastTest.verdict}</span>
-            <span className="text-fg-3">
-              {" "}
-              · evidence {lastTest.evidencePercent}% · {lastTest.specialistScores.length} specialists
-            </span>
+        <div className="mb-3 space-y-2 rounded-xl border border-teal/30 bg-teal-dim/30 px-3 py-2.5 text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-fg-2">
+              <span className="font-semibold text-fg">Last canvas test:</span>{" "}
+              <span className="font-mono text-teal">{lastTest.overallPercent}%</span> ·{" "}
+              <span className="uppercase tracking-wide text-amber">{lastTest.verdict}</span>
+              <span className="text-fg-3">
+                {" "}
+                · evidence {lastTest.evidencePercent}% · {lastTest.specialistScores.length} specialists
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                to="/notebook"
+                className="rounded-lg border border-line bg-panel px-2.5 py-1 text-xs font-medium text-teal hover:border-teal/50"
+              >
+                Open notes
+              </Link>
+              <Link
+                to="/research"
+                className="rounded-lg border border-line bg-panel px-2.5 py-1 text-xs font-medium text-fg-2 hover:border-line-2"
+              >
+                Live Research
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <Link
-              to="/notebook"
-              className="rounded-lg border border-line bg-panel px-2.5 py-1 text-xs font-medium text-teal hover:border-teal/50"
-            >
-              Open notes
-            </Link>
-            <Link
-              to="/lab"
-              className="rounded-lg border border-line bg-panel px-2.5 py-1 text-xs font-medium text-fg-2 hover:border-line-2"
-            >
-              Full lab
-            </Link>
-          </div>
+          <p className="text-[11px] leading-relaxed text-amber">
+            Instant = architecture gate (local rules). Not a live NVIDIA call. Conductor Live powers{" "}
+            <strong className="text-fg-2">Research</strong>, not this button.
+          </p>
         </div>
       ) : null}
 

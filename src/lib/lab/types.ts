@@ -77,6 +77,11 @@ export interface LabEvaluation {
   summary: string;
   blockers: string[];
   nextActions: string[];
+  /**
+   * Honest engine label — architecture gate is local/instant;
+   * live model consults are Research via Conductor.
+   */
+  engineNote?: string;
 }
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {

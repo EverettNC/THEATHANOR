@@ -227,9 +227,10 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
       </div>
 
       <p className="text-[11px] leading-relaxed text-fg-subtle">
-        Honest limit: this gate scores architecture fit + evidence quality against Robotics Division
-        canon. It is not a bench test, Isaac run, or BOM certification. Low evidence caps the score
-        on purpose.
+        Honest limit: this gate is a <strong className="text-fg-2">local architecture rules engine</strong>{" "}
+        — instant by design, not a live NVIDIA/xAI multi-agent call. Scores fit + evidence against
+        Robotics Division canon. Not a bench test, Isaac run, or BOM certificate. For live specialist
+        prose, use Research with Conductor Live.
       </p>
     </div>
   );
