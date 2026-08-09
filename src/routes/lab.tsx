@@ -1,0 +1,525 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useState } from "react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Beaker,
+  CheckCircle2,
+  ClipboardList,
+  FlaskConical,
+  ShieldX,
+  XCircle,
+} from "lucide-react";
+import { AthanorShell } from "@/components/athanor/shell";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { evaluateProduct } from "@/lib/lab/evaluate";
+import { useProductLabStore } from "@/lib/lab/store";
+import {
+  CATEGORY_LABELS,
+  TARGET_LABELS,
+  emptyIntake,
+  type LabEvaluation,
+  type ProductCategory,
+  type ProductIntake,
+  type TargetSystem,
+  type Verdict,
+} from "@/lib/lab/types";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/lab")({ component: ProductLabPage });
+
+function verdictMeta(v: Verdict) {
+  switch (v) {
+    case "proceed":
+      return {
+        label: "PROCEED",
+        className: "border-green/40 bg-green/10 text-green",
+        Icon: CheckCircle2,
+      };
+    case "caution":
+      return {
+        label: "CAUTION",
+        className: "border-amber/40 bg-amber-dim/50 text-amber",
+        Icon: AlertTriangle,
+      };
+    case "hold":
+      return {
+        label: "HOLD",
+        className: "border-blue/40 bg-blue/10 text-blue",
+        Icon: ClipboardList,
+      };
+    case "reject":
+      return {
+        label: "REJECT",
+        className: "border-red/40 bg-red/10 text-red",
+        Icon: XCircle,
+      };
+  }
+}
+
+function ScoreRing({
+  percent,
+  label,
+  tone,
+}: {
+  percent: number;
+  label: string;
+  tone: "overall" | "evidence";
+}) {
+  const color =
+    tone === "evidence"
+      ? percent >= 60
+        ? "text-teal"
+        : "text-amber"
+      : percent >= 75
+        ? "text-green"
+        : percent >= 55
+          ? "text-amber"
+          : "text-red";
+  return (
+    <div className="flex flex-col items-center gap-1">
+      <div
+        className={cn(
+          "flex h-24 w-24 flex-col items-center justify-center rounded-full border-4 border-line bg-panel-2 font-display",
+          color,
+        )}
+        style={{
+          borderColor:
+            percent >= 75
+              ? "rgba(91,232,129,0.55)"
+              : percent >= 55
+                ? "rgba(232,168,56,0.55)"
+                : "rgba(255,90,90,0.5)",
+        }}
+      >
+        <span className="text-2xl font-bold tabular-nums">{percent}%</span>
+      </div>
+      <span className="text-[11px] font-medium uppercase tracking-wider text-fg-subtle">
+        {label}
+      </span>
+    </div>
+  );
+}
+
+function ResultPanel({ result }: { result: LabEvaluation }) {
+  const meta = verdictMeta(result.verdict);
+  const Icon = meta.Icon;
+
+  return (
+    <div className="space-y-5">
+      <Card className="border-line bg-panel">
+        <CardContent className="space-y-5 p-5 md:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-4">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge className={meta.className}>
+                  <Icon className="mr-1 h-3.5 w-3.5" />
+                  {meta.label}
+                </Badge>
+                <Badge variant="default">Product Lab gate</Badge>
+              </div>
+              <h2 className="font-display text-xl font-semibold text-fg md:text-2xl">
+                {result.intake.name || "Unnamed part"}
+              </h2>
+              <p className="max-w-2xl text-sm leading-relaxed text-fg-muted">{result.summary}</p>
+            </div>
+            <div className="flex gap-6">
+              <ScoreRing percent={result.overallPercent} label="Fit score" tone="overall" />
+              <ScoreRing percent={result.evidencePercent} label="Evidence" tone="evidence" />
+            </div>
+          </div>
+
+          {(result.blockers.length > 0 || result.nextActions.length > 0) && (
+            <div className="grid gap-3 md:grid-cols-2">
+              {result.blockers.length > 0 && (
+                <div className="rounded-xl border border-red/25 bg-red/5 p-4">
+                  <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-red">
+                    <ShieldX className="h-3.5 w-3.5" />
+                    Risks / blockers
+                  </p>
+                  <ul className="space-y-1.5 text-sm text-fg-2">
+                    {result.blockers.map((b) => (
+                      <li key={b} className="leading-snug">
+                        · {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {result.nextActions.length > 0 && (
+                <div className="rounded-xl border border-teal/25 bg-teal-dim/30 p-4">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-teal">
+                    Required next
+                  </p>
+                  <ul className="space-y-1.5 text-sm text-fg-2">
+                    {result.nextActions.map((a) => (
+                      <li key={a} className="leading-snug">
+                        · {a}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+        </CardContent>
+      </Card>
+
+      <div className="space-y-2">
+        <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-fg-subtle">
+          Specialist panel ({result.specialistScores.length})
+        </h3>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {result.specialistScores.map((s) => (
+            <Card key={s.expertId} className="border-line bg-panel">
+              <CardContent className="space-y-3 p-4">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <p className="font-medium text-fg">{s.expertName}</p>
+                    <p className="text-xs text-fg-subtle">{s.shortTitle}</p>
+                  </div>
+                  <div className="text-right">
+                    <p
+                      className={cn(
+                        "font-display text-xl font-bold tabular-nums",
+                        s.score >= 75 ? "text-green" : s.score >= 60 ? "text-amber" : "text-red",
+                      )}
+                    >
+                      {s.score}%
+                    </p>
+                    <p className="text-[10px] uppercase tracking-wider text-fg-subtle">
+                      conf {s.confidence}%
+                    </p>
+                  </div>
+                </div>
+                {s.findings.length > 0 && (
+                  <ul className="space-y-1 text-xs text-fg-muted">
+                    {s.findings.map((f) => (
+                      <li key={f}>✓ {f}</li>
+                    ))}
+                  </ul>
+                )}
+                {s.risks.length > 0 && (
+                  <ul className="space-y-1 text-xs text-red/90">
+                    {s.risks.map((r) => (
+                      <li key={r}>! {r}</li>
+                    ))}
+                  </ul>
+                )}
+                {s.requiredNext.length > 0 && (
+                  <ul className="space-y-1 text-xs text-teal">
+                    {s.requiredNext.map((n) => (
+                      <li key={n}>→ {n}</li>
+                    ))}
+                  </ul>
+                )}
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+
+      <p className="text-[11px] leading-relaxed text-fg-subtle">
+        Honest limit: this gate scores architecture fit + evidence quality against Robotics Division
+        canon. It is not a bench test, Isaac run, or BOM certification. Low evidence caps the score
+        on purpose.
+      </p>
+    </div>
+  );
+}
+
+function ProductLabPage() {
+  const [intake, setIntake] = useState<ProductIntake>(emptyIntake);
+  const [result, setResult] = useState<LabEvaluation | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const addEvaluation = useProductLabStore((s) => s.addEvaluation);
+  const history = useProductLabStore((s) => s.history);
+  const removeEvaluation = useProductLabStore((s) => s.removeEvaluation);
+
+  const categories = useMemo(
+    () => Object.entries(CATEGORY_LABELS) as [ProductCategory, string][],
+    [],
+  );
+  const targets = useMemo(
+    () => Object.entries(TARGET_LABELS) as [TargetSystem, string][],
+    [],
+  );
+
+  function setField<K extends keyof ProductIntake>(key: K, value: ProductIntake[K]) {
+    setIntake((prev) => ({ ...prev, [key]: value }));
+  }
+
+  function setClaim(key: keyof ProductIntake["claims"], value: boolean) {
+    setIntake((prev) => ({
+      ...prev,
+      claims: { ...prev.claims, [key]: value },
+    }));
+  }
+
+  function runLab() {
+    setError(null);
+    if (!intake.name.trim()) {
+      setError("Name the product / part.");
+      return;
+    }
+    if (!intake.useCase.trim() && !intake.specs.trim()) {
+      setError("Add a use case or specs — empty submissions get held.");
+      return;
+    }
+    const ev = evaluateProduct(intake);
+    setResult(ev);
+    addEvaluation(ev);
+  }
+
+  function loadHistory(ev: LabEvaluation) {
+    setIntake(ev.intake);
+    setResult(ev);
+  }
+
+  function resetForm() {
+    setIntake(emptyIntake());
+    setResult(null);
+    setError(null);
+  }
+
+  return (
+    <AthanorShell>
+      <div className="space-y-8">
+        <header className="space-y-3">
+          <div className="flex flex-wrap gap-2">
+            <Badge variant="warn">Robotics · Product Lab</Badge>
+            <Badge variant="accent">Real gate · not research theater</Badge>
+          </div>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-fg md:text-4xl">
+            Product Lab
+          </h1>
+          <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
+            Enter a part or product you want to use. Specialists score it against Sheath, Stardust,
+            micro-pneumatics, scavenge, and sensory edge law. You get a{" "}
+            <strong className="text-fg">fit %</strong>, <strong className="text-fg">evidence %</strong>,
+            and a verdict: proceed / caution / hold / reject.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild size="sm" variant="secondary">
+              <Link to="/robotics">
+                Robotics Division
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </Button>
+            <Button asChild size="sm" variant="ghost">
+              <Link to="/team">Specialist roles</Link>
+            </Button>
+          </div>
+        </header>
+
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+          {/* Intake */}
+          <Card className="border-line bg-panel h-fit">
+            <CardContent className="space-y-4 p-5 md:p-6">
+              <div className="flex items-center gap-2 text-fg">
+                <Beaker className="h-4 w-4 text-amber" />
+                <h2 className="font-display text-lg font-semibold">Intake</h2>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="space-y-1.5 text-xs font-medium text-fg-3 sm:col-span-2">
+                  Product / part name *
+                  <Input
+                    value={intake.name}
+                    onChange={(e) => setField("name", e.target.value)}
+                    placeholder="e.g. Parker miniature diaphragm compressor"
+                    className="mt-1"
+                  />
+                </label>
+                <label className="space-y-1.5 text-xs font-medium text-fg-3">
+                  Vendor
+                  <Input
+                    value={intake.vendor}
+                    onChange={(e) => setField("vendor", e.target.value)}
+                    placeholder="Parker / Festo / Smooth-On…"
+                    className="mt-1"
+                  />
+                </label>
+                <label className="space-y-1.5 text-xs font-medium text-fg-3">
+                  Part number
+                  <Input
+                    value={intake.partNumber}
+                    onChange={(e) => setField("partNumber", e.target.value)}
+                    placeholder="SKU / MPN"
+                    className="mt-1"
+                  />
+                </label>
+                <label className="space-y-1.5 text-xs font-medium text-fg-3">
+                  Category
+                  <select
+                    value={intake.category}
+                    onChange={(e) => setField("category", e.target.value as ProductCategory)}
+                    className="mt-1 flex h-10 w-full rounded-md border border-line bg-panel-2 px-3 text-sm text-fg"
+                  >
+                    {categories.map(([id, label]) => (
+                      <option key={id} value={id}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label className="space-y-1.5 text-xs font-medium text-fg-3">
+                  Target system
+                  <select
+                    value={intake.targetSystem}
+                    onChange={(e) => setField("targetSystem", e.target.value as TargetSystem)}
+                    className="mt-1 flex h-10 w-full rounded-md border border-line bg-panel-2 px-3 text-sm text-fg"
+                  >
+                    {targets.map(([id, label]) => (
+                      <option key={id} value={id}>
+                        {label}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              <label className="block space-y-1.5 text-xs font-medium text-fg-3">
+                Use case *
+                <Textarea
+                  value={intake.useCase}
+                  onChange={(e) => setField("useCase", e.target.value)}
+                  placeholder="Where it sits (joint, Sheath stack, energy web…), duty cycle, human contact, why this part."
+                  rows={3}
+                  className="mt-1"
+                />
+              </label>
+
+              <label className="block space-y-1.5 text-xs font-medium text-fg-3">
+                Specs / datasheet claims *
+                <Textarea
+                  value={intake.specs}
+                  onChange={(e) => setField("specs", e.target.value)}
+                  placeholder="Pressure, flow, voltage, Shore, temp, size, cycles, interface, noise…"
+                  rows={4}
+                  className="mt-1"
+                />
+              </label>
+
+              <label className="block space-y-1.5 text-xs font-medium text-fg-3">
+                Datasheet link or note
+                <Input
+                  value={intake.datasheetNote}
+                  onChange={(e) => setField("datasheetNote", e.target.value)}
+                  placeholder="URL or ‘PDF on desk / Digi-Key p/n…’"
+                  className="mt-1"
+                />
+              </label>
+
+              <fieldset className="space-y-2 rounded-xl border border-line bg-panel-2/50 p-3">
+                <legend className="px-1 text-xs font-semibold uppercase tracking-wider text-fg-subtle">
+                  Claims
+                </legend>
+                {(
+                  [
+                    ["cotsAvailable", "COTS / buyable now"],
+                    ["datasheetInHand", "Datasheet in hand"],
+                    ["traumaAwareCompliance", "Trauma-aware / yields on contact"],
+                    ["decentralizedFriendly", "Decentralized / no single heart"],
+                    ["offlineEdgeOk", "Works offline / edge"],
+                    ["isolationSafe", "Preserves mind–body isolation"],
+                  ] as const
+                ).map(([key, label]) => (
+                  <label
+                    key={key}
+                    className="flex cursor-pointer items-center gap-2 text-sm text-fg-2"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={intake.claims[key]}
+                      onChange={(e) => setClaim(key, e.target.checked)}
+                      className="h-4 w-4 rounded border-line accent-teal"
+                    />
+                    {label}
+                  </label>
+                ))}
+              </fieldset>
+
+              {error && (
+                <p className="rounded-lg border border-red/30 bg-red/10 px-3 py-2 text-sm text-red">
+                  {error}
+                </p>
+              )}
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                <Button type="button" variant="accent" onClick={runLab}>
+                  <FlaskConical className="h-4 w-4" />
+                  Run specialist panel
+                </Button>
+                <Button type="button" variant="ghost" onClick={resetForm}>
+                  Clear
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Results */}
+          <div className="space-y-4">
+            {result ? (
+              <ResultPanel result={result} />
+            ) : (
+              <Card className="border-dashed border-line-2 bg-panel/60">
+                <CardContent className="flex min-h-[280px] flex-col items-center justify-center gap-3 p-8 text-center">
+                  <FlaskConical className="h-8 w-8 text-fg-subtle" />
+                  <p className="max-w-sm text-sm text-fg-muted">
+                    Fill intake and run the panel. Each specialist returns a %, findings, risks, and
+                    required next steps. Overall fit % is the lab answer.
+                  </p>
+                </CardContent>
+              </Card>
+            )}
+
+            {history.length > 0 && (
+              <div className="space-y-2">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">
+                  Recent runs ({history.length})
+                </h3>
+                <ul className="space-y-1.5">
+                  {history.slice(0, 8).map((h) => {
+                    const m = verdictMeta(h.verdict);
+                    return (
+                      <li
+                        key={h.id}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-line bg-panel px-3 py-2 text-sm"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => loadHistory(h)}
+                          className="min-w-0 flex-1 text-left hover:text-teal"
+                        >
+                          <span className="font-medium text-fg">{h.intake.name}</span>
+                          <span className="ml-2 tabular-nums text-fg-subtle">
+                            {h.overallPercent}% · {m.label}
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            removeEvaluation(h.id);
+                            if (result?.id === h.id) setResult(null);
+                          }}
+                          className="text-xs text-fg-subtle hover:text-red"
+                        >
+                          drop
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </AthanorShell>
+  );
+}

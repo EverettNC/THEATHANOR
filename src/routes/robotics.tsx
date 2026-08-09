@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Bot,
+  FlaskConical,
   Shield,
   Sparkles,
   Workflow,
@@ -18,6 +19,13 @@ export const Route = createFileRoute("/robotics")({ component: RoboticsDivisionP
 
 /** Physical workstreams — not Intelligence research personas */
 const WORKSTREAMS = [
+  {
+    id: "lab",
+    title: "Product Lab",
+    owns: "Enter parts · specialists score · fit % + verdict",
+    to: "/lab" as const,
+    icon: FlaskConical,
+  },
   {
     id: "sheath",
     title: "Connective Sheath",
@@ -90,10 +98,13 @@ function RoboticsDivisionPage() {
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Button asChild size="sm" variant="accent">
-              <Link to="/sheath">
-                Open The Sheath
+              <Link to="/lab">
+                Open Product Lab
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+            </Button>
+            <Button asChild size="sm" variant="secondary">
+              <Link to="/sheath">The Sheath</Link>
             </Button>
             <Button asChild size="sm" variant="secondary">
               <Link to="/stardust">Stardust</Link>

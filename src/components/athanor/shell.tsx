@@ -30,6 +30,7 @@ const PRIMARY = [
 
 /** Robotics Division — physical infrastructure */
 const ROBOTICS = [
+  { to: "/lab", label: "Product Lab", icon: FlaskConical },
   { to: "/sheath", label: "The Sheath", icon: Shield },
   { to: "/stardust", label: "Stardust", icon: Sparkles },
   { to: "/integration", label: "Integration", icon: Workflow },
@@ -85,6 +86,7 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
 
   const roboticsActive =
     isActive("/robotics") ||
+    isActive("/lab") ||
     isActive("/sheath") ||
     isActive("/stardust") ||
     isActive("/integration");

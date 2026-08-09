@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FoundryRouteImport } from './routes/foundry'
 import { Route as IntegrationRouteImport } from './routes/integration'
+import { Route as LabRouteImport } from './routes/lab'
 import { Route as LibraryRouteImport } from './routes/library'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NotebookRouteImport } from './routes/notebook'
@@ -40,6 +41,11 @@ const FoundryRoute = FoundryRouteImport.update({
 const IntegrationRoute = IntegrationRouteImport.update({
   id: '/integration',
   path: '/integration',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabRoute = LabRouteImport.update({
+  id: '/lab',
+  path: '/lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LibraryRoute = LibraryRouteImport.update({
@@ -118,6 +124,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/foundry': typeof FoundryRoute
   '/integration': typeof IntegrationRoute
+  '/lab': typeof LabRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/notebook': typeof NotebookRoute
@@ -137,6 +144,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/foundry': typeof FoundryRoute
   '/integration': typeof IntegrationRoute
+  '/lab': typeof LabRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/notebook': typeof NotebookRoute
@@ -157,6 +165,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/foundry': typeof FoundryRoute
   '/integration': typeof IntegrationRoute
+  '/lab': typeof LabRoute
   '/library': typeof LibraryRoute
   '/login': typeof LoginRoute
   '/notebook': typeof NotebookRoute
@@ -178,6 +187,7 @@ export interface FileRouteTypes {
     | '/'
     | '/foundry'
     | '/integration'
+    | '/lab'
     | '/library'
     | '/login'
     | '/notebook'
@@ -197,6 +207,7 @@ export interface FileRouteTypes {
     | '/'
     | '/foundry'
     | '/integration'
+    | '/lab'
     | '/library'
     | '/login'
     | '/notebook'
@@ -216,6 +227,7 @@ export interface FileRouteTypes {
     | '/'
     | '/foundry'
     | '/integration'
+    | '/lab'
     | '/library'
     | '/login'
     | '/notebook'
@@ -236,6 +248,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FoundryRoute: typeof FoundryRoute
   IntegrationRoute: typeof IntegrationRoute
+  LabRoute: typeof LabRoute
   LibraryRoute: typeof LibraryRoute
   LoginRoute: typeof LoginRoute
   NotebookRoute: typeof NotebookRoute
@@ -272,6 +285,13 @@ declare module '@tanstack/react-router' {
       path: '/integration'
       fullPath: '/integration'
       preLoaderRoute: typeof IntegrationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lab': {
+      id: '/lab'
+      path: '/lab'
+      fullPath: '/lab'
+      preLoaderRoute: typeof LabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/library': {
@@ -391,6 +411,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FoundryRoute: FoundryRoute,
   IntegrationRoute: IntegrationRoute,
+  LabRoute: LabRoute,
   LibraryRoute: LibraryRoute,
   LoginRoute: LoginRoute,
   NotebookRoute: NotebookRoute,

@@ -77,10 +77,13 @@ export function CompoundHome() {
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Button asChild size="lg" variant="accent">
-              <Link to="/robotics">
-                Open Robotics Division
+              <Link to="/lab">
+                Open Product Lab
                 <ArrowRight className="h-4 w-4" />
               </Link>
+            </Button>
+            <Button asChild size="lg" variant="secondary">
+              <Link to="/robotics">Robotics Division</Link>
             </Button>
             <Button asChild size="lg" variant="secondary">
               <Link to="/sheath">The Sheath A1</Link>
