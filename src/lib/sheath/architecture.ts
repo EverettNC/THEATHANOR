@@ -231,7 +231,8 @@ export const SHEATH_ENGINEERING_LOCK = {
     alternateCots: "Elektrisola-class magnet wire multi-strand",
     placement: "Planar multi-turn coils sealed in 4.5 in lower anchor / breastplate flare only",
     designTurns: "Multi-turn planar pack (tooling BOM locks exact turns at first article)",
-    designCurrent: "Scavenge + FM carrier class — mA-range node wake; no exposed pins",
+    designCurrent:
+      "Two classes: (1) node-wake / FM carrier — mA-range short bursts; (2) pack-charge scavenge — higher sustained watts per powerBudget — not one line for both",
     isolation: "Zero exposed copper at skin — sealed in silicone",
     /** Highest-value open surface — must not ship vague */
     fmCommandAuth: {

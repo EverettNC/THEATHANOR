@@ -95,30 +95,40 @@ export function scoreEvidence(intake: ProductIntake): number {
 
 /**
  * Empirical support 0–100.
- * Design anchors and "before first mold" language keep this near 0.
- * Only rises if intake claims measured coupon / first-article results.
+ * Design targets / anchors are NOT empirical — stay at 0 until explicit measured language.
+ * Mentions of "first-article" as future work or "measured pre/post" as protocol design do not count.
  */
-export function scoreEmpirical(intake: ProductIntake, text: string): number {
-  if (
-    hasAny(text, [
-      "design anchor",
-      "not claimed as measured",
-      "before first mold",
-      "bom tbd at first article",
-      "prove-out on chosen",
-      "datasheet grade before",
-    ])
-  ) {
-    // Package admits no coupons yet
-    let base = 0;
-    if (hasAny(text, ["coupon result", "measured shore", "first-article pass", "lab report"])) {
-      base = 40;
-    }
-    return clamp(base);
-  }
-  if (hasAny(text, ["coupon result", "measured", "first-article", "lab report", "test data"])) {
-    return 55;
-  }
+export function scoreEmpirical(_intake: ProductIntake, text: string): number {
+  // Explicit measured results only (tight phrases — avoid "first-article" alone, "measured pre-" protocol text)
+  const hasMeasuredResults = hasAny(text, [
+    "coupon result:",
+    "coupon measured",
+    "measured shore a",
+    "first-article pass:",
+    "lab report attached",
+    "thermistors logged",
+    "ir measured:",
+    "hold-up measured:",
+    "scavenge measured:",
+  ]);
+
+  const admitsUnproven = hasAny(text, [
+    "design target",
+    "design targets",
+    "design anchor",
+    "not measured",
+    "not claimed as measured",
+    "prove on fixture",
+    "prove with",
+    "prove-out",
+    "before first mold",
+    "bom tbd",
+    "pass floor tbd",
+    "arithmetic must close",
+  ]);
+
+  if (admitsUnproven && !hasMeasuredResults) return 0;
+  if (hasMeasuredResults) return 55;
   return 0;
 }
 
