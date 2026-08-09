@@ -2,16 +2,19 @@
 
 Compound where tech meets the crucible.
 
-## Chambers
+## Chambers (accurate map)
 
 | Chamber | Path | Role |
 | --- | --- | --- |
-| Compound | `/` | Home · three/four doors |
-| Intelligence | `/research` (+ team, library, notebook, voices) | Multi-expert mind lab |
-| The Sheath | `/sheath` | Air-gapped dielectric housing of the AI core |
-| Stardust Chassis | `/stardust` | Decentralized pneumatic body |
-| Integration | `/integration` | Where mind and body marry for testing |
-| Foundry | `/foundry` | Production door · **tied to Studio Pro :8090** |
+| Compound | `/` | Home |
+| **Robotics Division** | `/robotics` | Physical hub · workstreams |
+| The Sheath | `/sheath` | House of the brain · A1 product deck |
+| Stardust | `/stardust` | Energy web · micro-pneumatics path |
+| Integration | `/integration` | Mind + body under test |
+| **Intelligence Division** | `/research` | Mind systems + research console |
+| Specialists | `/team` | Research consult only (not Robotics staff) |
+| Library / Notebook / Voices | `/library` `/notebook` `/voices` | Intelligence wing |
+| Foundry | `/foundry` | Production door · **Studio Pro :8090** |
 
 **Split (do not blur):**
 

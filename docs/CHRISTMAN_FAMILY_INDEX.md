@@ -224,7 +224,7 @@ Also: `docs/assistive/TAKOTSUBO_TESTAMENT_KERNEL.md`
 
 | Project | Who | Where |
 | --- | --- | --- |
-| **THE ATHANOR** | Compound product surface | https://github.com/EverettNC/THEATHANOR.git · `~/Downloads/THESHEATH` · **:8080** |
+| **THE ATHANOR** | Compound product surface | https://github.com/EverettNC/THEATHANOR.git · `~/Downloads/THEATHANOR` · **:8080** |
 | **Connective Sheath · Model A1** | OEM / patent / isolation IP | Holding: `HOLDING_POINT.md` · engineering: `docs/sheath/` · deck: `/sheath` |
 | **Stardust Chassis** | Body execution layer (air-gap only) | Athanor `/stardust` |
 | **Integration T1–T7** | Mind–body test scenarios | Athanor `/integration` |
