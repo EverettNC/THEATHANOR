@@ -10,6 +10,7 @@ import {
   SHEATH_MODEL_A1,
   SHEATH_PATENT_PLATES,
   SHEATH_PHYSICAL_SPECS,
+  formatSheathEngineeringLock,
   phaseById,
   type SheathPhaseId,
 } from "@/lib/sheath/architecture";
@@ -80,6 +81,8 @@ export function intakeFromSheathCanvas(ctx: SheathCanvasTestContext): ProductInt
     `## Materials (Sheath composite)`,
     ...SHEATH_MATERIALS.map((m) => `- ${m.name}: ${m.role}. ${m.why}`),
     ``,
+    formatSheathEngineeringLock(),
+    ``,
     `## Phase stack (this layer only)`,
     ...phase.stack.map((s) => `- ${s}`),
     ``,
@@ -113,7 +116,7 @@ export function intakeFromSheathCanvas(ctx: SheathCanvasTestContext): ProductInt
     targetSystem: "sheath",
     useCase,
     specs: specsBlock,
-    datasheetNote: `Canvas · SHEATH-ONLY · phase ${phase.code} · plate ${plateNote?.src ?? phase.plate}`,
+    datasheetNote: `Canvas · SHEATH-ONLY · phase ${phase.code} · engineering lock 2026-08-09 · plate ${plateNote?.src ?? phase.plate} · Smooth-On / TE PVDF / New England Wire Litz / Toshiba LTO-class anchors`,
     claims: {
       cotsAvailable: true,
       datasheetInHand: true,

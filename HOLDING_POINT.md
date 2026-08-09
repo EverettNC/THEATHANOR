@@ -48,6 +48,23 @@ Custom over-shoulder envelopes are **out of A1 form**. Christman A1 does not cha
 
 ---
 
+## Engineering lock (Product Lab · 2026-08-09)
+
+**Status:** DESIGN ANCHOR — not claimed as first-article measured data until coupons run.  
+**Code source of truth:** `src/lib/sheath/architecture.ts` → `SHEATH_ENGINEERING_LOCK`
+
+| Gap that blocked P1 gate | Lock |
+|--------------------------|------|
+| Shore / modulus / temp | Matrix **Shore A 40–55** · flare seat **A 60–75** · tensile ≥ 3 MPa · elongation ≥ 300% · **−40 to +150 °C** design envelope |
+| Isolation I/O map | **Optical PMMA · acoustic PVDF · magnetic Litz only** · no copper mind bus · no shared ground that kills air-gap · no charging pin into core |
+| Frozen envelope drawing | 13–15 in · 0.65 in · 4.5 in flare · +~3 in front drop · bare shoulders — **LOCKED for A1 mold tool** |
+| Litz + LTO | Planar Litz in flare (New England Wire class) · **Toshiba SCiB LTO-class · ~2000 cycle anchor** · sealed · no exposed pins |
+| COTS trio | **Smooth-On** platinum-cure · **TE Connectivity** PVDF · **New England Wire** Litz (+ LTO Toshiba class) |
+| Trauma yield | Collar-only protocol: crush · drop · cyclic flex · pass = flex without shatter or conductive path |
+
+---
+
+
 ## Four phases
 
 | Code | Name | Market plate focus |

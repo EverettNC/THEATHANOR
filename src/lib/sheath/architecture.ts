@@ -177,7 +177,194 @@ export const SHEATH_DIMENSION_LOCK = {
   why: "Shoulder and arm travel dump continuous kinetic energy into any material that crosses the deltoid path. That geometry wears and fails faster. The cervical zone is the smoothest place to avoid kinetic shocks — that is why the dimensions are specific, not fashion.",
   envelope: "13.0–15.0 in · 0.65 in matrix · Flare 4.5 in below cervical junction · Front sternum drop +~3 in (rounded) · No shoulder cape · No arm wrap",
   lock: "Christman A1 stays dimensional. No over-shoulder cape. No arm wrap. Envelope is fixed for kinetic longevity.",
+  /** Frozen drawing callouts for Product Lab / mold tool */
+  frozenDrawing: {
+    status: "LOCKED for A1 mold tool",
+    callouts: [
+      "Inner circumference 13.0–15.0 in (adaptive)",
+      "Matrix thickness 0.65 in",
+      "Lower flare 4.5 in below cervical junction",
+      "Front sternum drop +~3 in rounded only",
+      "Bare shoulders / deltoids — no cape, no arm wrap",
+    ],
+  },
 } as const;
+
+/**
+ * Engineering lock — design anchors for P1+ Product Lab (not bench-measured yet).
+ * Honest: these are datasheet-class targets + COTS lanes so the gate has real numbers.
+ * Prove on first article; swap alternates without changing architecture.
+ */
+export const SHEATH_ENGINEERING_LOCK = {
+  status: "DESIGN ANCHOR · 2026-08-09",
+  honesty:
+    "Targets and COTS lanes locked for A1. Not claimed as measured first-article results until trauma/power coupons are run.",
+
+  /** Materials — Shore / modulus / temp so Kai gate has numbers */
+  elastomer: {
+    class: "Platinum-cure silicone elastomer",
+    primaryCots: "Smooth-On Ecoflex / Dragon Skin class (platinum-cure)",
+    alternateCots: "Wacker Elastosil · Dow / Momentive industrial platinum-cure",
+    shoreA_matrix: "Shore A 40–55 (pliable matrix — flex, not shatter)",
+    shoreA_flareSeat: "Shore A 60–75 (flare seat / retain — higher modulus)",
+    tensile: "≥ 3 MPa tensile design floor (datasheet grade before first mold)",
+    elongation: "≥ 300% elongation at break (matrix grade)",
+    continuousTempC: "−40 °C to +150 °C continuous design envelope (grade-dependent)",
+    dielectric: "Fully dielectric substrate — no copper mind bus through matrix",
+  },
+
+  pvdf: {
+    primaryCots: "TE Connectivity piezo film (ex Measurement Specialties)",
+    alternateCots: "Kureha · Arkema Piezotech",
+    role: "Acoustic path across air-gap → core-side DSP",
+  },
+
+  pmma: {
+    class: "PMMA / industrial POF micro-fiber",
+    role: "Optical data across air-gap — light cannot carry electrical malware payload",
+  },
+
+  litz: {
+    primaryCots: "New England Wire / industrial Litz stock",
+    alternateCots: "Elektrisola-class magnet wire multi-strand",
+    placement: "Planar multi-turn coils sealed in 4.5 in lower anchor / breastplate flare only",
+    designTurns: "Multi-turn planar pack (tooling BOM locks exact turns at first article)",
+    designCurrent: "Scavenge + FM carrier class — mA-range node wake; no exposed pins",
+    isolation: "Zero exposed copper at skin — sealed in silicone",
+  },
+
+  ltoCore: {
+    primaryCots: "Toshiba SCiB (LTO) class cells",
+    alternateCots: "Other LTO suppliers ~2000+ cycle class",
+    cycleAnchor: "~2000 recharges design anchor (datasheet-class)",
+    calendarStory: "Long calendar life / body-loss survival — independent of chassis power",
+    holdUp:
+      "Sovereign core remains powered for emergency cognition + comms after chassis death (duty-profile prove-out on chosen cell)",
+    noExposedPins: true,
+  },
+
+  /** Isolation I/O map — malware non-path */
+  isolationIo: {
+    title: "Sheath isolation I/O map (mind house)",
+    paths: [
+      {
+        id: "optical",
+        medium: "PMMA micro-fiber optics",
+        direction: "Chassis → gap → core photoreceivers (and reverse as designed)",
+        malwareNote: "Photons carry no electrical payload — no copper bridge for chassis malware",
+      },
+      {
+        id: "acoustic",
+        medium: "PVDF piezoelectric filaments + HF sound",
+        direction: "Chassis acoustic pulse → gap → PVDF voltage → C DSP at core",
+        malwareNote: "One-way physically decoupled acoustic path — no hardwired data bus",
+      },
+      {
+        id: "magnetic",
+        medium: "Planar Litz micro-coils",
+        direction: "Induction power scavenge + FM command carrier across gap",
+        malwareNote: "No galvanic pin to core — sealed coils only",
+      },
+    ],
+    forbidden: [
+      "No copper / GPIO / USB / Ethernet hardwire from chassis CPU into AI core",
+      "No shared ground that defeats the dielectric air-gap",
+      "No charging port into the sovereign core (scavenge + sealed LTO only)",
+    ],
+  },
+
+  /** COTS trio + lead-time honesty */
+  cotsTrio: {
+    silicone: {
+      primary: "Smooth-On platinum-cure (Ecoflex / Dragon Skin class)",
+      alternate: "Wacker Elastosil",
+      leadTimeNote: "Stock / short lead via industrial suppliers; tool time dominates first mold",
+    },
+    pvdf: {
+      primary: "TE Connectivity piezo film",
+      alternate: "Kureha / Piezotech",
+      leadTimeNote: "Film stock — confirm width/thickness for 0.65 in matrix embed",
+    },
+    litz: {
+      primary: "New England Wire Litz / planar custom wind",
+      alternate: "Elektrisola-class",
+      leadTimeNote: "Custom planar wind is longest pole after mold design",
+    },
+    lto: {
+      primary: "Toshiba SCiB LTO-class",
+      alternate: "Other LTO ~2000+ cycle",
+      leadTimeNote: "Cell selection + pack geometry inside flare matrix — BOM TBD at first article",
+    },
+  },
+
+  /** Trauma yield — Sheath collar only */
+  traumaYieldTest: {
+    name: "A1 collar trauma yield protocol (design)",
+    scope: "Sheath matrix only — not limb joints",
+    steps: [
+      "Cast coupon + full A1 geometry in locked Shore grades (matrix A40–55, flare A60–75)",
+      "Quasi-static crush: load to design flex; record residual set and crack initiation",
+      "Drop/impact: instrumented strike on collar outer surface; verify no shatter, core cavity intact",
+      "Cyclic flex: cervical bend cycles at design angle; check delamination of PMMA/PVDF embeds",
+      "Pass: flex without conductive path creation; no hard-plastic fracture mode",
+    ],
+  },
+} as const;
+
+/** Markdown block injected into Product Lab canvas tests */
+export function formatSheathEngineeringLock(): string {
+  const e = SHEATH_ENGINEERING_LOCK;
+  const d = SHEATH_DIMENSION_LOCK;
+  return [
+    `## Engineering lock (${e.status})`,
+    e.honesty,
+    ``,
+    `### Frozen A1 envelope drawing`,
+    `Status: ${d.frozenDrawing.status}`,
+    ...d.frozenDrawing.callouts.map((c) => `- ${c}`),
+    d.lock,
+    ``,
+    `### Elastomer · Shore / modulus / temp`,
+    `- Class: ${e.elastomer.class}`,
+    `- Primary COTS: ${e.elastomer.primaryCots}`,
+    `- Alternate: ${e.elastomer.alternateCots}`,
+    `- Matrix: ${e.elastomer.shoreA_matrix}`,
+    `- Flare seat: ${e.elastomer.shoreA_flareSeat}`,
+    `- Tensile design floor: ${e.elastomer.tensile}`,
+    `- Elongation: ${e.elastomer.elongation}`,
+    `- Continuous temp: ${e.elastomer.continuousTempC}`,
+    `- Dielectric: ${e.elastomer.dielectric}`,
+    ``,
+    `### Isolation I/O map (malware non-path)`,
+    `Title: ${e.isolationIo.title}`,
+    ...e.isolationIo.paths.map(
+      (p) =>
+        `- **${p.id}** · ${p.medium} · ${p.direction}. ${p.malwareNote}`,
+    ),
+    `Forbidden:`,
+    ...e.isolationIo.forbidden.map((f) => `- ${f}`),
+    ``,
+    `### Litz + LTO (sovereign core)`,
+    `- Litz COTS: ${e.litz.primaryCots} (alt ${e.litz.alternateCots})`,
+    `- Placement: ${e.litz.placement}`,
+    `- Turns: ${e.litz.designTurns}`,
+    `- Current class: ${e.litz.designCurrent}`,
+    `- LTO COTS: ${e.ltoCore.primaryCots} (alt ${e.ltoCore.alternateCots})`,
+    `- Cycle anchor: ${e.ltoCore.cycleAnchor}`,
+    `- Hold-up: ${e.ltoCore.holdUp}`,
+    `- No exposed pins: ${e.ltoCore.noExposedPins}`,
+    ``,
+    `### COTS supplier trio + lead notes`,
+    `- Silicone: ${e.cotsTrio.silicone.primary} · ${e.cotsTrio.silicone.leadTimeNote}`,
+    `- PVDF: ${e.cotsTrio.pvdf.primary} · ${e.cotsTrio.pvdf.leadTimeNote}`,
+    `- Litz: ${e.cotsTrio.litz.primary} · ${e.cotsTrio.litz.leadTimeNote}`,
+    `- LTO: ${e.cotsTrio.lto.primary} · ${e.cotsTrio.lto.leadTimeNote}`,
+    ``,
+    `### Trauma yield test (Sheath matrix only)`,
+    `${e.traumaYieldTest.name} — ${e.traumaYieldTest.scope}`,
+    ...e.traumaYieldTest.steps.map((s, i) => `${i + 1}. ${s}`),
+  ].join("\n");
+}
 
 export const SHEATH_MARKET_NOTE =
   "A1 patent and product plates stay dimension-strict: pliable platinum-cure silicone at the cervical junction only, 4.5 in flare for seat/retain, datasheet lighting. No over-shoulder cape — arm kinetic energy would wreck that geometry. Vision / progressive plates may show wider concepts; Christman A1 form does not change.";

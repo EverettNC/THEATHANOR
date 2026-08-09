@@ -3,6 +3,7 @@ import {
   SHEATH_CLAIM_BLOCKS,
   SHEATH_MARKET_NOTE,
   SHEATH_DIMENSION_LOCK,
+  SHEATH_ENGINEERING_LOCK,
   SHEATH_MATERIALS,
   SHEATH_META,
   SHEATH_MODEL_A1,
@@ -314,6 +315,46 @@ export function BaySheath() {
           {SHEATH_DIMENSION_LOCK.envelope}
         </p>
         <p className="mt-1 text-[11px] text-fg-3">{SHEATH_DIMENSION_LOCK.lock}</p>
+      </Panel>
+
+      <Panel className="mb-4" accent="teal">
+        <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
+          Engineering lock · {SHEATH_ENGINEERING_LOCK.status}
+        </div>
+        <p className="mt-2 text-[12px] leading-relaxed text-fg-3">
+          {SHEATH_ENGINEERING_LOCK.honesty}
+        </p>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="rounded-lg border border-line bg-void/40 p-3">
+            <div className="font-mono text-[10px] uppercase text-fg-3">Shore / elastomer</div>
+            <p className="mt-1 text-xs leading-relaxed text-fg-2">
+              Matrix {SHEATH_ENGINEERING_LOCK.elastomer.shoreA_matrix}. Flare{" "}
+              {SHEATH_ENGINEERING_LOCK.elastomer.shoreA_flareSeat}. COTS:{" "}
+              {SHEATH_ENGINEERING_LOCK.elastomer.primaryCots}.
+            </p>
+          </div>
+          <div className="rounded-lg border border-line bg-void/40 p-3">
+            <div className="font-mono text-[10px] uppercase text-fg-3">Isolation I/O</div>
+            <p className="mt-1 text-xs leading-relaxed text-fg-2">
+              Optical PMMA · acoustic PVDF · magnetic Litz only. No copper mind bus. No shared ground
+              that kills the air-gap.
+            </p>
+          </div>
+          <div className="rounded-lg border border-line bg-void/40 p-3">
+            <div className="font-mono text-[10px] uppercase text-fg-3">COTS trio + LTO</div>
+            <p className="mt-1 text-xs leading-relaxed text-fg-2">
+              Smooth-On · TE PVDF · New England Wire Litz · Toshiba SCiB LTO-class (~2000 cycle
+              anchor).
+            </p>
+          </div>
+          <div className="rounded-lg border border-line bg-void/40 p-3 sm:col-span-2 lg:col-span-3">
+            <div className="font-mono text-[10px] uppercase text-fg-3">Trauma yield (collar only)</div>
+            <p className="mt-1 text-xs leading-relaxed text-fg-2">
+              {SHEATH_ENGINEERING_LOCK.traumaYieldTest.name}: crush, drop, cyclic flex — pass =
+              flex without shatter or new conductive path.
+            </p>
+          </div>
+        </div>
       </Panel>
 
       <div className="mb-6">
