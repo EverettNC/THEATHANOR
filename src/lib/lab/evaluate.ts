@@ -768,7 +768,10 @@ function extractResearchForks(entry: KnowledgeEntry): string[] {
   return forks.slice(0, 4);
 }
 
-/** Attach research options; when score is weak, promote them into required-next. */
+/**
+ * Attach research offerings on each specialist — keep them ONLY in researchOptions.
+ * Do not dump into findings or required-next (those stay score / gaps).
+ */
 function attachResearchOptions(
   scores: SpecialistScore[],
   intake: ProductIntake,
@@ -778,32 +781,22 @@ function attachResearchOptions(
     const expert = EXPERTS.find((e) => e.id === s.expertId);
     if (!expert) return s;
     const researchOptions = researchOptionsForExpert(expert, intake, text);
-    if (researchOptions.length === 0) return s;
-
-    const findings = [
-      ...s.findings,
-      ...researchOptions.slice(0, 2).map((o) => `Research option: ${o}`),
-    ];
-
-    // Weak scores must leave Everett with research forks, not empty checklists only
-    let requiredNext = [...s.requiredNext];
-    if (s.score < 75 || !s.pass) {
-      const promoted = researchOptions
-        .slice(0, 3)
-        .map((o) => `Evaluate research option: ${o}`);
-      requiredNext = [...promoted, ...requiredNext];
-      // Drop pure generic fillers when we have real research forks
-      requiredNext = requiredNext.filter(
-        (r) =>
-          !/^Raise .+ evidence:/i.test(r) &&
-          !/^Add system interface diagram/i.test(r),
-      );
-      // Dedupe
-      requiredNext = [...new Set(requiredNext)].slice(0, 6);
-    }
-
-    return { ...s, findings, requiredNext, researchOptions };
+    return { ...s, researchOptions };
   });
+}
+
+function buildOfferings(scores: SpecialistScore[]): {
+  expertId: ExpertId;
+  role: string;
+  items: string[];
+}[] {
+  return scores
+    .filter((s) => (s.researchOptions?.length ?? 0) > 0)
+    .map((s) => ({
+      expertId: s.expertId,
+      role: s.shortTitle,
+      items: s.researchOptions ?? [],
+    }));
 }
 
 function verdictFrom(
@@ -987,16 +980,11 @@ function ensureSolutions(
           ),
       );
     }
-    // Prefer research options already attached — only fill empty with role fallback
-    const hasResearch = required.some((r) => /research option/i.test(r));
+    // Gaps only — offerings live in researchOptions / evaluation.offerings
+    required = required.filter((r) => !/research option/i.test(r));
     if (required.length === 0 && s.score < 90) {
       const fallback = defaultsByExpert[s.expertId];
       if (fallback && !isAlreadyLocked(fallback, text)) required = [fallback];
-    } else if (!hasResearch && s.score < 75 && defaultsByExpert[s.expertId]) {
-      const fallback = defaultsByExpert[s.expertId]!;
-      if (!isAlreadyLocked(fallback, text) && !required.includes(fallback)) {
-        required = [...required, fallback].slice(0, 6);
-      }
     }
     if (s.score < 75 && required.length === 0) {
       required = locked
@@ -1265,7 +1253,12 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     }
   }
   const uniqueBlockers = [...new Set(blockers)].slice(0, 12);
-  const uniqueNext = [...new Set(nextActions)].slice(0, 12);
+  // Gaps only — never mix specialist offerings into required-next
+  const uniqueNext = [...new Set(nextActions)]
+    .filter((a) => !/research option|evaluate research/i.test(a))
+    .slice(0, 12);
+
+  const offerings = buildOfferings(specialistScores);
 
   const { verdict, rule } = verdictFrom(overall, sourcing, empirical, uniqueBlockers);
 
@@ -1295,6 +1288,7 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     createdAt: Date.now(),
     intake: { ...intake, claims: { ...intake.claims } },
     specialistScores,
+    offerings,
     overallPercent: overall,
     evidencePercent: sourcing,
     sourcingPercent: sourcing,
@@ -1305,9 +1299,9 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     blockers: uniqueBlockers,
     nextActions: uniqueNext,
     engineNote:
-      "Product Lab architecture gate — instant, local, no live model call. Scores fit / sourcing / empirical / closure against the package you submitted. Role panels pull design options from the lab research library (curated knowledge). Sourcing ≠ empirical. Live multi-agent prose is Intelligence → Research with Conductor Live when you want that path.",
+      "Product Lab gate: scores your package (fit / sourcing / empirical / closure). Separate section — Specialist offerings — lists design forks from the lab research library. Instant and local (no live model call). Live multi-agent prose stays on Intelligence → Research + Conductor.",
     panelNote:
-      "Role panel (AI Systems, Mechanics, Controls, …): each axis scores the package and offers research-library options for its domain. Not a human sign-off and not a live NVIDIA/xAI consult. Confidence tracks score + sourcing completeness.",
+      "Two layers per role: (1) score against the package, (2) offerings from research library. Offerings are upgrades to consider — not mixed into the score. Not a human sign-off.",
     closureNote,
     closurePass,
     closureCornersPass,

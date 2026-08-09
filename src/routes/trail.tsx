@@ -425,14 +425,42 @@ function RunDetail({
         </div>
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-wider text-fg-subtle">
-            Required next
+            Gaps to close
           </p>
           <ul className="mt-1 space-y-0.5 text-xs text-fg-2">
-            {ev.nextActions.slice(0, 6).map((a) => (
+            {ev.nextActions.slice(0, 5).map((a) => (
               <li key={a}>· {a}</li>
             ))}
           </ul>
         </div>
+        {(ev.offerings?.length ||
+          ev.specialistScores.some((s) => (s.researchOptions?.length ?? 0) > 0)) && (
+          <div className="rounded-lg border border-teal/25 bg-teal/5 px-3 py-2">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-teal">
+              Specialist offerings
+            </p>
+            <ul className="mt-1 space-y-1 text-xs text-fg-2">
+              {(
+                ev.offerings ??
+                ev.specialistScores
+                  .filter((s) => (s.researchOptions?.length ?? 0) > 0)
+                  .map((s) => ({
+                    expertId: s.expertId,
+                    role: s.shortTitle,
+                    items: s.researchOptions ?? [],
+                  }))
+              )
+                .flatMap((o) => o.items.slice(0, 2).map((item) => `${o.role}: ${item}`))
+                .slice(0, 8)
+                .map((line) => (
+                  <li key={line} className="leading-snug">
+                    · {line}
+                  </li>
+                ))}
+            </ul>
+            <p className="mt-1 text-[10px] text-fg-subtle">Full list → Notebook · Offerings</p>
+          </div>
+        )}
         <div className="flex flex-wrap gap-2 pt-1">
           <Button asChild size="sm" variant="secondary">
             <Link to="/notebook">Open notes</Link>

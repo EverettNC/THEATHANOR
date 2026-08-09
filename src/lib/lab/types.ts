@@ -89,8 +89,16 @@ export interface SpecialistScore {
   /**
    * Options drawn from curated lab knowledge (research library) —
    * design forks the specialist is offering, not invented measurements.
+   * Shown in a separate "offerings" area — not mixed into score findings.
    */
   researchOptions?: string[];
+}
+
+/** One specialist's upgrade / design offerings for the trail */
+export interface SpecialistOffering {
+  expertId: ExpertId;
+  role: string;
+  items: string[];
 }
 
 export interface LabEvaluation {
@@ -98,6 +106,11 @@ export interface LabEvaluation {
   createdAt: number;
   intake: ProductIntake;
   specialistScores: SpecialistScore[];
+  /**
+   * Specialist offerings (research-library design forks) — separate from
+   * score, blockers, and required-next gaps. This is what they are proposing.
+   */
+  offerings?: SpecialistOffering[];
   /** Weighted overall 0–100 — “will this work for us” */
   overallPercent: number;
   /**

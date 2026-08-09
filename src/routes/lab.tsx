@@ -117,6 +117,15 @@ function ScoreRing({
 function ResultPanel({ result }: { result: LabEvaluation }) {
   const meta = verdictMeta(result.verdict);
   const Icon = meta.Icon;
+  const offerings =
+    result.offerings ??
+    result.specialistScores
+      .filter((s) => (s.researchOptions?.length ?? 0) > 0)
+      .map((s) => ({
+        expertId: s.expertId,
+        role: s.shortTitle,
+        items: s.researchOptions ?? [],
+      }));
 
   return (
     <div className="space-y-5">
@@ -130,7 +139,9 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
                   {meta.label}
                 </Badge>
                 <Badge variant="default">Architecture gate</Badge>
-                <Badge variant="warn">Synthetic panel</Badge>
+                {result.trailRunNumber != null ? (
+                  <Badge variant="accent">Trail #{result.trailRunNumber}</Badge>
+                ) : null}
               </div>
               <h2 className="font-display text-xl font-semibold text-fg md:text-2xl">
                 {result.intake.name || "Unnamed part"}
@@ -140,9 +151,6 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
                 <p className="max-w-2xl text-[11px] leading-relaxed text-fg-subtle">
                   {result.verdictRule}
                 </p>
-              ) : null}
-              {result.engineNote ? (
-                <p className="max-w-2xl text-[11px] leading-relaxed text-amber">{result.engineNote}</p>
               ) : null}
               {result.closureNote ? (
                 <p
@@ -191,9 +199,12 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
                 </div>
               )}
               {result.nextActions.length > 0 && (
-                <div className="rounded-xl border border-teal/25 bg-teal-dim/30 p-4">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-teal">
-                    Required next
+                <div className="rounded-xl border border-amber/25 bg-amber/5 p-4">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-amber">
+                    Gaps to close
+                  </p>
+                  <p className="mb-2 text-[11px] text-fg-subtle">
+                    Package holes — separate from offerings below.
                   </p>
                   <ul className="space-y-1.5 text-sm text-fg-2">
                     {result.nextActions.map((a) => (
@@ -209,21 +220,65 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
         </CardContent>
       </Card>
 
+      {/* ── SEPARATE: what specialists are offering ── */}
+      <Card className="border-teal/30 bg-teal/5">
+        <CardContent className="space-y-4 p-5 md:p-6">
+          <div>
+            <h3 className="font-display text-base font-semibold text-fg">
+              Specialist offerings
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-fg-muted">
+              Design forks from the lab research library — what they want you to consider updating.
+              Not the score. Not invented measurements. Pick a fork → put it in the package → re-test.
+            </p>
+          </div>
+          {offerings.length === 0 ? (
+            <p className="text-sm text-fg-subtle">
+              No library offerings matched this run. Expand knowledge or use Intelligence Research.
+            </p>
+          ) : (
+            <div className="space-y-4">
+              {offerings.map((o) => (
+                <div
+                  key={o.expertId}
+                  className="rounded-xl border border-teal/20 bg-panel/80 px-4 py-3"
+                >
+                  <p className="text-xs font-semibold uppercase tracking-wider text-teal">
+                    {o.role}
+                  </p>
+                  <ul className="mt-2 space-y-1.5 text-sm text-fg-2">
+                    {o.items.map((item) => (
+                      <li key={item} className="leading-snug">
+                        · {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
+          <p className="text-[11px] text-fg-subtle">
+            Full offerings also land in Notebook as{" "}
+            <span className="text-fg-muted">Offerings · Run #…</span>
+          </p>
+        </CardContent>
+      </Card>
+
       <div className="space-y-2">
         <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-fg-subtle">
-          Synthetic role panel ({result.specialistScores.length})
+          Role scores ({result.specialistScores.length})
         </h3>
-        {result.panelNote ? (
-          <p className="text-[11px] text-amber">{result.panelNote}</p>
-        ) : null}
+        <p className="text-[11px] text-fg-subtle">
+          Score layer only — findings, risks, gaps. Offerings are in the section above.
+        </p>
         <div className="grid gap-3 sm:grid-cols-2">
           {result.specialistScores.map((s) => (
             <Card key={s.expertId} className="border-line bg-panel">
               <CardContent className="space-y-3 p-4">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-medium text-fg">{s.expertName}</p>
-                    <p className="text-xs text-fg-subtle">Local rubric · not human sign-off</p>
+                    <p className="font-medium text-fg">{s.shortTitle}</p>
+                    <p className="text-xs text-fg-subtle">Score axis</p>
                   </div>
                   <div className="text-right">
                     <p
@@ -239,11 +294,13 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
                     </p>
                   </div>
                 </div>
-                {s.findings.length > 0 && (
+                {s.findings.filter((f) => !/^Research option:/i.test(f)).length > 0 && (
                   <ul className="space-y-1 text-xs text-fg-muted">
-                    {s.findings.map((f) => (
-                      <li key={f}>✓ {f}</li>
-                    ))}
+                    {s.findings
+                      .filter((f) => !/^Research option:/i.test(f))
+                      .map((f) => (
+                        <li key={f}>✓ {f}</li>
+                      ))}
                   </ul>
                 )}
                 {s.risks.length > 0 && (
@@ -253,12 +310,19 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
                     ))}
                   </ul>
                 )}
-                {s.requiredNext.length > 0 && (
-                  <ul className="space-y-1 text-xs text-teal">
-                    {s.requiredNext.map((n) => (
-                      <li key={n}>→ {n}</li>
-                    ))}
-                  </ul>
+                {s.requiredNext.filter((n) => !/research option/i.test(n)).length > 0 && (
+                  <div>
+                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-amber">
+                      Gaps
+                    </p>
+                    <ul className="space-y-1 text-xs text-fg-3">
+                      {s.requiredNext
+                        .filter((n) => !/research option/i.test(n))
+                        .map((n) => (
+                          <li key={n}>→ {n}</li>
+                        ))}
+                    </ul>
+                  </div>
                 )}
               </CardContent>
             </Card>
@@ -267,10 +331,8 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
       </div>
 
       <p className="text-[11px] leading-relaxed text-fg-subtle">
-        Honest limit: this gate is a <strong className="text-fg-2">local architecture rules engine</strong>{" "}
-        — instant by design, not a live NVIDIA/xAI multi-agent call. Scores fit + evidence against
-        Robotics Division canon. Not a bench test, Isaac run, or BOM certificate. For live specialist
-        prose, use Research with Conductor Live.
+        Gate = score + trail. Offerings = research-library design forks. Live multi-agent prose =
+        Intelligence → Research + Conductor.
       </p>
     </div>
   );
