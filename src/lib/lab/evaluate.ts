@@ -10,7 +10,8 @@
  * Low evidence → lower confidence and harsher overall.
  */
 
-import { EXPERTS, type ExpertId } from "@/lib/research/experts";
+import { EXPERTS, type Expert, type ExpertId } from "@/lib/research/experts";
+import { searchKnowledge, type KnowledgeEntry } from "@/lib/research/knowledge";
 import type {
   LabEvaluation,
   ProductCategory,
@@ -378,6 +379,7 @@ function evalElena(intake: ProductIntake, text: string, evidence: number): Domai
   const findings: string[] = [];
   const risks: string[] = [];
   const requiredNext: string[] = [];
+  const pneumo = isPneumaticsFocus(intake, text);
 
   if (
     hasAny(text, ["bar", "psi", "kpa", "nl/min", "l/min", "flow", "pressure", "stroke", "nm", "torque", "force"])
@@ -387,15 +389,30 @@ function evalElena(intake: ProductIntake, text: string, evidence: number): Domai
   } else if (
     intake.category === "micro-compressor" ||
     intake.category === "proportional-valve" ||
-    intake.category === "actuator-other"
+    intake.category === "actuator-other" ||
+    pneumo
   ) {
     score -= 14;
-    requiredNext.push("List pressure, flow, force/torque, duty cycle, and envelope.");
+    // Numbers stay TBD — specialist demands a topology choice + what will be measured later
+    requiredNext.push(
+      pneumo
+        ? "Lock a topology fork (per-joint vs zone compressors + isolation valves), then list the pressure/flow/force/duty envelope as design targets — not invented as measured."
+        : "List pressure, flow, force/torque, duty cycle, and envelope as design targets.",
+    );
   }
 
   if (hasAny(text, ["joint-local", "joint local", "miniature", "compact", "proximity", "at joint"])) {
     score += 10;
     findings.push("Geometry supports proximity execution (power at the joint).");
+  }
+
+  if (pneumo && hasAny(text, ["vascular", "crush an arm", "isolation valve", "zone"])) {
+    score += 6;
+    findings.push("Vascular / zone isolation language present for crush resilience.");
+  } else if (pneumo) {
+    requiredNext.push(
+      "Specify how crush on one arm isolates: check-valves / zone shutoff (research: vascular isolate) so the matrix does not dump globally.",
+    );
   }
 
   // Only if they *claim* to depend on shop air — not if they list it as out of scope
@@ -420,13 +437,23 @@ function evalAmir(intake: ProductIntake, text: string, evidence: number): Domain
   const findings: string[] = [];
   const risks: string[] = [];
   const requiredNext: string[] = [];
+  const pneumo = isPneumaticsFocus(intake, text);
 
   if (hasAny(text, ["bandwidth", "hz", "response time", "ms", "control", "pwm", "proportional", "closed-loop"])) {
     score += 12;
     findings.push("Control-relevant dynamics mentioned.");
-  } else if (intake.category === "proportional-valve" || intake.category === "actuator-other") {
+  } else if (
+    intake.category === "proportional-valve" ||
+    intake.category === "actuator-other" ||
+    intake.category === "micro-compressor" ||
+    pneumo
+  ) {
     score -= 10;
-    requiredNext.push("State response time, control interface, and closed-loop sensors.");
+    requiredNext.push(
+      pneumo
+        ? "Choose a control architecture from research: open-loop timed FM pulses vs local pressure loop vs impedance-style force/position — and state fail-closed valve default."
+        : "State response time, control interface, and closed-loop sensors.",
+    );
   }
 
   if (hasAny(text, ["impedance", "compliance control", "force control", "soft contact"])) {
@@ -437,6 +464,12 @@ function evalAmir(intake: ProductIntake, text: string, evidence: number): Domain
   if (hasAny(text, ["rigid servo only", "position only", "no feedback"])) {
     score -= 12;
     risks.push("Rigid position-only path is risky near humans without force sensing.");
+  }
+
+  if (pneumo && !hasAny(text, ["fail-closed", "fail closed", "default valve", "bleed"])) {
+    requiredNext.push(
+      "Document fail-closed behavior when FM carrier / command is lost (hold vs bleed) — required for limb safety near humans.",
+    );
   }
 
   if (evidence < 40) score -= 6;
@@ -620,6 +653,159 @@ function isSafetyBlocker(b: string): boolean {
   );
 }
 
+/** Pneumatics / muscle-focused package (not soft-touch gloves, not micro-node wake alone). */
+function isPneumaticsFocus(intake: ProductIntake, text: string): boolean {
+  return (
+    intake.category === "micro-compressor" ||
+    intake.category === "proportional-valve" ||
+    intake.targetSystem === "pneumatics" ||
+    /STARDUST-PNEUMATICS/i.test(intake.partNumber) ||
+    /\bdistributed micro-pneumatics\b|\bmicro-pneumatic\b|\bjoint-local\b.*compressor/i.test(
+      text,
+    )
+  );
+}
+
+/**
+ * Pull research-library options for this specialist.
+ * These are curated knowledge forks — not live NVIDIA, not invented MPNs/measurements.
+ * Prefer same-domain entries so Controls does not dump Mechanics topology.
+ */
+function researchOptionsForExpert(
+  expert: Expert,
+  intake: ProductIntake,
+  text: string,
+): string[] {
+  const query = [
+    intake.name,
+    intake.category,
+    intake.targetSystem,
+    intake.useCase.slice(0, 280),
+    intake.specs.slice(0, 400),
+    expert.domain,
+    ...expert.keywords.slice(0, 6),
+  ].join(" ");
+
+  const hits = searchKnowledge(query, 12);
+  const primaryDomain: Record<string, string[]> = {
+    "ai-systems": ["ai-systems", "integration", "isolation"],
+    plastics: ["plastics", "soft-robotics"],
+    mechanics: ["mechanics"],
+    controls: ["controls"],
+    perception: ["perception"],
+    "soft-robotics": ["soft-robotics"],
+    manufacturing: ["manufacturing"],
+    electronics: ["electronics", "isolation"],
+  };
+  const secondaryDomain: Record<string, string[]> = {
+    "ai-systems": ["mechanics", "controls"],
+    plastics: ["manufacturing", "mechanics"],
+    mechanics: ["soft-robotics", "manufacturing", "controls"],
+    controls: ["mechanics", "soft-robotics", "ai-systems"],
+    perception: ["ai-systems"],
+    "soft-robotics": ["plastics", "mechanics"],
+    manufacturing: ["plastics", "mechanics", "soft-robotics"],
+    electronics: ["mechanics"],
+  };
+  const primary = primaryDomain[expert.domain] ?? [expert.domain];
+  const secondary = secondaryDomain[expert.domain] ?? [];
+
+  const primaryHits = hits.filter((e) => primary.includes(e.domain));
+  const secondaryHits = hits.filter(
+    (e) => secondary.includes(e.domain) && !primary.includes(e.domain),
+  );
+  // Prefer primary domain; only fill with secondary if primary is thin
+  const pool = [
+    ...primaryHits,
+    ...(primaryHits.length < 2 ? secondaryHits : []),
+  ].slice(0, 3);
+
+  // Last resort: keyword tag match on full hit list
+  const fallback =
+    pool.length > 0
+      ? pool
+      : hits
+          .filter((e) =>
+            e.tags.some((t) =>
+              expert.keywords.some((k) => t.includes(k) || k.includes(t)),
+            ),
+          )
+          .slice(0, 2);
+
+  const options: string[] = [];
+  for (const entry of fallback) {
+    const forks = extractResearchForks(entry);
+    for (const fork of forks) {
+      options.push(`[${entry.title}] ${fork}`);
+      if (options.length >= 4) break;
+    }
+    if (options.length >= 4) break;
+  }
+  return options;
+}
+
+/** Pull numbered / option-style lines from knowledge detail. */
+function extractResearchForks(entry: KnowledgeEntry): string[] {
+  const lines = entry.detail.split("\n").map((l) => l.trim()).filter(Boolean);
+  const forks: string[] = [];
+  for (const line of lines) {
+    // "1. Option..." or "- Option..." under options sections
+    if (/^\d+\.\s+/.test(line)) {
+      forks.push(line.replace(/^\d+\.\s+/, "").trim());
+    } else if (
+      /^[-*]\s+/.test(line) &&
+      /option|vs |prefer|survey|class|morpholog|topology|loop|valve|compressor|shore|mckibben|pneunet|bellow/i.test(
+        line,
+      )
+    ) {
+      forks.push(line.replace(/^[-*]\s+/, "").trim());
+    }
+  }
+  // Fallback: first sentence of summary as a research stance
+  if (forks.length === 0 && entry.summary) {
+    forks.push(entry.summary);
+  }
+  return forks.slice(0, 4);
+}
+
+/** Attach research options; when score is weak, promote them into required-next. */
+function attachResearchOptions(
+  scores: SpecialistScore[],
+  intake: ProductIntake,
+  text: string,
+): SpecialistScore[] {
+  return scores.map((s) => {
+    const expert = EXPERTS.find((e) => e.id === s.expertId);
+    if (!expert) return s;
+    const researchOptions = researchOptionsForExpert(expert, intake, text);
+    if (researchOptions.length === 0) return s;
+
+    const findings = [
+      ...s.findings,
+      ...researchOptions.slice(0, 2).map((o) => `Research option: ${o}`),
+    ];
+
+    // Weak scores must leave Everett with research forks, not empty checklists only
+    let requiredNext = [...s.requiredNext];
+    if (s.score < 75 || !s.pass) {
+      const promoted = researchOptions
+        .slice(0, 3)
+        .map((o) => `Evaluate research option: ${o}`);
+      requiredNext = [...promoted, ...requiredNext];
+      // Drop pure generic fillers when we have real research forks
+      requiredNext = requiredNext.filter(
+        (r) =>
+          !/^Raise .+ evidence:/i.test(r) &&
+          !/^Add system interface diagram/i.test(r),
+      );
+      // Dedupe
+      requiredNext = [...new Set(requiredNext)].slice(0, 6);
+    }
+
+    return { ...s, findings, requiredNext, researchOptions };
+  });
+}
+
 function verdictFrom(
   overall: number,
   sourcing: number,
@@ -746,7 +932,19 @@ function ensureSolutions(
           sophia: "Set optical protocol + fail-closed photoreceiver/parser requirements.",
           amir: "Authenticate FM command carrier before claiming sovereign isolation.",
         }
-    : stardustOnly
+    : stardustOnly && isPneumaticsFocus(intake, text)
+      ? {
+          // Muscle package only — options come from research knowledge; fallbacks stay in-lane
+          mara: "Decide command path: Sheath FM wake → local valve sequence only (no chassis brain). Document fail-closed when carrier drops.",
+          kai: "Pick a bladder/sleeve material band from soft-pneumatic research (e.g. Shore A10–30 silicone vs braided McKibben) as a design target — not a measured claim.",
+          elena: "Choose topology fork: per-joint micro-compressor vs zone compressor + isolation valves; reject shared single trunk unless multi-redundant.",
+          felix: "Budget joint compressor electrical draw and EMI against passive-node wake — still body-side, not Sheath LTO.",
+          rina: "Run COTS survey class (mini diaphragm compressors + valves + fittings) into a 3-column shortlist with datasheet links — no invented MPNs.",
+          leo: "Pick actuator morphology from research: McKibben vs bellows vs Pneunet; design physical air-yield path for trauma contact.",
+          sophia: "If acoustic preservation is claimed: define mic-safe measurement plan at the joint (later empirical) — no silence claim without a protocol.",
+          amir: "Choose control fork: open-loop timed pulses vs local pressure loop vs local force/position impedance — state fail-closed valve default.",
+        }
+      : stardustOnly
       ? {
           mara: "Map chassis I/O across material gap only (acoustic / optical / magnetic) — no copper return into AI core.",
           kai: "Name soft-touch elastomer Shore A grade + PVDF glove film COTS for first limb coupon.",
@@ -780,9 +978,25 @@ function ensureSolutions(
           ),
       );
     }
+    // Pneumatics-only: drop soft-touch gloves / micro-node FM defaults that are other pillars
+    if (stardustOnly && isPneumaticsFocus(intake, text)) {
+      required = required.filter(
+        (r) =>
+          !/soft-touch elastomer|pvdf glove|tactile acoustic-return|fm wake band for passive micro-nodes|alphawolf/i.test(
+            r,
+          ),
+      );
+    }
+    // Prefer research options already attached — only fill empty with role fallback
+    const hasResearch = required.some((r) => /research option/i.test(r));
     if (required.length === 0 && s.score < 90) {
       const fallback = defaultsByExpert[s.expertId];
       if (fallback && !isAlreadyLocked(fallback, text)) required = [fallback];
+    } else if (!hasResearch && s.score < 75 && defaultsByExpert[s.expertId]) {
+      const fallback = defaultsByExpert[s.expertId]!;
+      if (!isAlreadyLocked(fallback, text) && !required.includes(fallback)) {
+        required = [...required, fallback].slice(0, 6);
+      }
     }
     if (s.score < 75 && required.length === 0) {
       required = locked
@@ -920,6 +1134,9 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
       requiredNext: raw.requiredNext,
     };
   });
+
+  // Specialists offer research-library options (curated knowledge), not empty checklists only
+  specialistScores = attachResearchOptions(specialistScores, intake, text);
 
   const ensured = ensureSolutions(intake, text, specialistScores, sheathOnly, stardustOnly);
   specialistScores = ensured.scores;

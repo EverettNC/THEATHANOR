@@ -265,6 +265,110 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
 **Pass signals:** Path health (optical/acoustic/magnetic), zone aliveness, core integrity, no hard-dock, no core memory leak.
 **Lab practice:** Export couple reports as JSON artifacts; consult specialists on failure modes before hardware spin.`,
   },
+  {
+    id: "joint-local-micro-pneumatics",
+    title: "Joint-local micro-pneumatics — topology & muscle options",
+    domain: "mechanics",
+    tags: [
+      "pneumatic",
+      "compressor",
+      "micro-compressor",
+      "stardust",
+      "valve",
+      "vascular",
+      "joint-local",
+      "muscle",
+      "proximity",
+    ],
+    summary:
+      "Research options for decentralized pneumatic muscle: joint-local air, valve class, actuator morphology, and vascular isolation — design forks, not measured winners until first-article.",
+    detail: `**Topology options (pick one fork to score next):**
+1. Per-joint micro-compressor — max vascular isolation; highest mass, heat, and cost at the limb.
+2. Zone compressor (arm / torso / hand) + isolation valves — common DFM balance for crush resilience without 1:1 mass.
+3. Shared trunk + local reservoirs — usually rejects Stardust “no central air trunk” claim; only if multi-redundant trunks proven.
+**Valve options:** Bang-bang on/off solenoids (simple, stepped motion) vs proportional valves (smooth force, more control electronics) vs piezo micro-valves (fast, limited flow).
+**Actuator morphology options:** McKibben/braided pneumatic muscle (force-dense, nonlinear) · bellows/rolling diaphragm (cleaner stroke limits) · soft Pneunet/silicone chambers (high compliance, lower continuous force).
+**Vascular isolate:** Zone check-valves or hard shutoff so crush on one arm does not dump the whole matrix — required for the crush-arm claim.
+**Acoustic practice:** Fire only for mm of needed motion; continuous idle compressors fight Sheath mics — treat silence as a measured target later, not a slogan.
+**Honest gap:** Lab knowledge lists forks; Athanor has no locked pressure/flow/force numbers yet — do not invent them to pass the gate.`,
+  },
+  {
+    id: "pneumatic-control-options",
+    title: "Control options for joint-local pneumatic limbs",
+    domain: "controls",
+    tags: [
+      "pneumatic",
+      "control",
+      "valve",
+      "pressure",
+      "impedance",
+      "stardust",
+      "compliance",
+      "closed-loop",
+    ],
+    summary:
+      "How to close (or deliberately not close) the loop on soft pneumatic joints without a central chassis brain.",
+    detail: `**Loop options:**
+1. Open-loop timed pulses from Sheath FM wake — simplest; poor disturbance rejection; ok for coarse pose only.
+2. Local pressure sensing + bang-bang or PWM valve at the joint — medium complexity; keeps intelligence out of chassis.
+3. Local position/force estimate (string pot, flex sensor, or load cell) with impedance-style setpoints — best trauma-aware contact; needs fail-closed defaults.
+**Plant reality:** Pneumatic plants are nonlinear (deadband, compressibility, hose volume). Impedance / low-gain force-like behavior fits soft contact better than high-gain position.
+**Fail-closed:** Loss of FM carrier or bus → valves default to hold or bleed by design (state it); never “assume software will be careful.”
+**Bandwidth:** Soft chambers are low-Hz plants; do not copy servo PWM rates without measuring volume and line length.
+**Honest gap:** No Athanor closed-loop log yet — options are control architectures to choose and instrument, not validated gains.`,
+  },
+  {
+    id: "soft-pneumatic-materials",
+    title: "Materials options for pneumatic soft muscle & bladders",
+    domain: "soft-robotics",
+    tags: [
+      "pneumatic",
+      "silicone",
+      "bladder",
+      "mckibben",
+      "pneunet",
+      "shore",
+      "soft-touch",
+      "stardust",
+      "elastomer",
+    ],
+    summary:
+      "Elastomer and fabric options for trauma-aware pneumatic limbs — Shore bands and morphologies from soft-robotics practice.",
+    detail: `**Chamber / bladder options:**
+- Platinum-cure silicone Shore A10–A30 — high compliance, moldable Pneunets; needs reinforcement for directional force.
+- Shore A40–A60 silicone or TPU — tougher skins, less “give,” better abrasion.
+- Braided McKibben sleeve over elastomer bladder — classic force path; braid angle sets contraction.
+**Fabrication options:** Cast silicone (lab molds) · overmold on rigid cores · FDM TPU for geometry iterate only (fatigue-limited).
+**Trauma-aware claim:** Compliance is from air compressibility + elastomer, not only software torque limits — design the physical yield path first.
+**Acoustic / hygiene:** Soft skins can muffle or radiate compressor noise; food/clinical contact needs food-grade or medical-grade families when that duty is real.
+**Honest gap:** No locked Shore or tensile for Stardust muscle yet — pick a candidate band as a design target, then coupon; do not claim measured life.`,
+  },
+  {
+    id: "pneumatic-procurement-survey",
+    title: "Procurement survey path for micro-pneumatic COTS",
+    domain: "manufacturing",
+    tags: [
+      "pneumatic",
+      "cots",
+      "compressor",
+      "valve",
+      "festo",
+      "smc",
+      "clippard",
+      "parker",
+      "procurement",
+      "stardust",
+    ],
+    summary:
+      "How to survey real COTS classes for mini-compressors, valves, and fittings without inventing a BOM.",
+    detail: `**Survey classes (not a fake BOM):**
+- Miniature diaphragm / piston compressors (medical, portable, robotics kits) — filter by envelope mm, free flow, max pressure, noise dBA, voltage.
+- Proportional and on/off valves (SMC, Festo, Clippard-class catalogs) — Cv/flow, response ms, port size, power.
+- Bladder/muscle kits and braid stock — lab vendors and soft-robotics suppliers; track MOQ and lead time.
+**Process:** Build a 3-column shortlist (primary / alternate / reject-reason) from distributor search; attach datasheet PDF links before any PROCEED-PAPER claim on sourcing.
+**DFM:** Prefer standard tube OD and push-to-connect fittings; custom manifolds only after topology fork is locked.
+**Honest gap:** Naming a catalog class is research; naming a locked MPN without a datasheet in hand is not earned.`,
+  },
 ];
 
 export function searchKnowledge(query: string, limit = 6): KnowledgeEntry[] {

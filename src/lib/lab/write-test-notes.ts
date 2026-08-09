@@ -89,6 +89,21 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
       (s) =>
         `- **${s.expertName}** (${s.shortTitle}): ${s.score}% fit · conf ${s.confidence}% · ${s.pass ? "pass" : "fail"}`,
     ),
+    ``,
+    `## Research options offered (from lab knowledge library)`,
+    `Not invented measurements. Design forks grounded in curated research entries.`,
+    ...ev.specialistScores.flatMap((s) => {
+      const opts = s.researchOptions ?? [];
+      if (!opts.length) return [] as string[];
+      return [
+        ``,
+        `### ${s.shortTitle}`,
+        ...opts.map((o) => `- ${o}`),
+      ];
+    }),
+    ev.specialistScores.every((s) => !(s.researchOptions && s.researchOptions.length))
+      ? `- (no library hits for this package — expand knowledge or run Intelligence Research)`
+      : "",
   ].join("\n");
 
   const trailTag = sub.key.replace(/[^a-z0-9/-]+/gi, "-");
@@ -129,6 +144,11 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
       ``,
       `## Required next`,
       s.requiredNext.length ? s.requiredNext.map((n) => `- ${n}`).join("\n") : "- (none)",
+      ``,
+      `## Research options (lab knowledge)`,
+      s.researchOptions?.length
+        ? s.researchOptions.map((o) => `- ${o}`).join("\n")
+        : "- (none matched for this domain)",
     ].join("\n");
 
     entries.push({

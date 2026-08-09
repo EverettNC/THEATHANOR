@@ -86,6 +86,11 @@ export interface SpecialistScore {
   findings: string[];
   risks: string[];
   requiredNext: string[];
+  /**
+   * Options drawn from curated lab knowledge (research library) —
+   * design forks the specialist is offering, not invented measurements.
+   */
+  researchOptions?: string[];
 }
 
 export interface LabEvaluation {
