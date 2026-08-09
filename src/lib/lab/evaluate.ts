@@ -1305,9 +1305,9 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     blockers: uniqueBlockers,
     nextActions: uniqueNext,
     engineNote:
-      "Architecture gate (local rules) · not live NVIDIA/xAI · instant by design. Fit is a weighted synthetic rubric — not six human experts. Sourcing ≠ empirical. Closure = design-target arithmetic (e.g. power corners). For live prose use Research with Conductor Live.",
+      "Product Lab architecture gate — instant, local, no live model call. Scores fit / sourcing / empirical / closure against the package you submitted. Role panels pull design options from the lab research library (curated knowledge). Sourcing ≠ empirical. Live multi-agent prose is Intelligence → Research with Conductor Live when you want that path.",
     panelNote:
-      "SYNTHETIC PANEL — role rubrics only (not named human sign-off). Confidence is derived from score+sourcing, not independent specialist votes.",
+      "Role panel (AI Systems, Mechanics, Controls, …): each axis scores the package and offers research-library options for its domain. Not a human sign-off and not a live NVIDIA/xAI consult. Confidence tracks score + sourcing completeness.",
     closureNote,
     closurePass,
     closureCornersPass,

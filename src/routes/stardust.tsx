@@ -97,8 +97,8 @@ function StardustPage() {
                 Product Lab · Stardust subject
               </p>
               <p className="text-xs leading-relaxed text-fg-muted">
-                Score the body here — separate from Sheath. Architecture gate is local (instant). Live
-                NVIDIA is Research only.
+                Score the body here — separate from Sheath. Local gate scores the package and offers
+                research-library options. Live multi-agent prose is Intelligence → Research.
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {FOCUS_OPTIONS.map((f) => (

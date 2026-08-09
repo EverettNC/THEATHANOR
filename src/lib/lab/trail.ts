@@ -163,7 +163,7 @@ export function exportTrailMarkdown(history: LabEvaluation[]): string {
     `Exported: ${new Date().toISOString()}`,
     `Runs: ${chrono.length}`,
     ``,
-    `Architecture gate only (local rules). Sourcing ≠ empirical. Not live NVIDIA/xAI.`,
+    `Product Lab architecture gate (local, instant). Role options from research library. Sourcing ≠ empirical. Live prose = Research + Conductor.`,
     ``,
     `## Chronological log`,
     ``,

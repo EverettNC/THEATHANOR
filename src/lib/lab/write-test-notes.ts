@@ -36,12 +36,12 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
 
   const engineLine = `**Engine:** ${
     ev.engineNote ??
-    "Architecture gate (local rules) · not a live NVIDIA/xAI call · instant by design."
+    "Product Lab architecture gate — instant, local. Scores the package; research options from lab knowledge library. Live prose = Research + Conductor."
   }`;
 
   const panelLine = `**Panel:** ${
     ev.panelNote ??
-    "SYNTHETIC — role rubrics only, not named human experts."
+    "Role panel scores each domain and offers research-library options — not human sign-off, not a live model consult."
   }`;
 
   const summaryBody = [
