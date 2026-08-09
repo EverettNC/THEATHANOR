@@ -9,7 +9,7 @@ export const STARDUST_META = {
   role: "Physical execution layer",
   mandate: "It has to work in the real world. Reality over theory.",
   summary:
-    "A completely decentralized, pneumatically driven robotic body that operates without a central computational nervous system. Commands and power arrive across an absolute physical air-gap. Built for biological-level dexterity and trauma-aware physical interaction with zero single points of mechanical failure.",
+    "A completely decentralized, pneumatically driven robotic body that operates without a central computational nervous system. Commands and power arrive across the Sheath’s material air-gap (dielectric spacing — not free-float maglev; magnets assist power/command only). Built for biological-level dexterity and trauma-aware physical interaction with zero single points of mechanical failure.",
   tagline: "Heavy-metal resilience meets trauma-aware precision.",
 } as const;
 
@@ -46,9 +46,9 @@ export const STARDUST_PILLARS: StardustPillar[] = [
   },
   {
     id: "soft-touch",
-    title: 'Biological "Soft-Touch" Dynamics',
+    title: "Biological Soft-Touch Dynamics",
     short: "Trauma-aware limbs",
-    body: "Electric servos are inherently rigid and dangerous in clinical contact. Compressed air naturally compresses — spongy, shock-absorbing resistance hardwired into the limbs.",
+    body: "Electric servos are inherently rigid and dangerous in clinical contact. Compressed air naturally compresses — spongy, shock-absorbing resistance built into the limbs.",
     bullets: [
       "Kinetic yield under patient or load shift",
       "Organic-muscle-like give instead of stripping gears",

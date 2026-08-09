@@ -1,5 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Sparkles, Wind, Hand, Cpu } from "lucide-react";
+import { useState } from "react";
+import {
+  ArrowRight,
+  FlaskConical,
+  Sparkles,
+  Wind,
+  Hand,
+  Cpu,
+} from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -9,10 +17,59 @@ import {
   STARDUST_PILLARS,
   STARDUST_ZONES,
 } from "@/lib/stardust/architecture";
+import {
+  runTestFromStardust,
+  type StardustFocus,
+} from "@/lib/lab/from-stardust";
+import { useProductLabStore } from "@/lib/lab/store";
+import { useLabStore } from "@/lib/research/store";
+import type { LabEvaluation } from "@/lib/lab/types";
+import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/stardust")({ component: StardustPage });
 
+const FOCUS_OPTIONS: { id: StardustFocus; label: string }[] = [
+  { id: "full", label: "Full matrix" },
+  { id: "micro-nodes", label: "Micro-nodes" },
+  { id: "pneumatics", label: "Pneumatics" },
+  { id: "soft-touch", label: "Soft-touch" },
+  { id: "tactile", label: "Tactile return" },
+];
+
 function StardustPage() {
+  const [focus, setFocus] = useState<StardustFocus>("full");
+  const [testing, setTesting] = useState(false);
+  const [lastTest, setLastTest] = useState<LabEvaluation | null>(null);
+  const addEvaluation = useProductLabStore((s) => s.addEvaluation);
+  const addNotebook = useLabStore((s) => s.addNotebook);
+
+  const runTest = (focusOverride?: StardustFocus) => {
+    const f = focusOverride ?? focus;
+    setTesting(true);
+    try {
+      const { evaluation, notebookEntries } = runTestFromStardust(f);
+      addEvaluation(evaluation);
+      for (const n of notebookEntries) addNotebook(n);
+      setLastTest(evaluation);
+      const label = `${evaluation.overallPercent}% ${evaluation.verdict}`;
+      // HOLD/CAUTION are real gate results, not crashes — don't toast.error them
+      if (evaluation.verdict === "hold" || evaluation.verdict === "reject") {
+        toast.message(`Stardust gate · ${label}`, {
+          description: "Notes → Notebook · Open Product Lab for detail",
+        });
+      } else {
+        toast.success(`Stardust gate · ${label} · notes → Notebook`);
+      }
+    } catch (e) {
+      const msg = e instanceof Error ? e.message : "Stardust test failed";
+      console.error("[stardust] run test", e);
+      toast.error(msg);
+    } finally {
+      setTesting(false);
+    }
+  };
+
   return (
     <AthanorShell>
       <div className="space-y-8">
@@ -21,7 +78,7 @@ function StardustPage() {
           <div className="relative space-y-3">
             <div className="flex flex-wrap gap-2">
               <Badge variant="accent">Spec B · Body</Badge>
-              <Badge variant="default">Execution layer</Badge>
+              <Badge variant="default">Execution layer · not Sheath</Badge>
             </div>
             <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">
               {STARDUST_META.name}
@@ -30,34 +87,104 @@ function StardustPage() {
               {STARDUST_META.summary}
             </p>
             <p className="font-mono text-sm text-violet">{STARDUST_META.mandate}</p>
-            <div className="flex flex-wrap gap-2 pt-2">
-              <Button asChild variant="accent">
-                <Link to="/lab">
-                  Score parts in Product Lab
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </Button>
-              <Button asChild variant="secondary">
-                <Link to="/integration">Marry to Sheath in Integration</Link>
-              </Button>
-              <Button asChild variant="secondary">
-                <Link
-                  to="/research"
-                  search={{
-                    q: "Design review: Stardust decentralized micro-node pneumatic chassis with capacitive apportionment and soft-touch trauma-aware limbs. Failure modes and DFM.",
-                    mode: "team",
-                  }}
+
+            {/* Lab actions — same workbench pattern as Sheath */}
+            <div className="mt-4 space-y-3 rounded-xl border border-violet/25 bg-violet/5 p-4">
+              <p className="text-xs font-semibold uppercase tracking-wider text-violet">
+                Product Lab · Stardust subject
+              </p>
+              <p className="text-xs leading-relaxed text-fg-muted">
+                Score the body here — separate from Sheath. Architecture gate is local (instant). Live
+                NVIDIA is Research only.
+              </p>
+              <div className="flex flex-wrap gap-1.5">
+                {FOCUS_OPTIONS.map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setFocus(f.id)}
+                    className={cn(
+                      "rounded-full border px-3 py-1 text-xs font-medium transition-colors",
+                      focus === f.id
+                        ? "border-violet/50 bg-violet/20 text-fg"
+                        : "border-line bg-panel text-fg-3 hover:border-line-2 hover:text-fg",
+                    )}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="accent"
+                  onClick={() => runTest()}
+                  disabled={testing}
                 >
-                  Consult Intelligence
-                </Link>
-              </Button>
+                  <FlaskConical className="h-4 w-4" />
+                  {testing ? "Testing…" : "Run test"}
+                </Button>
+                <Button asChild variant="secondary">
+                  <Link to="/lab">Open Product Lab form</Link>
+                </Button>
+                <Button asChild variant="secondary">
+                  <Link to="/integration">Integration (marriage)</Link>
+                </Button>
+                <Button asChild variant="ghost">
+                  <Link to="/sheath">Sheath (mind house)</Link>
+                </Button>
+                <Button asChild variant="ghost">
+                  <Link
+                    to="/research"
+                    search={{
+                      q: "Stardust chassis only: decentralized micro-pneumatics, soft-touch yield, tactile return without copper into core. Failure modes and DFM. Do not redesign the Sheath.",
+                      mode: "team",
+                    }}
+                  >
+                    Consult Intelligence
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </Button>
+              </div>
+              {lastTest ? (
+                <div className="rounded-lg border border-line bg-panel-2/80 px-3 py-2 text-sm">
+                  <span className="font-semibold text-fg">Last Stardust test:</span>{" "}
+                  <span className="font-mono text-teal">{lastTest.overallPercent}%</span> ·{" "}
+                  <span className="uppercase text-amber">{lastTest.verdict}</span>
+                  <span className="text-fg-3">
+                    {" "}
+                    · sourcing {lastTest.sourcingPercent ?? lastTest.evidencePercent}% · empirical{" "}
+                    {lastTest.empiricalPercent ?? 0}%
+                  </span>
+                  <div className="mt-1 flex flex-wrap gap-2">
+                    <Link
+                      to="/notebook"
+                      className="text-xs text-teal underline-offset-2 hover:underline"
+                    >
+                      Open notes
+                    </Link>
+                    <Link
+                      to="/lab"
+                      className="text-xs text-fg-muted underline-offset-2 hover:underline"
+                    >
+                      Full lab
+                    </Link>
+                  </div>
+                </div>
+              ) : null}
             </div>
           </div>
         </header>
 
         <section className="grid gap-4 lg:grid-cols-2">
           {STARDUST_PILLARS.map((p) => (
-            <Card key={p.id} className="border-line bg-panel">
+            <Card
+              key={p.id}
+              className={cn(
+                "border-line bg-panel",
+                focus !== "full" && focus === p.id && "ring-1 ring-violet/40",
+              )}
+            >
               <CardHeader className="pb-2">
                 <div className="flex items-center gap-2">
                   {p.id === "pneumatics" ? (
@@ -83,6 +210,20 @@ function StardustPage() {
                     </li>
                   ))}
                 </ul>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  disabled={testing}
+                  onClick={() => {
+                    const pillarFocus = p.id as StardustFocus;
+                    setFocus(pillarFocus);
+                    runTest(pillarFocus);
+                  }}
+                >
+                  <FlaskConical className="h-3.5 w-3.5" />
+                  Test this pillar
+                </Button>
               </CardContent>
             </Card>
           ))}
@@ -91,8 +232,8 @@ function StardustPage() {
         <section className="space-y-3">
           <h2 className="font-display text-lg font-semibold text-fg">Body zones</h2>
           <p className="text-sm text-fg-muted">
-            Localized actuation. No central compressor trunk. Gloves are chassis sensory
-            peripherals — not A1 Sheath collar geometry.
+            Localized actuation. No central compressor trunk. Gloves are chassis sensory peripherals
+            — not A1 Sheath collar geometry.
           </p>
           <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             {STARDUST_ZONES.map((z) => (
