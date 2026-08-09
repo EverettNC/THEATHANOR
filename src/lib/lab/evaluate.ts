@@ -157,8 +157,13 @@ function primaryExperts(
     if (category === "pvdf-piezo") {
       sheathPanel.push("sophia");
     }
-    // Soft-matrix: collar elastomer OR rigid planar coils flexing in flare (P3)
-    if (category === "silicone-elastomer" || category === "litz-coil" || category === "lto-cell") {
+    // Soft-matrix: collar elastomer, coils in flare, or field-interface (P4) claims
+    if (
+      category === "silicone-elastomer" ||
+      category === "litz-coil" ||
+      category === "lto-cell" ||
+      category === "electronics"
+    ) {
       sheathPanel.push("leo");
     }
     return [...new Set(sheathPanel)];

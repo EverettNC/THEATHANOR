@@ -821,24 +821,24 @@ export const SHEATH_PHASES: SheathPhase[] = [
     title: "The Stardust Matrix",
     subtitle: "Decentralized Actuation",
     claim:
-      "Soft-touch micro-movement. Passive nodes. Baseline tension from recycled discharge.",
+      "Sheath-side field interface for Stardust wake — housing and carrier only. Soft-touch lives in the chassis nodes, not inside the collar as a second robot.",
     visual:
-      "Same beautiful collar. Front breastplate drop ~3 in over the sternum for Stardust field volume — soft luminous dust under pliable silicone. Shoulders stay free. Passive micro-nodes, not a harness.",
+      "Same beautiful collar. Front breastplate drop ~3 in over the sternum for Stardust field volume — soft luminous dust under pliable silicone. Shoulders stay free. This plate is the Sheath field surface, not a limb harness.",
     pitch:
-      "Passive nodes wake under the Sheath field, read frequency-modulated command, execute granular soft-touch motion. Residual millisecond charge becomes distributed readiness — no centralized servo heat trunk.",
+      "P4 on the Sheath is the field interface: FM magnetic carrier (auth OPEN) and energy wash that can wake passive chassis Stardust nodes. Soft-touch micro-movement and baseline tension recycle are chassis-node behaviors under that field — out of scope to redesign here. Residual node discharge is a chassis energy story; Sheath work is material gap + sealed carrier + fail-closed if unauthenticated.",
     stack: [
-      "Passive Stardust nodes",
-      "FM magnetic carrier",
-      "Soft-touch fidelity",
-      "Baseline tension recycle",
+      "Sheath field / flare volume",
+      "FM magnetic carrier (auth OPEN)",
+      "Stardust wake interface (chassis nodes)",
+      "Not a limb soft-robot redesign",
     ],
     protects: [
-      "No single-point servo trunk failure",
-      "Dispersed thermal load",
-      "High-fidelity micro-gesture without core exposure",
+      "Command stays across material gap (no copper mind bus)",
+      "Unauthenticated carrier must fail closed at core",
+      "Soft-touch execution stays in chassis nodes — not hardwired into Sheath core",
     ],
     compoundsInto:
-      "Full progressive stack: barrier → sensory triad → power → stardust.",
+      "Full progressive stack closed on paper: barrier → sensory triad → power → field interface. Chassis Stardust is a separate test.",
     accent: "violet",
     plate: "/media/sheath/patent/a1_dim_stardust_p4.jpg",
     visionPlate: "/media/sheath/product/stardust_vision.jpg",
