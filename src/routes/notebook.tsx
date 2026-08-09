@@ -60,10 +60,17 @@ function NotebookPage() {
               <Link to="/lab" className="text-teal underline-offset-2 hover:underline">
                 Product Lab
               </Link>
-              ). You can still add a manual note. Speak / Download work on any entry.
+              ). Ordered run history lives on the{" "}
+              <Link to="/trail" className="text-teal underline-offset-2 hover:underline">
+                Test trail
+              </Link>
+              . You can still add a manual note. Speak / Download work on any entry.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
+            <Button asChild variant="secondary" className="min-h-11">
+              <Link to="/trail">Test trail</Link>
+            </Button>
             <Button asChild variant="accent" className="min-h-11">
               <Link to="/lab">Run a test</Link>
             </Button>

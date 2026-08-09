@@ -2,11 +2,14 @@
  * When specialists finish a Product Lab run, their notes land in the Notebook.
  * That is the notebook’s job — their log of the test, not Everett’s freeform diary
  * (he can still add manual notes).
+ *
+ * Prefer calling this AFTER store.addEvaluation so trail run # / Δ are stamped.
  */
 
 import type { LabEvaluation } from "./types";
 import type { ExpertId } from "@/lib/research/experts";
 import { CATEGORY_LABELS, TARGET_LABELS, VERDICT_THRESHOLDS } from "./types";
+import { formatFitDelta, subjectFromEvaluation } from "./trail";
 
 export interface NotebookWrite {
   title: string;
@@ -23,6 +26,13 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
   const target = TARGET_LABELS[ev.intake.targetSystem] ?? ev.intake.targetSystem;
   const sourcing = ev.sourcingPercent ?? ev.evidencePercent;
   const empirical = ev.empiricalPercent ?? 0;
+  const sub = subjectFromEvaluation(ev);
+  const runN = ev.trailRunNumber != null ? `#${ev.trailRunNumber}` : "—";
+  const delta = formatFitDelta(ev.trailFitDelta);
+  const priorLine =
+    ev.trailPriorFit != null
+      ? `${ev.trailPriorFit}% ${ev.trailPriorVerdict ?? "?"} → ${ev.overallPercent}% ${ev.verdict} (Δ ${delta} pp)`
+      : `first run in lane · ${ev.overallPercent}% ${ev.verdict}`;
 
   const engineLine = `**Engine:** ${
     ev.engineNote ??
@@ -39,6 +49,11 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
     ``,
     engineLine,
     panelLine,
+    ``,
+    `## Trail`,
+    `**Run:** ${runN} · **Id:** \`${ev.id}\``,
+    `**Subject:** ${sub.label} (\`${sub.key}\`) · family ${sub.family}`,
+    `**Progression:** ${priorLine}`,
     ``,
     `**When:** ${when}`,
     `**Vendor:** ${ev.intake.vendor || "—"} · **MPN:** ${ev.intake.partNumber || "—"}`,
@@ -76,11 +91,21 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
     ),
   ].join("\n");
 
+  const trailTag = sub.key.replace(/[^a-z0-9/-]+/gi, "-");
   const entries: NotebookWrite[] = [
     {
-      title: `Test · ${part} · ${ev.overallPercent}% · ${ev.verdict}`,
+      title: `Run ${runN} · ${part} · ${ev.overallPercent}% · ${ev.verdict}`,
       body: summaryBody,
-      tags: ["product-lab", "test-run", ev.verdict, "panel-summary", "synthetic-rubric"],
+      tags: [
+        "product-lab",
+        "test-run",
+        "trail",
+        ev.verdict,
+        "panel-summary",
+        "synthetic-rubric",
+        sub.family,
+        trailTag,
+      ],
     },
   ];
 
@@ -91,9 +116,10 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
       `**Not a human expert sign-off.** Local architecture gate only.`,
       ``,
       `**Part:** ${part}`,
+      `**Trail run:** ${runN} · ${sub.label}`,
       `**Domain:** ${s.shortTitle}`,
       `**Score:** ${s.score}% · **Confidence:** ${s.confidence}% · **Gate:** ${s.pass ? "PASS" : "FAIL"}`,
-      `**Run:** ${ev.id}`,
+      `**Run id:** ${ev.id}`,
       ``,
       `## Findings`,
       s.findings.length ? s.findings.map((f) => `- ${f}`).join("\n") : "- (none logged)",
@@ -108,7 +134,15 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
     entries.push({
       title: `${s.shortTitle} · ${part} · ${s.score}%`,
       body,
-      tags: ["product-lab", "specialist-note", "synthetic-rubric", s.expertId, ev.verdict],
+      tags: [
+        "product-lab",
+        "specialist-note",
+        "synthetic-rubric",
+        "trail",
+        s.expertId,
+        ev.verdict,
+        sub.family,
+      ],
       expertId: s.expertId,
     });
   }

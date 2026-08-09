@@ -9,6 +9,7 @@ import {
 import { SHEATH_PHASES, SHEATH_PATENT_PLATES, type SheathPhaseId } from "@/lib/sheath/architecture";
 import { runTestFromSheathCanvas } from "@/lib/lab/from-sheath-canvas";
 import { useProductLabStore } from "@/lib/lab/store";
+import { buildTestNotebookEntries } from "@/lib/lab/write-test-notes";
 import { useLabStore } from "@/lib/research/store";
 import type { LabEvaluation } from "@/lib/lab/types";
 import { toast } from "sonner";
@@ -116,7 +117,7 @@ export function SheathCanvas({
   const runCanvasTest = () => {
     setTesting(true);
     try {
-      const { evaluation, notebookEntries } = runTestFromSheathCanvas({
+      const { evaluation } = runTestFromSheathCanvas({
         phaseId,
         mode,
         upperText,
@@ -125,13 +126,16 @@ export function SheathCanvas({
         showDimensions,
         showSpecs,
       });
-      addEvaluation(evaluation);
-      for (const n of notebookEntries) {
+      const stamped = addEvaluation(evaluation);
+      const notes = buildTestNotebookEntries(stamped);
+      for (const n of notes) {
         addNotebook(n);
       }
-      setLastTest(evaluation);
+      setLastTest(stamped);
+      const run =
+        stamped.trailRunNumber != null ? `run #${stamped.trailRunNumber}` : "run";
       toast.success(
-        `Architecture gate · ${evaluation.overallPercent}% ${evaluation.verdict} · not live AI · notes → Notebook`,
+        `Sheath ${run} · ${stamped.overallPercent}% ${stamped.verdict} · trail + notes`,
       );
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Test failed";

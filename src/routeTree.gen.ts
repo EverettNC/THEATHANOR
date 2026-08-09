@@ -22,6 +22,7 @@ import { Route as RoboticsRouteImport } from './routes/robotics'
 import { Route as SheathRouteImport } from './routes/sheath'
 import { Route as StardustRouteImport } from './routes/stardust'
 import { Route as TeamRouteImport } from './routes/team'
+import { Route as TrailRouteImport } from './routes/trail'
 import { Route as VoicesRouteImport } from './routes/voices'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiStudioHealthRouteImport } from './routes/api/studio/health'
@@ -94,6 +95,11 @@ const TeamRoute = TeamRouteImport.update({
   path: '/team',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrailRoute = TrailRouteImport.update({
+  id: '/trail',
+  path: '/trail',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const VoicesRoute = VoicesRouteImport.update({
   id: '/voices',
   path: '/voices',
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/sheath': typeof SheathRoute
   '/stardust': typeof StardustRoute
   '/team': typeof TeamRoute
+  '/trail': typeof TrailRoute
   '/voices': typeof VoicesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/studio/health': typeof ApiStudioHealthRoute
@@ -161,6 +168,7 @@ export interface FileRoutesByTo {
   '/sheath': typeof SheathRoute
   '/stardust': typeof StardustRoute
   '/team': typeof TeamRoute
+  '/trail': typeof TrailRoute
   '/voices': typeof VoicesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/studio/health': typeof ApiStudioHealthRoute
@@ -183,6 +191,7 @@ export interface FileRoutesById {
   '/sheath': typeof SheathRoute
   '/stardust': typeof StardustRoute
   '/team': typeof TeamRoute
+  '/trail': typeof TrailRoute
   '/voices': typeof VoicesRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/studio/health': typeof ApiStudioHealthRoute
@@ -206,6 +215,7 @@ export interface FileRouteTypes {
     | '/sheath'
     | '/stardust'
     | '/team'
+    | '/trail'
     | '/voices'
     | '/api/auth/$'
     | '/api/studio/health'
@@ -227,6 +237,7 @@ export interface FileRouteTypes {
     | '/sheath'
     | '/stardust'
     | '/team'
+    | '/trail'
     | '/voices'
     | '/api/auth/$'
     | '/api/studio/health'
@@ -248,6 +259,7 @@ export interface FileRouteTypes {
     | '/sheath'
     | '/stardust'
     | '/team'
+    | '/trail'
     | '/voices'
     | '/api/auth/$'
     | '/api/studio/health'
@@ -270,6 +282,7 @@ export interface RootRouteChildren {
   SheathRoute: typeof SheathRoute
   StardustRoute: typeof StardustRoute
   TeamRoute: typeof TeamRoute
+  TrailRoute: typeof TrailRoute
   VoicesRoute: typeof VoicesRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiStudioHealthRoute: typeof ApiStudioHealthRoute
@@ -370,6 +383,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeamRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trail': {
+      id: '/trail'
+      path: '/trail'
+      fullPath: '/trail'
+      preLoaderRoute: typeof TrailRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/voices': {
       id: '/voices'
       path: '/voices'
@@ -441,6 +461,7 @@ const rootRouteChildren: RootRouteChildren = {
   SheathRoute: SheathRoute,
   StardustRoute: StardustRoute,
   TeamRoute: TeamRoute,
+  TrailRoute: TrailRoute,
   VoicesRoute: VoicesRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiStudioHealthRoute: ApiStudioHealthRoute,

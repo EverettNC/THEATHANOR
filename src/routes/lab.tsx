@@ -316,16 +316,18 @@ function ProductLabPage() {
       return;
     }
     const ev = evaluateProduct(intake);
-    setResult(ev);
-    addEvaluation(ev);
+    const stamped = addEvaluation(ev);
+    setResult(stamped);
 
-    // Notebook = their test notes (panel summary + each specialist)
-    const notes = buildTestNotebookEntries(ev);
+    // Notebook after trail stamp so run # / Δ land in the note
+    const notes = buildTestNotebookEntries(stamped);
     for (const n of notes) {
       addNotebook(n);
     }
+    const run =
+      stamped.trailRunNumber != null ? `#${stamped.trailRunNumber}` : "run";
     toast.success(
-      `Test complete · ${ev.overallPercent}% ${ev.verdict} · ${notes.length} notes → Notebook`,
+      `Trail ${run} · ${stamped.overallPercent}% ${stamped.verdict} · ${notes.length} notes`,
     );
   }
 
@@ -353,13 +355,20 @@ function ProductLabPage() {
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
             <strong className="text-fg">Your test desk.</strong> Enter a part, theory, or product.
-            Hit run — specialists score fit % and write their notes into the{" "}
+            Hit run — specialists score fit %, stamp the{" "}
+            <Link to="/trail" className="text-teal underline-offset-2 hover:underline">
+              Test trail
+            </Link>
+            , and write notes into the{" "}
             <Link to="/notebook" className="text-teal underline-offset-2 hover:underline">
               Notebook
             </Link>
             . Conductor API key powers deeper Research consults; this gate runs even offline.
           </p>
           <div className="flex flex-wrap gap-2">
+            <Button asChild size="sm" variant="accent">
+              <Link to="/trail">Open test trail</Link>
+            </Button>
             <Button asChild size="sm" variant="secondary">
               <Link to="/notebook">Open their notes</Link>
             </Button>
@@ -539,9 +548,17 @@ function ProductLabPage() {
 
             {history.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">
-                  Recent runs ({history.length})
-                </h3>
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">
+                    Trail · recent ({history.length})
+                  </h3>
+                  <Link
+                    to="/trail"
+                    className="text-[11px] text-teal underline-offset-2 hover:underline"
+                  >
+                    Full trail
+                  </Link>
+                </div>
                 <ul className="space-y-1.5">
                   {history.slice(0, 8).map((h) => {
                     const m = verdictMeta(h.verdict);
@@ -555,9 +572,15 @@ function ProductLabPage() {
                           onClick={() => loadHistory(h)}
                           className="min-w-0 flex-1 text-left hover:text-teal"
                         >
+                          <span className="font-mono text-[11px] text-fg-subtle">
+                            {h.trailRunNumber != null ? `#${h.trailRunNumber}` : "·"}{" "}
+                          </span>
                           <span className="font-medium text-fg">{h.intake.name}</span>
                           <span className="ml-2 tabular-nums text-fg-subtle">
                             {h.overallPercent}% · {m.label}
+                            {h.trailFitDelta != null
+                              ? ` · Δ${h.trailFitDelta > 0 ? "+" : ""}${h.trailFitDelta}`
+                              : ""}
                           </span>
                         </button>
                         <button

@@ -17,7 +17,6 @@ import {
 import type { SheathCanvasMode } from "@/lib/sheath/canvas";
 import { evaluateProduct } from "./evaluate";
 import type { ProductCategory, ProductIntake } from "./types";
-import { buildTestNotebookEntries } from "./write-test-notes";
 
 export interface SheathCanvasTestContext {
   phaseId: SheathPhaseId;
@@ -130,9 +129,9 @@ export function intakeFromSheathCanvas(ctx: SheathCanvasTestContext): ProductInt
   };
 }
 
+/** Evaluate only — stamp trail + notebook notes at the call site via store.addEvaluation. */
 export function runTestFromSheathCanvas(ctx: SheathCanvasTestContext) {
   const intake = intakeFromSheathCanvas(ctx);
   const evaluation = evaluateProduct(intake);
-  const notebookEntries = buildTestNotebookEntries(evaluation);
-  return { evaluation, notebookEntries };
+  return { evaluation };
 }

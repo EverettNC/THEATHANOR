@@ -121,6 +121,22 @@ export interface LabEvaluation {
   closurePass?: boolean;
   closureCornersPass?: number;
   closureCornersTotal?: number;
+
+  /* ── Test trail (audit lineage) ── */
+  /** Monotonic run number in this browser trail (1, 2, 3…) */
+  trailRunNumber?: number;
+  /** Stable subject key e.g. stardust/pneumatics · sheath/p1 · lab/general */
+  trailSubject?: string;
+  /** Human label for the subject lane */
+  trailSubjectLabel?: string;
+  /** Family: stardust | sheath | integration | lab */
+  trailFamily?: "stardust" | "sheath" | "integration" | "lab";
+  /** Prior run id on the same subject (if any) */
+  trailPriorId?: string;
+  trailPriorFit?: number;
+  trailPriorVerdict?: Verdict;
+  /** Fit delta vs prior same subject (percentage points) */
+  trailFitDelta?: number;
 }
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {

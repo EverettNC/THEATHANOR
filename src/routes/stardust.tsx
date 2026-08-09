@@ -22,6 +22,7 @@ import {
   type StardustFocus,
 } from "@/lib/lab/from-stardust";
 import { useProductLabStore } from "@/lib/lab/store";
+import { buildTestNotebookEntries } from "@/lib/lab/write-test-notes";
 import { useLabStore } from "@/lib/research/store";
 import type { LabEvaluation } from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
@@ -48,18 +49,20 @@ function StardustPage() {
     const f = focusOverride ?? focus;
     setTesting(true);
     try {
-      const { evaluation, notebookEntries } = runTestFromStardust(f);
-      addEvaluation(evaluation);
-      for (const n of notebookEntries) addNotebook(n);
-      setLastTest(evaluation);
-      const label = `${evaluation.overallPercent}% ${evaluation.verdict}`;
+      const { evaluation } = runTestFromStardust(f);
+      const stamped = addEvaluation(evaluation);
+      const notes = buildTestNotebookEntries(stamped);
+      for (const n of notes) addNotebook(n);
+      setLastTest(stamped);
+      const run = stamped.trailRunNumber != null ? `#${stamped.trailRunNumber}` : "run";
+      const label = `${stamped.overallPercent}% ${stamped.verdict}`;
       // HOLD/CAUTION are real gate results, not crashes — don't toast.error them
-      if (evaluation.verdict === "hold" || evaluation.verdict === "reject") {
-        toast.message(`Stardust gate · ${label}`, {
-          description: "Notes → Notebook · Open Product Lab for detail",
+      if (stamped.verdict === "hold" || stamped.verdict === "reject") {
+        toast.message(`Stardust ${run} · ${label}`, {
+          description: "Trail + Notebook updated",
         });
       } else {
-        toast.success(`Stardust gate · ${label} · notes → Notebook`);
+        toast.success(`Stardust ${run} · ${label} · trail + notes`);
       }
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Stardust test failed";
@@ -148,20 +151,32 @@ function StardustPage() {
               </div>
               {lastTest ? (
                 <div className="rounded-lg border border-line bg-panel-2/80 px-3 py-2 text-sm">
-                  <span className="font-semibold text-fg">Last Stardust test:</span>{" "}
+                  <span className="font-semibold text-fg">
+                    Last trail run
+                    {lastTest.trailRunNumber != null ? ` #${lastTest.trailRunNumber}` : ""}:
+                  </span>{" "}
                   <span className="font-mono text-teal">{lastTest.overallPercent}%</span> ·{" "}
                   <span className="uppercase text-amber">{lastTest.verdict}</span>
                   <span className="text-fg-3">
                     {" "}
                     · sourcing {lastTest.sourcingPercent ?? lastTest.evidencePercent}% · empirical{" "}
                     {lastTest.empiricalPercent ?? 0}%
+                    {lastTest.trailFitDelta != null
+                      ? ` · Δ ${lastTest.trailFitDelta > 0 ? "+" : ""}${lastTest.trailFitDelta} pp`
+                      : ""}
                   </span>
                   <div className="mt-1 flex flex-wrap gap-2">
                     <Link
-                      to="/notebook"
+                      to="/trail"
                       className="text-xs text-teal underline-offset-2 hover:underline"
                     >
-                      Open notes
+                      Open test trail
+                    </Link>
+                    <Link
+                      to="/notebook"
+                      className="text-xs text-fg-muted underline-offset-2 hover:underline"
+                    >
+                      Notes
                     </Link>
                     <Link
                       to="/lab"

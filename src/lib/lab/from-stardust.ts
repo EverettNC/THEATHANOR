@@ -10,7 +10,6 @@ import {
 } from "@/lib/stardust/architecture";
 import { evaluateProduct } from "./evaluate";
 import type { ProductCategory, ProductIntake, TargetSystem } from "./types";
-import { buildTestNotebookEntries } from "./write-test-notes";
 
 export type StardustFocus =
   | "full"
@@ -104,9 +103,9 @@ export function intakeFromStardust(focus: StardustFocus = "full"): ProductIntake
   };
 }
 
+/** Evaluate only — stamp trail + notebook notes at the call site via store.addEvaluation. */
 export function runTestFromStardust(focus: StardustFocus = "full") {
   const intake = intakeFromStardust(focus);
   const evaluation = evaluateProduct(intake);
-  const notebookEntries = buildTestNotebookEntries(evaluation);
-  return { evaluation, notebookEntries };
+  return { evaluation };
 }

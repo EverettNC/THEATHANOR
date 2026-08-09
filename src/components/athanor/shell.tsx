@@ -7,6 +7,7 @@ import {
   Cpu,
   Flame,
   FlaskConical,
+  GitBranch,
   LayoutDashboard,
   Menu,
   MessageSquareText,
@@ -32,6 +33,7 @@ const PRIMARY = [
 /** Robotics Division — physical infrastructure */
 const ROBOTICS = [
   { to: "/lab", label: "Product Lab", icon: FlaskConical },
+  { to: "/trail", label: "Test trail", icon: GitBranch },
   { to: "/sheath", label: "The Sheath", icon: Shield },
   { to: "/stardust", label: "Stardust", icon: Sparkles },
   { to: "/integration", label: "Integration", icon: Workflow },
@@ -91,6 +93,7 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
   const roboticsActive =
     isActive("/robotics") ||
     isActive("/lab") ||
+    isActive("/trail") ||
     isActive("/sheath") ||
     isActive("/stardust") ||
     isActive("/integration");
