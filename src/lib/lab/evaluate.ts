@@ -43,6 +43,30 @@ function hasAny(text: string, words: string[]): boolean {
   return words.some((w) => text.includes(w.toLowerCase()));
 }
 
+/**
+ * True only if phrase appears as a real claim/dependency — not inside
+ * "out of scope / do not / avoid" language (which was causing false REJECT).
+ */
+function claimsPositive(text: string, phrases: string[]): boolean {
+  const t = text.toLowerCase();
+  for (const phrase of phrases) {
+    const p = phrase.toLowerCase();
+    let from = 0;
+    while (from < t.length) {
+      const idx = t.indexOf(p, from);
+      if (idx < 0) break;
+      const window = t.slice(Math.max(0, idx - 100), Math.min(t.length, idx + p.length + 40));
+      const negated =
+        /out of scope|do not|don't|does not|without\b|avoid|exclude|never use|not evaluate|no\s+central|not a |not the |separate .*test|not require/i.test(
+          window,
+        );
+      if (!negated) return true;
+      from = idx + p.length;
+    }
+  }
+  return false;
+}
+
 function clamp(n: number, lo = 0, hi = 100) {
   return Math.max(lo, Math.min(hi, Math.round(n)));
 }
@@ -293,9 +317,11 @@ function evalElena(intake: ProductIntake, text: string, evidence: number): Domai
     findings.push("Geometry supports proximity execution (power at the joint).");
   }
 
-  if (hasAny(text, ["central compressor", "shop air only", "plant air"])) {
+  // Only if they *claim* to depend on shop air — not if they list it as out of scope
+  if (claimsPositive(text, ["central compressor", "shop air only", "plant air", "shop-air"])) {
     score -= 20;
     risks.push("Central shop-air dependency breaks decentralized micro-pneumatics.");
+    requiredNext.push("Remove shop-air / central compressor dependency or redesign for joint-local air.");
   }
 
   if (intake.claims.traumaAwareCompliance || hasAny(text, ["compliant", "yield", "soft", "elastic", "pneumatic"])) {
@@ -382,16 +408,23 @@ function evalLeo(intake: ProductIntake, text: string, evidence: number): DomainE
     risks.push("Rigid industrial character conflicts with trauma-aware chassis goals.");
   }
 
-  if (
-    intake.category === "micro-compressor" ||
-    intake.category === "proportional-valve" ||
-    intake.category === "silicone-elastomer"
-  ) {
+  if (intake.category === "micro-compressor" || intake.category === "proportional-valve") {
     if (hasAny(text, ["noise", "db", "quiet", "vibration"])) {
       score += 6;
       findings.push("Acoustic / vibration notes help soft system integration.");
     } else {
       requiredNext.push("Measure joint noise and vibration at duty cycle.");
+    }
+  }
+
+  // Sheath / elastomer matrix — trauma yield, not limb joint noise
+  if (intake.category === "silicone-elastomer" || intake.targetSystem === "sheath") {
+    if (!hasAny(text, ["shore", "durometer", "tensile", "tear", "elongation"])) {
+      requiredNext.push(
+        "Define Shore hardness + tensile/tear targets and a collar crush/flex trauma yield test.",
+      );
+    } else {
+      findings.push("Elastomer mechanical targets present for soft matrix.");
     }
   }
 
@@ -496,7 +529,15 @@ const WEIGHTS: Record<ExpertId, number> = {
 };
 
 function verdictFrom(overall: number, evidence: number, blockers: string[]): Verdict {
-  if (blockers.some((b) => /hardwire|isolation law|shop-air|central compressor/i.test(b))) {
+  // Hard reject only for mind-house isolation crimes — not every architecture note
+  if (blockers.some((b) => /hardwire|isolation law/i.test(b))) {
+    return "reject";
+  }
+  // Real shop-air dependency (not false-positive text) blocks BOM if score is weak
+  if (
+    blockers.some((b) => /shop-air|central compressor/i.test(b)) &&
+    overall < 65
+  ) {
     return "reject";
   }
   if (evidence < 30) return "hold";

@@ -147,7 +147,8 @@ export function SheathCanvas({
         <div>
           <Label className="mb-0">Work canvas</Label>
           <p className="text-[11px] text-fg-3">
-            Product plate · A1 dims · Run test pulls everything on this canvas
+            Product plate · A1 dims · Run test = architecture gate (instant). Live NVIDIA =
+            Research for deep consult.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
