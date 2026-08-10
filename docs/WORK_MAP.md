@@ -1,7 +1,9 @@
 # WORK MAP — Boss holds this so Everett doesn’t have to
 
-**Date:** 2026-08-07  
+**Date:** 2026-08-07 (pointer updated 2026-08-09)  
 **Rule:** One job per workshop. No more thrashing.
+
+**Athanor resume:** [`docs/SESSION_HANDOFF.md`](SESSION_HANDOFF.md) — trail + Stardust 66% CAUTION baseline + offerings vs score.
 
 ---
 

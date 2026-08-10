@@ -5,6 +5,9 @@
 **Deck:** Exclusive product surface — **no studio project/beings bleed**.  
 **Family map (when overwhelmed):** [`docs/WORK_MAP.md`](docs/WORK_MAP.md) — Athanor vs Sound vs Studio Pro.
 
+**Full compound session state (2026-08-09 EOD — Product Lab trail, Stardust pneumatics baseline, offerings split):**  
+[`docs/SESSION_HANDOFF.md`](docs/SESSION_HANDOFF.md) — start new chats there.
+
 ---
 
 ## What this is
