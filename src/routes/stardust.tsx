@@ -27,6 +27,7 @@ import { useLabStore } from "@/lib/research/store";
 import type { LabEvaluation } from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { PrescriptionBlock } from "@/components/athanor/prescription-block";
 
 export const Route = createFileRoute("/stardust")({ component: StardustPage });
 
@@ -165,6 +166,9 @@ function StardustPage() {
                       ? ` · Δ ${lastTest.trailFitDelta > 0 ? "+" : ""}${lastTest.trailFitDelta} pp`
                       : ""}
                   </span>
+                  <div className="mt-2">
+                    <PrescriptionBlock result={lastTest} compact />
+                  </div>
                   <div className="mt-1 flex flex-wrap gap-2">
                     <Link
                       to="/trail"

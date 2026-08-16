@@ -129,6 +129,21 @@ export function intakeFromSheathCanvas(ctx: SheathCanvasTestContext): ProductInt
   };
 }
 
+/** Default P1 canvas lock for a Robotics desk click. */
+export function defaultSheathTestContext(
+  phaseId: SheathPhaseId = 1,
+): SheathCanvasTestContext {
+  return {
+    phaseId,
+    mode: "product",
+    upperText: "THE SHEATH",
+    lowerText: "Model A1 · Air-gap gateway",
+    plateOverride: null,
+    showDimensions: true,
+    showSpecs: true,
+  };
+}
+
 /** Evaluate only — stamp trail + notebook notes at the call site via store.addEvaluation. */
 export function runTestFromSheathCanvas(ctx: SheathCanvasTestContext) {
   const intake = intakeFromSheathCanvas(ctx);

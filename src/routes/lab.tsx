@@ -32,6 +32,7 @@ import {
 import { useLabStore } from "@/lib/research/store";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { PrescriptionBlock } from "@/components/athanor/prescription-block";
 
 export const Route = createFileRoute("/lab")({ component: ProductLabPage });
 
@@ -220,6 +221,8 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
         </CardContent>
       </Card>
 
+      <PrescriptionBlock result={result} />
+
       {/* ── SEPARATE: what specialists are offering ── */}
       <Card className="border-teal/30 bg-teal/5">
         <CardContent className="space-y-4 p-5 md:p-6">
@@ -310,6 +313,17 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
                     ))}
                   </ul>
                 )}
+                {s.workingPath ? (
+                  <div>
+                    <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-amber">
+                      USE THIS
+                    </p>
+                    <p className="text-xs leading-snug text-fg-2">{s.workingPath}</p>
+                    {s.alternate ? (
+                      <p className="mt-1 text-xs leading-snug text-fg-muted">{s.alternate}</p>
+                    ) : null}
+                  </div>
+                ) : null}
                 {s.requiredNext.filter((n) => !/research option/i.test(n)).length > 0 && (
                   <div>
                     <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-amber">
@@ -331,8 +345,8 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
       </div>
 
       <p className="text-[11px] leading-relaxed text-fg-subtle">
-        Gate = score + trail. Offerings = research-library design forks. Live multi-agent prose =
-        Intelligence → Research + Conductor.
+        Gate = score + trail. Under 80% a role must prescribe USE THIS + ALTERNATE. Offerings =
+        research-library forks. Live multi-agent prose = Intelligence → Research + Conductor.
       </p>
     </div>
   );
@@ -417,7 +431,7 @@ function ProductLabPage() {
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
             <strong className="text-fg">Your test desk.</strong> Enter a part, theory, or product.
-            Hit run — specialists score fit %, stamp the{" "}
+            Hit run — specialists score fit %, hand back USE THIS + ALTERNATE when under 80%, stamp the{" "}
             <Link to="/trail" className="text-teal underline-offset-2 hover:underline">
               Test trail
             </Link>

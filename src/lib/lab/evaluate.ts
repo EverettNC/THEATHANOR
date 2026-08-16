@@ -23,6 +23,7 @@ import type {
 import { VERDICT_THRESHOLDS } from "./types";
 import { checkClosure, checkInheritance, type PhaseReport } from "./gates";
 import { SHEATH_A1_POWER_GATES, SHEATH_A1_POWER_TARGETS } from "./sheath-power-gates";
+import { attachPrescriptions } from "./prescribe";
 
 function uid() {
   return `lab_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -62,7 +63,7 @@ function claimsPositive(text: string, phrases: string[]): boolean {
       const window = t.slice(Math.max(0, idx - 100), Math.min(t.length, idx + p.length + 40));
       // Negation / prohibition windows — "must not hardwire copper" is NOT a claim
       const negated =
-        /out of scope|do not|don't|does not|must not|shall not|without\b|avoid|exclude|never use|not evaluate|no\s+central|no\s+copper|not hardwire|zero exposed|not a |not the |not the product|separate .*test|not require|do not score|must not hardwire/i.test(
+        /out of scope|do not|don't|does not|must not|shall not|without\b|avoid|exclude|never use|not evaluate|no\s+central|no\s+copper|no\s+shop|not hardwire|zero exposed|not a |not the |not the product|separate .*test|not require|do not score|must not hardwire/i.test(
           window,
         );
       if (!negated) return true;
@@ -1129,6 +1130,15 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
   const ensured = ensureSolutions(intake, text, specialistScores, sheathOnly, stardustOnly);
   specialistScores = ensured.scores;
 
+  const prescribed = attachPrescriptions(
+    specialistScores,
+    intake,
+    text,
+    stardustOnly,
+    sheathOnly,
+  );
+  specialistScores = prescribed.scores;
+
   // FM auth + hardened parsers as required next when sheath mind-house only
   const nextActions = [...ensured.nextActions];
   if (sheathOnly && !stardustOnly) {
@@ -1289,6 +1299,7 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     intake: { ...intake, claims: { ...intake.claims } },
     specialistScores,
     offerings,
+    panelPrescription: prescribed.panel,
     overallPercent: overall,
     evidencePercent: sourcing,
     sourcingPercent: sourcing,
@@ -1299,9 +1310,9 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     blockers: uniqueBlockers,
     nextActions: uniqueNext,
     engineNote:
-      "Product Lab gate: scores your package (fit / sourcing / empirical / closure). Separate section — Specialist offerings — lists design forks from the lab research library. Instant and local (no live model call). Live multi-agent prose stays on Intelligence → Research + Conductor.",
+      "Product Lab gate: scores the package, then each role under 80% must return USE THIS + ALTERNATE. Library offerings stay separate. Instant and local. Live multi-agent prose stays on Intelligence → Research + Conductor.",
     panelNote:
-      "Two layers per role: (1) score against the package, (2) offerings from research library. Offerings are upgrades to consider — not mixed into the score. Not a human sign-off.",
+      "Three layers per role: (1) score, (2) USE THIS / ALTERNATE when under 80%, (3) research-library offerings. Not a human sign-off.",
     closureNote,
     closurePass,
     closureCornersPass,

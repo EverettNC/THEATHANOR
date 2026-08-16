@@ -77,11 +77,32 @@ export function subjectFromIntake(
     };
   }
 
-  if (targetSystem === "sensory" || /alphawolf|cochlea|opensmell/i.test(name)) {
-    return { key: "lab/sensory", label: "Lab · Sensory edge", family: "lab" };
+  if (mpn.startsWith("INT-")) {
+    const tid = mpn.replace(/^INT-/, "").toLowerCase();
+    return {
+      key: `integration/${tid}`,
+      label: name.trim() || `Integration ${tid.toUpperCase()}`,
+      family: "integration",
+    };
   }
+
+  if (mpn.startsWith("COTS-")) {
+    const slug = mpn.replace(/^COTS-/, "").toLowerCase();
+    return { key: `lab/cots-${slug}`, label: name.trim() || `COTS · ${slug}`, family: "lab" };
+  }
+
+  if (mpn.startsWith("EDGE-") || targetSystem === "sensory" || /alphawolf|cochlea|opensmell/i.test(name)) {
+    const slug = mpn.replace(/^EDGE-/, "").toLowerCase() || "sensory";
+    return { key: `lab/edge-${slug}`, label: name.trim() || "Lab · Sensory edge", family: "lab" };
+  }
+
+  if (mpn.startsWith("SW-")) {
+    const slug = mpn.replace(/^SW-/, "").toLowerCase();
+    return { key: `lab/sw-${slug}`, label: name.trim() || `Software · ${slug}`, family: "lab" };
+  }
+
   if (targetSystem === "scavenge") {
-    return { key: "lab/scavenge", label: "Lab · Kinetic scavenge", family: "lab" };
+    return { key: "lab/scavenge", label: name.trim() || "Lab · Kinetic scavenge", family: "lab" };
   }
   if (targetSystem === "chassis" || /integration|marriage/i.test(name)) {
     return { key: "integration/general", label: "Integration", family: "integration" };

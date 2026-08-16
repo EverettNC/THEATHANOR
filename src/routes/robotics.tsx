@@ -1,19 +1,37 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Bot,
   FlaskConical,
+  Play,
   Shield,
   Sparkles,
+  Square,
   Workflow,
   Wind,
   Zap,
   Cpu,
 } from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
+import { PrescriptionBlock } from "@/components/athanor/prescription-block";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import {
+  FAMILY_LABEL,
+  TEST_QUEUE,
+  catalogIdFromPartNumber,
+  nextQueuedJob,
+  runDeskJob,
+  stampedCatalogIds,
+  type DeskJobId,
+} from "@/lib/lab/test-queue";
+import type { CatalogFamily } from "@/lib/lab/product-catalog";
+import { useProductLabStore } from "@/lib/lab/store";
+import type { LabEvaluation } from "@/lib/lab/types";
+import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 export const Route = createFileRoute("/robotics")({ component: RoboticsDivisionPage });
 
@@ -71,6 +89,82 @@ const WORKSTREAMS = [
 ];
 
 function RoboticsDivisionPage() {
+  const history = useProductLabStore((s) => s.history);
+  const stamped = stampedCatalogIds(history);
+  const [walking, setWalking] = useState(false);
+  const [busy, setBusy] = useState<DeskJobId | null>(null);
+  const [lastRun, setLastRun] = useState<LabEvaluation | null>(null);
+  const cancelRef = useRef(false);
+
+  const latestById = new Map<DeskJobId, LabEvaluation>();
+  for (const ev of history) {
+    const id = catalogIdFromPartNumber(ev.intake.partNumber);
+    if (id && !latestById.has(id)) latestById.set(id, ev);
+  }
+
+  const stampOne = (id: DeskJobId) => {
+    const job = TEST_QUEUE.find((j) => j.id === id);
+    const already = stampedCatalogIds(useProductLabStore.getState().history);
+    if (already.has(id)) return null;
+    const stampedEv = runDeskJob(id);
+    setLastRun(stampedEv);
+    const run = stampedEv.trailRunNumber != null ? `#${stampedEv.trailRunNumber}` : "run";
+    toast.success(
+      `${job?.label ?? id} ${run} · ${stampedEv.overallPercent}% ${stampedEv.verdict}`,
+    );
+    return stampedEv;
+  };
+
+  useEffect(() => {
+    if (!walking) return;
+    cancelRef.current = false;
+
+    const next = nextQueuedJob(stamped);
+    if (!next) {
+      setWalking(false);
+      setBusy(null);
+      toast.message("Every unique product already has a stamp. Not restamping.");
+      return;
+    }
+
+    setBusy(next.id);
+    const wait = stamped.size === 0 ? 40 : 280;
+    const timer = window.setTimeout(() => {
+      if (cancelRef.current) {
+        setWalking(false);
+        setBusy(null);
+        return;
+      }
+      try {
+        stampOne(next.id);
+      } catch (e) {
+        setWalking(false);
+        setBusy(null);
+        toast.error(e instanceof Error ? e.message : "Gate failed");
+      }
+    }, wait);
+
+    return () => window.clearTimeout(timer);
+  }, [walking, stamped.size]);
+
+  const remaining = TEST_QUEUE.filter((j) => !stamped.has(j.id)).length;
+
+  const startWalk = () => {
+    if (remaining === 0) {
+      toast.message(
+        `${TEST_QUEUE.length} unique products already stamped. Will not add repeats.`,
+      );
+      return;
+    }
+    setWalking(true);
+  };
+
+  const stopWalk = () => {
+    cancelRef.current = true;
+    setWalking(false);
+    setBusy(null);
+  };
+
   return (
     <AthanorShell>
       <div className="space-y-8">
@@ -118,6 +212,141 @@ function RoboticsDivisionPage() {
             </p>
           </div>
         </header>
+
+        <section className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <Card className="border-amber/30 bg-panel">
+            <CardContent className="space-y-4 p-5">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-amber">
+                  Specialist gate
+                </p>
+                <h2 className="mt-1 font-display text-lg font-semibold text-fg">
+                  Test the product. Get a path.
+                </h2>
+                <p className="mt-1 text-sm leading-relaxed text-fg-muted">
+                  One stamp per unique product. They walk only what is still unstamped — compressors,
+                  valves, muscle, materials, edge, Integration T1–T7, Sheath, Stardust, software.
+                  Under 80% they prescribe. They do not restamp a lane to inflate the trail.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="accent"
+                  disabled={walking || remaining === 0}
+                  onClick={startWalk}
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  {remaining === 0
+                    ? `${TEST_QUEUE.length} unique already stamped`
+                    : walking
+                      ? "Testing…"
+                      : `Continue testing · ${remaining} unstamped`}
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="secondary"
+                  disabled={!walking}
+                  onClick={stopWalk}
+                >
+                  <Square className="h-3.5 w-3.5" />
+                  Hold
+                </Button>
+                <Button asChild size="sm" variant="ghost">
+                  <Link to="/lab">Custom part on Lab desk</Link>
+                </Button>
+              </div>
+              <div className="max-h-[420px] space-y-3 overflow-y-auto pr-1">
+                {(
+                  [
+                    "cots",
+                    "edge",
+                    "sheath",
+                    "stardust",
+                    "integration",
+                    "software",
+                  ] as CatalogFamily[]
+                ).map((fam) => {
+                  const rows = TEST_QUEUE.filter((j) => j.family === fam);
+                  return (
+                    <div key={fam}>
+                      <p className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-fg-subtle">
+                        {FAMILY_LABEL[fam]} · {rows.length}
+                      </p>
+                      <ul className="grid gap-1">
+                        {rows.map((j) => {
+                          const hit = latestById.get(j.id);
+                          const isBusy = busy === j.id;
+                          const isDone = stamped.has(j.id);
+                          return (
+                            <li
+                              key={j.id}
+                              className={cn(
+                                "rounded-lg border px-2.5 py-1.5 text-xs",
+                                isBusy
+                                  ? "border-amber/40 bg-amber/10 text-fg"
+                                  : isDone
+                                    ? "border-line bg-panel-2 text-fg-2"
+                                    : "border-line bg-void text-fg-muted",
+                              )}
+                            >
+                              <span className="font-medium">{j.label}</span>
+                              {isBusy ? (
+                                <span className="ml-2 text-amber">running</span>
+                              ) : hit ? (
+                                <span className="ml-2 tabular-nums text-teal">
+                                  {hit.overallPercent}% {hit.verdict}
+                                </span>
+                              ) : (
+                                <span className="ml-2 text-fg-subtle">queued</span>
+                              )}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="border-line bg-panel">
+            <CardContent className="space-y-3 p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">
+                Last gate
+              </p>
+              {(lastRun ?? history[0]) ? (
+                <>
+                  <p className="font-medium text-fg">
+                    {(lastRun ?? history[0])!.intake.name}
+                  </p>
+                  <p className="text-xs leading-relaxed text-fg-muted">
+                    {(lastRun ?? history[0])!.summary}
+                  </p>
+                  <PrescriptionBlock result={(lastRun ?? history[0])!} compact />
+                  <div className="flex flex-wrap gap-2">
+                    <Button asChild size="sm" variant="secondary">
+                      <Link to="/lab">Open on Lab desk</Link>
+                    </Button>
+                    <Button asChild size="sm" variant="ghost">
+                      <Link to="/trail">Open trail</Link>
+                    </Button>
+                    <Button asChild size="sm" variant="ghost">
+                      <Link to="/notebook">Notes</Link>
+                    </Button>
+                  </div>
+                </>
+              ) : (
+                <p className="text-sm text-fg-muted">
+                  Waiting. Hit Continue testing — they walk the queue and keep stamping.
+                </p>
+              )}
+            </CardContent>
+          </Card>
+        </section>
 
         <section className="grid gap-3 sm:grid-cols-3">
           {(

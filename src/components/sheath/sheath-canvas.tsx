@@ -13,6 +13,7 @@ import { buildTestNotebookEntries } from "@/lib/lab/write-test-notes";
 import { useLabStore } from "@/lib/research/store";
 import type { LabEvaluation } from "@/lib/lab/types";
 import { toast } from "sonner";
+import { PrescriptionBlock } from "@/components/athanor/prescription-block";
 import {
   Download,
   Eye,
@@ -212,6 +213,7 @@ export function SheathCanvas({
             Instant = architecture gate (local rules). Not a live NVIDIA call. Conductor Live powers{" "}
             <strong className="text-fg-2">Research</strong>, not this button.
           </p>
+          <PrescriptionBlock result={lastTest} compact />
         </div>
       ) : null}
 

@@ -86,6 +86,11 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
     `Package holes the gate still needs filled — not the same as offerings.`,
     ev.nextActions.length ? ev.nextActions.map((a) => `- ${a}`).join("\n") : "- none",
     ``,
+    `## Panel USE THIS`,
+    ev.panelPrescription?.length
+      ? ev.panelPrescription.map((p) => `- ${p}`).join("\n")
+      : "- none — every role cleared 80%",
+    ``,
     `## Panel scores`,
     ...ev.specialistScores.map(
       (s) =>
@@ -121,6 +126,14 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
     ``,
     `This note is **only** what the role panel is offering you as design forks / upgrades from the lab research library.`,
     `It is **not** the score. It is **not** fake measured data. Pick forks → update the package → re-test the trail.`,
+    ``,
+    ev.panelPrescription?.length
+      ? [
+          `## Panel USE THIS`,
+          ...ev.panelPrescription.map((p) => `- ${p}`),
+          ``,
+        ].join("\n")
+      : "",
     ``,
     offerings.length === 0
       ? `_No library offerings matched this package. Expand knowledge or run Intelligence Research for live prose._`
@@ -160,6 +173,8 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
       ``,
       `Score layer only. Offerings for this role are in **Offerings · ${runN}**.`,
       ``,
+      s.workingPath ? `## USE THIS\n${s.workingPath}\n` : "",
+      s.alternate ? `## ALTERNATE\n${s.alternate}\n` : "",
       `## Findings`,
       s.findings.length
         ? s.findings
@@ -181,7 +196,7 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
     ].join("\n");
 
     entries.push({
-      title: `${s.shortTitle} · score · ${part} · ${s.score}%`,
+      title: `${s.shortTitle} · score · ${runN} · ${part} · ${s.score}%`,
       body,
       tags: [
         "product-lab",

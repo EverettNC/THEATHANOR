@@ -48,6 +48,8 @@ export const VERDICT_THRESHOLDS = {
   safetyForcesHold: true,
   cautionMinOverall: 55,
   holdMinOverall: 40,
+  /** Below this, a specialist must return USE THIS + ALTERNATE — never a gap list alone */
+  mustPrescribeBelow: 80,
 } as const;
 
 export interface ProductIntake {
@@ -92,6 +94,10 @@ export interface SpecialistScore {
    * Shown in a separate "offerings" area — not mixed into score findings.
    */
   researchOptions?: string[];
+  /** Concrete path that will work (architecture / COTS class — not invented measurements) */
+  workingPath?: string;
+  /** Second path if the first is blocked */
+  alternate?: string;
 }
 
 /** One specialist's upgrade / design offerings for the trail */
@@ -111,6 +117,8 @@ export interface LabEvaluation {
    * score, blockers, and required-next gaps. This is what they are proposing.
    */
   offerings?: SpecialistOffering[];
+  /** Panel-level USE THIS lines (roles under mustPrescribeBelow) */
+  panelPrescription?: string[];
   /** Weighted overall 0–100 — “will this work for us” */
   overallPercent: number;
   /**

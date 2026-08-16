@@ -433,6 +433,20 @@ function RunDetail({
             ))}
           </ul>
         </div>
+        {(ev.panelPrescription?.length ?? 0) > 0 && (
+          <div className="rounded-lg border border-amber/25 bg-amber/5 px-3 py-2">
+            <p className="text-[10px] font-semibold uppercase tracking-wider text-amber">
+              Panel USE THIS
+            </p>
+            <ul className="mt-1 space-y-1 text-xs text-fg-2">
+              {ev.panelPrescription!.slice(0, 4).map((p) => (
+                <li key={p} className="leading-snug">
+                  · {p}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         {(ev.offerings?.length ||
           ev.specialistScores.some((s) => (s.researchOptions?.length ?? 0) > 0)) && (
           <div className="rounded-lg border border-teal/25 bg-teal/5 px-3 py-2">
