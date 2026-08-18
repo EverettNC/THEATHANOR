@@ -16,6 +16,7 @@ import {
   lastFiledForOfficeMember,
 } from "@/lib/without-regret/clock";
 import { OFFICE_TEAM, getOfficeMember } from "@/lib/without-regret/office-team";
+import { useOfficeRegiment } from "@/lib/without-regret/use-office-regiment";
 import { runOfficeTeam } from "@/lib/without-regret/office-team.server";
 import { saveOfficeVault } from "@/lib/without-regret/persist.server";
 import {
@@ -66,6 +67,7 @@ function flushVault() {
 }
 
 export function WithoutRegretDesk() {
+  const regiment = useOfficeRegiment();
   const products = useOfficeVault((s) => s.products);
   const tests = useOfficeVault((s) => s.tests);
   const sessions = useOfficeVault((s) => s.sessions);
@@ -166,6 +168,7 @@ export function WithoutRegretDesk() {
           <Badge variant="warn">Without Regret</Badge>
           <Badge variant="accent">This lab only</Badge>
           <Badge variant={clockTone(deskState)}>{clockLabel(deskState)}</Badge>
+          <Badge variant="success">On duty</Badge>
         </div>
         <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">Without Regret</h1>
         <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
@@ -241,6 +244,15 @@ export function WithoutRegretDesk() {
                 </li>
               ))}
             </ul>
+            {regiment.last && (
+              <p className="text-xs text-fg-subtle">
+                {regiment.last.names ?? "Vesper, Canon, Quill, Forge, Warden"} ·{" "}
+                {regiment.last.sku} · Fit {regiment.last.fit}% · 5 filed ·{" "}
+                {regiment.last.liveCount ?? 0} live ·{" "}
+                {regiment.last.underBar ? "under 95" : "at bar"} · {regiment.last.note}
+              </p>
+            )}
+            {regiment.error && <p className="text-xs text-amber">{regiment.error}</p>}
           </section>
 
           <Card className="border-line bg-panel">
