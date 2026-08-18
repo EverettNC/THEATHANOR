@@ -17,7 +17,7 @@
 4. **A → Z we own** the compressor stack.  
 5. **The brain is inside the sheath.** The sheath is the protective layer. It prevents any direct contact between that intelligence and the robotic body.  
 6. **The sheath is the key to decentralization.** No trunk. Mind is not in the chassis.  
-7. **Control is sound** — the sound the qubits are original with. Not a wire into the mind.  
+7. **Control mix (working, not measured):** Sound is the effector of movement. Magnetic resonance is in the mix. Use as many channels as reliability requires. Team bounces — they do not applaud. No Hz, no Tesla invented.  
 8. **Lattice is the heat path. Hollows** charge nodes and QEJC and dump heat.  
 9. **QEJC is body hardware.** It does not touch the brain. Sheath in between.  
 10. **“Liner, not a brain”** was Glove-spec language on a bench tablet. Do not use it as Sheath law.
