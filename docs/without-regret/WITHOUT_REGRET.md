@@ -71,6 +71,18 @@ Crew was clocked onto that drop from this desk. Briefs filed here are **this des
 
 ---
 
+## Grok terminals — how to open the office
+
+Any Grok / computer terminal with GitHub on `EverettNC`:
+
+1. `docs/without-regret/ACCESS.md` — door  
+2. `docs/without-regret/WITHOUT_REGRET.md` — law  
+3. `docs/without-regret/lab-vault.json` — **the private office file** (products, tests, briefs, notes)
+
+If you change the work, commit the vault back to this path. Chat is not a locker.
+
+---
+
 ## Agent start line
 
 ```text
