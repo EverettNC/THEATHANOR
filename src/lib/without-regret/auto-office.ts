@@ -24,7 +24,7 @@ function fitOf(test: { metrics?: { label: string; value: string }[] } | null): n
 
 export function runOfficeCrewTick(): CrewTick | null {
   const vault = useOfficeVault.getState();
-  const products = vault.products;
+  const products = vault.products ?? [];
   if (products.length === 0) return null;
 
   let pick = products[0];

@@ -58,17 +58,18 @@ export function nextCrewJob(history: LabEvaluation[]): DeskJob | null {
 }
 
 export function countOpenJobs(history: LabEvaluation[]): { open: number; total: number } {
-  const latest = latestByCatalog(history);
+  const catalog = PRODUCT_CATALOG ?? [];
+  const latest = latestByCatalog(Array.isArray(history) ? history : []);
   let open = 0;
-  for (const e of PRODUCT_CATALOG) {
+  for (const e of catalog) {
     const ev = latest.get(e.id);
     if (!ev || ev.overallPercent < CREW_BAR) open += 1;
   }
-  return { open, total: PRODUCT_CATALOG.length };
+  return { open, total: catalog.length };
 }
 
 export function optionCount(ev: LabEvaluation): number {
-  return ev.specialistScores.reduce(
+  return (ev.specialistScores ?? []).reduce(
     (n, s) => n + [s.workingPath, s.alternate, s.third].filter(Boolean).length,
     0,
   );

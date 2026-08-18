@@ -41,7 +41,9 @@ export function useAutoCrew() {
         }
       } catch (e) {
         if (!cancelled) {
-          setError(e instanceof Error ? e.message : "Crew tick failed");
+          const msg = e instanceof Error ? `${e.message}` : "Crew tick failed";
+          setError(msg);
+          console.error("[auto-crew]", e);
         }
       } finally {
         busy = false;

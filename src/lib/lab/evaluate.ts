@@ -217,7 +217,7 @@ function primaryExperts(
     other: ["mara", "kai", "elena", "amir", "sophia", "leo", "rina", "felix"],
   };
 
-  const base = new Set(map[category]);
+  const base = new Set(map[category] ?? map.other);
   if (target === "stardust") {
     base.add("felix");
     base.add("mara");
@@ -889,161 +889,6 @@ function buildOfferings(scores: SpecialistScore[]): {
     }));
 }
 
-/**
- * Foreman law (Everett): under mustPrescribeBelow (95), specialists MUST return
- * a WORKING PATH + ALTERNATE that will work — never "doesn't work" alone.
- * Not invented measurements — architecture / COTS class forks from the library.
- */
-function attachPrescriptions(
-  scores: SpecialistScore[],
-  intake: ProductIntake,
-  text: string,
-  stardustOnly: boolean,
-  sheathOnly: boolean,
-): SpecialistScore[] {
-  const pneumo = stardustOnly && isPneumaticsFocus(intake, text);
-  const bar = VERDICT_THRESHOLDS.mustPrescribeBelow;
-
-  const working: Partial<Record<ExpertId, { path: string; alt: string }>> = pneumo
-    ? {
-        mara: {
-          path: "WORKING PATH: Sheath FM wake → local valve sequence only; fail-closed HOLD on carrier drop — no chassis brain.",
-          alt: "ALTERNATE: zone isolation valves default bleed-to-safe + local pressure latch if HOLD risks trapped force near care contact.",
-        },
-        kai: {
-          path: "WORKING PATH: platinum-cure silicone bladder Shore A20–A30 under braided McKibben for trauma-aware muscle.",
-          alt: "ALTERNATE: Shore A40 band + bellows/rolling diaphragm on coarse DOF if McKibben fatigue is the risk.",
-        },
-        elena: {
-          path: "WORKING PATH: zone micro-compressor (arm/torso/hand) + isolation valves — crush-arm vascular isolate.",
-          alt: "ALTERNATE: per-joint micro-compressor only on critical care DOF if zone mass is the blocker.",
-        },
-        amir: {
-          path: "WORKING PATH: local pressure loop + PWM/proportional valve; open-loop FM only for coarse bootstrap.",
-          alt: "ALTERNATE: bang-bang + local pressure deadband if proportional valve COTS lead time blocks first article.",
-        },
-        leo: {
-          path: "WORKING PATH: McKibben force path + physical air-yield near dementia/care contact — not software-only limits.",
-          alt: "ALTERNATE: Pneunet chambers on fingers/fine DOF with McKibben on arm if soft contact is the priority.",
-        },
-        rina: {
-          path: "WORKING PATH: COTS survey class — mini diaphragm compressors + SMC/Festo/Clippard-class valves + medical silicone; datasheets before BOM.",
-          alt: "ALTERNATE: Parker/Nitto compressor class + Clippard only if Festo lead times slip — keep dual shortlist.",
-        },
-        felix: {
-          path: "WORKING PATH: body-side compressor budget; EMI keep-out sense vs PWM; muscle not on Sheath LTO.",
-          alt: "ALTERNATE: capacitive apportionment buffer at zone if compressor inrush trips edge rails.",
-        },
-        sophia: {
-          path: "WORKING PATH: fire-for-mm-only duty so Sheath mics stay viable — silence as later measured target.",
-          alt: "ALTERNATE: schedule compressor bursts off-cycle from acoustic listening windows if noise is the risk.",
-        },
-      }
-    : sheathOnly
-      ? {
-          mara: {
-            path: "WORKING PATH: material air-gap isolation I/O map — optical/acoustic/magnetic only; no copper mind bus.",
-            alt: "ALTERNATE: dual-path optical + magnetic with fail-closed if one modality is jammed — still no copper.",
-          },
-          kai: {
-            path: "WORKING PATH: Smooth-On / Wacker platinum-cure Shore lock as design target + tensile/tear from datasheet band.",
-            alt: "ALTERNATE: second grade shortlist (Dow/Momentive class) if primary Shore band fails coupon — still dielectric matrix.",
-          },
-          elena: {
-            path: "WORKING PATH: freeze A1 envelope 13–15 in · 0.65 in · 4.5 in flare · bare shoulders — mold from locked dims.",
-            alt: "ALTERNATE: redline only with Everett sign-off; do not open shoulder coverage to chase fit.",
-          },
-          felix: {
-            path: "WORKING PATH: close power-budget arithmetic + Litz planar wind + LTO-class core in flare; FM auth design write-up.",
-            alt: "ALTERNATE: raise scavenge design target or cut core continuous W before inventing fake Wh — keep survival math honest.",
-          },
-          rina: {
-            path: "WORKING PATH: COTS trio — silicone + TE/Kureha PVDF + New England Wire Litz class; RFQ mold tool.",
-            alt: "ALTERNATE: Elektrisola-class Litz / Arkema Piezotech PVDF if primary lead times slip.",
-          },
-          leo: {
-            path: "WORKING PATH: trauma yield protocol on elastomer collar (crush/flex) — Sheath matrix only.",
-            alt: "ALTERNATE: quasi-static crush + cyclic flex coupons before claiming shatter-proof language.",
-          },
-          sophia: {
-            path: "WORKING PATH: hardened optical/acoustic frame parsers fail-closed — no absolute malware claim until hardened.",
-            alt: "ALTERNATE: electrical non-path only as earned claim while parsers are still design stage.",
-          },
-          amir: {
-            path: "WORKING PATH: FM command auth handshake + fail-closed on unauthenticated carrier before greenlight isolation as proven.",
-            alt: "ALTERNATE: rate-limit + signed frame design if full rolling-code stack is not first-article ready.",
-          },
-        }
-      : {
-          mara: {
-            path: "WORKING PATH: interface diagram + one high-leverage experiment protocol in the package before scope expands.",
-            alt: "ALTERNATE: cut scope to one critical interface and re-test rather than leave the package open.",
-          },
-          kai: {
-            path: "WORKING PATH: lock material grade (Shore/temp) from datasheet candidates — two alternates shortlisted.",
-            alt: "ALTERNATE: pick the tougher grade first if care-contact abrasion is the risk.",
-          },
-          elena: {
-            path: "WORKING PATH: freeze envelope + duty as design targets on the critical load path.",
-            alt: "ALTERNATE: derate duty class one step and re-score rather than invent measured loads.",
-          },
-          amir: {
-            path: "WORKING PATH: control bus + bandwidth + closed-loop sensors + fail-off latency as design targets.",
-            alt: "ALTERNATE: open-loop with hard current/time caps if sensors are not first-article ready.",
-          },
-          sophia: {
-            path: "WORKING PATH: modality + sample-rate table + edge DSP; screening-support only when clinical.",
-            alt: "ALTERNATE: coarser sample rate + host refine if edge MCU budget is the risk.",
-          },
-          leo: {
-            path: "WORKING PATH: physical compliance / yield path under unexpected contact — not software-only.",
-            alt: "ALTERNATE: softer material band + mechanical fuse if rigid path is the risk.",
-          },
-          rina: {
-            path: "WORKING PATH: distributor path or COTS alternate class; datasheet before BOM lock.",
-            alt: "ALTERNATE: dual-source the long-pole part before freezing BOM.",
-          },
-          felix: {
-            path: "WORKING PATH: voltage/current/bus/EMI design targets including quiet sense paths.",
-            alt: "ALTERNATE: isolate noisy rails / lower PWM edge rate if EMI is the ding.",
-          },
-        };
-
-  return scores.map((s) => {
-    if (s.score >= bar) {
-      return {
-        ...s,
-        recommendations:
-          s.researchOptions?.length
-            ? [
-                `HOLD COURSE ≥${bar}% — optional refine: ${s.researchOptions[0]}`,
-                s.researchOptions[1]
-                  ? `OPTIONAL ALT: ${s.researchOptions[1]}`
-                  : "OPTIONAL ALT: keep dual COTS shortlist even when above bar.",
-              ]
-            : [
-                `HOLD COURSE ≥${bar}% — role bar met on package language; coupons later for validated.`,
-                "OPTIONAL ALT: attach one measured coupon protocol when hardware is real.",
-              ],
-      };
-    }
-
-    // Under 80: MUST prescribe working path + alternate. Never score-and-shrug.
-    const pack = working[s.expertId];
-    const lib0 = s.researchOptions?.[0];
-    const lib1 = s.researchOptions?.[1];
-    const recs = [
-      pack?.path ??
-        `WORKING PATH: ${s.shortTitle} locks one concrete design fork into the package now (score ${s.score}% < ${bar}%).`,
-      pack?.alt ??
-        `ALTERNATE: second COTS/class fork from research library so the product still ships if primary stalls.`,
-      ...(lib0 ? [`LIBRARY FORK: ${lib0}`] : []),
-      ...(lib1 ? [`LIBRARY ALT: ${lib1}`] : []),
-    ].slice(0, 4);
-
-    return { ...s, recommendations: recs };
-  });
-}
 
 function buildPanelPrescription(scores: SpecialistScore[]): string[] {
   const bar = VERDICT_THRESHOLDS.mustPrescribeBelow;
@@ -1563,16 +1408,10 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     sheathOnly,
   );
   specialistScores = prescribed.scores;
-
-  // Foreman law: under 95% = three options (never "doesn't work" alone)
-  specialistScores = attachPrescriptions(
-    specialistScores,
-    intake,
-    text,
-    stardustOnly,
-    sheathOnly,
-  );
-  const panelPrescription = buildPanelPrescription(specialistScores);
+  const panelPrescription =
+    prescribed.panel.length > 0
+      ? prescribed.panel
+      : buildPanelPrescription(specialistScores);
 
   // FM auth + hardened parsers as required next when sheath mind-house only
   const nextActions = [...ensured.nextActions];
