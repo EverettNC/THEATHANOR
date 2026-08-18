@@ -1,18 +1,26 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/athanor/page-title";
+import { pageHead } from "@/lib/athanor/page-title";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
 import { ReadButton } from "@/components/research/read-aloud";
 import { KNOWLEDGE } from "@/lib/research/knowledge";
+import { INTEL_SPECIALTIES, clipSpecialties } from "@/lib/intel/specialties";
+import { INTEL_SPECIALTIES, clipSpecialties } from "@/lib/intel/specialties";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-export const Route = createFileRoute("/library")({ component: LibraryPage });
+export const Route = createFileRoute("/library")({
+  ...pageHead("Library"),
+  component: LibraryPage,
+});
 
 function LibraryPage() {
   const [q, setQ] = useState("");
   const [domain, setDomain] = useState<string>("all");
+  const [specialty, setSpecialty] = useState<string>("all");
 
   const domains = useMemo(
     () => ["all", ...Array.from(new Set(KNOWLEDGE.map((k) => k.domain)))],
@@ -23,11 +31,15 @@ function LibraryPage() {
     const term = q.toLowerCase().trim();
     return KNOWLEDGE.filter((k) => {
       if (domain !== "all" && k.domain !== domain) return false;
+      const hay = `${k.title} ${k.summary} ${k.detail} ${k.tags.join(" ")}`;
+      if (specialty !== "all") {
+        const clips = clipSpecialties(hay);
+        if (!clips.some((s) => s.id === specialty)) return false;
+      }
       if (!term) return true;
-      const hay = `${k.title} ${k.summary} ${k.detail} ${k.tags.join(" ")}`.toLowerCase();
-      return hay.includes(term);
+      return hay.toLowerCase().includes(term);
     });
-  }, [q, domain]);
+  }, [q, domain, specialty]);
 
   return (
     <AthanorShell>
@@ -36,9 +48,14 @@ function LibraryPage() {
           <Badge variant="info">Grounding corpus</Badge>
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Knowledge library</h1>
           <p className="max-w-2xl text-sm leading-relaxed text-fg-muted md:text-base">
-            Curated robotics + plastics knowledge. Press{" "}
-            <strong className="font-medium text-fg-muted">Speak</strong> to hear a card in the lab
-            narrator voice (set under Voices).
+            Grounding cards for the gate. Everett’s full papers — DuPage yellow zone,
+            AlphaWolf LTP, four-level memory — live on the{" "}
+            <Link to="/papers" className="text-teal underline-offset-2 hover:underline">
+              lab paper shelf
+            </Link>
+            . Press{" "}
+            <strong className="font-medium text-fg-muted">Speak</strong> to hear a card
+            (set under Voices).
           </p>
         </header>
 
@@ -55,6 +72,64 @@ function LibraryPage() {
               className="pl-9 min-h-11"
               aria-label="Search library"
             />
+          </div>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Clip by intelligence specialty">
+            <button
+              type="button"
+              onClick={() => setSpecialty("all")}
+              aria-pressed={specialty === "all"}
+              className={`min-h-10 rounded-full border px-3 py-1.5 text-xs font-medium ${
+                specialty === "all"
+                  ? "border-accent/40 bg-accent-dim text-accent"
+                  : "border-border bg-surface text-fg-muted hover:text-fg"
+              }`}
+            >
+              All racks
+            </button>
+            {INTEL_SPECIALTIES.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setSpecialty(s.id)}
+                aria-pressed={specialty === s.id}
+                className={`min-h-10 rounded-full border px-3 py-1.5 text-xs font-medium ${
+                  specialty === s.id
+                    ? "border-accent/40 bg-accent-dim text-accent"
+                    : "border-border bg-surface text-fg-muted hover:text-fg"
+                }`}
+              >
+                {s.label.split("·")[0].trim()}
+              </button>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Clip by intelligence specialty">
+            <button
+              type="button"
+              onClick={() => setSpecialty("all")}
+              aria-pressed={specialty === "all"}
+              className={`min-h-10 rounded-full border px-3 py-1.5 text-xs font-medium ${
+                specialty === "all"
+                  ? "border-accent/40 bg-accent-dim text-accent"
+                  : "border-border bg-surface text-fg-muted hover:text-fg"
+              }`}
+            >
+              All racks
+            </button>
+            {INTEL_SPECIALTIES.map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => setSpecialty(s.id)}
+                aria-pressed={specialty === s.id}
+                className={`min-h-10 rounded-full border px-3 py-1.5 text-xs font-medium ${
+                  specialty === s.id
+                    ? "border-accent/40 bg-accent-dim text-accent"
+                    : "border-border bg-surface text-fg-muted hover:text-fg"
+                }`}
+              >
+                {s.label.split("·")[0].trim()}
+              </button>
+            ))}
           </div>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter by domain">
             {domains.map((d) => (

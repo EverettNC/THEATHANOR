@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/athanor/page-title";
 import { useState } from "react";
 import {
   ArrowRight,
   FlaskConical,
+  Hammer,
   Sparkles,
   Wind,
   Hand,
@@ -15,21 +17,25 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   STARDUST_META,
   STARDUST_PILLARS,
+  STARDUST_REEL,
   STARDUST_ZONES,
 } from "@/lib/stardust/architecture";
 import {
   runTestFromStardust,
   type StardustFocus,
 } from "@/lib/lab/from-stardust";
-import { useProductLabStore } from "@/lib/lab/store";
-import { buildTestNotebookEntries } from "@/lib/lab/write-test-notes";
-import { useLabStore } from "@/lib/research/store";
+import { recordLabRun } from "@/lib/lab/record-lab-run";
 import type { LabEvaluation } from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { PrescriptionBlock } from "@/components/athanor/prescription-block";
+import { FirstArticleSheet } from "@/components/athanor/first-article-sheet";
+import { stampFirstArticle } from "@/lib/lab/first-article";
 
-export const Route = createFileRoute("/stardust")({ component: StardustPage });
+export const Route = createFileRoute("/stardust")({
+  ...pageHead("Stardust"),
+  component: StardustPage,
+});
 
 const FOCUS_OPTIONS: { id: StardustFocus; label: string }[] = [
   { id: "full", label: "Full matrix" },
@@ -43,32 +49,48 @@ function StardustPage() {
   const [focus, setFocus] = useState<StardustFocus>("full");
   const [testing, setTesting] = useState(false);
   const [lastTest, setLastTest] = useState<LabEvaluation | null>(null);
-  const addEvaluation = useProductLabStore((s) => s.addEvaluation);
-  const addNotebook = useLabStore((s) => s.addNotebook);
-
+  const [reelId, setReelId] = useState<(typeof STARDUST_REEL)[number]["id"]>(
+    STARDUST_REEL[0]!.id,
+  );
+  const activeReel = STARDUST_REEL.find((c) => c.id === reelId) ?? STARDUST_REEL[0]!;
   const runTest = (focusOverride?: StardustFocus) => {
     const f = focusOverride ?? focus;
     setTesting(true);
     try {
-      const { evaluation } = runTestFromStardust(f);
-      const stamped = addEvaluation(evaluation);
-      const notes = buildTestNotebookEntries(stamped);
-      for (const n of notes) addNotebook(n);
+      const { evaluation: raw } = runTestFromStardust(f);
+      const { evaluation: stamped, notesFiled } = recordLabRun(raw);
       setLastTest(stamped);
       const run = stamped.trailRunNumber != null ? `#${stamped.trailRunNumber}` : "run";
       const label = `${stamped.overallPercent}% ${stamped.verdict}`;
       // HOLD/CAUTION are real gate results, not crashes — don't toast.error them
-      if (stamped.verdict === "hold" || stamped.verdict === "reject") {
+      if (notesFiled === 0) {
+        toast.error(`Stardust ${run} · ${label} — 0 notes filed`);
+      } else if (stamped.verdict === "hold" || stamped.verdict === "reject") {
         toast.message(`Stardust ${run} · ${label}`, {
-          description: "Trail + Notebook updated",
+          description: `Trail + ${notesFiled} notes filed`,
         });
       } else {
-        toast.success(`Stardust ${run} · ${label} · trail + notes`);
+        toast.success(`Stardust ${run} · ${label} · ${notesFiled} notes filed`);
       }
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Stardust test failed";
       console.error("[stardust] run test", e);
       toast.error(msg);
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  const buildOne = () => {
+    setTesting(true);
+    try {
+      const stamped = stampFirstArticle();
+      setLastTest(stamped);
+      setFocus("pneumatics");
+      const run = stamped.trailRunNumber != null ? `#${stamped.trailRunNumber}` : "run";
+      toast.success(`Built one · ${run} · ${stamped.overallPercent}% ${stamped.verdict}`);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "First article failed");
     } finally {
       setTesting(false);
     }
@@ -122,6 +144,19 @@ function StardustPage() {
                 <Button
                   type="button"
                   variant="accent"
+                  onClick={buildOne}
+                  disabled={testing}
+                >
+                  <Hammer className="h-4 w-4" />
+                  {testing
+                    ? "Building…"
+                    : firstArticle
+                      ? "Rebuild first article"
+                      : "Build one · left-arm zone"}
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
                   onClick={() => runTest()}
                   disabled={testing}
                 >
@@ -194,6 +229,76 @@ function StardustPage() {
             </div>
           </div>
         </header>
+
+        {firstArticle || lastTest?.intake.partNumber === "STARDUST-FA-ARM-L" ? (
+          <FirstArticleSheet
+            lock={firstArticle}
+            result={
+              lastTest?.intake.partNumber === "STARDUST-FA-ARM-L" ? lastTest : null
+            }
+          />
+        ) : null}
+
+        <section className="space-y-4">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-fg">
+              Micro-node matrix · production
+            </h2>
+            <p className="mt-1 max-w-3xl text-sm leading-relaxed text-fg-muted">
+              Cross-section law: passive crystalline nodes, Sheath FM field, capacitive
+              copper residual, pneumatic valves. No central servo trunk. Function emerges
+              from the lattice. Diagram is not to scale — do not treat overlay counts as
+              measured.
+            </p>
+          </div>
+          <figure className="overflow-hidden rounded-2xl border border-line bg-void">
+            <img
+              src="/media/stardust/micro-node-matrix.jpg"
+              alt="Stardust micro-node matrix — limb and torso cross-section"
+              className="w-full"
+            />
+            <figcaption className="px-4 py-2 font-mono text-[11px] text-fg-subtle">
+              Stardust Empire · technical schematic · harmony through distribution
+            </figcaption>
+          </figure>
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
+            <figure className="space-y-2">
+              <video
+                key={activeReel.src}
+                src={activeReel.src}
+                poster={activeReel.poster}
+                controls
+                className="max-h-[70vh] w-full bg-void"
+              />
+              <figcaption className="text-sm text-fg-2">
+                <span className="font-semibold text-fg">{activeReel.title}</span>
+                {" · "}
+                {activeReel.note}
+              </figcaption>
+            </figure>
+            <ul className="space-y-1.5">
+              {STARDUST_REEL.map((c) => (
+                <li key={c.id}>
+                  <button
+                    type="button"
+                    onClick={() => setReelId(c.id)}
+                    className={cn(
+                      "w-full rounded-lg border px-3 py-2 text-left text-xs",
+                      reelId === c.id
+                        ? "border-violet/40 bg-violet/15 text-fg"
+                        : "border-line bg-panel text-fg-3 hover:text-fg",
+                    )}
+                  >
+                    <span className="block font-medium text-fg">{c.title}</span>
+                    <span className="font-mono text-[10px] text-fg-subtle">
+                      {c.seconds}s
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <section className="grid gap-4 lg:grid-cols-2">
           {STARDUST_PILLARS.map((p) => (

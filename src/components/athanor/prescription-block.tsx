@@ -20,7 +20,7 @@ export function PrescriptionBlock({
       }
     >
       <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-amber">
-        Panel USE THIS
+        Three options · under 95%
       </p>
       {panel.length > 0 ? (
         <ul className="space-y-1.5 text-sm text-fg-2">
@@ -31,7 +31,7 @@ export function PrescriptionBlock({
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-fg-muted">Every role cleared 80%.</p>
+        <p className="text-sm text-fg-muted">Every role cleared 95%.</p>
       )}
       {!compact && roles.length > 0 ? (
         <div className="mt-3 space-y-3">
@@ -45,6 +45,9 @@ export function PrescriptionBlock({
               ) : null}
               {s.alternate ? (
                 <p className="mt-1 text-xs leading-snug text-fg-muted">{s.alternate}</p>
+              ) : null}
+              {s.third ? (
+                <p className="mt-1 text-xs leading-snug text-fg-muted">{s.third}</p>
               ) : null}
             </div>
           ))}

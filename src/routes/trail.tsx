@@ -1,13 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { pageHead } from "@/lib/athanor/page-title";
+import { useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Download,
   FlaskConical,
   GitBranch,
-  Sparkles,
   Shield,
+  Sparkles,
   Trash2,
+  Upload,
+  DatabaseBackup,
 } from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
 import { Badge } from "@/components/ui/badge";
@@ -22,11 +25,21 @@ import {
   type TrailFamily,
 } from "@/lib/lab/trail";
 import type { LabEvaluation, Verdict } from "@/lib/lab/types";
+import {
+  buildDurableBundle,
+  type DurableBundle,
+  vaultAllRuns,
+} from "@/lib/lab/vault";
+import { useLabStore } from "@/lib/research/store";
+import { syncNotebookFromTrail } from "@/lib/lab/record-lab-run";
 import { downloadTextFile } from "@/lib/speech";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/trail")({ component: TestTrailPage });
+export const Route = createFileRoute("/trail")({
+  ...pageHead("Test trail"),
+  component: TestTrailPage,
+});
 
 type Filter = "all" | TrailFamily;
 
@@ -48,11 +61,20 @@ function verdictClass(v: Verdict): string {
 
 function TestTrailPage() {
   const history = useProductLabStore((s) => s.history);
+  const nextRunNumber = useProductLabStore((s) => s.nextRunNumber);
+  const lastId = useProductLabStore((s) => s.lastId);
+  const archivedHistory = useProductLabStore((s) => s.archivedHistory);
   const exportMarkdown = useProductLabStore((s) => s.exportMarkdown);
   const removeEvaluation = useProductLabStore((s) => s.removeEvaluation);
   const clearHistory = useProductLabStore((s) => s.clearHistory);
+  const importHistory = useProductLabStore((s) => s.importHistory);
+  const restoreFromVault = useProductLabStore((s) => s.restoreFromVault);
+  const notebook = useLabStore((s) => s.notebook);
+  const addNotebookMany = useLabStore((s) => s.addNotebookMany);
+  const fileRef = useRef<HTMLInputElement>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
   const chrono = useMemo(() => trailChronological(history), [history]);
   const filtered = useMemo(
@@ -82,6 +104,85 @@ function TestTrailPage() {
         () => toast.success("Download blocked — trail copied to clipboard"),
         () => toast.error("Could not export trail"),
       );
+    }
+  };
+
+  const exportJsonBackup = () => {
+    const bundle = buildDurableBundle(history, nextRunNumber, lastId, notebook);
+    const name = `athanor-lab-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    const ok = downloadTextFile(name, JSON.stringify(bundle, null, 2));
+    if (ok) toast.success(`JSON backup downloaded (${history.length} runs · ${notebook.length} notes)`);
+    else toast.error("Could not download backup");
+  };
+
+  const restoreVault = async () => {
+    setBusy(true);
+    try {
+      const n = await restoreFromVault();
+      const notes = syncNotebookFromTrail();
+      // Also pull vault note count
+      const vaultRuns = await vaultAllRuns();
+      toast.success(
+        `Vault restore: ${n} runs in trail · vault holds ${vaultRuns.length} · notes +${notes.restored}`,
+      );
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Vault restore failed");
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const restoreSoftArchive = () => {
+    if (!archivedHistory.length) {
+      toast.message("No soft-archived runs in this browser");
+      return;
+    }
+    const n = importHistory(archivedHistory);
+    toast.success(`Restored ${archivedHistory.length} archived runs → trail now ${n}`);
+  };
+
+  const importJsonFile = async (file: File) => {
+    setBusy(true);
+    try {
+      const text = await file.text();
+      const raw = JSON.parse(text) as DurableBundle | { state?: { history?: LabEvaluation[] } };
+      let runs: LabEvaluation[] = [];
+      let notes: Array<{ title: string; body: string; tags: string[]; expertId?: string }> = [];
+      let next: number | undefined;
+
+      if ("productLab" in raw && raw.productLab) {
+        runs = raw.productLab.history ?? [];
+        next = raw.productLab.nextRunNumber;
+        notes = raw.intelligence?.notebook ?? [];
+      } else if ("state" in raw && raw.state && Array.isArray(raw.state.history)) {
+        // raw zustand persist shape
+        runs = raw.state.history;
+        next = (raw.state as { nextRunNumber?: number }).nextRunNumber;
+      } else if (Array.isArray((raw as { history?: LabEvaluation[] }).history)) {
+        runs = (raw as { history: LabEvaluation[] }).history;
+      }
+
+      if (!runs.length && !notes.length) {
+        toast.error("File has no trail history or notebook notes");
+        return;
+      }
+      const total = importHistory(runs, next);
+      if (notes.length) {
+        addNotebookMany(
+          notes.map((n) => ({
+            title: n.title,
+            body: n.body,
+            tags: n.tags ?? ["imported"],
+            expertId: n.expertId as never,
+          })),
+        );
+      }
+      syncNotebookFromTrail();
+      toast.success(`Imported ${runs.length} runs · trail now ${total} · notes ${notes.length}`);
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Import failed");
+    } finally {
+      setBusy(false);
     }
   };
 
@@ -115,6 +216,46 @@ function TestTrailPage() {
               <Download className="h-3.5 w-3.5" />
               Export trail (.md)
             </Button>
+            <Button type="button" size="sm" variant="secondary" onClick={exportJsonBackup}>
+              <Download className="h-3.5 w-3.5" />
+              Download JSON backup
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              disabled={busy}
+              onClick={() => fileRef.current?.click()}
+            >
+              <Upload className="h-3.5 w-3.5" />
+              Import backup
+            </Button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/json,.json"
+              className="hidden"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void importJsonFile(f);
+                e.target.value = "";
+              }}
+            />
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              disabled={busy}
+              onClick={() => void restoreVault()}
+            >
+              <DatabaseBackup className="h-3.5 w-3.5" />
+              Restore IndexedDB vault
+            </Button>
+            {archivedHistory.length > 0 ? (
+              <Button type="button" size="sm" variant="secondary" onClick={restoreSoftArchive}>
+                Undo soft-clear ({archivedHistory.length})
+              </Button>
+            ) : null}
             <Button asChild size="sm" variant="secondary">
               <Link to="/lab">
                 <FlaskConical className="h-3.5 w-3.5" />
@@ -146,20 +287,26 @@ function TestTrailPage() {
                   if (
                     typeof window !== "undefined" &&
                     window.confirm(
-                      `Clear entire test trail (${history.length} runs)? This cannot be undone.`,
+                      `Soft-clear trail (${history.length} runs)? Runs stay in IndexedDB vault + archive — use Restore vault / Undo soft-clear.`,
                     )
                   ) {
                     clearHistory();
                     setSelectedId(null);
-                    toast.message("Trail cleared");
+                    toast.message("Trail soft-cleared — vault still holds runs");
                   }
                 }}
               >
                 <Trash2 className="h-3.5 w-3.5" />
-                Clear trail
+                Soft-clear trail
               </Button>
             ) : null}
           </div>
+          <p className="text-[11px] text-fg-subtle">
+            Trail is mirrored to IndexedDB vault (survives localStorage quota / host split). Prefer{" "}
+            <strong className="text-fg-muted">http://127.0.0.1:8080</strong> or{" "}
+            <strong className="text-fg-muted">http://localhost:8080</strong> — pick one and stick to
+            it; they are different browser storage buckets.
+          </p>
         </header>
 
         {/* Stats */}
@@ -207,18 +354,22 @@ function TestTrailPage() {
             <CardContent className="flex min-h-[220px] flex-col items-center justify-center gap-3 p-8 text-center">
               <GitBranch className="h-8 w-8 text-fg-subtle" />
               <p className="max-w-md text-sm text-fg-muted">
-                No runs yet. Run a test from Stardust, Sheath canvas, or Product Lab — each result
-                stamps a trail entry with run # and Δ vs the prior same subject.
+                No runs in <strong className="text-fg">this browser</strong> yet. Active desk is{" "}
+                <Link to="/lab" className="text-teal underline-offset-2 hover:underline">
+                  Product Lab → Current testing
+                </Link>
+                . Load a package → Run test. Or restore earlier work below (Vault / Import JSON).
+                Stick to <code className="text-fg-2">127.0.0.1:8080</code> so storage does not split.
               </p>
               <div className="flex flex-wrap justify-center gap-2">
                 <Button asChild variant="accent" size="sm">
+                  <Link to="/lab">Current testing (Lab)</Link>
+                </Button>
+                <Button asChild variant="secondary" size="sm">
                   <Link to="/stardust">Test Stardust</Link>
                 </Button>
                 <Button asChild variant="secondary" size="sm">
                   <Link to="/sheath">Test Sheath</Link>
-                </Button>
-                <Button asChild variant="secondary" size="sm">
-                  <Link to="/lab">Open Product Lab</Link>
                 </Button>
               </div>
             </CardContent>

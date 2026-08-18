@@ -44,6 +44,44 @@ export const useConductorStore = create<ConductorState>()(
       resetDefaults: () => set({ config: defaultConductorConfig() }),
       toOverride: () => configToOverride(get().config),
     }),
-    { name: "athanor-conductor-v1" },
+    {
+      name: "athanor-conductor-v2",
+      merge: (persisted, current) => {
+        const incoming = persisted as { config?: ConductorConfig } | undefined;
+        if (!incoming?.config) return current;
+        const fresh = defaultConductorConfig();
+        const slots = { ...fresh.slots, ...incoming.config.slots };
+        slots.nvidia2 = {
+          ...fresh.slots.nvidia2,
+          ...incoming.config.slots.nvidia2,
+          id: "nvidia2",
+        };
+        slots.nebius = {
+          ...fresh.slots.nebius,
+          ...incoming.config.slots.nebius,
+          id: "nebius",
+        };
+        let order = incoming.config.order ?? fresh.order;
+        if (!order.includes("nvidia2")) {
+          const i = order.indexOf("nvidia");
+          order =
+            i >= 0
+              ? [...order.slice(0, i + 1), "nvidia2", ...order.slice(i + 1)]
+              : ["nvidia2", ...order];
+        }
+        if (!order.includes("nebius")) {
+          const i = order.indexOf("nvidia2");
+          order =
+            i >= 0
+              ? [...order.slice(0, i + 1), "nebius", ...order.slice(i + 1)]
+              : ["nebius", ...order];
+        }
+        return {
+          ...current,
+          ...incoming,
+          config: { ...fresh, ...incoming.config, slots, order },
+        };
+      },
+    },
   ),
 );

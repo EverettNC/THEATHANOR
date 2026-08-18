@@ -34,7 +34,23 @@ export function subjectFromIntake(
   const nm = (name || "").toLowerCase();
 
   // Stardust pillars / full matrix
+  if (mpn.startsWith("SYS-")) {
+    const slug = mpn.replace(/^SYS-/, "").toLowerCase();
+    return {
+      key: `lab/sys-${slug}`,
+      label: name.trim() || `Solution · ${slug}`,
+      family: "lab",
+    };
+  }
+
   if (mpn.startsWith("STARDUST-") || /\bstardust\b/i.test(name) || targetSystem === "stardust" || targetSystem === "pneumatics") {
+    if (mpn.startsWith("STARDUST-FA-") || /\bfirst article\b/i.test(name)) {
+      return {
+        key: "stardust/fa-arm-l",
+        label: "First article · Left-arm zone",
+        family: "stardust",
+      };
+    }
     const focus = mpn.startsWith("STARDUST-")
       ? mpn.replace(/^STARDUST-/, "").toLowerCase()
       : nm.includes("micro-node")
@@ -77,6 +93,21 @@ export function subjectFromIntake(
     };
   }
 
+  // Sensory equipment — keep separate trail lanes so tests don't pile under one bucket
+  if (/pulse tether|aw-pulse-tether/i.test(name) || mpn.includes("AW-PULSE")) {
+    return {
+      key: "lab/alphawolf-pulse-tether",
+      label: "Lab · AlphaWolf Pulse Tether",
+      family: "lab",
+    };
+  }
+  if (/opensmell|mq-135|mq135|os-voc/i.test(name) || mpn.includes("OS-VOC")) {
+    return {
+      key: "lab/opensmell-voc",
+      label: "Lab · OpenSmell VOC",
+      family: "lab",
+    };
+  }
   if (mpn.startsWith("INT-")) {
     const tid = mpn.replace(/^INT-/, "").toLowerCase();
     return {

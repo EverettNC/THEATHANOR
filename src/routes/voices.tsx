@@ -1,4 +1,8 @@
+import { useState } from "react";
+import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/athanor/page-title";
+import { pageHead } from "@/lib/athanor/page-title";
 import { RotateCcw, Volume2 } from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
 import { ReadButton } from "@/components/research/read-aloud";
@@ -13,12 +17,25 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import {
+  discoveredVoiceChoices,
+  SoundOptionsPanel,
+} from "@/components/research/sound-options";
+import {
+  discoveredVoiceChoices,
+  SoundOptionsPanel,
+} from "@/components/research/sound-options";
+import type { SoundDiscovery } from "@/lib/sound/types";
 
-export const Route = createFileRoute("/voices")({ component: VoicesPage });
+export const Route = createFileRoute("/voices")({
+  ...pageHead("Hands-free"),
+  component: VoicesPage,
+});
 
 const ENGINE_OPTIONS: { id: VoiceEnginePref; label: string; hint: string }[] = [
-  { id: "auto", label: "Auto", hint: "Neural when available, else browser" },
-  { id: "neural", label: "Neural only", hint: "Your TTS / xAI voices" },
+  { id: "auto", label: "Auto", hint: "Christman-Sound first, then neural, then browser" },
+  { id: "christman", label: "Christman-Sound", hint: "SPEAK · house vocals" },
+  { id: "neural", label: "Neural only", hint: "xAI voices" },
   { id: "browser", label: "Browser only", hint: "System speech, no API" },
 ];
 
@@ -63,6 +80,8 @@ function VoicesPage() {
   const setExpertVoice = useVoiceSettings((s) => s.setExpertVoice);
   const applyLanguageToAll = useVoiceSettings((s) => s.applyLanguageToAll);
   const resetVoices = useVoiceSettings((s) => s.resetVoices);
+  const [scan, setScan] = useState<SoundDiscovery | null>(null);
+  const houseVoices = discoveredVoiceChoices(scan);
 
   return (
     <AthanorShell>
@@ -73,11 +92,16 @@ function VoicesPage() {
             Voices & languages
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-fg-muted md:text-base">
-            Assign a voice and language to each specialist. Use built-in neural voices, paste your
-            own custom voice ID, and set languages per person or for the whole lab. Settings stay
-            in this browser.
+            Christman-Sound speaks first. The house keeps searching for new engines and
+            voice plates. Assign one to each specialist. Settings stay in this browser.
           </p>
         </header>
+
+        <Card>
+          <CardContent className="pt-6">
+            <SoundOptionsPanel onScan={setScan} />
+          </CardContent>
+        </Card>
 
         {/* Global controls */}
         <Card>
@@ -170,11 +194,22 @@ function VoicesPage() {
                   value={narrator.voiceId}
                   onChange={(v) => setNarrator({ voiceId: v })}
                 >
-                  {TTS_VOICES.map((v) => (
-                    <option key={v.id} value={v.id}>
-                      {v.name} — {v.tone}
-                    </option>
-                  ))}
+                  {houseVoices.length ? (
+                    <optgroup label="Christman-Sound">
+                      {houseVoices.map((v) => (
+                        <option key={v.id} value={v.id}>
+                          {v.label}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ) : null}
+                  <optgroup label="xAI">
+                    {TTS_VOICES.map((v) => (
+                      <option key={v.id} value={v.id}>
+                        {v.name} — {v.tone}
+                      </option>
+                    ))}
+                  </optgroup>
                 </SelectField>
                 <SelectField
                   id="narrator-lang"
@@ -255,11 +290,22 @@ function VoicesPage() {
                       value={cfg.voiceId}
                       onChange={(v) => setExpertVoice(expert.id, { voiceId: v })}
                     >
-                      {TTS_VOICES.map((v) => (
-                        <option key={v.id} value={v.id}>
-                          {v.name} — {v.tone}
-                        </option>
-                      ))}
+                      {houseVoices.length ? (
+                        <optgroup label="Christman-Sound">
+                          {houseVoices.map((v) => (
+                            <option key={v.id} value={v.id}>
+                              {v.label}
+                            </option>
+                          ))}
+                        </optgroup>
+                      ) : null}
+                      <optgroup label="xAI">
+                        {TTS_VOICES.map((v) => (
+                          <option key={v.id} value={v.id}>
+                            {v.name} — {v.tone}
+                          </option>
+                        ))}
+                      </optgroup>
                     </SelectField>
                     <SelectField
                       id={`${expert.id}-lang`}

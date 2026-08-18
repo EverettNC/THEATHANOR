@@ -19,7 +19,7 @@ export type AppUser = {
  */
 export const DEV_USER: AppUser = {
   id: "dev-user",
-  displayName: "Dev User",
+  displayName: "Everett",
   primaryEmail: "dev@example.com",
   profileImageUrl: null,
   isDevFallback: true,

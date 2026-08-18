@@ -6,8 +6,6 @@
 
 Intelligence is **not** Robotics. Intelligence is the **mind side** — cognition, beings, research, shared libraries — including systems **already completed** in the family stack.
 
-**Related (separate tree):** [Without Regret](../without-regret/WITHOUT_REGRET.md) is Everett's private work board (Grok Build). It is **not** this app. Do not merge it over THE ATHANOR.
-
 ---
 
 ## What Intelligence owns
@@ -27,7 +25,7 @@ These are **built / held products and libraries** — not vapor. They live under
 | **Ollama / local models** | Offline edge cognition for command layers | Edge nodes · no cloud required |
 | **Aether research console** | Multi-expert research UI | Absorbed → `/research` wing |
 
-Kids / care **UI** remains **:3000** (Christman AI Stack). Intelligence owns the **cognitive systems and doctrine**; Stack is where beings live day-to-day.
+Kids / care **UI** remains **:3000** (Christman AI Stack). Intelligence owns the **cognitive systems and doctrine**. The **112-berth test/train yard** is **Fleet** (`/fleet` · `/train`) — not this division and not Robotics.
 
 ### B. Research wing (in-app)
 
@@ -45,9 +43,9 @@ The eight personas (Mara, Kai, Elena, Amir, Sophia, Leo, Rina, Felix) are **cons
 
 ## Why separate from Robotics
 
-| Intelligence | Robotics |
-|--------------|----------|
-| Mind, cognition, beings, research, completed AI systems | Physical chassis, Sheath, Stardust, micro-pneumatics, scavenge |
+| Intelligence | Robotics | Fleet |
+|--------------|----------|-------|
+| Research + completed mind *systems* | Physical chassis, Sheath, Stardust, muscle | **112 berths** — test + DuPage train |
 | “What thinks / hears / remembers / advises” | “What houses the brain and moves the body” |
 
 Sheath **houses** the mind. Intelligence **is** the mind systems and research. Robotics **builds** the house and the motion.
@@ -58,7 +56,8 @@ Sheath **houses** the mind. Intelligence **is** the mind systems and research. R
 
 1. Completed family cognitive systems belong under **Intelligence**.  
 2. Physical infrastructure belongs under **Robotics** (`/robotics`).  
-3. Do not put Mara’s roster on Robotics. Do not put micro-compressors on Intelligence.  
-4. :3000 kids stack stays the care front door; Intelligence holds the system map.
+3. The **112-berth** test/train yard belongs under **Fleet** (`/fleet` · `/train`).  
+4. Do not put Mara’s roster on Robotics or Fleet. Do not put micro-compressors on Intelligence or Fleet.  
+5. :3000 kids stack stays the care front door; Fleet is the yard; Intelligence holds the system map.
 
 *Agents: prefer this file for Intelligence scope.*

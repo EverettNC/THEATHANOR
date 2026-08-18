@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/athanor/page-title";
+import { pageHead } from "@/lib/athanor/page-title";
 import { AthanorShell } from "@/components/athanor/shell";
 import { BaySheath } from "@/components/sheath/bay-sheath";
 import { Badge } from "@/components/ui/badge";
@@ -6,7 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { SHEATH_META } from "@/lib/sheath/architecture";
 
-export const Route = createFileRoute("/sheath")({ component: SheathPage });
+export const Route = createFileRoute("/sheath")({
+  ...pageHead("The Sheath"),
+  component: SheathPage,
+});
 
 function SheathPage() {
   return (

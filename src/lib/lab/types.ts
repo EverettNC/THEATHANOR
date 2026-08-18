@@ -48,8 +48,12 @@ export const VERDICT_THRESHOLDS = {
   safetyForcesHold: true,
   cautionMinOverall: 55,
   holdMinOverall: 40,
-  /** Below this, a specialist must return USE THIS + ALTERNATE — never a gap list alone */
-  mustPrescribeBelow: 80,
+  /**
+   * Foreman law (Everett): under this score a specialist MUST return
+   * three options. They keep testing until a product clears this bar.
+   * Do not invent measurements to manufacture the number.
+   */
+  mustPrescribeBelow: 95,
 } as const;
 
 export interface ProductIntake {
@@ -94,10 +98,18 @@ export interface SpecialistScore {
    * Shown in a separate "offerings" area — not mixed into score findings.
    */
   researchOptions?: string[];
-  /** Concrete path that will work (architecture / COTS class — not invented measurements) */
+  /**
+   * When score is below PROCEED paper line, this role MUST say what to use next.
+   * Foreman rule: a low score without a prescription is incomplete work.
+   * Design / architecture only — not invented measured coupons.
+   */
+  recommendations?: string[];
+  /** OPTION 1 — architecture / class. Not a measured coupon. */
   workingPath?: string;
-  /** Second path if the first is blocked */
+  /** OPTION 2 */
   alternate?: string;
+  /** OPTION 3 */
+  third?: string;
 }
 
 /** One specialist's upgrade / design offerings for the trail */
@@ -117,7 +129,10 @@ export interface LabEvaluation {
    * score, blockers, and required-next gaps. This is what they are proposing.
    */
   offerings?: SpecialistOffering[];
-  /** Panel-level USE THIS lines (roles under mustPrescribeBelow) */
+  /**
+   * Foreman board: when fit < proceed-paper, the panel must leave a USE THIS list.
+   * Aggregated from each role’s recommendations — education with a score, not a score alone.
+   */
   panelPrescription?: string[];
   /** Weighted overall 0–100 — “will this work for us” */
   overallPercent: number;
@@ -163,6 +178,19 @@ export interface LabEvaluation {
   trailPriorVerdict?: Verdict;
   /** Fit delta vs prior same subject (percentage points) */
   trailFitDelta?: number;
+
+  /* ── Filed specialist notes (trail is source of truth) ── */
+  /** Snapshot of notebook entries written for this run — never drop these */
+  filedNotes?: Array<{
+    title: string;
+    body: string;
+    tags: string[];
+    expertId?: ExpertId;
+  }>;
+  notesFiledAt?: number;
+  notesFiledCount?: number;
+  /** Ids returned when notes were written into intelligence notebook */
+  notebookNoteIds?: string[];
 }
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {

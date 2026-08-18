@@ -16,7 +16,7 @@ function migrateAetherVoiceKey(from: string, to: string) {
 }
 migrateAetherVoiceKey("aether-lab-voices-v1", "athanor-voices-v1");
 
-export type VoiceEnginePref = "auto" | "neural" | "browser";
+export type VoiceEnginePref = "auto" | "christman" | "neural" | "browser";
 
 export interface ExpertVoiceConfig {
   voiceId: string;
@@ -60,9 +60,8 @@ export function resolvedVoiceId(cfg: ExpertVoiceConfig): string {
 export const useVoiceSettings = create<VoiceSettingsState>()(
   persist(
     (set) => ({
-      // Browser-first by default — works offline and in preview without neural API.
-      // User can switch to Auto/Neural under Voices.
-      engine: "browser",
+      // Christman-Sound first when Auto. Browser is the last door.
+      engine: "auto",
       defaultLanguage: "en",
       narrator: {
         voiceId: LAB_NARRATOR_VOICE,
@@ -96,7 +95,7 @@ export const useVoiceSettings = create<VoiceSettingsState>()(
         }),
       resetVoices: () =>
         set({
-          engine: "browser",
+          engine: "auto",
           defaultLanguage: "en",
           narrator: {
             voiceId: LAB_NARRATOR_VOICE,

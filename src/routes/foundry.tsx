@@ -1,4 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { pageHead } from "@/lib/athanor/page-title";
+import { pageHead } from "@/lib/athanor/page-title";
 import { StudioShell } from "@/components/studio/shell";
 import { BayCommand } from "@/components/studio/bay-command";
 import { BayVoice } from "@/components/studio/bay-voice";
@@ -13,7 +15,10 @@ import { BayCoach } from "@/components/studio/coach";
 import { useStudio } from "@/lib/studio/store";
 import { useEffect } from "react";
 
-export const Route = createFileRoute("/foundry")({ component: FoundryPage });
+export const Route = createFileRoute("/foundry")({
+  ...pageHead("Foundry"),
+  component: FoundryPage,
+});
 
 function FoundryPage() {
   const bay = useStudio((s) => s.bay);

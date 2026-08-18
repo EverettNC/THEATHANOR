@@ -5,51 +5,64 @@ import {
   Cable,
   Clapperboard,
   Cpu,
+  FileText,
   Flame,
   FlaskConical,
   GitBranch,
+  GraduationCap,
+  HeartHandshake,
   LayoutDashboard,
+  LayoutGrid,
   Menu,
-  MessageSquareText,
+  Mic,
+  NotebookPen,
   Shield,
   Sparkles,
   Users,
-  Volume2,
-  Workflow,
   X,
   type LucideIcon,
 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { SpeechDock } from "@/components/research/read-aloud";
+import { LabRecoveryBoot } from "@/components/athanor/lab-recovery-boot";
+import { COMPOUND_LAW, HONESTY_LAW } from "@/lib/athanor/law";
+import { CREW_BAR } from "@/lib/lab/auto-crew";
+import { useAutoCrew } from "@/lib/lab/use-auto-crew";
 
-/** Top-level compound doors */
+/** One conductor. Three doors. Order is law. */
 const PRIMARY = [
-  { to: "/", label: "Compound", icon: LayoutDashboard, exact: true },
-  { to: "/robotics", label: "Robotics", icon: Bot, exact: false },
-  { to: "/research", label: "Intelligence", icon: MessageSquareText, exact: false },
+  { to: "/", label: "Central Lab", icon: LayoutDashboard, exact: true },
+  { to: "/without-regret", label: "Without Regret", icon: Flame, exact: true },
+  { to: "/floor", label: "The Floor", icon: HeartHandshake, exact: true },
 ] as const;
 
-/** Robotics Division — physical infrastructure */
+/** Robotics first. Intelligence Fleet sits at the bottom of the Intelligence rack. */
 const ROBOTICS = [
-  { to: "/lab", label: "Product Lab", icon: FlaskConical },
-  { to: "/trail", label: "Test trail", icon: GitBranch },
+  { to: "/robotics", label: "Robotics overview", icon: Bot },
   { to: "/sheath", label: "The Sheath", icon: Shield },
   { to: "/stardust", label: "Stardust", icon: Sparkles },
-  { to: "/integration", label: "Integration", icon: Workflow },
+  { to: "/lab", label: "Product Lab", icon: FlaskConical },
+  { to: "/team", label: "Test crew", icon: Users },
+  { to: "/trail", label: "Test trail", icon: GitBranch },
 ] as const;
 
-/** Intelligence Division — research only (not Robotics staff) */
+/** Intelligence — all of them, then specialties, then fleet, then training. */
 const INTEL = [
-  { to: "/team", label: "Specialists", icon: Users },
+  { to: "/intelligence", label: "All racks", icon: LayoutGrid },
+  { to: "/research", label: "Research", icon: BookOpen },
+  { to: "/fleet", label: "Intelligence Fleet", icon: Users },
+  { to: "/train", label: "Training ground", icon: GraduationCap },
   { to: "/library", label: "Library", icon: BookOpen },
-  { to: "/notebook", label: "Notebook", icon: FlaskConical },
-  { to: "/voices", label: "Voices", icon: Volume2 },
+  { to: "/papers", label: "Papers", icon: FileText },
+  { to: "/notebook", label: "Notebook", icon: NotebookPen },
 ] as const;
 
-const SECONDARY = [
-  { to: "/conductor", label: "Conductor", icon: Cable },
+/** Hands-free parks with the Foundry — always there, for Everett. */
+const FOUNDRY_RACK = [
+  { to: "/voices", label: "Hands-free", icon: Mic },
   { to: "/foundry", label: "Foundry", icon: Clapperboard },
+  { to: "/conductor", label: "Conductor", icon: Cable },
 ] as const;
 
 function NavLink({
@@ -83,6 +96,31 @@ function NavLink({
   );
 }
 
+function CrewStrip() {
+  const { last, error, open } = useAutoCrew();
+  const line = error
+    ? `Crew miss: ${error}`
+    : last
+      ? `${last.desk === "without-regret" ? "Without Regret" : "Central Lab"} · ${last.label} · ${last.percent}% · ${last.verdict}${
+          last.underBar
+            ? ` · ${last.options} options filed · still under ${CREW_BAR}`
+            : ` · cleared ${CREW_BAR}`
+        } · empirical ${last.empirical}%`
+      : `Crew is on. They pick the next product. You do not assign. Bar is ${CREW_BAR}.`;
+  return (
+    <p
+      className="border-b border-teal/25 bg-teal/10 px-4 py-2 text-xs leading-relaxed text-teal md:px-8"
+      role="status"
+    >
+      <span className="font-semibold uppercase tracking-wider">
+        Crew {open.open}/{open.total} open
+      </span>
+      {" · "}
+      {line}
+    </p>
+  );
+}
+
 export function AthanorShell({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
@@ -90,20 +128,12 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
   const isActive = (to: string, exact?: boolean) =>
     exact ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
 
-  const roboticsActive =
-    isActive("/robotics") ||
-    isActive("/lab") ||
-    isActive("/trail") ||
-    isActive("/sheath") ||
-    isActive("/stardust") ||
-    isActive("/integration");
-
   const nav = (
     <>
-      <Link to="/" className="mb-5 block px-2" onClick={() => setOpen(false)}>
+      <a href="/" className="mb-4 block px-2" onClick={() => setOpen(false)}>
         <div className="flex items-center gap-2.5">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber/30 bg-amber-dim/60 shadow-[0_0_20px_rgba(232,168,56,0.2)]">
-            <Flame className="h-4 w-4 text-amber" />
+            <Flame className="h-4 w-4 text-amber" aria-hidden />
           </div>
           <div>
             <div className="font-display text-[10px] font-semibold uppercase tracking-[0.2em] text-amber">
@@ -114,35 +144,17 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
             </div>
           </div>
         </div>
-      </Link>
+      </a>
 
-      <p className="mb-3 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Compound
+      <p className="mb-2 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
+        Labs
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Compound">
+      <nav className="flex flex-col gap-0.5" aria-label="Labs">
         {PRIMARY.map((item) => (
           <NavLink
             key={item.to}
             {...item}
-            active={
-              item.to === "/robotics"
-                ? roboticsActive
-                : isActive(item.to, "exact" in item && item.exact)
-            }
-            onClick={() => setOpen(false)}
-          />
-        ))}
-      </nav>
-
-      <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Robotics Division
-      </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Robotics Division">
-        {ROBOTICS.map((item) => (
-          <NavLink
-            key={item.to}
-            {...item}
-            active={isActive(item.to)}
+            active={isActive(item.to, "exact" in item && item.exact)}
             onClick={() => setOpen(false)}
           />
         ))}
@@ -163,10 +175,38 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Production
+        Robotics Division
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Foundry">
-        {SECONDARY.map((item) => (
+      <nav className="flex flex-col gap-0.5" aria-label="Robotics Division">
+        {ROBOTICS.map((item) => (
+          <NavLink
+            key={item.to}
+            {...item}
+            active={isActive(item.to)}
+            onClick={() => setOpen(false)}
+          />
+        ))}
+      </nav>
+
+      <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
+        Hands-free
+      </p>
+      <nav className="flex flex-col gap-0.5" aria-label="Hands-free">
+        {HANDS_FREE.map((item) => (
+          <NavLink
+            key={item.to}
+            {...item}
+            active={isActive(item.to)}
+            onClick={() => setOpen(false)}
+          />
+        ))}
+      </nav>
+
+      <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
+        Hands-free · Foundry
+      </p>
+      <nav className="flex flex-col gap-0.5" aria-label="Hands-free and Foundry">
+        {FOUNDRY_RACK.map((item) => (
           <NavLink
             key={item.to}
             {...item}
@@ -177,9 +217,8 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <div className="mt-auto space-y-2 border-t border-line pt-4">
-        <p className="px-2 text-[11px] leading-relaxed text-fg-subtle">
-          Robotics = physical. Intelligence = research. Do not mix.
-        </p>
+        <p className="px-2 text-xs font-medium leading-relaxed text-amber">{HONESTY_LAW}</p>
+        <p className="px-2 text-[11px] leading-relaxed text-fg-subtle">{COMPOUND_LAW}</p>
         <div className="flex items-center gap-2 px-2 text-[11px] text-fg-subtle">
           <Cpu className="h-3.5 w-3.5 text-teal" />
           <span>Reality over theory</span>
@@ -207,31 +246,44 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
 
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex items-center justify-between border-b border-line bg-void/70 px-4 py-3 backdrop-blur-xl md:hidden">
-            <Link to="/" className="flex items-center gap-2">
-              <Flame className="h-4 w-4 text-amber" />
+            <a href="/" className="flex items-center gap-2">
+              <Flame className="h-4 w-4 text-amber" aria-hidden />
               <span className="font-display text-sm font-bold text-fg">THE ATHANOR</span>
-            </Link>
+            </a>
             <button
               type="button"
               className="flex h-10 w-10 items-center justify-center rounded-lg border border-line bg-panel"
               aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              aria-controls="athanor-mobile-nav"
               onClick={() => setOpen((v) => !v)}
             >
-              {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {open ? <X className="h-4 w-4" aria-hidden /> : <Menu className="h-4 w-4" aria-hidden />}
             </button>
           </header>
 
           {open ? (
-            <div className="border-b border-line bg-void p-4 md:hidden">{nav}</div>
+            <div id="athanor-mobile-nav" className="border-b border-line bg-void p-4 md:hidden">
+              {nav}
+            </div>
           ) : null}
 
-          <main id="main-content" className="flex-1 px-4 py-6 md:px-8 md:py-8">
+          <p
+            className="border-b border-amber/25 bg-amber-dim/30 px-4 py-2 font-display text-xs font-semibold tracking-wide text-amber md:px-8"
+            role="note"
+          >
+            {HONESTY_LAW}
+          </p>
+
+          <CrewStrip />
+
+          <main id="main-content" className="flex-1 px-4 py-6 pb-36 md:px-8 md:py-8 md:pb-40">
             {children}
           </main>
         </div>
       </div>
 
-      <SpeechDock />
+      <SpeechDock alwaysShow />
     </div>
   );
 }

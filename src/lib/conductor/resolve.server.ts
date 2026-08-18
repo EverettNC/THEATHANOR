@@ -5,10 +5,14 @@
 
 import type { ConductorOverride, ProviderId } from "./types";
 import {
+  DEFAULT_NEBIUS_MODEL,
+  DEFAULT_NEBIUS_URL,
   DEFAULT_NVIDIA_MODEL,
+  DEFAULT_NVIDIA_MODEL_2,
   DEFAULT_NVIDIA_URL,
   DEFAULT_XAI_MODEL,
   DEFAULT_XAI_URL,
+  PROVIDER_SLOT_IDS,
 } from "./types";
 import { ensureServerEnv, sanitizeApiKey } from "./load-env.server";
 
@@ -34,6 +38,22 @@ function envProviders(): ResolvedProvider[] {
       maxTokens: Number(process.env.NVIDIA_MAX_TOKENS) || (thinkingOn ? 12000 : 8000),
     },
     {
+      name: "nvidia2",
+      baseUrl: process.env.NVIDIA_BASE_URL ?? DEFAULT_NVIDIA_URL,
+      apiKey: sanitizeApiKey(process.env.NVIDIA_API_KEY),
+      model: process.env.NVIDIA_MODEL_2 ?? DEFAULT_NVIDIA_MODEL_2,
+      noThink: !thinkingOn,
+      maxTokens: Number(process.env.NVIDIA_MAX_TOKENS_2) || 6000,
+    },
+    {
+      name: "nebius",
+      baseUrl: process.env.NEBIUS_BASE_URL ?? DEFAULT_NEBIUS_URL,
+      apiKey: sanitizeApiKey(process.env.NEBIUS_API_KEY),
+      model: process.env.NEBIUS_MODEL ?? DEFAULT_NEBIUS_MODEL,
+      noThink: false,
+      maxTokens: Number(process.env.NEBIUS_MAX_TOKENS) || 4000,
+    },
+    {
       name: "xai",
       baseUrl: process.env.XAI_BASE_URL ?? DEFAULT_XAI_URL,
       apiKey: sanitizeApiKey(process.env.XAI_API_KEY),
@@ -57,7 +77,7 @@ export function resolveProviders(override?: ConductorOverride | null): ResolvedP
 
   const order =
     override.order?.filter((id) => id !== "offline") ??
-    (["nvidia", "xai", "custom"] as ProviderId[]);
+    ([...PROVIDER_SLOT_IDS] as ProviderId[]);
 
   const byId = new Map(
     override.providers.filter((p) => p.enabled).map((p) => [p.id, p]),
@@ -70,9 +90,16 @@ export function resolveProviders(override?: ConductorOverride | null): ResolvedP
     const slot = byId.get(id);
     if (!slot) continue;
 
-    const envFallback = envByName.get(id === "custom" ? "" : id);
+    const envFallback = envByName.get(
+      id === "custom" ? "" : id === "nvidia2" ? "nvidia2" : id,
+    );
+    const nvidiaKey = sanitizeApiKey(envByName.get("nvidia")?.apiKey);
+    const slotKey = sanitizeApiKey(slot.apiKey);
     const apiKey =
-      sanitizeApiKey(slot.apiKey) || sanitizeApiKey(envFallback?.apiKey) || undefined;
+      slotKey ||
+      sanitizeApiKey(envFallback?.apiKey) ||
+      (id === "nvidia" || id === "nvidia2" ? nvidiaKey : undefined) ||
+      undefined;
     if (!apiKey) continue;
 
     resolved.push({
@@ -96,8 +123,11 @@ export function envKeyStatus() {
   ensureServerEnv();
   return {
     nvidiaEnv: Boolean(sanitizeApiKey(process.env.NVIDIA_API_KEY)),
+    nebiusEnv: Boolean(sanitizeApiKey(process.env.NEBIUS_API_KEY)),
     xaiEnv: Boolean(sanitizeApiKey(process.env.XAI_API_KEY)),
     nvidiaModel: process.env.NVIDIA_MODEL ?? DEFAULT_NVIDIA_MODEL,
+    nvidiaModel2: process.env.NVIDIA_MODEL_2 ?? DEFAULT_NVIDIA_MODEL_2,
+    nebiusModel: process.env.NEBIUS_MODEL ?? DEFAULT_NEBIUS_MODEL,
     xaiModel: process.env.XAI_MODEL ?? DEFAULT_XAI_MODEL,
   };
 }

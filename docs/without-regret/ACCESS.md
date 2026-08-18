@@ -2,8 +2,9 @@
 
 **For every Grok / agent terminal.**  
 **Owner:** Everett. Call him Everett.  
-**Repo:** `EverettNC/THEATHANOR` · branch `main`  
-**This folder is the office.** Not THE ATHANOR app. Do not merge this desk over `/src`.
+**Compound repo:** `EverettNC/THEATHANOR` · branch `main`  
+**Desk locker (public):** [`EverettNC/QEJC`](https://github.com/EverettNC/QEJC)  
+**This folder is the office on Doctor.** It is a **division of THE ATHANOR**. Linked as door 2. Do not merge the QEJC sandbox over `/src`. Linked ≠ dumped.
 
 ---
 
@@ -13,7 +14,9 @@
 |------|------------|
 | [`ACCESS.md`](ACCESS.md) | This door. Start here. |
 | [`WITHOUT_REGRET.md`](WITHOUT_REGRET.md) | Canon — what the desk is and is not |
-| [`lab-vault.json`](lab-vault.json) | **The work** — products, tests, briefs, notes |
+| [`lab-vault.json`](lab-vault.json) | **The work on Doctor** — products, tests, briefs, notes |
+| [`QEJC.md`](QEJC.md) | Pair law. First article is the coupon. |
+| https://github.com/EverettNC/QEJC | Live QEJC desk source — public |
 
 ```text
 EverettNC/THEATHANOR
@@ -29,7 +32,8 @@ EverettNC/THEATHANOR
 JSON. Keys: `products` · `tests` · `sessions` (briefs) · `notebook` · `activeSessionId` · `updatedAt`.
 
 - **Working** on the desk = a brief, test, or note filed in the last two hours.
-- Last desk write before this publish: **2026-08-16** — 3 products, 6 tests, 2 briefs, 16 notes (Niveus drop + demo tests).
+- Last desk write before this publish: **2026-08-16** — 3 products, 6 tests, 2 briefs, 16 notes (Niveus drop + demo tests).  
+- **2026-08-18** — Quantum-Entangled Joint Compressors™ claimed on this desk for trademarking (product `wr-qejc-2026-08-18`). 4 products, 17 notes.
 
 ---
 

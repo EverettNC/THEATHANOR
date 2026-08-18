@@ -1,5 +1,5 @@
-import { useEffect, useId, useState } from "react";
-import { Loader2, Pause, Play, Square, Volume2 } from "lucide-react";
+import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
+import { GripHorizontal, Loader2, Pause, Play, Square, Volume2 } from "lucide-react";
 import type { ExpertId, LabVoiceId } from "@/lib/research/experts";
 import { speech, type SpeechStatus } from "@/lib/speech";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ type ReadButtonProps = {
   variant?: "secondary" | "outline" | "ghost" | "accent" | "default";
   className?: string;
   prominent?: boolean;
-  actionLabel?: "Speak" | "Read";
+  actionLabel?: "Speak" | "Read" | "Read back";
 };
 
 export function ReadButton({
@@ -112,10 +112,64 @@ export function ReadButton({
   );
 }
 
+const DOCK_POS_KEY = "athanor-speech-dock-pos";
+const DOCK_PAD = 8;
+
+type DockPos = { x: number; y: number };
+
+function readDockPos(): DockPos | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(DOCK_POS_KEY);
+    if (!raw) return null;
+    const p = JSON.parse(raw) as DockPos;
+    if (typeof p.x === "number" && typeof p.y === "number") return p;
+  } catch {
+    /* ignore */
+  }
+  return null;
+}
+
+function writeDockPos(pos: DockPos) {
+  try {
+    localStorage.setItem(DOCK_POS_KEY, JSON.stringify(pos));
+  } catch {
+    /* ignore */
+  }
+}
+
+function clampDockPos(x: number, y: number, w: number, h: number): DockPos {
+  const maxX = Math.max(DOCK_PAD, window.innerWidth - w - DOCK_PAD);
+  const maxY = Math.max(DOCK_PAD, window.innerHeight - h - DOCK_PAD);
+  return {
+    x: Math.min(maxX, Math.max(DOCK_PAD, x)),
+    y: Math.min(maxY, Math.max(DOCK_PAD, y)),
+  };
+}
+
+function defaultDockPos(w: number, h: number): DockPos {
+  return {
+    x: Math.max(DOCK_PAD, (window.innerWidth - w) / 2),
+    y: Math.max(DOCK_PAD, window.innerHeight - h - 16),
+  };
+}
+
 export function SpeechDock({ alwaysShow = false }: { alwaysShow?: boolean }) {
   const state = useSpeechState();
   const [supported, setSupported] = useState(true);
+  const [pos, setPos] = useState<DockPos | null>(null);
+  const [dragging, setDragging] = useState(false);
   const liveId = useId();
+  const boxRef = useRef<HTMLDivElement>(null);
+  const dragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startY: number;
+    origX: number;
+    origY: number;
+  } | null>(null);
+
+  const visible = alwaysShow || state.status !== "idle";
 
   useEffect(() => {
     setSupported(speech.isSupported());
@@ -127,7 +181,99 @@ export function SpeechDock({ alwaysShow = false }: { alwaysShow?: boolean }) {
     }
   }, []);
 
-  const visible = alwaysShow || state.status !== "idle";
+  useEffect(() => {
+    if (!visible) return;
+    const el = boxRef.current;
+    if (!el) return;
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const saved = readDockPos();
+    setPos(saved ? clampDockPos(saved.x, saved.y, w, h) : defaultDockPos(w, h));
+  }, [visible]);
+
+  useEffect(() => {
+    if (!visible) return;
+    const onResize = () => {
+      const el = boxRef.current;
+      if (!el) return;
+      setPos((p) => {
+        const next = clampDockPos(
+          p?.x ?? defaultDockPos(el.offsetWidth, el.offsetHeight).x,
+          p?.y ?? defaultDockPos(el.offsetWidth, el.offsetHeight).y,
+          el.offsetWidth,
+          el.offsetHeight,
+        );
+        writeDockPos(next);
+        return next;
+      });
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, [visible]);
+
+  const onHandlePointerDown = (e: PointerEvent<HTMLButtonElement>) => {
+    if (e.button !== 0) return;
+    const el = boxRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const current = pos ?? { x: rect.left, y: rect.top };
+    dragRef.current = {
+      pointerId: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      origX: current.x,
+      origY: current.y,
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+    setDragging(true);
+  };
+
+  const onHandlePointerMove = (e: PointerEvent<HTMLButtonElement>) => {
+    const drag = dragRef.current;
+    const el = boxRef.current;
+    if (!drag || drag.pointerId !== e.pointerId || !el) return;
+    const next = clampDockPos(
+      drag.origX + (e.clientX - drag.startX),
+      drag.origY + (e.clientY - drag.startY),
+      el.offsetWidth,
+      el.offsetHeight,
+    );
+    setPos(next);
+  };
+
+  const endDrag = (e: PointerEvent<HTMLButtonElement>) => {
+    const drag = dragRef.current;
+    const el = boxRef.current;
+    if (!drag || drag.pointerId !== e.pointerId) return;
+    const next = el
+      ? clampDockPos(
+          drag.origX + (e.clientX - drag.startX),
+          drag.origY + (e.clientY - drag.startY),
+          el.offsetWidth,
+          el.offsetHeight,
+        )
+      : null;
+    dragRef.current = null;
+    setDragging(false);
+    if (next) {
+      setPos(next);
+      writeDockPos(next);
+    }
+    try {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+    } catch {
+      /* already released */
+    }
+  };
+
+  const resetPos = () => {
+    const el = boxRef.current;
+    if (!el) return;
+    const next = defaultDockPos(el.offsetWidth, el.offsetHeight);
+    setPos(next);
+    writeDockPos(next);
+  };
+
   if (!visible) return null;
 
   const statusLabel =
@@ -142,16 +288,40 @@ export function SpeechDock({ alwaysShow = false }: { alwaysShow?: boolean }) {
   const engineHint =
     state.engine === "xai"
       ? "Neural voice"
-      : state.engine === "browser"
-        ? "Browser voice"
-        : null;
+      : state.engine === "christman-sound"
+        ? "Christman-Sound"
+        : state.engine === "browser"
+          ? "Browser voice"
+          : null;
 
   return (
     <div
+      ref={boxRef}
       role="region"
       aria-label="Voice controls"
-      className="fixed bottom-4 left-1/2 z-50 w-[min(100%-1.5rem,28rem)] -translate-x-1/2 rounded-[var(--radius-xl)] border border-border bg-surface/95 p-3 shadow-[var(--shadow-soft)] backdrop-blur-md"
+      style={
+        pos
+          ? { left: pos.x, top: pos.y }
+          : { left: "50%", bottom: 16, transform: "translateX(-50%)" }
+      }
+      className={cn(
+        "fixed z-50 w-[min(100%-1.5rem,28rem)] rounded-[var(--radius-xl)] border border-border bg-surface/95 p-3 shadow-[var(--shadow-soft)] backdrop-blur-md",
+        dragging && "cursor-grabbing select-none",
+      )}
     >
+      <button
+        type="button"
+        aria-label="Move speaking box. Double-click to return it to the bottom."
+        className="mb-2 flex h-6 w-full cursor-grab items-center justify-center rounded-md text-fg-subtle hover:bg-panel-2 hover:text-fg active:cursor-grabbing"
+        onPointerDown={onHandlePointerDown}
+        onPointerMove={onHandlePointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onDoubleClick={resetPos}
+      >
+        <GripHorizontal className="h-4 w-4" aria-hidden />
+        <span className="sr-only">Drag to move</span>
+      </button>
       <div className="flex items-center gap-2">
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-border bg-bg-elevated">
           <Volume2 className="h-4 w-4 text-accent" aria-hidden />

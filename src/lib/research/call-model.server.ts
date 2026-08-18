@@ -15,14 +15,28 @@ export interface ModelReply {
   truncated: boolean;
 }
 
+export type ModelImage = { dataUrl: string };
+
 export async function callProvider(
   p: ResolvedProvider,
   system: string,
   user: string,
   maxTokens?: number,
+  images?: ModelImage[],
 ): Promise<ModelReply | null> {
   const tokens = maxTokens ?? p.maxTokens;
   try {
+    const userContent =
+      images && images.length > 0
+        ? [
+            { type: "text", text: user },
+            ...images.map((img) => ({
+              type: "image_url",
+              image_url: { url: img.dataUrl },
+            })),
+          ]
+        : user;
+
     const payload: Record<string, unknown> = {
       model: p.model,
       temperature: 0.4,
@@ -30,7 +44,7 @@ export async function callProvider(
       messages: [
         ...(p.noThink ? [{ role: "system", content: "/no_think" }] : []),
         { role: "system", content: system },
-        { role: "user", content: user },
+        { role: "user", content: userContent },
       ],
     };
     if (p.name === "nvidia" || p.baseUrl.includes("nvidia.com")) {
@@ -98,6 +112,7 @@ export async function callModel(
   system: string,
   user: string,
   conductor?: ConductorOverride | null,
+  images?: ModelImage[],
 ): Promise<ModelReply | null> {
   const configured = resolveProviders(conductor);
 
@@ -109,7 +124,7 @@ export async function callModel(
   }
 
   for (const p of configured) {
-    const out = await callProvider(p, system, user);
+    const out = await callProvider(p, system, user, undefined, images);
     if (out) return out;
   }
 

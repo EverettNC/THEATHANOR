@@ -1,6 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { pageHead } from "@/lib/athanor/page-title";
+import { pageHead } from "@/lib/athanor/page-title";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ImagePlus,
   Loader2,
   Plus,
   Send,
@@ -8,13 +11,17 @@ import {
   Users,
   User,
   Sparkles,
+  X,
 } from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
+import { ConsultGate } from "@/components/research/consult-gate";
+import { ConsultGate } from "@/components/research/consult-gate";
 import { ResearchResultView } from "@/components/research/research-result-view";
 import { EXPERTS, getExpert, type ExpertId } from "@/lib/research/experts";
 import { RESEARCH_STARTERS } from "@/lib/research/knowledge";
 import { runResearch } from "@/lib/research/server";
-import { useLabStore } from "@/lib/research/store";
+import { useLabStore, type LabPhoto } from "@/lib/research/store";
+import { filesToLabPhotos } from "@/lib/research/read-photo";
 import { useConductorStore } from "@/lib/conductor/store";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -22,6 +29,10 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { TalkMic } from "@/components/research/talk-mic";
+import { speech } from "@/lib/speech";
+import { TalkMic } from "@/components/research/talk-mic";
+import { speech } from "@/lib/speech";
 import { z } from "zod";
 
 const searchSchema = z.object({
@@ -31,6 +42,7 @@ const searchSchema = z.object({
 });
 
 export const Route = createFileRoute("/research")({
+  ...pageHead("THE FLOOR"),
   validateSearch: searchSchema,
   component: ResearchPage,
 });
@@ -45,15 +57,18 @@ function ResearchPage() {
   const appendMessage = useLabStore((s) => s.appendMessage);
   const deleteSession = useLabStore((s) => s.deleteSession);
   const addNotebook = useLabStore((s) => s.addNotebook);
+  const addNotebook = useLabStore((s) => s.addNotebook);
 
   const [mode, setMode] = useState<"solo" | "team" | "full">(search.mode ?? "team");
   const [expertId, setExpertId] = useState<ExpertId>(
     (search.expert as ExpertId) || "kai",
   );
   const [query, setQuery] = useState(search.q ?? "");
+  const [photos, setPhotos] = useState<LabPhoto[]>([]);
   const [busy, setBusy] = useState(false);
   const appliedStarter = useRef(false);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
 
   const active = sessions.find((s) => s.id === activeSessionId) ?? null;
 
@@ -86,9 +101,20 @@ function ResearchPage() {
     return createSession({ mode, expertId: mode === "solo" ? expertId : undefined });
   };
 
+  const addFiles = async (list: FileList | File[] | null) => {
+    if (!list || list.length === 0) return;
+    try {
+      const next = await filesToLabPhotos(list, photos);
+      setPhotos(next);
+    } catch {
+      toast.error("Could not read that photo");
+    }
+  };
+
   const submit = async (text?: string) => {
     const q = (text ?? query).trim();
-    if (!q || busy) return;
+    const shot = text ? [] : photos;
+    if ((!q && shot.length === 0) || busy) return;
 
     const sessionId = ensureSession();
     setActiveSession(sessionId);
@@ -96,10 +122,12 @@ function ResearchPage() {
     appendMessage(sessionId, {
       id: userMsgId,
       role: "user",
-      content: q,
+      content: q || "Look at this photo.",
       createdAt: Date.now(),
+      photos: shot.length ? shot : undefined,
     });
     setQuery("");
+    setPhotos([]);
     setBusy(true);
 
     // clear URL starter once used
@@ -110,7 +138,8 @@ function ResearchPage() {
     try {
       const result = await runResearch({
         data: {
-          query: q,
+          query: q || "Look at this photo.",
+          photos: shot,
           mode,
           expertId: mode === "solo" ? expertId : undefined,
           conductor: useConductorStore.getState().toOverride(),
@@ -122,6 +151,12 @@ function ResearchPage() {
         content: result.summary,
         createdAt: Date.now(),
         result,
+      });
+      void speech.speak(`${result.title}. ${result.summary}`, {
+        label: `Read back ${result.title.slice(0, 40)}`,
+      });
+      void speech.speak(`${result.title}. ${result.summary}`, {
+        label: `Read back ${result.title.slice(0, 40)}`,
       });
 
       // Notebook = their test notes from this consult
@@ -225,18 +260,18 @@ function ResearchPage() {
         </aside>
 
         {/* Main console */}
-        <div className="min-w-0 flex-1 space-y-4">
-          <header className="space-y-3">
+        <div className="min-w-0 flex-1 space-y-8">
+          <ConsultGate />
+
+          <header className="space-y-3 border-t border-line pt-6">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="accent">Intelligence Division</Badge>
+              <Badge variant="default">Brief lane</Badge>
               <Badge variant="default">{modeLabel}</Badge>
             </div>
-            <h1 className="text-2xl font-semibold tracking-tight">Consult the lab</h1>
+            <h2 className="text-xl font-semibold tracking-tight">Ask the specialists</h2>
             <p className="max-w-2xl text-sm text-fg-muted">
-              Intelligence owns completed mind systems (CHRISTMAN_MIND, AlphaVox, AlphaWolf,
-              Inferno, shared cognition) plus this research console. Not Robotics — physical
-              chassis work is under Robotics. Ask materials, controls, soft systems, perception,
-              manufacturing, autonomy.
+              Word lane for a question. Productions belong on the floor above — full
+              quality, then vote. Not Robotics.
             </p>
             <div className="flex flex-wrap gap-1.5">
               {[
@@ -304,24 +339,100 @@ function ResearchPage() {
                 </div>
               )}
 
+              {photos.length > 0 ? (
+                <div className="flex flex-wrap gap-2">
+                  {photos.map((p, i) => (
+                    <div key={`${p.name}-${i}`} className="relative">
+                      <img
+                        src={p.dataUrl}
+                        alt={p.name}
+                        className="h-20 w-20 rounded-lg border border-line object-cover"
+                      />
+                      <button
+                        type="button"
+                        className="absolute -right-1.5 -top-1.5 flex h-6 w-6 items-center justify-center rounded-full border border-line bg-panel text-fg"
+                        aria-label={`Remove ${p.name}`}
+                        onClick={() => setPhotos((cur) => cur.filter((_, j) => j !== i))}
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
               <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
-                <Textarea
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
-                      e.preventDefault();
-                      void submit();
-                    }
+                <div
+                  className="min-w-0 flex-1"
+                  onDragOver={(e) => {
+                    e.preventDefault();
                   }}
-                  placeholder="e.g. Recommend a polymer gear stack for a 5 Nm continuous wrist at 50°C…"
-                  className="min-h-[96px] flex-1"
-                  disabled={busy}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    void addFiles(e.dataTransfer.files);
+                  }}
+                >
+                  <Textarea
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    onPaste={(e) => {
+                      const files = Array.from(e.clipboardData.files).filter((f) =>
+                        f.type.startsWith("image/"),
+                      );
+                      if (files.length) {
+                        e.preventDefault();
+                        void addFiles(files);
+                      }
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
+                        e.preventDefault();
+                        void submit();
+                      }
+                    }}
+                    placeholder="Ask, or drop / paste a photo from the studio…"
+                    className="min-h-[96px] flex-1"
+                    disabled={busy}
+                  />
+                </div>
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="sr-only"
+                  onChange={(e) => {
+                    void addFiles(e.target.files);
+                    e.target.value = "";
+                  }}
                 />
+                <TalkMic
+                  className="sm:h-[96px]"
+                  onHeard={(text) => {
+                    setQuery((q) => (q.trim() ? `${q.trim()} ${text}` : text));
+                  }}
+                />
+                <TalkMic
+                  className="sm:h-[96px]"
+                  onHeard={(text) => {
+                    setQuery((q) => (q.trim() ? `${q.trim()} ${text}` : text));
+                  }}
+                />
+                <Button
+                  type="button"
+                  size="lg"
+                  variant="secondary"
+                  className="sm:h-[96px]"
+                  disabled={busy || photos.length >= 4}
+                  onClick={() => fileRef.current?.click()}
+                >
+                  <ImagePlus className="h-4 w-4" />
+                  Photo
+                </Button>
                 <Button
                   size="lg"
                   className="sm:h-[96px] sm:w-28"
-                  disabled={busy || !query.trim()}
+                  disabled={busy || (!query.trim() && photos.length === 0)}
                   onClick={() => void submit()}
                 >
                   {busy ? (
@@ -335,7 +446,7 @@ function ResearchPage() {
                 </Button>
               </div>
               <p className="text-[11px] text-fg-subtle">
-                Ctrl/Cmd + Enter to submit · Responses grounded in the lab library
+                Talk · Photo · paste · drop · up to 4. Ctrl/Cmd + Enter. Grounded in the library
                 {mode === "team" ? " · Team mode auto-routes relevant experts" : ""}
               </p>
             </CardContent>
@@ -365,8 +476,32 @@ function ResearchPage() {
                 {m.role === "user" ? (
                   <div className="ml-auto max-w-3xl rounded-[var(--radius-lg)] border border-border bg-bg-elevated px-4 py-3">
                     <p className="text-[11px] font-medium uppercase tracking-wider text-fg-subtle">
-                      You
+                      Everett
                     </p>
+                    {m.photos?.length ? (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {m.photos.map((p, i) => (
+                          <img
+                            key={`${m.id}-${i}`}
+                            src={p.dataUrl}
+                            alt={p.name}
+                            className="max-h-48 max-w-full rounded-lg border border-line object-contain"
+                          />
+                        ))}
+                      </div>
+                    ) : null}
+                    {m.photos?.length ? (
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {m.photos.map((p, i) => (
+                          <img
+                            key={`${m.id}-${i}`}
+                            src={p.dataUrl}
+                            alt={p.name}
+                            className="max-h-48 max-w-full rounded-lg border border-line object-contain"
+                          />
+                        ))}
+                      </div>
+                    ) : null}
                     <p className="mt-1 whitespace-pre-wrap text-sm leading-relaxed">{m.content}</p>
                   </div>
                 ) : m.result ? (

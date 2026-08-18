@@ -13,6 +13,10 @@ import json
 import os
 import sys
 from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import time
 
 
 def resolve_root() -> Path:
@@ -36,10 +40,54 @@ def resolve_root() -> Path:
     )
 
 
+def _gtts_wav(text: str) -> str | None:
+    try:
+        from gtts import gTTS
+    except Exception:
+        return None
+    try:
+        mp3 = Path(tempfile.gettempdir()) / f"christman_gtts_{int(time.time() * 1000)}.mp3"
+        gTTS(text=text, lang="en").save(str(mp3))
+        if mp3.is_file() and mp3.stat().st_size > 200:
+            return str(mp3)
+    except Exception:
+        return None
+    return None
+
+
+def _say_named(text: str, voice: str) -> str | None:
+    if not shutil.which("say"):
+        return None
+    aiff = Path(tempfile.gettempdir()) / f"christman_say_{int(time.time() * 1000)}.aiff"
+    wav = aiff.with_suffix(".wav")
+    try:
+        cmd = ["say", "-o", str(aiff), text]
+        if voice:
+            cmd[1:1] = ["-v", voice]
+        subprocess.run(cmd, check=True, timeout=30)
+        if shutil.which("afconvert"):
+            subprocess.run(
+                ["afconvert", "-f", "WAVE", "-d", "LEI16", str(aiff), str(wav)],
+                check=True,
+                timeout=10,
+            )
+            if wav.is_file():
+                return str(wav)
+        if aiff.is_file():
+            return str(aiff)
+    except Exception:
+        return None
+    finally:
+        if aiff.is_file() and wav.is_file():
+            aiff.unlink(missing_ok=True)
+    return None
+
+
 def main() -> int:
     text = ""
     being = "derek"
     emotion = "warm"
+    voice = ""
     # argv: text [--being x] [--emotion y]
     args = sys.argv[1:]
     i = 0
@@ -53,6 +101,14 @@ def main() -> int:
             emotion = args[i + 1]
             i += 2
             continue
+        if args[i] == "--voice" and i + 1 < len(args):
+            voice = args[i + 1]
+            i += 2
+            continue
+        if args[i] == "--voice" and i + 1 < len(args):
+            voice = args[i + 1]
+            i += 2
+            continue
         positional.append(args[i])
         i += 1
     text = " ".join(positional).strip() or os.environ.get("SPEAK_TEXT", "").strip()
@@ -64,21 +120,10 @@ def main() -> int:
     sys.path.insert(0, str(root))
     os.chdir(root)
 
+    result = None
     try:
         from CHRISTMAN_EAR_CANAL.SPEAK import speak
-    except Exception as e:
-        print(
-            json.dumps(
-                {
-                    "ok": False,
-                    "error": f"SPEAK import failed: {e}",
-                    "root": str(root),
-                }
-            )
-        )
-        return 1
 
-    try:
         result = speak(
             text,
             emotion=emotion,
@@ -87,8 +132,34 @@ def main() -> int:
             allow_fallback=True,
         )
     except Exception as e:
-        print(json.dumps({"ok": False, "error": str(e), "root": str(root)}))
-        return 1
+        result = {"status": "failed", "engine": "none", "error": f"SPEAK import failed: {e}", "wav": None}
+
+    # If SPEAK only had say fallback or failed, try gTTS (no torch) then say with named voice
+    wav = result.get("wav") if result else None
+    engine_used = (result or {}).get("engine")
+    if not wav or engine_used == "macos_say_fallback":
+        gtts_wav = _gtts_wav(text)
+        if gtts_wav:
+            result = {
+                "status": "spoken",
+                "engine": "gtts",
+                "wav": gtts_wav,
+                "played": False,
+                "being": being,
+                "error": None,
+            }
+        elif voice and voice != "default":
+            say_wav = _say_named(text, voice)
+            if say_wav:
+                result = {
+                    "status": "spoken",
+                    "engine": "macos_say",
+                    "wav": say_wav,
+                    "played": False,
+                    "being": being,
+                    "voice": voice,
+                    "error": None,
+                }
 
     wav = result.get("wav")
     ok = result.get("status") == "spoken" and bool(wav) and Path(str(wav)).is_file()

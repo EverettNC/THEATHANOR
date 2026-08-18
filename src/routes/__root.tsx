@@ -4,6 +4,10 @@ import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "THE ATHANOR";
+const APP_DESC =
+  "THE ATHANOR — The Tower Furnace. Compound is the map. Robotics first. Intelligence below. Hands-free at the Foundry.";
+const APP_DESC =
+  "THE ATHANOR — The Tower Furnace. Compound is the map. Robotics first. Intelligence below. Hands-free at the Foundry.";
 const host = import.meta.env.VITE_PUBLIC_HOSTNAME;
 const ogImage = host
   ? `https://og.grok.me/v1/card.png?host=${encodeURIComponent(host)}&title=${encodeURIComponent(APP_NAME)}`
@@ -17,25 +21,26 @@ export const Route = createRootRoute({
       { title: APP_NAME },
       {
         name: "description",
-        content:
-          "THE ATHANOR — The Tower Furnace. Intelligence lab, Connective Sheath air-gap housing, Stardust Chassis, and Integration marriage tests. Reality over theory.",
+        content: APP_DESC,
       },
+      { property: "og:title", content: APP_NAME },
+      { property: "og:description", content: APP_DESC },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: APP_NAME },
+      { name: "twitter:description", content: APP_DESC },
       ...(ogImage
         ? [
             { property: "og:image", content: ogImage },
             { property: "og:image:width", content: "1200" },
             { property: "og:image:height", content: "630" },
+            { name: "twitter:image", content: ogImage },
           ]
         : []),
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap",
-      },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
     ],
   }),
   component: RootDocument,

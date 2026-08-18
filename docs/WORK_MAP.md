@@ -35,8 +35,8 @@ I (the agent) own the **map and the clean cut**. You own **direction and product
          ▼
 ┌─────────────────────────────────────────────────────────────┐
 │  THE ATHANOR  (this repo · THEATHANOR · :8080)               │
-│  Hardware compound: Sheath · Stardust · Integration · Lab   │
-│  Protects the mind so the kids’ beings have a home body     │
+│  Hardware + Fleet yard: Sheath · Stardust · Lab · 112 berths│
+│  Protects the mind. Tests and trains the family here.       │
 └─────────────────────────────────────────────────────────────┘
 ```
 
@@ -45,7 +45,7 @@ I (the agent) own the **map and the clean cut**. You own **direction and product
 | Port | Product | Who it’s for |
 |------|---------|----------------|
 | **:3000** | **Christman AI Stack** | **The kids / care beings** — Sanctuary, Forge, clinical network |
-| **:8080** | **THE ATHANOR** | Sheath + chassis + integration + research |
+| **:8080** | **THE ATHANOR** | Sheath + chassis + Fleet 112 + research |
 | **:8090** | **CHRISTMAN_STUDIO_PRO** | Produce image / video / scores |
 | **:8765** | Full Sensory Bridge | Voice/caption mesh for family tools |
 | **:5055** | Brockston-Studio | Teaching IDE (youngins / open teaching) |
@@ -54,6 +54,9 @@ I (the agent) own the **map and the clean cut**. You own **direction and product
 | Need | Where it lives | Open |
 |------|----------------|------|
 | **Kids · beings · Sanctuary · Forge** | **Christman AI Stack** | **http://localhost:3000/** |
+| **112-berth test / train** | **Athanor Fleet** | `http://localhost:8080/fleet` |
+| **112-berth test / train** | **Athanor Fleet** | `http://localhost:8080/fleet` |
+| **99 recorded blueprints** | **THE-CHRISTMAN-AI-COMPOUND** | `~/THE-CHRISTMAN-AI-COMPOUND` |
 | Sheath product / dims / patent | **Athanor** | `http://localhost:8080/sheath` |
 | Mind–body tests | **Athanor** | `http://localhost:8080/integration` |
 | Research specialists | **Athanor** | `http://localhost:8080/research` |
@@ -61,7 +64,7 @@ I (the agent) own the **map and the clean cut**. You own **direction and product
 | Kids educational video / AAC lessons | **CVE + Studio** | Studio Pro + kids media path |
 | Make product images / reels | **Studio Pro** | `http://localhost:8090` |
 
-**Law:** Athanor is the **housing**. Stack **:3000** is the **family of beings** (including the kids’ care network). Studio **makes media**. Sound **gives voice**. Dropping :3000 from the map is forgetting the point.
+**Law:** Stack **:3000** is day-to-day **home** (kids / care / Sanctuary). Athanor **Fleet** is where the **112** are tested and trained. Athanor Robotics is the **housing** (Sheath + chassis). Studio **makes media**. Sound **gives voice**. Dropping :3000 from the map is forgetting the point.
 
 ---
 

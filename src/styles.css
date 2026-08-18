@@ -1,6 +1,52 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* Self-hosted — no Google request on an air-gap lab. */
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/cinzel.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/inter.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+}
+
+/* Self-hosted — no Google request on an air-gap lab. */
+@font-face {
+  font-family: "Cinzel";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/cinzel.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/inter.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+}
+
 @theme {
   --color-void: #04050a;
   --color-night: #080b12;
@@ -27,15 +73,18 @@
   --color-lime: #5be881;
   --color-violet: #c9a0ff;
 
-  /* Athanor / research UI aliases (forge compound) */
-  --color-bg: #080b12;
-  --color-bg-elevated: #0e131c;
-  --color-surface: #141a26;
-  --color-surface-hover: #1a2230;
-  --color-fg-muted: #8791a3;
-  --color-fg-subtle: #556070;
-  --color-border: #1c2433;
-  --color-border-strong: #2a3344;
+  /*
+   * Canon surfaces: void / night / panel / line / fg.
+   * surface / border aliases stay mapped so leftover classes do not drift.
+   */
+  --color-bg: var(--color-night);
+  --color-bg-elevated: var(--color-panel);
+  --color-surface: var(--color-panel-2);
+  --color-surface-hover: var(--color-panel-3);
+  --color-fg-muted: var(--color-fg-3);
+  --color-fg-subtle: var(--color-muted);
+  --color-border: var(--color-line);
+  --color-border-strong: var(--color-line-2);
   --color-primary: #f3f5f9;
   --color-primary-fg: #080b12;
   --color-accent: #1fc8b8;

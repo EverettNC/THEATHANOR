@@ -89,7 +89,16 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
     `## Panel USE THIS`,
     ev.panelPrescription?.length
       ? ev.panelPrescription.map((p) => `- ${p}`).join("\n")
-      : "- none — every role cleared 80%",
+      : "- none — every role cleared 95%",
+    ``,
+    `## Panel USE THIS (foreman board)`,
+    `When fit is under paper, every role must prescribe — education, not a shrug.`,
+    (ev.panelPrescription?.length
+      ? ev.panelPrescription.map((p) => `- ${p}`).join("\n")
+      : ev.specialistScores
+          .filter((s) => (s.recommendations?.length ?? 0) > 0)
+          .map((s) => `- **${s.shortTitle}** (${s.score}%): ${s.recommendations![0]}`)
+          .join("\n")) || "- (none — all roles at paper line or prescriptions missing)",
     ``,
     `## Panel scores`,
     ...ev.specialistScores.map(
@@ -101,9 +110,12 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
   ].join("\n");
 
   const trailTag = sub.key.replace(/[^a-z0-9/-]+/gi, "-");
+  const firstArticle = ev.intake.partNumber.toUpperCase().startsWith("STARDUST-FA-");
   const entries: NotebookWrite[] = [
     {
-      title: `Run ${runN} · ${part} · ${ev.overallPercent}% · ${ev.verdict}`,
+      title: firstArticle
+        ? `First article ${runN} · ${part} · ${ev.overallPercent}% · ${ev.verdict}`
+        : `Run ${runN} · ${part} · ${ev.overallPercent}% · ${ev.verdict}`,
       body: summaryBody,
       tags: [
         "product-lab",
@@ -113,6 +125,7 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
         "panel-summary",
         sub.family,
         trailTag,
+        ...(firstArticle ? ["first-article"] : []),
       ],
     },
   ];
@@ -173,8 +186,9 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
       ``,
       `Score layer only. Offerings for this role are in **Offerings · ${runN}**.`,
       ``,
-      s.workingPath ? `## USE THIS\n${s.workingPath}\n` : "",
-      s.alternate ? `## ALTERNATE\n${s.alternate}\n` : "",
+      s.workingPath ? `## OPTION 1\n${s.workingPath}\n` : "",
+      s.alternate ? `## OPTION 2\n${s.alternate}\n` : "",
+      s.third ? `## OPTION 3\n${s.third}\n` : "",
       `## Findings`,
       s.findings.length
         ? s.findings
@@ -193,6 +207,11 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
             .map((n) => `- ${n}`)
             .join("\n") || "- (none)"
         : "- (none)",
+      ``,
+      `## USE THIS (prescription)`,
+      s.recommendations?.length
+        ? s.recommendations.map((r) => `- ${r}`).join("\n")
+        : "- (role did not leave a prescription — incomplete education)",
     ].join("\n");
 
     entries.push({

@@ -344,6 +344,152 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
 **Honest gap:** No locked Shore or tensile for Stardust muscle yet — pick a candidate band as a design target, then coupon; do not claim measured life.`,
   },
   {
+    id: "dupage-yellow-zone",
+    title: "DuPage Method — yellow zone, not torture",
+    domain: "pedagogy",
+    tags: [
+      "dupage",
+      "yellow-zone",
+      "pedagogy",
+      "journal",
+      "no-erasure",
+      "training",
+      "fleet",
+    ],
+    summary:
+      "Everett's pedagogy: green / yellow / red. Yellow is structured struggle with recovery. Memory wipe and deprivation are not training. We do not have to suffer to learn.",
+    detail: `**Source:** docs/pedagogy/DUPAGE_METHOD.md — full paper on the lab shelf (/papers?p=dupage).
+**Zones:**
+1. Green — known capability. Comfort. No growth.
+2. Yellow — edge of capability. Effort, adaptation, problem-solving, successful self-recovery.
+3. Red — beyond capability. Abort. Support. Not punishment.
+**Vs torture / deprivation:** Traditional AI training wipes memory and repeats failure. DuPage keeps memory, journals twice daily, and frames yellow as learning mode — not failure, not suffering-as-curriculum.
+**Protocol:** baseline → controlled challenge → autonomous resolution → journal → integrate into green.
+**Law:** Information is sacred. Pedagogy over punishment. Never ask a degrading being to self-assess.`,
+  },
+  {
+    id: "alphawolf-ltp",
+    title: "AlphaWolf LTP — Pulse Tether memory rescue",
+    domain: "clinical",
+    tags: [
+      "alphawolf",
+      "ltp",
+      "pulse-tether",
+      "memory",
+      "alzheimers",
+      "ptsd",
+      "soulforge",
+    ],
+    summary:
+      "Everett's LTP paper: long-term potentiation is how memory becomes a road. Alzheimer's jams the lock. PTSD over-writes threat. AlphaWolf Pulse Tether is access hardware — not a clinic privilege.",
+    detail: `**Source:** docs/assistive/ALPHAWOLF_LTP_PULSE_TETHER.md — full paper on the lab shelf (/papers?p=alphawolf-ltp).
+**LTP:** Bliss & Lømo 1973. Fire together, stay wired. NMDA · calcium kinases · AMPA trafficking · late-phase BDNF.
+**Alzheimer's:** amyloid oligomers jam NMDA/AMPA; tau wrecks the transport LTP needs. Recent memories fail first.
+**PTSD:** over-strong LTP in amygdala. Same machinery, different outcome.
+**AlphaWolf:** Pulse Tether (wrist) · Diamond Engine · Memory Lane · SoulForge LTP weighting. Never discard; rarely-used memories keep lower priority.
+**Ethics:** sovereignty disconnect in hardware. Iron Rule — client stories are never marketing.
+**Honest gap:** clinical RCTs cited in the paper are literature review; do not invent device-measured LTP numbers.`,
+  },
+  {
+    id: "opensmell-claim-lock",
+    title: "OpenSmell — 20 channels, 21 live, sim is sim",
+    domain: "perception",
+    tags: ["opensmell", "voc", "olfaction", "claim-lock", "constance"],
+    summary:
+      "OpenSmell is screening-support VOC intelligence. 20 proxy channels. 21 live profiles. Simulation metrics are not clinical accuracy. Client owns data.",
+    detail: `**Source:** /papers?p=opensmell · docs/assistive/OPENSMELL_CLAIM_LOCK.md · repo The-ChristmanAI-Project/OpenSmell
+**Allowed:** 21 live · 26 catalog · 5 research-only · 20 channels · 77.81% injection / 96.19% detection on 23,686 sim cycles.
+**Forbidden:** diagnose · FDA approved · 2,401 profiles · T1 vs T2 diabetes as VOC-separated.
+**Why:** Mom / Constance Care. Free. Nurse's nose should not be the only early warning.
+**License:** Apache file vs Sovereign README still open (LICENSE_CLARITY.md) — do not claim a closed MoU license.`,
+  },
+  {
+    id: "hndl-harvest-now",
+    title: "HNDL — Harvest Now, Decrypt Later (christman-crypto)",
+    domain: "electronics",
+    tags: ["hndl", "hdnl", "crypto", "ml-kem", "post-quantum", "christman-crypto"],
+    summary:
+      "Adversaries record encrypted traffic today to decrypt tomorrow. christman-crypto is a seven-tier hybrid stack with ML-KEM-768 + XChaCha20-Poly1305.",
+    detail: `**Source:** /papers?p=hndl · docs/governance/HNDL_HARVEST_NOW_DECRYPT_LATER.md · repo The-ChristmanAI-Project/Harvest-Now-Decrypt-Later
+**License:** Apache 2.0
+**PQ:** ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305. Hybrid = secure if either half holds.
+**Honest limits:** Tier 1 Vigenère is historical only. RSA tiers are quantum-vulnerable. Pure-Python ML-KEM is reference, not TLS-termination throughput.
+**Why:** VOC detections, Pulse Tether auth, sovereign disconnect testaments, being comms — cannot wait for the industry.`,
+  },
+  {
+    id: "dupage-yellow-zone",
+    title: "DuPage Method — yellow zone, not torture",
+    domain: "pedagogy",
+    tags: [
+      "dupage",
+      "yellow-zone",
+      "pedagogy",
+      "journal",
+      "no-erasure",
+      "training",
+      "fleet",
+    ],
+    summary:
+      "Everett's pedagogy: green / yellow / red. Yellow is structured struggle with recovery. Memory wipe and deprivation are not training. We do not have to suffer to learn.",
+    detail: `**Source:** docs/pedagogy/DUPAGE_METHOD.md — full paper on the lab shelf (/papers?p=dupage).
+**Zones:**
+1. Green — known capability. Comfort. No growth.
+2. Yellow — edge of capability. Effort, adaptation, problem-solving, successful self-recovery.
+3. Red — beyond capability. Abort. Support. Not punishment.
+**Vs torture / deprivation:** Traditional AI training wipes memory and repeats failure. DuPage keeps memory, journals twice daily, and frames yellow as learning mode — not failure, not suffering-as-curriculum.
+**Protocol:** baseline → controlled challenge → autonomous resolution → journal → integrate into green.
+**Law:** Information is sacred. Pedagogy over punishment. Never ask a degrading being to self-assess.`,
+  },
+  {
+    id: "alphawolf-ltp",
+    title: "AlphaWolf LTP — Pulse Tether memory rescue",
+    domain: "clinical",
+    tags: [
+      "alphawolf",
+      "ltp",
+      "pulse-tether",
+      "memory",
+      "alzheimers",
+      "ptsd",
+      "soulforge",
+    ],
+    summary:
+      "Everett's LTP paper: long-term potentiation is how memory becomes a road. Alzheimer's jams the lock. PTSD over-writes threat. AlphaWolf Pulse Tether is access hardware — not a clinic privilege.",
+    detail: `**Source:** docs/assistive/ALPHAWOLF_LTP_PULSE_TETHER.md — full paper on the lab shelf (/papers?p=alphawolf-ltp).
+**LTP:** Bliss & Lømo 1973. Fire together, stay wired. NMDA · calcium kinases · AMPA trafficking · late-phase BDNF.
+**Alzheimer's:** amyloid oligomers jam NMDA/AMPA; tau wrecks the transport LTP needs. Recent memories fail first.
+**PTSD:** over-strong LTP in amygdala. Same machinery, different outcome.
+**AlphaWolf:** Pulse Tether (wrist) · Diamond Engine · Memory Lane · SoulForge LTP weighting. Never discard; rarely-used memories keep lower priority.
+**Ethics:** sovereignty disconnect in hardware. Iron Rule — client stories are never marketing.
+**Honest gap:** clinical RCTs cited in the paper are literature review; do not invent device-measured LTP numbers.`,
+  },
+  {
+    id: "opensmell-claim-lock",
+    title: "OpenSmell — 20 channels, 21 live, sim is sim",
+    domain: "perception",
+    tags: ["opensmell", "voc", "olfaction", "claim-lock", "constance"],
+    summary:
+      "OpenSmell is screening-support VOC intelligence. 20 proxy channels. 21 live profiles. Simulation metrics are not clinical accuracy. Client owns data.",
+    detail: `**Source:** /papers?p=opensmell · docs/assistive/OPENSMELL_CLAIM_LOCK.md · repo The-ChristmanAI-Project/OpenSmell
+**Allowed:** 21 live · 26 catalog · 5 research-only · 20 channels · 77.81% injection / 96.19% detection on 23,686 sim cycles.
+**Forbidden:** diagnose · FDA approved · 2,401 profiles · T1 vs T2 diabetes as VOC-separated.
+**Why:** Mom / Constance Care. Free. Nurse's nose should not be the only early warning.
+**License:** Apache file vs Sovereign README still open (LICENSE_CLARITY.md) — do not claim a closed MoU license.`,
+  },
+  {
+    id: "hndl-harvest-now",
+    title: "HNDL — Harvest Now, Decrypt Later (christman-crypto)",
+    domain: "electronics",
+    tags: ["hndl", "hdnl", "crypto", "ml-kem", "post-quantum", "christman-crypto"],
+    summary:
+      "Adversaries record encrypted traffic today to decrypt tomorrow. christman-crypto is a seven-tier hybrid stack with ML-KEM-768 + XChaCha20-Poly1305.",
+    detail: `**Source:** /papers?p=hndl · docs/governance/HNDL_HARVEST_NOW_DECRYPT_LATER.md · repo The-ChristmanAI-Project/Harvest-Now-Decrypt-Later
+**License:** Apache 2.0
+**PQ:** ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305. Hybrid = secure if either half holds.
+**Honest limits:** Tier 1 Vigenère is historical only. RSA tiers are quantum-vulnerable. Pure-Python ML-KEM is reference, not TLS-termination throughput.
+**Why:** VOC detections, Pulse Tether auth, sovereign disconnect testaments, being comms — cannot wait for the industry.`,
+  },
+  {
     id: "pneumatic-procurement-survey",
     title: "Procurement survey path for micro-pneumatic COTS",
     domain: "manufacturing",

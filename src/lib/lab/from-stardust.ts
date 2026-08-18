@@ -4,8 +4,10 @@
  */
 
 import {
+  STARDUST_ENERGY_LOOP,
   STARDUST_META,
   STARDUST_PILLARS,
+  STARDUST_PNEUMATICS_DESIGN_LOCKS,
   STARDUST_ZONES,
 } from "@/lib/stardust/architecture";
 import { evaluateProduct } from "./evaluate";
@@ -46,6 +48,25 @@ export function intakeFromStardust(focus: StardustFocus = "full"): ProductIntake
       ? "full chassis matrix"
       : pillars[0]?.title ?? focus;
 
+  const locks = STARDUST_PNEUMATICS_DESIGN_LOCKS;
+  const pneumaticsLocks =
+    focus === "pneumatics" || focus === "full"
+      ? [
+          ``,
+          `## DESIGN LOCKS · Micro-pneumatics (specialist panel · architecture only)`,
+          `Care context: ${locks.careContext}`,
+          `Topology (Mechanics): ${locks.topology}`,
+          `Muscle / materials (Soft Robotics · Plastics): ${locks.muscleMorphology}`,
+          `Control architecture (Controls): ${locks.controlArchitecture}`,
+          `Command path (AI Systems): ${locks.commandPath}`,
+          `Electrical / acoustic (Electronics): ${locks.electricalAcoustic}`,
+          `COTS survey class (Manufacturing): ${locks.cotsSurveyClass}`,
+          `Envelope design targets (not measured):`,
+          ...locks.envelopeDesignTargets.map((e) => `- ${e}`),
+          `Honest: empirical stays 0 until coupon / first-article language is real. These locks close paper architecture gaps so the gate stops re-asking open forks.`,
+        ]
+      : [];
+
   const specsBlock = [
     `## SCOPE LOCK`,
     `STARDUST-ONLY TEST. Product under test: ${STARDUST_META.name}.`,
@@ -70,10 +91,18 @@ export function intakeFromStardust(focus: StardustFocus = "full"): ProductIntake
     ``,
     `## Architecture constraints`,
     `- No central computational nervous system in the chassis`,
-    `- No central industrial air trunk — joint-local micro-compressors (proximity)`,
-    `- Trauma-aware yield (air compliance) near humans`,
+    `- No central industrial air trunk — zone / joint-local micro-compressors (proximity)`,
+    `- Trauma-aware yield (air compliance) near humans — dementia / memory-care contact path`,
     `- Tactile return must not hardwire copper into the AI core (acoustic/optical/magnetic only across material gap)`,
     `- Gloves / peripherals are chassis sensory — not A1 Sheath collar geometry`,
+    ``,
+    `## ENERGY LOOP (dry — full body product)`,
+    `Law: ${STARDUST_ENERGY_LOOP.law}`,
+    ...STARDUST_ENERGY_LOOP.chain.map((c, i) => `${i + 1}. ${c}`),
+    `Chest plate: ${STARDUST_ENERGY_LOOP.chestPlateNote}`,
+    `Grains: ${STARDUST_ENERGY_LOOP.grainNote}`,
+    `- Kinetic / thermal return: PVDF harvest + Stardust apportionment toward Sheath LTO-class core — design target path, not measured Wh until first-article`,
+    ...pneumaticsLocks,
   ].join("\n");
 
   const useCase = [

@@ -1,6 +1,8 @@
 /** Conductor — Everett controls which brain the compound talks to. */
 
-export type ProviderId = "nvidia" | "xai" | "custom" | "offline";
+export type ProviderId = "nvidia" | "nvidia2" | "nebius" | "xai" | "custom" | "offline";
+
+export const PROVIDER_SLOT_IDS = ["nvidia", "nvidia2", "nebius", "xai", "custom"] as const;
 
 export interface ProviderSlot {
   id: ProviderId;
@@ -32,19 +34,25 @@ export interface ConductorConfig {
 
 export const DEFAULT_NVIDIA_URL = "https://integrate.api.nvidia.com/v1";
 export const DEFAULT_XAI_URL = "https://api.x.ai/v1";
-export const DEFAULT_NVIDIA_MODEL = "nvidia/nemotron-3-ultra-550b-a55b";
+/** Default live brain — Super. Ultra is heavy only. */
+export const DEFAULT_NVIDIA_MODEL = "nvidia/nemotron-3-super-120b-a12b";
+/** Heavy only — same NIM key */
+export const DEFAULT_NVIDIA_MODEL_2 = "nvidia/nemotron-3-ultra-550b-a55b";
 export const DEFAULT_XAI_MODEL = "grok-4.5";
+export const DEFAULT_NEBIUS_URL = "https://api.studio.nebius.com/v1";
+/** Open-weight workhorse on Nebius Studio — change in Conductor if they issued you another. */
+export const DEFAULT_NEBIUS_MODEL = "meta-llama/Llama-3.3-70B-Instruct";
 
 export function defaultConductorConfig(): ConductorConfig {
   return {
-    order: ["nvidia", "xai", "custom"],
+    order: ["nvidia", "nvidia2", "nebius", "xai", "custom"],
     forceOffline: false,
     liveLabAssist: false,
     updatedAt: Date.now(),
     slots: {
       nvidia: {
         id: "nvidia",
-        label: "NVIDIA NIM",
+        label: "NVIDIA Super",
         enabled: true,
         baseUrl: DEFAULT_NVIDIA_URL,
         model: DEFAULT_NVIDIA_MODEL,
@@ -52,10 +60,30 @@ export function defaultConductorConfig(): ConductorConfig {
         maxTokens: 8000,
         noThink: true,
       },
+      nvidia2: {
+        id: "nvidia2",
+        label: "NVIDIA Ultra · heavy",
+        enabled: true,
+        baseUrl: DEFAULT_NVIDIA_URL,
+        model: DEFAULT_NVIDIA_MODEL_2,
+        apiKey: "",
+        maxTokens: 8000,
+        noThink: true,
+      },
+      nebius: {
+        id: "nebius",
+        label: "Nebius Studio",
+        enabled: false,
+        baseUrl: DEFAULT_NEBIUS_URL,
+        model: DEFAULT_NEBIUS_MODEL,
+        apiKey: "",
+        maxTokens: 4000,
+        noThink: false,
+      },
       xai: {
         id: "xai",
         label: "xAI Grok",
-        enabled: true,
+        enabled: false,
         baseUrl: DEFAULT_XAI_URL,
         model: DEFAULT_XAI_MODEL,
         apiKey: "",
@@ -96,8 +124,7 @@ export function configToOverride(cfg: ConductorConfig): ConductorOverride {
   return {
     forceOffline: false,
     order: cfg.order,
-    providers: (["nvidia", "xai", "custom"] as const)
-      .filter((id) => cfg.slots[id].enabled)
+    providers: PROVIDER_SLOT_IDS.filter((id) => cfg.slots[id]?.enabled)
       .map((id) => {
         const s = cfg.slots[id];
         return {

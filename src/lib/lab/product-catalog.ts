@@ -12,6 +12,9 @@ import {
   runTestFromSheathCanvas,
 } from "./from-sheath-canvas";
 import { runTestFromStardust, type StardustFocus } from "./from-stardust";
+import { evaluateFirstArticle } from "./first-article";
+import { evaluateFirstArticle } from "./first-article";
+import { SOLUTIONS, evaluateSolution } from "./solutions";
 import type { ProductCategory, ProductIntake, TargetSystem } from "./types";
 import type { LabEvaluation } from "./types";
 import type { SheathPhaseId } from "@/lib/sheath/architecture";
@@ -19,10 +22,12 @@ import type { SheathPhaseId } from "@/lib/sheath/architecture";
 export type CatalogFamily =
   | "sheath"
   | "stardust"
+  | "solution"
   | "cots"
   | "edge"
   | "integration"
-  | "software";
+  | "software"
+  | "scratch";
 
 export type CatalogEntry = {
   id: string;
@@ -247,6 +252,30 @@ const COTS_PARTS: ProductIntake[] = [
     cotsAvailable: true,
     datasheetInHand: false,
   }),
+  part({
+    name: "Passive micro transponder · RFID / NFC class",
+    vendor: "Murata · HID · Xerafy · NXP / Impinj IC families",
+    partNumber: "COTS-TRANSPONDER",
+    category: "electronics",
+    targetSystem: "stardust",
+    useCase:
+      "SCOPE: STARDUST. The little passive transponder receivers themselves — chip + antenna, no node battery. They go in robotics bodies. Research the node. Not a single-product slot.",
+    specs: [
+      "Class: passive RFID / NFC transponder (LF 125/134.2 kHz · HF 13.56 MHz · UHF 860–960 MHz)",
+      "Size class (packaged, not bare die): Murata UHF brick 1.25 × 1.25 × 0.55 mm (~10 mm read @ 500 mW) · Murata HF 3.2 × 3.2 × 0.7 mm · HID glass Ø 1.4 × 8 mm to Ø 4 × 22 mm · Xerafy Dot XXS Ø 4.08 × 2.58 mm",
+      "Shape fork: glass cylinder · ceramic puck/wedge · disc · washer/screw · wet/dry inlay · flexible film · SMD brick for overmold",
+      "Operate (still talks): typical −40…+85 °C. NT3H −40…+95 °C. Higgs-3 −50…+85 °C. Care-chassis working band = this class.",
+      "Survive (oven/cast): Xerafy MICRO Heat 200 °C · XS Wedge 220 °C/168 h peak 250 °C · Theta 230 °C/24 h · HID FIT Ceramic HT 225 °C cycling. Do not quote survival as operating.",
+      "Extra function fork: ID-only vs ID+temp (Axzon Magnus / Farsens PYROS). Farsens sheet ±0.5 °C — not a clinical thermometer until couponed.",
+      "Protocol honesty: COTS speaks ISO 14443 / 15693 / 18000-63. Sheath FM-in-power is ours. Speak theirs or treat as dumb load. Do not claim a Murata brick already runs Sheath FM.",
+      "Cast-in: overmold-rated SMD or ceramic. Inlay stickers fail a silicone mold.",
+      "Sourcing lock: OPEN — 3-column shortlist + datasheet PDF before BOM. See docs/stardust/TRANSPONDER_COTS_SURVEY.md",
+    ],
+    datasheetNote:
+      "Lab survey 2026-08-17 · docs/stardust/TRANSPONDER_COTS_SURVEY.md · knowledge stardust-transponder-cots. Catalog class only.",
+    cotsAvailable: true,
+    datasheetInHand: false,
+  }),
 ];
 
 const EDGE_PARTS: ProductIntake[] = [
@@ -332,6 +361,25 @@ const EDGE_PARTS: ProductIntake[] = [
 
 const SOFTWARE_PARTS: ProductIntake[] = [
   part({
+    name: "HNDL · christman-crypto (ML-KEM-768 hybrid)",
+    vendor: "The Christman AI Project · Apache 2.0",
+    partNumber: "SW-HNDL-CHRISTMAN-CRYPTO",
+    category: "software-framework",
+    targetSystem: "general",
+    useCase:
+      "Harvest-Now-Decrypt-Later armor for family traffic: truth reports, VOC detections, Pulse Tether auth, sovereign disconnect testaments. Post-quantum key exchange plus classical AEAD. Not a TLS terminator.",
+    specs: [
+      "PQ: ML-KEM-768 + XChaCha20-Poly1305 (NIST FIPS 203 hybrid)",
+      "Tiers 2–6: AES-GCM · ChaCha20-Poly1305 · RSA-4096 · envelope · RSA-PSS",
+      "Tier 1 Vigenère: historical/education only — never store secrets there",
+      "License: Apache 2.0 · repo Harvest-Now-Decrypt-Later",
+      "Honest: pure-Python reference; use compiled kyber/liboqs for high throughput",
+    ],
+    datasheetNote: "docs/governance/HNDL_HARVEST_NOW_DECRYPT_LATER.md · /papers?p=hndl",
+    cotsAvailable: true,
+    datasheetInHand: true,
+  }),
+  part({
     name: "NVIDIA Isaac Sim + Isaac ROS kinematics",
     vendor: "NVIDIA",
     partNumber: "SW-ISAAC-SIM-ROS",
@@ -386,10 +434,60 @@ function stardustJob(focus: StardustFocus, label: string): CatalogEntry {
 }
 
 export const PRODUCT_CATALOG: CatalogEntry[] = [
+  {
+    id: "qejc-01",
+    label: "QEJC-01 · pair coupon",
+    family: "scratch",
+    run: () =>
+      evalIntake({
+        name: "Quantum Entangled Joint Compressors",
+        vendor: "none — we make the pair",
+        partNumber: "QEJC-01",
+        category: "micro-compressor",
+        targetSystem: "pneumatics",
+        useCase:
+          "Brand new duty. From scratch. Nobody sells a QEJC. First article is the pair coupon: Drawing 001 slot + two diaphragms we make + one fail-closed valve we make + sound click. Measure time-to-peak left vs right. K name locked. K value empty. Public share locked. Buy bolts and stock only.",
+        specs:
+          "MAKE the pair. BUY bolts, screws, stock.\nCompressor class: local mini-diaphragm we cut. Not a Parker / Nitto purchase.\nBellows: we pour McKibben platinum-cure Shore A20–A30.\nValve: we make PWM proportional fail-closed.\nTopology: per-joint pair. No central trunk.\nDrive: sound → valve. Field ack. Light spare.\nEmpirical: 0. No invented bar, Hz, Nm, cycle life, or MPN.",
+        datasheetNote: "No vendor datasheet. Internal locker only. EverettNC/QEJC.",
+        claims: {
+          cotsAvailable: false,
+          datasheetInHand: false,
+          traumaAwareCompliance: true,
+          decentralizedFriendly: true,
+          offlineEdgeOk: true,
+          isolationSafe: true,
+        },
+      }),
+  },
   sheathJob(1, "Sheath P1 · barrier"),
   sheathJob(2, "Sheath P2 · sensory"),
   sheathJob(3, "Sheath P3 · Litz / power"),
   sheathJob(4, "Sheath P4 · field interface"),
+  {
+    id: "stardust-fa-arm-l",
+    label: "First article · Left-arm zone",
+    family: "stardust",
+    run: () => evaluateFirstArticle(),
+  },
+  ...SOLUTIONS.map((s) => ({
+    id: s.id,
+    label: s.name,
+    family: "solution" as const,
+    run: () => evaluateSolution(s.id),
+  })),
+  {
+    id: "stardust-fa-arm-l",
+    label: "First article · Left-arm zone",
+    family: "stardust",
+    run: () => evaluateFirstArticle(),
+  },
+  ...SOLUTIONS.map((s) => ({
+    id: s.id,
+    label: s.name,
+    family: "solution" as const,
+    run: () => evaluateSolution(s.id),
+  })),
   stardustJob("pneumatics", "Stardust · muscle architecture"),
   stardustJob("micro-nodes", "Stardust · micro-nodes"),
   stardustJob("soft-touch", "Stardust · soft-touch"),
@@ -422,8 +520,10 @@ export const PRODUCT_CATALOG: CatalogEntry[] = [
 ];
 
 export const FAMILY_LABEL: Record<CatalogFamily, string> = {
+  scratch: "From scratch · no vendor",
   sheath: "Sheath stack",
   stardust: "Stardust architecture",
+  solution: "Not on the market · system packages",
   cots: "COTS parts · muscle / materials",
   edge: "Sensory edge · family hardware",
   integration: "Integration T1–T7",

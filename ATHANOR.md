@@ -6,8 +6,10 @@ Compound where tech meets the crucible.
 
 | Chamber | Path | Role |
 | --- | --- | --- |
-| Compound | `/` | Home |
-| **Robotics Division** | `/robotics` | Physical hub · workstreams |
+| Compound | `/` | Home · Intelligence on top, Robotics below |
+| **Intelligence Fleet** | `/fleet` `/train` | Top rack · 99 recorded + reserved · shared inference |
+| **Papers** | `/papers` | DuPage · AlphaWolf LTP · OpenSmell · HNDL |
+| **Robotics Division** | `/robotics` | Below the fleet · Sheath · Stardust · lab · trail |
 | The Sheath | `/sheath` | House of the brain · A1 product deck |
 | Stardust | `/stardust` | Energy web · micro-pneumatics path |
 | Integration | `/integration` | Mind + body under test |
@@ -20,13 +22,19 @@ Compound where tech meets the crucible.
 
 | Product | What it is | Where it lives |
 | --- | --- | --- |
-| **Christman AI Stack** | **Kids / care · 99 beings · Sanctuary · Forge** | **http://localhost:3000/** · `~/Downloads/christman-ai-stack3` |
+| **Christman AI Stack** | **Kids / care · Sanctuary · Forge · day-to-day home** | **http://localhost:3000/** · `~/Downloads/christman-ai-stack3` |
 | **Christman-Sound** | Beings have **vocals** — SPEAK, ToneScore, identity | `engines/Christman-Sound` + family GitHub |
 | **CHRISTMAN_STUDIO_PRO** | **Production studio** — image/video/cuts (incl. kids media) | Separate app **:8090** (not Athanor Foundry) |
 
 **Never forget the kids on :3000.** Sound is not “studio bleed.” Studio production UI is. Beings speaking is Sound’s job.
 
 ## Canon
+
+**Fleet Division** (112 berths · test + DuPage train) — full canon:
+[`docs/architecture/FLEET_DIVISION.md`](docs/architecture/FLEET_DIVISION.md)
+
+**Fleet Division** (112 berths · test + DuPage train) — full canon:
+[`docs/architecture/FLEET_DIVISION.md`](docs/architecture/FLEET_DIVISION.md)
 
 **Robotics Division** (physical infrastructure & integration) — full canon:
 [`docs/architecture/ROBOTICS_DIVISION.md`](docs/architecture/ROBOTICS_DIVISION.md)
@@ -35,7 +43,7 @@ Compound where tech meets the crucible.
 
 **Stardust Matrix** — physical energy web of the chassis; readiness; energy apportionment; wear dispersed.
 
-**Micro-pneumatics** — muscle at the joints (proximity principle). Sensory edge — Silicon Cochlea · Christman_Sound · OpenSmell.
+**Micro-pneumatics** — muscle at the joints (proximity principle). Sensory edge — Silicon Cochlea · Christman_Sound · OpenSmell · AlphaWolf Pulse Tether (clinical peripheral). Product Lab equipment bay: `/lab`.
 
 **Integration** — cognitive-physical bridge under test (T1–T7).
 

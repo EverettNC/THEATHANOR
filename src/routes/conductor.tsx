@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/athanor/page-title";
 import { useEffect, useState } from "react";
 import {
   Cable,
@@ -11,6 +12,7 @@ import {
   Zap,
 } from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
+import { LabBreakdown } from "@/components/athanor/lab-breakdown";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,7 +23,10 @@ import type { ProviderId, ProviderSlot } from "@/lib/conductor/types";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/conductor")({ component: ConductorPage });
+export const Route = createFileRoute("/conductor")({
+  ...pageHead("Conductor"),
+  component: ConductorPage,
+});
 
 type SlotId = Exclude<ProviderId, "offline">;
 
@@ -39,7 +44,17 @@ function SlotCard({
           <div className="flex items-center gap-2">
             <Radio className={cn("h-4 w-4", slot.enabled ? "text-teal" : "text-fg-subtle")} />
             <h3 className="font-display text-base font-semibold text-fg">{slot.label}</h3>
-            <Badge variant={slot.id === "nvidia" ? "accent" : slot.id === "xai" ? "warn" : "default"}>
+            <Badge
+              variant={
+                slot.id === "nvidia" || slot.id === "nvidia2"
+                  ? "accent"
+                  : slot.id === "nebius"
+                    ? "info"
+                    : slot.id === "xai"
+                      ? "warn"
+                      : "default"
+              }
+            >
               {slot.id}
             </Badge>
           </div>
@@ -123,8 +138,11 @@ function ConductorPage() {
 
   const [env, setEnv] = useState<{
     nvidiaEnv: boolean;
+    nebiusEnv?: boolean;
     xaiEnv: boolean;
     nvidiaModel: string;
+    nvidiaModel2?: string;
+    nebiusModel?: string;
     xaiModel: string;
   } | null>(null);
   const [probing, setProbing] = useState(false);
@@ -159,7 +177,7 @@ function ConductorPage() {
     }
   }
 
-  const slots: SlotId[] = ["nvidia", "xai", "custom"];
+  const slots: SlotId[] = ["nvidia", "nvidia2", "nebius", "xai", "custom"];
 
   return (
     <AthanorShell>
@@ -170,23 +188,28 @@ function ConductorPage() {
             <Badge variant="accent">API · model · priority</Badge>
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-fg md:text-4xl">
-            Conductor
+            Global Conductor
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
-            This is the switchboard for live brains. Pick NVIDIA NIM, xAI Grok, or a custom
-            OpenAI-compatible endpoint (Ollama on this Mac). Keys you paste stay in{" "}
-            <strong className="text-fg">this browser</strong> and only go out to the provider you
-            chose — empty key fields fall back to server env.
+            One conductor. Two rooms and a sponsored street. Live brains are{" "}
+            <strong className="text-fg">NVIDIA Super first</strong>, Ultra when heavy. Empty key
+            is a dead slot — not fake-live. No Grok key required. Keys you paste stay in this
+            browser. Everett is HNIC.
           </p>
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm" variant="secondary">
               <Link to="/lab">Product Lab</Link>
             </Button>
             <Button asChild size="sm" variant="secondary">
-              <Link to="/research">Research</Link>
+              <Link to="/without-regret">Without Regret</Link>
+            </Button>
+            <Button asChild size="sm" variant="ghost">
+              <Link to="/floor">The Floor</Link>
             </Button>
           </div>
         </header>
+
+        <LabBreakdown />
 
         {/* Status strip */}
         <Card className="border-line bg-panel">
@@ -200,12 +223,16 @@ function ConductorPage() {
                 <Badge variant={env?.nvidiaEnv ? "success" : "default"}>
                   NVIDIA env {env?.nvidiaEnv ? "set" : "missing"}
                 </Badge>
+                <Badge variant={env?.nebiusEnv ? "success" : "default"}>
+                  Nebius env {env?.nebiusEnv ? "set" : "missing"}
+                </Badge>
                 <Badge variant={env?.xaiEnv ? "success" : "default"}>
                   xAI env {env?.xaiEnv ? "set" : "missing"}
                 </Badge>
                 {env && (
                   <span className="text-fg-subtle">
-                    defaults · {env.nvidiaModel} · {env.xaiModel}
+                    defaults · {env.nvidiaModel} · {env.nvidiaModel2 ?? "super"} ·{" "}
+                    {env.nebiusModel ?? "nebius"} · {env.xaiModel}
                   </span>
                 )}
               </div>
@@ -274,23 +301,49 @@ function ConductorPage() {
               type="button"
               size="sm"
               variant="secondary"
-              onClick={() => setConfig({ order: ["nvidia", "xai", "custom"] })}
+              onClick={() =>
+                setConfig({ order: ["nvidia", "nvidia2", "nebius", "xai", "custom"] })
+              }
             >
-              NVIDIA → xAI → custom
+              Ultra → Super → Nebius
             </Button>
             <Button
               type="button"
               size="sm"
               variant="secondary"
-              onClick={() => setConfig({ order: ["xai", "nvidia", "custom"] })}
+              onClick={() =>
+                setConfig({ order: ["nvidia2", "nebius", "nvidia", "xai", "custom"] })
+              }
             >
-              xAI → NVIDIA → custom
+              Super → Nebius (floor)
             </Button>
             <Button
               type="button"
               size="sm"
               variant="secondary"
-              onClick={() => setConfig({ order: ["custom", "nvidia", "xai"] })}
+              onClick={() =>
+                setConfig({ order: ["nebius", "nvidia2", "nvidia", "xai", "custom"] })
+              }
+            >
+              Nebius first
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={() =>
+                setConfig({ order: ["xai", "nvidia", "nvidia2", "nebius", "custom"] })
+              }
+            >
+              xAI → NVIDIA
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={() =>
+                setConfig({ order: ["custom", "nvidia", "nvidia2", "nebius", "xai"] })
+              }
             >
               Custom first (Ollama)
             </Button>
@@ -298,7 +351,7 @@ function ConductorPage() {
         </section>
 
         {/* Slots */}
-        <section className="grid gap-4 lg:grid-cols-1 xl:grid-cols-3">
+        <section className="grid gap-4 lg:grid-cols-1 xl:grid-cols-2">
           {slots.map((id) => (
             <SlotCard
               key={id}

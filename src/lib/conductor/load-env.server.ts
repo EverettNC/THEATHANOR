@@ -56,7 +56,13 @@ export function sanitizeApiKey(raw: string | undefined | null): string | undefin
     k = k.slice(1, -1).trim();
   }
   // User left the template placeholder
-  if (!k || k === "$NVIDIA_API_KEY" || k === "$XAI_API_KEY" || k.startsWith("$")) {
+  if (
+    !k ||
+    k === "$NVIDIA_API_KEY" ||
+    k === "$XAI_API_KEY" ||
+    k === "$NEBIUS_API_KEY" ||
+    k.startsWith("$")
+  ) {
     return undefined;
   }
   return k;

@@ -10,10 +10,10 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-fg hover:opacity-90",
         secondary:
-          "bg-surface text-fg border border-border hover:bg-surface-hover hover:border-border-strong",
+          "border border-line bg-panel-2 text-fg hover:border-line-2 hover:bg-panel-3",
         outline:
-          "border border-border bg-transparent text-fg hover:bg-surface hover:border-border-strong",
-        ghost: "text-fg-muted hover:bg-surface hover:text-fg",
+          "border border-line bg-transparent text-fg hover:border-line-2 hover:bg-panel-2",
+        ghost: "text-fg-muted hover:bg-panel-2 hover:text-fg",
         accent: "bg-accent text-accent-fg hover:opacity-90",
         danger: "bg-danger/15 text-danger border border-danger/30 hover:bg-danger/25",
       },

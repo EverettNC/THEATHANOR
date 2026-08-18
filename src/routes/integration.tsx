@@ -1,4 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { pageHead } from "@/lib/athanor/page-title";
+import { pageHead } from "@/lib/athanor/page-title";
 import {
   Download,
   Link2,
@@ -18,7 +20,10 @@ import { useIntegrationStore } from "@/lib/integration/store";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 
-export const Route = createFileRoute("/integration")({ component: IntegrationPage });
+export const Route = createFileRoute("/integration")({
+  ...pageHead("Integration"),
+  component: IntegrationPage,
+});
 
 function healthColor(h: string) {
   if (h === "nominal") return "text-green border-green/30 bg-green/10";

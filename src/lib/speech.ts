@@ -11,7 +11,7 @@ import { browserLangFor, voiceMeta } from "@/lib/research/voices";
 import { synthesizeSpeech } from "@/lib/research/tts-server";
 
 export type SpeechStatus = "idle" | "loading" | "speaking" | "paused";
-export type SpeechEngine = "xai" | "browser" | null;
+export type SpeechEngine = "xai" | "christman-sound" | "browser" | null;
 
 export type SpeechListener = (state: {
   status: SpeechStatus;
@@ -77,6 +77,20 @@ type ResolvedProfile = {
   forceNeural: boolean;
 };
 
+function ttsPrefer(): "auto" | "christman" | "neural" {
+  const engine = getVoiceSettingsSnapshot().engine;
+  if (engine === "christman") return "christman";
+  if (engine === "neural") return "neural";
+  return "auto";
+}
+
+function ttsPrefer(): "auto" | "christman" | "neural" {
+  const engine = getVoiceSettingsSnapshot().engine;
+  if (engine === "christman") return "christman";
+  if (engine === "neural") return "neural";
+  return "auto";
+}
+
 function resolveVoice(opts?: SpeakOptions): ResolvedProfile {
   const settings = getVoiceSettingsSnapshot();
   let cfg: ExpertVoiceConfig = settings.narrator;
@@ -113,7 +127,7 @@ function resolveVoice(opts?: SpeakOptions): ResolvedProfile {
     preferGender,
     voiceName: `${displayName} · ${meta.name}`,
     forceBrowser: settings.engine === "browser",
-    forceNeural: settings.engine === "neural",
+    forceNeural: settings.engine === "neural" || settings.engine === "christman",
   };
 }
 
@@ -284,7 +298,10 @@ class SpeechController {
       if (!first) return false;
 
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 4000);
+      const timeout = setTimeout(
+        () => controller.abort(),
+        ttsPrefer() === "neural" ? 4000 : 25000,
+      );
 
       let result: Awaited<ReturnType<typeof synthesizeSpeech>>;
       try {
@@ -295,6 +312,7 @@ class SpeechController {
               voiceId: this.profile.voiceId,
               language: this.profile.language,
               speed: Math.min(1.5, Math.max(0.7, this.rate * this.profile.rateBias)),
+              prefer: ttsPrefer(),
             },
           }),
           new Promise<never>((_, reject) => {
@@ -312,7 +330,7 @@ class SpeechController {
 
       this.queue = chunks;
       this.index = 0;
-      this.engine = "xai";
+      this.engine = result.engine === "christman-sound" ? "christman-sound" : "xai";
       await this.playNeuralChunk(result.audioBase64, result.contentType, gen);
       return true;
     } catch {
@@ -396,6 +414,7 @@ class SpeechController {
           voiceId: this.profile.voiceId,
           language: this.profile.language,
           speed: Math.min(1.5, Math.max(0.7, this.rate * this.profile.rateBias)),
+          prefer: ttsPrefer(),
         },
       });
       if (gen !== this.generation) return;

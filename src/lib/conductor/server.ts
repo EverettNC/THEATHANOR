@@ -124,7 +124,7 @@ export const probeConductor = createServerFn({ method: "POST" })
         error:
           "No provider has a usable API key. Paste a real key in Conductor (not $NVIDIA_API_KEY), or put NVIDIA_API_KEY in project .env and restart the app.",
         tried,
-        detail: `env nvidia=${env.nvidiaEnv} xai=${env.xaiEnv}`,
+        detail: `env nvidia=${env.nvidiaEnv} nebius=${env.nebiusEnv} xai=${env.xaiEnv}`,
       };
     }
 

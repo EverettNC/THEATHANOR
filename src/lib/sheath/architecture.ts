@@ -447,6 +447,27 @@ export const SHEATH_ENGINEERING_LOCK = {
     burstReserveFraction: 0.5,
   },
 
+  /**
+   * Numeric power ranges for Product Lab Closure check (must match powerBudget prose).
+   * scavengeMin > idleMax required for all corners to net-charge.
+   */
+  /** Keep in sync with SHEATH_A1_POWER_TARGETS in lab/sheath-power-gates.ts */
+  powerNumbers: {
+    scavengeMinW: 4.0,
+    scavengeMaxW: 6.0,
+    idleMinW: 0.4,
+    idleMaxW: 1.0,
+    activeMinW: 3.0,
+    activeMaxW: 8.0,
+    activeMaxHours: 0.5, // 30 min emergency for Closure
+    packMinWh: 20,
+    packMaxWh: 30,
+    holdUpFloorH: 4,
+    holdUpStretchH: 24,
+    scavengeOverIdleFactor: 2,
+    burstReserveFraction: 0.5,
+  },
+
   /** Trauma yield — Sheath collar only */
   traumaYieldTest: {
     name: "A1 collar trauma yield protocol (design)",

@@ -63,6 +63,8 @@ Crew was clocked onto that drop from this desk. Briefs filed here are **this des
 
 ## Law
 
+0. **Honesty.** Say nothing before you lie. “I don’t know” is allowed. Do not change a sentence to calm the room. On the wall in every room.
+
 1. **Working is filed work.** Not presence. Not talk.  
 2. **Do not rebrand this Aether.** Name stays Without Regret.  
 3. **Do not overwrite THEATHANOR** with this sandbox. Two trees.  

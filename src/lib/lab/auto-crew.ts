@@ -1,0 +1,93 @@
+/**
+ * Standing duty. Testers pick the next product themselves.
+ * Test it. If under 95, file three options. Rotate to the oldest
+ * unfinished product. They do not wait for Everett to assign a job.
+ * Scores stay honest — this loop does not invent a 95.
+ */
+
+import {
+  PRODUCT_CATALOG,
+  type CatalogFamily,
+} from "./product-catalog";
+import {
+  catalogIdFromPartNumber,
+  runDeskJob,
+  type DeskJob,
+} from "./test-queue";
+import { useProductLabStore } from "./store";
+import { VERDICT_THRESHOLDS, type LabEvaluation } from "./types";
+
+export const CREW_BAR = VERDICT_THRESHOLDS.mustPrescribeBelow;
+
+export type CrewTick = {
+  at: number;
+  desk: "central" | "without-regret";
+  jobId: string;
+  label: string;
+  percent: number;
+  empirical: number;
+  verdict: string;
+  underBar: boolean;
+  options: number;
+};
+
+export function latestByCatalog(history: LabEvaluation[]): Map<string, LabEvaluation> {
+  const latest = new Map<string, LabEvaluation>();
+  for (const ev of history) {
+    const id = catalogIdFromPartNumber(ev.intake.partNumber);
+    if (!id) continue;
+    const prev = latest.get(id);
+    if (!prev || ev.createdAt >= prev.createdAt) latest.set(id, ev);
+  }
+  return latest;
+}
+
+/** Oldest unstamped product, else oldest product still under 95. */
+export function nextCrewJob(history: LabEvaluation[]): DeskJob | null {
+  const latest = latestByCatalog(history);
+  let pick: { job: DeskJob; at: number } | null = null;
+  for (const e of PRODUCT_CATALOG) {
+    const ev = latest.get(e.id);
+    const needs = !ev || ev.overallPercent < CREW_BAR;
+    if (!needs) continue;
+    const at = ev?.createdAt ?? 0;
+    const job: DeskJob = { id: e.id, label: e.label, family: e.family as CatalogFamily };
+    if (!pick || at < pick.at) pick = { job, at };
+  }
+  return pick?.job ?? null;
+}
+
+export function countOpenJobs(history: LabEvaluation[]): { open: number; total: number } {
+  const latest = latestByCatalog(history);
+  let open = 0;
+  for (const e of PRODUCT_CATALOG) {
+    const ev = latest.get(e.id);
+    if (!ev || ev.overallPercent < CREW_BAR) open += 1;
+  }
+  return { open, total: PRODUCT_CATALOG.length };
+}
+
+export function optionCount(ev: LabEvaluation): number {
+  return ev.specialistScores.reduce(
+    (n, s) => n + [s.workingPath, s.alternate, s.third].filter(Boolean).length,
+    0,
+  );
+}
+
+export function runCrewTick(): CrewTick | null {
+  const history = useProductLabStore.getState().history;
+  const job = nextCrewJob(history);
+  if (!job) return null;
+  const ev = runDeskJob(job.id);
+  return {
+    at: Date.now(),
+    desk: "central",
+    jobId: job.id,
+    label: job.label,
+    percent: ev.overallPercent,
+    empirical: ev.empiricalPercent ?? ev.evidencePercent ?? 0,
+    verdict: ev.verdict,
+    underBar: ev.overallPercent < CREW_BAR,
+    options: optionCount(ev),
+  };
+}

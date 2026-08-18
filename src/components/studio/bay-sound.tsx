@@ -16,6 +16,10 @@ import {
   SectionTitle,
   TextArea,
 } from "./ui-bits";
+import { SoundOptionsPanel } from "@/components/research/sound-options";
+import { speakChristmanSound } from "@/lib/sound/speak.server";
+import { SoundOptionsPanel } from "@/components/research/sound-options";
+import { speakChristmanSound } from "@/lib/sound/speak.server";
 
 type DiagKind = "preflight" | "tracer";
 
@@ -158,6 +162,12 @@ export function BaySound() {
       <div className="grid gap-6 lg:grid-cols-[1.25fr_1fr]">
         <div className="space-y-5">
           <Panel>
+            <SoundOptionsPanel />
+          </Panel>
+          <Panel>
+            <SoundOptionsPanel />
+          </Panel>
+          <Panel>
             <Label>Diagnostics · real engine tree</Label>
             <p className="mb-3 text-xs leading-relaxed text-fg-3">
               Runs against{" "}
@@ -211,13 +221,40 @@ export function BaySound() {
               ) : null}
             </p>
           </Panel>
-          <PrimaryButton
-            disabled={busy || finishing || diagBusy != null}
-            onClick={() => void runSound()}
-          >
-            <Radio className="size-4" />
-            {busy || finishing ? "Running…" : "Run sound pipeline"}
-          </PrimaryButton>
+          <div className="flex flex-wrap gap-2">
+            <PrimaryButton
+              disabled={busy || finishing || diagBusy != null}
+              onClick={() => void runSound()}
+            >
+              <Radio className="size-4" />
+              {busy || finishing ? "Running…" : "Run sound pipeline"}
+            </PrimaryButton>
+            <PrimaryButton
+              disabled={busy || finishing || diagBusy != null}
+              onClick={async () => {
+                setDiagBusy("preflight");
+                try {
+                  const spoken = await speakChristmanSound({
+                    data: { text, being: activeBeing, emotion: "warm" },
+                  });
+                  if (!spoken.ok) {
+                    toast.error(spoken.error);
+                    return;
+                  }
+                  const url = `data:${spoken.contentType};base64,${spoken.audioBase64}`;
+                  setVoiceUrl(url);
+                  toast.success(`Christman-Sound · ${spoken.engine}`);
+                } catch (e) {
+                  toast.error(e instanceof Error ? e.message : "SPEAK failed");
+                } finally {
+                  setDiagBusy(null);
+                }
+              }}
+            >
+              <Radio className="size-4" />
+              Speak with Christman-Sound
+            </PrimaryButton>
+          </div>
         </div>
 
         <div className="space-y-5">
