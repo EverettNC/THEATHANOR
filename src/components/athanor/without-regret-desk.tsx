@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ExternalLink, Loader2 } from "lucide-react";
 import { QejcBench } from "@/components/athanor/qejc-bench";
 import { ReadButton } from "@/components/research/read-aloud";
@@ -100,6 +100,32 @@ export function WithoutRegretDesk() {
   const onClock = clock.filter((c) => c.state === "on-clock").length;
   const qejc = products.find((p) => p.id === QEJC_PRODUCT_ID || p.sku === QEJC_SKU) ?? products[0];
   const rest = products.filter((p) => p.id !== qejc?.id);
+
+  useEffect(() => {
+    let cancelled = false;
+    const work = async () => {
+      const state = useOfficeVault.getState();
+      const product =
+        state.products.find((p) => p.id === QEJC_PRODUCT_ID || p.sku === QEJC_SKU) ??
+        state.products[0];
+      if (!product || cancelled) return;
+      const { runOfficeProductTest, officeTurnsForProduct } = await import(
+        "@/lib/without-regret/office-test"
+      );
+      if (cancelled) return;
+      state.fileProductTest(runOfficeProductTest(product));
+      state.fileOfficeTurns(`QEJC duty · ${product.sku}`, officeTurnsForProduct(product.sku));
+      flushVault();
+    };
+    void work();
+    const id = window.setInterval(() => {
+      void work();
+    }, 40000);
+    return () => {
+      cancelled = true;
+      window.clearInterval(id);
+    };
+  }, []);
 
   async function putThemOnIt() {
     const q = drop.trim();

@@ -1,5 +1,8 @@
-import { evaluateProduct } from "@/lib/lab/evaluate";
-import type { ProductCategory, ProductIntake, TargetSystem } from "@/lib/lab/types";
+/**
+ * Without Regret testers only. Not Central Lab. Not Mara's eight.
+ */
+
+import { OFFICE_TEAM, type OfficeMemberId } from "./office-team";
 import { QEJC_SKU } from "./qejc";
 import type { OfficeProduct, OfficeTest } from "./types";
 
@@ -7,78 +10,70 @@ function uid() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function categoryOf(p: OfficeProduct): ProductCategory {
-  if (/QEJC|compressor/i.test(`${p.sku} ${p.category} ${p.name}`)) return "micro-compressor";
-  if (/gripper|soft/i.test(`${p.category} ${p.name}`)) return "silicone-elastomer";
-  if (/gear/i.test(`${p.category} ${p.name}`)) return "structure-plastic";
-  if (/sheath|loom|cable/i.test(`${p.category} ${p.name}`)) return "other";
-  return "other";
-}
+type Trio = { path: string; alt: string; third: string };
 
-function targetOf(p: OfficeProduct): TargetSystem {
-  if (/sheath/i.test(p.wing)) return "sheath";
-  if (/QEJC|compressor|gripper|gear/i.test(`${p.sku} ${p.category}`)) return "pneumatics";
-  return "general";
-}
+const OFFICE_TRIO: Record<OfficeMemberId, Trio> = {
+  vesper: {
+    path: "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
+    alt: "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
+    third: "OPTION 3: one joint pocket. No full-limb article until K is named from a coupon we made.",
+  },
+  canon: {
+    path: "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
+    alt: "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
+    third: "OPTION 3: no public line until a coupon we made repeats.",
+  },
+  quill: {
+    path: "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
+    alt: "OPTION 2: first-article sentence only. Not a production casing.",
+    third: "OPTION 3: internal locker copy. Not a press deck.",
+  },
+  forge: {
+    path: "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20–A30. We make the fail-closed valve.",
+    alt: "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
+    third: "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
+  },
+  warden: {
+    path: "OPTION 1: inspect the clock. Working means they filed.",
+    alt: "OPTION 2: fail-closed if field and light are both dark.",
+    third: "OPTION 3: this office does not use Central Lab names.",
+  },
+};
 
-export function intakeFromOfficeProduct(p: OfficeProduct): ProductIntake {
-  const scratch = p.sku === QEJC_SKU || /QEJC|from scratch|we make/i.test(`${p.name} ${p.description}`);
-  return {
-    name: p.name,
-    vendor: scratch ? "none — we make the pair" : (p.manufacturerNotes ? "class only" : "unknown"),
-    partNumber: p.sku,
-    category: categoryOf(p),
-    targetSystem: targetOf(p),
-    useCase: [p.description, p.targetUse].filter(Boolean).join(" "),
-    specs: [
-      ...(p.materials ?? []),
-      p.manufacturerNotes,
-      scratch ? "Brand new duty. No vendor. Empirical 0." : "",
-    ]
-      .filter(Boolean)
-      .join("\n"),
-    datasheetNote: scratch
-      ? "No vendor datasheet. Internal locker only."
-      : p.manufacturerNotes || "No datasheet on this desk.",
-    claims: {
-      cotsAvailable: !scratch,
-      datasheetInHand: false,
-      traumaAwareCompliance: true,
-      decentralizedFriendly: true,
-      offlineEdgeOk: true,
-      isolationSafe: true,
-    },
-  };
+export function officeTurnsForProduct(sku: string) {
+  return OFFICE_TEAM.map((m) => {
+    const t = OFFICE_TRIO[m.id];
+    return {
+      memberId: m.id,
+      memberName: m.name,
+      content: `${sku}\n${t.path}\n${t.alt}\n${t.third}\nEmpirical 0. Under 95 until a coupon we made repeats.`,
+    };
+  });
 }
 
 export function runOfficeProductTest(p: OfficeProduct): OfficeTest {
-  const ev = evaluateProduct(intakeFromOfficeProduct(p));
-  const options = ev.specialistScores.flatMap((s) =>
-    [s.workingPath, s.alternate, s.third].filter(Boolean),
-  );
+  const scratch =
+    p.sku === QEJC_SKU || /QEJC|from scratch|we make/i.test(`${p.name} ${p.description}`);
+  const options = officeTurnsForProduct(p.sku).flatMap((t) => t.content.split("\n").slice(1, 4));
   return {
     id: uid(),
     productId: p.id,
     kind: "office-gate",
-    title: `${p.sku} · ${p.name} · ${ev.overallPercent}%`,
-    status: ev.verdict,
-    leadExpertId: ev.specialistScores[0]?.expertId ?? "office",
-    leadExpertName: "Without Regret desk",
-    summary: `${p.name} scored ${ev.overallPercent}% on this desk. Empirical ${ev.evidencePercent}%. ${
-      ev.overallPercent < 95
-        ? "Under 95% — three options filed per role."
-        : "Cleared 95%."
-    } This is a paper gate on this lab. Not metal. Not ready to ship unless empirical is real.`,
-    method:
-      "Independent Without Regret gate. Same honesty law. Brand-new duty uses from-scratch options. No vendor pull.",
-    findings: ev.specialistScores.map((s) => `${s.shortTitle}: ${s.score}%`),
+    title: `${p.sku} · ${p.name} · under 95`,
+    status: "caution",
+    leadExpertId: "warden",
+    leadExpertName: "Warden",
+    summary: scratch
+      ? `${p.name}. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. Under 95 until a coupon we made repeats.`
+      : `${p.name}. Same five. Empirical 0. Under 95.`,
+    method: "Without Regret office gate. Not Central Lab.",
+    findings: OFFICE_TEAM.map((m) => `${m.name} · ${m.callsign}: coupon 0 · three options filed`),
     metrics: [
-      { label: "Fit", value: `${ev.overallPercent}%`, ok: ev.overallPercent >= 95 },
-      { label: "Empirical", value: `${ev.evidencePercent}%`, ok: ev.evidencePercent > 0 },
-      { label: "Sourcing", value: `${ev.sourcingPercent}%`, ok: ev.sourcingPercent >= 50 },
+      { label: "Fit", value: "0%", ok: false },
+      { label: "Empirical", value: "0%", ok: false },
     ],
-    recommendations: options.slice(0, 24) as string[],
-    openIssues: ev.blockers.length ? ev.blockers : ev.nextActions.slice(0, 6),
+    recommendations: options,
+    openIssues: ["First coupon not cut.", "K value empty.", "Public share locked."],
     mfgReady: false,
     createdAt: Date.now(),
   };
