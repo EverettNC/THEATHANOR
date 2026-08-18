@@ -6,6 +6,8 @@
 
 Intelligence is **not** Robotics. Intelligence is the **mind side** — cognition, beings, research, shared libraries — including systems **already completed** in the family stack.
 
+**Related (separate tree):** [Without Regret](../without-regret/WITHOUT_REGRET.md) is Everett's private work board (Grok Build). It is **not** this app. Do not merge it over THE ATHANOR.
+
 ---
 
 ## What Intelligence owns
