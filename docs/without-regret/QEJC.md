@@ -29,7 +29,7 @@
 |------|------------|
 | Drawing 001 | First ever. Limb & torso. Nodes, FM, no servo trunk. |
 | Body plate | Lattice on the heat path. Sheath FM envelope. Hollows implied in the structure. Counts not measured. |
-| Lab #46 | Locked path: McKibben A20–30, local mini-diaphragm compressors, PWM, fail-closed. QEJC lives here. |
+| Sheath liner | Physical plate: conformal circuit membrane on neck/chest. **Liner, not a brain.** Remote power + intelligence. Offline-first. Not a trunk. |
 
 ---
 
