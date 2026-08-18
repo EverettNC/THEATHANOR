@@ -86,6 +86,10 @@ interface OfficeState extends OfficeVault {
   dropNote: (title: string, body: string) => string;
   fileProductTest: (test: OfficeTest) => void;
   fileOfficeTurns: (query: string, turns: { memberId: string; memberName: string; content: string }[]) => string;
+  fileOfficeTurn: (
+    query: string,
+    turn: { memberId: string; memberName: string; content: string; live?: boolean },
+  ) => string;
   fileBrief: (opts: {
     title: string;
     query: string;
@@ -100,6 +104,46 @@ export const useOfficeVault = create<OfficeState>()(
   persist(
     (set, get) => ({
       ...seeded,
+
+      fileOfficeTurn: (query, turn) => {
+        const now = Date.now();
+        const sid = uid();
+        const live = turn.live !== false;
+        const note: OfficeNote = {
+          id: uid(),
+          title: live ? `${turn.memberName} — private office` : `${turn.memberName} — line dark`,
+          body: turn.content,
+          tags: live
+            ? ["office-team", "filed", "regiment", turn.memberId]
+            : ["office-team", "dark", "regiment"],
+          expertId: live ? turn.memberId : undefined,
+          createdAt: now,
+          updatedAt: now,
+        };
+        const brief: OfficeBrief = {
+          id: sid,
+          title: query.trim().slice(0, 96),
+          mode: "solo",
+          expertId: live ? turn.memberId : undefined,
+          updatedAt: now,
+          messages: [
+            { id: `${sid}-q`, role: "user", content: query, createdAt: now },
+            {
+              id: `${sid}-a`,
+              role: "assistant",
+              content: `${turn.memberName}: ${turn.content.slice(0, 240)}`,
+              createdAt: now + 1,
+            },
+          ],
+        };
+        set((s) => ({
+          sessions: [brief, ...s.sessions].slice(0, 40),
+          notebook: [note, ...s.notebook].slice(0, 80),
+          activeSessionId: sid,
+          updatedAt: now,
+        }));
+        return sid;
+      },
 
       fileOfficeTurns: (query, turns) => {
         const now = Date.now();
