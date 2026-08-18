@@ -14,6 +14,7 @@
 | [`ACCESS.md`](ACCESS.md) | This door. Start here. |
 | [`WITHOUT_REGRET.md`](WITHOUT_REGRET.md) | Canon — what the desk is and is not |
 | [`lab-vault.json`](lab-vault.json) | **The work** — products, tests, briefs, notes |
+| [`QEJC.md`](QEJC.md) | Quantum Entangled Joint Compressors — INTERNAL law |
 
 ```text
 EverettNC/THEATHANOR
