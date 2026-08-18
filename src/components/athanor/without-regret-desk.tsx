@@ -22,6 +22,7 @@ import { saveOfficeVault } from "@/lib/without-regret/persist.server";
   BUILD_START,
   FOUNDATION,
   GATE_MEANS,
+  HOW_WE_MAKE,
   MAKE_LAW,
   QEJC_GATES,
   QEJC_PRODUCT_ID,
@@ -286,6 +287,36 @@ export function WithoutRegretDesk() {
             Click a plate. It opens. Gates are questions, not scores. Coupon 0 means we have not
             made one. The bench 60/60 is sim law, not this.
           </p>
+          <section className="rounded-xl border border-red/30 bg-red/5 p-4 md:p-5">
+            <p className="text-xs font-semibold uppercase tracking-wider text-red">Void</p>
+            <p className="mt-2 text-sm leading-relaxed text-fg-2">{HOW_WE_MAKE.voidArt}</p>
+          </section>
+          <section className="space-y-3 rounded-xl border border-amber/30 bg-amber-dim/20 p-4 md:p-5">
+            <h2 className="font-display text-lg font-semibold text-fg">{HOW_WE_MAKE.title}</h2>
+            <p className="text-sm leading-relaxed text-fg-2">{HOW_WE_MAKE.firstArticle}</p>
+            <div className="grid gap-3 md:grid-cols-2">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">
+                  Buy (entire list)
+                </p>
+                <ul className="mt-2 space-y-1 text-sm text-fg-2">
+                  {HOW_WE_MAKE.buy.map((line) => (
+                    <li key={line}>· {line}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">
+                  We make
+                </p>
+                <ul className="mt-2 space-y-1 text-sm text-fg-2">
+                  {HOW_WE_MAKE.make.map((line) => (
+                    <li key={line}>· {line}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
           <section className="space-y-3">
             <h2 className="font-display text-lg font-semibold text-fg">Blueprint Everett locked</h2>
             <ol className="grid gap-2 md:grid-cols-2">

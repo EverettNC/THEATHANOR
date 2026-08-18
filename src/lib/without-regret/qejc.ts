@@ -319,5 +319,21 @@ export const QEJC_SPEC = {
     "INTERNAL. FROM SCRATCH. No vendor QEJC. No public RFQ. Class names are geometry, not purchase orders. K value empty.",
 };
 
+export const HOW_WE_MAKE = {
+  title: "How we make it",
+  buy: ["bolts", "screws", "stock plate, tube, raw elastomer, raw metal"],
+  make: [
+    "mini-diaphragm body — we cut it",
+    "McKibben — we pour it, Shore A20–A30, same pour left and right",
+    "PWM proportional fail-closed valve — we make it",
+    "pair pocket — Drawing 001 slot",
+    "fixture — we make the bench that can run it again",
+  ],
+  firstArticle:
+    "One rectangular pair-pocket (Drawing 001 slot) + two diaphragms we make + one fail-closed valve we make + sound click. Then time-to-peak left vs right.",
+  voidArt:
+    "TODAYYY Gemini plates are void. Not 21 years. Not 99.98%. Not 128.7 million nodes. Not a vendor MPN. Not Stardust Empire.",
+} as const;
+
 export const QEJC_SPEECH =
-  "Without Regret. Quantum Entangled Joint Compressors. Internal. From scratch. First article is the pair coupon. K is empty. Empirical zero. Public share locked. Not Aether. Not The Floor.";
+  "Without Regret. Quantum Entangled Joint Compressors. Internal. From scratch. First article is the pair coupon. K is empty. Empirical zero. Public share locked. Not Aether. Not The Floor. Gemini plates are void.";
