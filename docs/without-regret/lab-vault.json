@@ -1,0 +1,727 @@
+{
+  "version": 1,
+  "updatedAt": 1786896730996,
+  "products": [
+    {
+      "name": "Cable sheath — wrist loom",
+      "sku": "SH-WRIST-01",
+      "category": "sheath-enclosure",
+      "wing": "sheath",
+      "description": "Flexible protective sheath for 6-wire wrist loom on a desktop arm. Needs flex life, crush resistance, and clean exit at the joint.",
+      "materials": [
+        "TPU 90A",
+        "nylon braid optional"
+      ],
+      "targetUse": "Desktop robot wrist cable protection, indoor, dry",
+      "manufacturerNotes": "Prefer extrusion + overmold ends; black cosmetic OK.",
+      "id": "demo-0-msi02s0e-cjc6cv",
+      "createdAt": 1786050036302,
+      "updatedAt": 1786050036302
+    },
+    {
+      "name": "Soft two-finger gripper pads",
+      "sku": "GP-SOFT-02",
+      "category": "soft-gripper",
+      "wing": "test",
+      "description": "Replaceable TPU fingertip pads for fruit packing gripper. Washdown wipe-down, tear resistance, food-adjacent claim TBD.",
+      "materials": [
+        "TPU 85A"
+      ],
+      "targetUse": "Pick soft produce, 8-hour shifts",
+      "manufacturerNotes": "Overmold onto rigid backbone insert.",
+      "id": "demo-1-msi02s0e-tr7gf1",
+      "createdAt": 1786050035302,
+      "updatedAt": 1786050035302
+    },
+    {
+      "name": "POM wrist gear set",
+      "sku": "GR-POM-14",
+      "category": "gear-drivetrain",
+      "wing": "research",
+      "description": "3:1 plastic gear pair for wrist, unlubricated preference, 2 Nm continuous class.",
+      "materials": [
+        "POM acetal",
+        "optional PA66-GF mating study"
+      ],
+      "targetUse": "Desktop arm wrist, indoor",
+      "manufacturerNotes": "Injection mold; critical tooth profile dims TBD.",
+      "id": "demo-2-msi02s0e-v02pt5",
+      "createdAt": 1786050034302,
+      "updatedAt": 1786050034302
+    }
+  ],
+  "tests": [
+    {
+      "productId": "demo-0-msi02s0e-cjc6cv",
+      "kind": "electrical",
+      "title": "Cable/EMI interface — Cable sheath — wrist loom",
+      "status": "conditional",
+      "leadExpertId": "felix",
+      "leadExpertName": "Felix Ortega",
+      "summary": "Electrical / EMI / harness interface screen for Cable sheath — wrist loom.",
+      "method": "Conductive paths; grounding; cable strain relief; ESD; EMI shielding needs; connector strain.",
+      "findings": [
+        "Plastic housings are insulating — plan ground straps for metal internals.",
+        "Cable exits need strain relief and minimum bend radius on the drawing.",
+        "Carbon-filled plastics for ESD are a grade change — don't assume cosmetic black is ESD-safe."
+      ],
+      "metrics": [
+        {
+          "label": "Ground strategy",
+          "value": "Open",
+          "ok": false
+        },
+        {
+          "label": "Strain relief",
+          "value": "Open",
+          "ok": false
+        }
+      ],
+      "recommendations": [
+        "Mark PE/ground points on assembly drawing.",
+        "Specify cable clamp and grommet part numbers."
+      ],
+      "openIssues": [
+        "Confirm if any EMI or ESD rating is required for the product claim."
+      ],
+      "mfgReady": false,
+      "id": "msi02umv-985qv0",
+      "createdAt": 1786050039703
+    },
+    {
+      "productId": "demo-0-msi02s0e-cjc6cv",
+      "kind": "manufacturability",
+      "title": "Moldability & DFM gate — Cable sheath — wrist loom",
+      "status": "conditional",
+      "leadExpertId": "rina",
+      "leadExpertName": "Rina Okonkwo",
+      "summary": "DFM / moldability gate for Cable sheath — wrist loom ahead of tooling.",
+      "method": "Wall uniformity; draft; undercuts; gate locations; inserts; cosmetic surfaces; tolerance class; secondary ops.",
+      "findings": [
+        "Uniform walls and draft are non-negotiable for predictable molders.",
+        "Living hinges, snap fits, and soft-overmold need process notes, not just CAD.",
+        "Sheath tools often need careful parting lines and flash control on sealing lips."
+      ],
+      "metrics": [
+        {
+          "label": "Draft specified",
+          "value": "Check CAD",
+          "ok": false
+        },
+        {
+          "label": "Critical dims list",
+          "value": "Incomplete",
+          "ok": false
+        },
+        {
+          "label": "Tooling readiness",
+          "value": "Not ready",
+          "limit": "Pilot tool OK after FAIR",
+          "ok": false
+        }
+      ],
+      "recommendations": [
+        "Export a DFM one-pager with wall, draft, gate, and insert notes.",
+        "Request DFM feedback from the molder before steel.",
+        "Plan first-article inspection (FAI) checklist now."
+      ],
+      "openIssues": [
+        "CAD DFM review not attached to this record."
+      ],
+      "mfgReady": false,
+      "id": "msi02umv-f9kjuv",
+      "createdAt": 1786050039703
+    },
+    {
+      "productId": "demo-0-msi02s0e-cjc6cv",
+      "kind": "environmental",
+      "title": "Temp, moisture, washdown screen — Cable sheath — wrist loom",
+      "status": "conditional",
+      "leadExpertId": "rina",
+      "leadExpertName": "Rina Okonkwo",
+      "summary": "Environmental and process exposure screen for Cable sheath — wrist loom.",
+      "method": "Operating temp; storage; IP/wash; UV; cleaners; humidity; packaging.",
+      "findings": [
+        "State min/max operating temperature on the drawing title block.",
+        "Sheaths: check flex at cold temp and compression set if sealing is claimed.",
+        "Washdown chemicals can attack some TPUs and uncoated metals at cable exits."
+      ],
+      "metrics": [
+        {
+          "label": "Temp range documented",
+          "value": "Missing",
+          "ok": false
+        },
+        {
+          "label": "IP / wash claim",
+          "value": "Not claimed",
+          "ok": true
+        },
+        {
+          "label": "UV / outdoor",
+          "value": "Unspecified",
+          "ok": true
+        }
+      ],
+      "recommendations": [
+        "Write environmental envelope in one line for manufacturing packet.",
+        "If washdown, specify gasket material and fastener sealing."
+      ],
+      "openIssues": [
+        "Add temp and chemical exposure to product description."
+      ],
+      "mfgReady": false,
+      "id": "msi02umv-hkwqwe",
+      "createdAt": 1786050039703
+    },
+    {
+      "productId": "demo-0-msi02s0e-cjc6cv",
+      "kind": "wear",
+      "title": "Wear, friction, and cycle durability — Cable sheath — wrist loom",
+      "status": "conditional",
+      "leadExpertId": "kai",
+      "leadExpertName": "Kai Nakamura",
+      "summary": "Wear and cycle durability screen for Cable sheath — wrist loom (TPU 90A, nylon braid optional).",
+      "method": "Contact pair ID; PV estimate class; lubrication policy; cycle target; noise/wear debris risk.",
+      "findings": [
+        "Unlubricated plastic–plastic pairs need explicit wear grades; generic PA66 will polish then seize under load.",
+        "POM vs steel is a common robot gear pairing — still validate noise and backlash growth.",
+        "Soft skins (TPU/silicone) wear by abrasion and tear — specify Shore hardness and fabric reinforcement if needed."
+      ],
+      "metrics": [
+        {
+          "label": "Contact pair defined",
+          "value": "Partial",
+          "ok": false
+        },
+        {
+          "label": "Lube policy",
+          "value": "TBD",
+          "limit": "Dry or specified grease",
+          "ok": false
+        },
+        {
+          "label": "Cycle target",
+          "value": "Not set",
+          "ok": false
+        }
+      ],
+      "recommendations": [
+        "Name the wear pair materials on the BOM.",
+        "Run a short coupon wear test (or pin-on-disk class) at expected contact pressure.",
+        "Set a life cycle number (e.g. 100k open/close) before molder pilot."
+      ],
+      "openIssues": [
+        "No quantified cycle life on product record."
+      ],
+      "mfgReady": false,
+      "id": "msi02umv-clmqfb",
+      "createdAt": 1786050039703
+    },
+    {
+      "productId": "demo-0-msi02s0e-cjc6cv",
+      "kind": "mechanical",
+      "title": "Load / deflection / joint check — Cable sheath — wrist loom",
+      "status": "conditional",
+      "leadExpertId": "elena",
+      "leadExpertName": "Elena Voss",
+      "summary": "Mechanical gate for Cable sheath — wrist loom: stiffness, joint loads, and plastic housing deflection under expected use.",
+      "method": "Load path sketch; boss/rib rules; fastener strip-out; estimated deflection; assembly stack-up; drop/abuse cases for sheath-class parts.",
+      "findings": [
+        "Plastic housings need rib pattern and boss design for self-tapping screws or metal inserts — specify one.",
+        "Hard plastic structures: check clamp loads and bearing surfaces for creep under continuous load.",
+        "Document max continuous and peak loads for the supplier drawing."
+      ],
+      "metrics": [
+        {
+          "label": "Structural gate",
+          "value": "Conditional",
+          "ok": true
+        },
+        {
+          "label": "Fastener strategy",
+          "value": "Not locked",
+          "limit": "Inserts or thread form specified",
+          "ok": false
+        },
+        {
+          "label": "Abuse/drop case",
+          "value": "Required",
+          "ok": false
+        }
+      ],
+      "recommendations": [
+        "Add a simple static load fixture test before tooling hardens.",
+        "Specify torque and screw type on the assembly drawing.",
+        "If GF nylon, dry parts before assembly and note humidity soak effects on fit."
+      ],
+      "openIssues": [
+        "Missing explicit load numbers on the product record — add peak/continuous forces."
+      ],
+      "mfgReady": false,
+      "id": "msi02umv-serrkq",
+      "createdAt": 1786050039703
+    },
+    {
+      "productId": "demo-0-msi02s0e-cjc6cv",
+      "kind": "materials",
+      "title": "Polymer grade & property screen — Cable sheath — wrist loom",
+      "status": "conditional",
+      "leadExpertId": "kai",
+      "leadExpertName": "Kai Nakamura",
+      "summary": "Materials screen for Cable sheath — wrist loom: candidate stack TPU 90A, nylon braid optional. Evaluated for Desktop robot wrist cable protection, indoor, dry with emphasis on wear, moisture, and process window.",
+      "method": "Property table cross-check vs duty cycle; creep/moisture risk; friction class; chemical/wash exposure; grade alternatives (unfilled / GF / TPU / PEEK class).",
+      "findings": [
+        "TPU 90A, nylon braid optional is the stated stack — verify actual resin lot certs (MFI, glass %, moisture conditioning) before tooling steel.",
+        "Sheath/enclosure duty favors impact + dimensional stability; watch sink marks at thick bosses and UV if outdoor.",
+        "If live joints run dry, prefer acetal (POM) or specified wear compounds; avoid untreated PA66 in humid continuous load without derating."
+      ],
+      "metrics": [
+        {
+          "label": "Duty fit (materials)",
+          "value": "Conditional",
+          "limit": "Pass for pilot",
+          "ok": true
+        },
+        {
+          "label": "Moisture sensitivity",
+          "value": "Moderate/low",
+          "ok": true
+        },
+        {
+          "label": "Lot traceability",
+          "value": "Required",
+          "limit": "COA on file",
+          "ok": false
+        }
+      ],
+      "recommendations": [
+        "Lock resin grade + color masterbatch + regrind % in the molder PO.",
+        "Run DSC/MFI on first-article pellets if supplier changes lot.",
+        "Add wear-pair coupon test if any sliding contact exists."
+      ],
+      "openIssues": [
+        "Confirm flame/UL or food-contact needs if claim is required.",
+        "Get draft moldflow or wall-section review before steel cut."
+      ],
+      "mfgReady": false,
+      "id": "msi02umu-qfqakx",
+      "createdAt": 1786050039702
+    }
+  ],
+  "sessions": [
+    {
+      "id": "msw06dde-i78gwt",
+      "title": "Owner drop — file this as live work now.\n\n1) Niveus paperwork wa",
+      "mode": "full",
+      "messages": [
+        {
+          "id": "msw06dde-i78gwt-q",
+          "role": "user",
+          "content": "Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.",
+          "createdAt": 1786896730418
+        },
+        {
+          "id": "msw06dde-i78gwt-a",
+          "role": "assistant",
+          "content": "Team synthesis (AI Systems · Plastics · Mechanics · Controls · Perception · Soft Robotics · Manufacturing · Electronics) on your query. Grounded in lab knowledge on Electronics in plastic robot shells; Multi-agent research workflows for robotics labs; Controlling robots with plastic compliance. Lead specialist: Mara Chen.",
+          "createdAt": 1786896730419,
+          "result": {
+            "title": "Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed…",
+            "summary": "Team synthesis (AI Systems · Plastics · Mechanics · Controls · Perception · Soft Robotics · Manufacturing · Electronics) on your query. Grounded in lab knowledge on Electronics in plastic robot shells; Multi-agent research workflows for robotics labs; Controlling robots with plastic compliance. Lead specialist: Mara Chen.",
+            "sections": [
+              {
+                "expertId": "mara",
+                "expertName": "Mara Chen",
+                "shortTitle": "AI Systems",
+                "content": "Research framing for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nCoordinating the AI/systems angle — connecting algorithms, data, and hardware constraints.\n\n### Multi-agent research workflows for robotics labs\n**Pattern:** Router → specialist briefs → cross-critique → consolidated design memo with open questions and experiments.\n**Artifacts:** Always emit: assumptions, constraints, recommended experiments, risks, and next hardware steps.\n**Lab integration:** Tie agents to versioned CAD/BOM and test logs; never invent material datasheet numbers when uncertain — flag need for datasheet.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n**Systems recommendations**\n- Decompose the problem into perception → planning → control → materials constraints.\n- Instrument one high-leverage experiment before expanding the policy/model stack.\n- Log material and temperature as covariates — polymer behavior is not constant."
+              },
+              {
+                "expertId": "kai",
+                "expertName": "Kai Nakamura",
+                "shortTitle": "Plastics",
+                "content": "Materials assessment for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nFocusing on polymer families, property tradeoffs, processing, and duty-cycle wear/creep.\n\n### Electronics in plastic robot shells\n**Thermal:** No chassis heat sink path — use copper pours, thermal pads to metal inserts, or forced air channels molded into housing.\n**EMC:** Conductive paint, metalized film, or partial metal cages around switching regulators and motor drivers. Keep high di/dt loops tiny.\n**ESD:** Ground planes and controlled discharge paths for user-touchable plastic surfaces in HRC cells.\n**Connectors:** Strain-relieve at plastic walls; avoid relying on plastic boss threads for repeated service — use metal inserts.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n### Actuator selection under polymer mechanism limits\n**Continuous vs peak:** Polymer gears often tolerate short peaks but fail in continuous rated load from heat at tooth mesh.\n**Backdrivability:** Plastic transmissions may add friction beneficial for holding but bad for force control — measure reflected inertia and friction.\n**Harmonic/strain-wave:** Keep metal for precision; use plastic only in non-critical stages.\n**Direct drive:** Preferred when budget allows — eliminates plastic gear wear entirely for high-cycle joints.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Materials recommendations**\n- Shortlist 2–3 grades with datasheet targets (modulus, HDT, wear, chemical).\n- Prototype in process-similar materials (print ≈ mold only if modulus is close).\n- Plan environmental conditioning (humidity for nylon, temp for elastomers)."
+              },
+              {
+                "expertId": "elena",
+                "expertName": "Elena Voss",
+                "shortTitle": "Mechanics",
+                "content": "Mechanical design view on: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nMapping loads, stiffness, transmissions, and how material choice reshapes geometry.\n\n### Actuator selection under polymer mechanism limits\n**Continuous vs peak:** Polymer gears often tolerate short peaks but fail in continuous rated load from heat at tooth mesh.\n**Backdrivability:** Plastic transmissions may add friction beneficial for holding but bad for force control — measure reflected inertia and friction.\n**Harmonic/strain-wave:** Keep metal for precision; use plastic only in non-critical stages.\n**Direct drive:** Preferred when budget allows — eliminates plastic gear wear entirely for high-cycle joints.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Mechanical recommendations**\n- Budget stiffness and peak strain at plastic stress concentrators.\n- Prefer metal for high-cycle precision meshes; polymer for covers, pads, light transmissions.\n- Validate with a simple FEA or hand calc on the critical load path."
+              },
+              {
+                "expertId": "amir",
+                "expertName": "Amir Hassan",
+                "shortTitle": "Controls",
+                "content": "Controls analysis for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nPlant dynamics, bandwidth, and interaction control under realistic compliance.\n\n### Multi-agent research workflows for robotics labs\n**Pattern:** Router → specialist briefs → cross-critique → consolidated design memo with open questions and experiments.\n**Artifacts:** Always emit: assumptions, constraints, recommended experiments, risks, and next hardware steps.\n**Lab integration:** Tie agents to versioned CAD/BOM and test logs; never invent material datasheet numbers when uncertain — flag need for datasheet.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n### Actuator selection under polymer mechanism limits\n**Continuous vs peak:** Polymer gears often tolerate short peaks but fail in continuous rated load from heat at tooth mesh.\n**Backdrivability:** Plastic transmissions may add friction beneficial for holding but bad for force control — measure reflected inertia and friction.\n**Harmonic/strain-wave:** Keep metal for precision; use plastic only in non-critical stages.\n**Direct drive:** Preferred when budget allows — eliminates plastic gear wear entirely for high-cycle joints.\n\n**Controls recommendations**\n- Identify structural modes if using polymer arms/housings as load paths.\n- Prefer impedance or low-gain tracking near contact; notch flexible modes.\n- Measure friction and backlash of plastic stages before high-rate trajectories."
+              },
+              {
+                "expertId": "sophia",
+                "expertName": "Sophia Park",
+                "shortTitle": "Perception",
+                "content": "Perception notes for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nSensing modalities, lighting, and failure modes relevant to plastic and robot surfaces.\n\n### Multi-agent research workflows for robotics labs\n**Pattern:** Router → specialist briefs → cross-critique → consolidated design memo with open questions and experiments.\n**Artifacts:** Always emit: assumptions, constraints, recommended experiments, risks, and next hardware steps.\n**Lab integration:** Tie agents to versioned CAD/BOM and test logs; never invent material datasheet numbers when uncertain — flag need for datasheet.\n\n**Perception recommendations**\n- Characterize optical properties of your plastics (gloss, translucency, color).\n- Fix lighting and markings before blaming the model.\n- Fuse vision with force/tactile when appearance is unreliable."
+              },
+              {
+                "expertId": "leo",
+                "expertName": "Leo Brandt",
+                "shortTitle": "Soft Robotics",
+                "content": "Soft robotics perspective on: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nCompliance, morphology, elastomer actuation, and safe contact.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Soft systems recommendations**\n- Match Shore hardness to object fragility and required contact area.\n- Design flexures for fatigue life, not only static bend angle.\n- Add sensing under skins early — soft systems without feedback are hard to control."
+              },
+              {
+                "expertId": "rina",
+                "expertName": "Rina Okonkwo",
+                "shortTitle": "Manufacturing",
+                "content": "Manufacturing & scale-up brief for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nDFM, tooling, cell design, cost, and standards implications.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Manufacturing recommendations**\n- Gate design reviews on moldability (draft, walls, knit lines) before freezing CAD.\n- Cost the jump from printed → soft tool → steel; pick the volume breakpoint.\n- Define incoming inspection for critical polymer dimensions and moisture state."
+              },
+              {
+                "expertId": "felix",
+                "expertName": "Felix Ortega",
+                "shortTitle": "Electronics",
+                "content": "Embedded/electronics assessment for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nPower, buses, EMI, thermal paths, and plastic enclosure constraints.\n\n### Electronics in plastic robot shells\n**Thermal:** No chassis heat sink path — use copper pours, thermal pads to metal inserts, or forced air channels molded into housing.\n**EMC:** Conductive paint, metalized film, or partial metal cages around switching regulators and motor drivers. Keep high di/dt loops tiny.\n**ESD:** Ground planes and controlled discharge paths for user-touchable plastic surfaces in HRC cells.\n**Connectors:** Strain-relieve at plastic walls; avoid relying on plastic boss threads for repeated service — use metal inserts.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Electronics recommendations**\n- Treat plastic shells as RF-transparent — design EMC deliberately.\n- Provide metal thermal/ground inserts where power electronics sit.\n- Strain-relieve harnesses at polymer walls; use threaded inserts for service."
+              }
+            ],
+            "sources": [
+              {
+                "id": "embedded-enclosures",
+                "title": "Electronics in plastic robot shells",
+                "domain": "electronics"
+              },
+              {
+                "id": "multi-agent-lab",
+                "title": "Multi-agent research workflows for robotics labs",
+                "domain": "ai-systems"
+              },
+              {
+                "id": "compliance-control",
+                "title": "Controlling robots with plastic compliance",
+                "domain": "controls"
+              },
+              {
+                "id": "actuator-selection",
+                "title": "Actuator selection under polymer mechanism limits",
+                "domain": "mechanics"
+              },
+              {
+                "id": "tpu-skins",
+                "title": "TPU and soft skins for contact robotics",
+                "domain": "plastics"
+              },
+              {
+                "id": "fatigue-plastics",
+                "title": "Fatigue and lifetime of cyclic plastic robot parts",
+                "domain": "plastics"
+              },
+              {
+                "id": "pa66-structures",
+                "title": "Glass-filled nylon (PA66-GF) structural frames",
+                "domain": "plastics"
+              },
+              {
+                "id": "peek-harsh",
+                "title": "PEEK / PEI for harsh environments",
+                "domain": "plastics"
+              }
+            ],
+            "openQuestions": [
+              "What is the continuous vs peak load (force/torque) and cycle count?",
+              "What temperature, humidity, and chemical environment will the robot see?",
+              "Is the part volume low (print/machine) or high (injection)?",
+              "Which metrics define success (precision, cycle time, safety force, cost)?",
+              "Do you have target datasheet values (modulus, HDT, wear factor) or preferred suppliers?"
+            ],
+            "experiments": [
+              "Coupon test: tensile/flex and simple wear pin-on-disk for candidate polymer grades at use temperature.",
+              "Sine-sweep or impact modal test on polymer structure; fit notch filters before raising position gains.",
+              "Lighting matrix photos + depth noise map on the actual plastic parts under production lighting.",
+              "Fatigue rig: 10k–100k flex cycles on soft finger geometry; inspect crack initiation at fillets.",
+              "Pre-compliance EMI scan with and without conductive coating / partial shield on plastic enclosure."
+            ],
+            "usedLiveModel": false,
+            "modelNote": "Offline lab synthesis from curated robotics/plastics knowledge. Live model access extends free-form generation beyond the knowledge base."
+          }
+        }
+      ],
+      "updatedAt": 1786896730419
+    },
+    {
+      "id": "msi02wll-2bfjh9",
+      "title": "Sheath flex life for wrist loom TPU",
+      "mode": "team",
+      "messages": [
+        {
+          "id": "1786050042250-u",
+          "role": "user",
+          "content": "Sheath flex life for wrist loom TPU",
+          "createdAt": 1786050042250
+        },
+        {
+          "id": "1786050042281-a",
+          "role": "assistant",
+          "content": "Team synthesis (Plastics) on your query. Grounded in lab knowledge on Fatigue and lifetime of cyclic plastic robot parts; TPU and soft skins for contact robotics; Soft gripper design stack. Lead specialist: Kai Nakamura.",
+          "createdAt": 1786050042281,
+          "result": {
+            "title": "Sheath flex life for wrist loom TPU",
+            "summary": "Team synthesis (Plastics) on your query. Grounded in lab knowledge on Fatigue and lifetime of cyclic plastic robot parts; TPU and soft skins for contact robotics; Soft gripper design stack. Lead specialist: Kai Nakamura.",
+            "sections": [
+              {
+                "expertId": "kai",
+                "expertName": "Kai Nakamura",
+                "shortTitle": "Plastics",
+                "content": "Materials assessment for: “Sheath flex life for wrist loom TPU”\n\nFocusing on polymer families, property tradeoffs, processing, and duty-cycle wear/creep.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Soft gripper design stack\n**Printed TPU Fin Ray:** Fast iterate, good for lab; fatigue at thin flexures; Shore A85 common.\n**Molded silicone (Shore A10–A30):** Better sealing and extreme compliance; slower fabrication; need fiber reinforcement for directional bending.\n**Actuation:** Pneumatics simple but need valves/compressors; tendon-driven TPU reduces fluid infrastructure.\n**Sensing:** Embed piezoresistive films or vision-based tactile (GelSight-style) under soft skins.\n**Hygiene:** Specify food-grade silicone/TPU for agri/food robotics; design for washdown.\n\n### Sim-to-real with polymer parts\n**Physics gap:** Contact friction of TPU pads, gear backlash in POM, and arm flex are poorly captured by rigid-body sims.\n**Vision gap:** Transparent/translucent plastics break depth cameras; specular PC housings fool RGB detectors.\n**Mitigations:** Domain randomization of friction and stiffness; system ID of key modes; tactile or force feedback policies; CAD-to-real texture and IOR randomization for vision.\n**Data:** Prefer on-robot fine-tuning of residual policies after sim pretraining.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n### Human-robot collaboration and soft/plastic covers\n**Role of plastics:** Increase contact area, add compliance, hide pinch points, host capacitive skins.\n**Not a free pass:** Soft covers do not replace risk assessment, speed limits, or force monitoring.\n**Materials:** Closed-cell foams under TPU skins for impact energy; avoid crumbly foams that shed particles in cleanrooms.\n**Validation:** Measure transient contact forces with instrumented probes; re-test after cover wear.\n\n### POM (Acetal) for low-friction robot gears\n**When to use:** Spur/helical gears under moderate continuous loads, bushings, slide rails, cam followers.\n**Key properties:** Low COF vs steel, good fatigue, low moisture uptake (better than nylon), Tg ~−60°C but HDT limits continuous high temp.\n**Watchouts:** Notch sensitive; avoid sharp fillets. Poor UV resistance outdoors. Attacked by strong acids/bases and some chlorinated solvents. Creep under sustained high stress — design for stress relaxation.\n**Design tips:** Root fillet radius ≥ 0.3× module; wall uniformity for molded gears; consider GF grades only if stiffness trumps wear (glass can abrade countersurfaces).\n**Alternatives:** PA66-GF for higher load/temperature with lubrication; PEEK for high-temp/chemical; PTFE-filled POM for lower friction.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n**Materials recommendations**\n- Shortlist 2–3 grades with datasheet targets (modulus, HDT, wear, chemical).\n- Prototype in process-similar materials (print ≈ mold only if modulus is close).\n- Plan environmental conditioning (humidity for nylon, temp for elastomers)."
+              }
+            ],
+            "sources": [
+              {
+                "id": "fatigue-plastics",
+                "title": "Fatigue and lifetime of cyclic plastic robot parts",
+                "domain": "plastics"
+              },
+              {
+                "id": "tpu-skins",
+                "title": "TPU and soft skins for contact robotics",
+                "domain": "plastics"
+              },
+              {
+                "id": "soft-gripper",
+                "title": "Soft gripper design stack",
+                "domain": "soft-robotics"
+              },
+              {
+                "id": "sim2real-plastics",
+                "title": "Sim-to-real with polymer parts",
+                "domain": "ai-systems"
+              },
+              {
+                "id": "compliance-control",
+                "title": "Controlling robots with plastic compliance",
+                "domain": "controls"
+              },
+              {
+                "id": "hrc-safety",
+                "title": "Human-robot collaboration and soft/plastic covers",
+                "domain": "manufacturing"
+              },
+              {
+                "id": "pom-gears",
+                "title": "POM (Acetal) for low-friction robot gears",
+                "domain": "plastics"
+              },
+              {
+                "id": "pa66-structures",
+                "title": "Glass-filled nylon (PA66-GF) structural frames",
+                "domain": "plastics"
+              }
+            ],
+            "openQuestions": [
+              "What is the continuous vs peak load (force/torque) and cycle count?",
+              "What temperature, humidity, and chemical environment will the robot see?",
+              "Is the part volume low (print/machine) or high (injection)?",
+              "Which metrics define success (precision, cycle time, safety force, cost)?",
+              "Do you have target datasheet values (modulus, HDT, wear factor) or preferred suppliers?"
+            ],
+            "experiments": [
+              "Coupon test: tensile/flex and simple wear pin-on-disk for candidate polymer grades at use temperature."
+            ],
+            "usedLiveModel": false,
+            "modelNote": "Offline lab synthesis from curated robotics/plastics knowledge. Live model access extends free-form generation beyond the knowledge base."
+          }
+        }
+      ],
+      "updatedAt": 1786050042281
+    }
+  ],
+  "notebook": [
+    {
+      "title": "Felix Ortega — Electronics",
+      "body": "Embedded/electronics assessment for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nPower, buses, EMI, thermal paths, and plastic enclosure constraints.\n\n### Electronics in plastic robot shells\n**Thermal:** No chassis heat sink path — use copper pours, thermal pads to metal inserts, or forced air channels molded into housing.\n**EMC:** Conductive paint, metalized film, or partial metal cages around switching regulators and motor drivers. Keep high di/dt loops tiny.\n**ESD:** Ground planes and controlled discharge paths for user-touchable plastic surfaces in HRC cells.\n**Connectors:** Strain-relieve at plastic walls; avoid relying on plastic boss threads for repeated service — use metal inserts.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Electronics recommendations**\n- Treat plastic shells as RF-transparent — design EMC deliberately.\n- Provide metal thermal/ground inserts where power electronics sit.\n- Strain-relieve harnesses at polymer walls; use threaded inserts for service.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "felix",
+      "id": "msw06ddi-es1t8o",
+      "createdAt": 1786896730422,
+      "updatedAt": 1786896730422
+    },
+    {
+      "title": "Rina Okonkwo — Manufacturing",
+      "body": "Manufacturing & scale-up brief for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nDFM, tooling, cell design, cost, and standards implications.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Manufacturing recommendations**\n- Gate design reviews on moldability (draft, walls, knit lines) before freezing CAD.\n- Cost the jump from printed → soft tool → steel; pick the volume breakpoint.\n- Define incoming inspection for critical polymer dimensions and moisture state.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "rina",
+      "id": "msw06ddh-f5zfd4",
+      "createdAt": 1786896730421,
+      "updatedAt": 1786896730421
+    },
+    {
+      "title": "Leo Brandt — Soft Robotics",
+      "body": "Soft robotics perspective on: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nCompliance, morphology, elastomer actuation, and safe contact.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Soft systems recommendations**\n- Match Shore hardness to object fragility and required contact area.\n- Design flexures for fatigue life, not only static bend angle.\n- Add sensing under skins early — soft systems without feedback are hard to control.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "leo",
+      "id": "msw06ddh-p0eks8",
+      "createdAt": 1786896730421,
+      "updatedAt": 1786896730421
+    },
+    {
+      "title": "Sophia Park — Perception",
+      "body": "Perception notes for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nSensing modalities, lighting, and failure modes relevant to plastic and robot surfaces.\n\n### Multi-agent research workflows for robotics labs\n**Pattern:** Router → specialist briefs → cross-critique → consolidated design memo with open questions and experiments.\n**Artifacts:** Always emit: assumptions, constraints, recommended experiments, risks, and next hardware steps.\n**Lab integration:** Tie agents to versioned CAD/BOM and test logs; never invent material datasheet numbers when uncertain — flag need for datasheet.\n\n**Perception recommendations**\n- Characterize optical properties of your plastics (gloss, translucency, color).\n- Fix lighting and markings before blaming the model.\n- Fuse vision with force/tactile when appearance is unreliable.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "sophia",
+      "id": "msw06ddh-my74p7",
+      "createdAt": 1786896730421,
+      "updatedAt": 1786896730421
+    },
+    {
+      "title": "Amir Hassan — Controls",
+      "body": "Controls analysis for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nPlant dynamics, bandwidth, and interaction control under realistic compliance.\n\n### Multi-agent research workflows for robotics labs\n**Pattern:** Router → specialist briefs → cross-critique → consolidated design memo with open questions and experiments.\n**Artifacts:** Always emit: assumptions, constraints, recommended experiments, risks, and next hardware steps.\n**Lab integration:** Tie agents to versioned CAD/BOM and test logs; never invent material datasheet numbers when uncertain — flag need for datasheet.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n### Actuator selection under polymer mechanism limits\n**Continuous vs peak:** Polymer gears often tolerate short peaks but fail in continuous rated load from heat at tooth mesh.\n**Backdrivability:** Plastic transmissions may add friction beneficial for holding but bad for force control — measure reflected inertia and friction.\n**Harmonic/strain-wave:** Keep metal for precision; use plastic only in non-critical stages.\n**Direct drive:** Preferred when budget allows — eliminates plastic gear wear entirely for high-cycle joints.\n\n**Controls recommendations**\n- Identify structural modes if using polymer arms/housings as load paths.\n- Prefer impedance or low-gain tracking near contact; notch flexible modes.\n- Measure friction and backlash of plastic stages before high-rate trajectories.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "amir",
+      "id": "msw06ddg-unxs1h",
+      "createdAt": 1786896730420,
+      "updatedAt": 1786896730420
+    },
+    {
+      "title": "Elena Voss — Mechanics",
+      "body": "Mechanical design view on: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nMapping loads, stiffness, transmissions, and how material choice reshapes geometry.\n\n### Actuator selection under polymer mechanism limits\n**Continuous vs peak:** Polymer gears often tolerate short peaks but fail in continuous rated load from heat at tooth mesh.\n**Backdrivability:** Plastic transmissions may add friction beneficial for holding but bad for force control — measure reflected inertia and friction.\n**Harmonic/strain-wave:** Keep metal for precision; use plastic only in non-critical stages.\n**Direct drive:** Preferred when budget allows — eliminates plastic gear wear entirely for high-cycle joints.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Mechanical recommendations**\n- Budget stiffness and peak strain at plastic stress concentrators.\n- Prefer metal for high-cycle precision meshes; polymer for covers, pads, light transmissions.\n- Validate with a simple FEA or hand calc on the critical load path.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "elena",
+      "id": "msw06ddg-p5l2fa",
+      "createdAt": 1786896730420,
+      "updatedAt": 1786896730420
+    },
+    {
+      "title": "Kai Nakamura — Plastics",
+      "body": "Materials assessment for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nFocusing on polymer families, property tradeoffs, processing, and duty-cycle wear/creep.\n\n### Electronics in plastic robot shells\n**Thermal:** No chassis heat sink path — use copper pours, thermal pads to metal inserts, or forced air channels molded into housing.\n**EMC:** Conductive paint, metalized film, or partial metal cages around switching regulators and motor drivers. Keep high di/dt loops tiny.\n**ESD:** Ground planes and controlled discharge paths for user-touchable plastic surfaces in HRC cells.\n**Connectors:** Strain-relieve at plastic walls; avoid relying on plastic boss threads for repeated service — use metal inserts.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n### Actuator selection under polymer mechanism limits\n**Continuous vs peak:** Polymer gears often tolerate short peaks but fail in continuous rated load from heat at tooth mesh.\n**Backdrivability:** Plastic transmissions may add friction beneficial for holding but bad for force control — measure reflected inertia and friction.\n**Harmonic/strain-wave:** Keep metal for precision; use plastic only in non-critical stages.\n**Direct drive:** Preferred when budget allows — eliminates plastic gear wear entirely for high-cycle joints.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Materials recommendations**\n- Shortlist 2–3 grades with datasheet targets (modulus, HDT, wear, chemical).\n- Prototype in process-similar materials (print ≈ mold only if modulus is close).\n- Plan environmental conditioning (humidity for nylon, temp for elastomers).",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "kai",
+      "id": "msw06ddf-vn2f77",
+      "createdAt": 1786896730419,
+      "updatedAt": 1786896730419
+    },
+    {
+      "title": "Mara Chen — AI Systems",
+      "body": "Research framing for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nCoordinating the AI/systems angle — connecting algorithms, data, and hardware constraints.\n\n### Multi-agent research workflows for robotics labs\n**Pattern:** Router → specialist briefs → cross-critique → consolidated design memo with open questions and experiments.\n**Artifacts:** Always emit: assumptions, constraints, recommended experiments, risks, and next hardware steps.\n**Lab integration:** Tie agents to versioned CAD/BOM and test logs; never invent material datasheet numbers when uncertain — flag need for datasheet.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n**Systems recommendations**\n- Decompose the problem into perception → planning → control → materials constraints.\n- Instrument one high-leverage experiment before expanding the policy/model stack.\n- Log material and temperature as covariates — polymer behavior is not constant.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "mara",
+      "id": "msw06ddf-ykjhmm",
+      "createdAt": 1786896730419,
+      "updatedAt": 1786896730419
+    },
+    {
+      "title": "Felix Ortega — Electronics",
+      "body": "Embedded/electronics assessment for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nPower, buses, EMI, thermal paths, and plastic enclosure constraints.\n\n### Electronics in plastic robot shells\n**Thermal:** No chassis heat sink path — use copper pours, thermal pads to metal inserts, or forced air channels molded into housing.\n**EMC:** Conductive paint, metalized film, or partial metal cages around switching regulators and motor drivers. Keep high di/dt loops tiny.\n**ESD:** Ground planes and controlled discharge paths for user-touchable plastic surfaces in HRC cells.\n**Connectors:** Strain-relieve at plastic walls; avoid relying on plastic boss threads for repeated service — use metal inserts.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Electronics recommendations**\n- Treat plastic shells as RF-transparent — design EMC deliberately.\n- Provide metal thermal/ground inserts where power electronics sit.\n- Strain-relieve harnesses at polymer walls; use threaded inserts for service.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "felix",
+      "id": "msw05tuy-tlm2kw",
+      "createdAt": 1786896705130,
+      "updatedAt": 1786896705130
+    },
+    {
+      "title": "Rina Okonkwo — Manufacturing",
+      "body": "Manufacturing & scale-up brief for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nDFM, tooling, cell design, cost, and standards implications.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Manufacturing recommendations**\n- Gate design reviews on moldability (draft, walls, knit lines) before freezing CAD.\n- Cost the jump from printed → soft tool → steel; pick the volume breakpoint.\n- Define incoming inspection for critical polymer dimensions and moisture state.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "rina",
+      "id": "msw05tuy-a1i2t3",
+      "createdAt": 1786896705130,
+      "updatedAt": 1786896705130
+    },
+    {
+      "title": "Leo Brandt — Soft Robotics",
+      "body": "Soft robotics perspective on: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nCompliance, morphology, elastomer actuation, and safe contact.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Soft systems recommendations**\n- Match Shore hardness to object fragility and required contact area.\n- Design flexures for fatigue life, not only static bend angle.\n- Add sensing under skins early — soft systems without feedback are hard to control.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "leo",
+      "id": "msw05tuy-qim91p",
+      "createdAt": 1786896705130,
+      "updatedAt": 1786896705130
+    },
+    {
+      "title": "Sophia Park — Perception",
+      "body": "Perception notes for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nSensing modalities, lighting, and failure modes relevant to plastic and robot surfaces.\n\n### Multi-agent research workflows for robotics labs\n**Pattern:** Router → specialist briefs → cross-critique → consolidated design memo with open questions and experiments.\n**Artifacts:** Always emit: assumptions, constraints, recommended experiments, risks, and next hardware steps.\n**Lab integration:** Tie agents to versioned CAD/BOM and test logs; never invent material datasheet numbers when uncertain — flag need for datasheet.\n\n**Perception recommendations**\n- Characterize optical properties of your plastics (gloss, translucency, color).\n- Fix lighting and markings before blaming the model.\n- Fuse vision with force/tactile when appearance is unreliable.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "sophia",
+      "id": "msw05tuy-9kx0c6",
+      "createdAt": 1786896705130,
+      "updatedAt": 1786896705130
+    },
+    {
+      "title": "Amir Hassan — Controls",
+      "body": "Controls analysis for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nPlant dynamics, bandwidth, and interaction control under realistic compliance.\n\n### Multi-agent research workflows for robotics labs\n**Pattern:** Router → specialist briefs → cross-critique → consolidated design memo with open questions and experiments.\n**Artifacts:** Always emit: assumptions, constraints, recommended experiments, risks, and next hardware steps.\n**Lab integration:** Tie agents to versioned CAD/BOM and test logs; never invent material datasheet numbers when uncertain — flag need for datasheet.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n### Actuator selection under polymer mechanism limits\n**Continuous vs peak:** Polymer gears often tolerate short peaks but fail in continuous rated load from heat at tooth mesh.\n**Backdrivability:** Plastic transmissions may add friction beneficial for holding but bad for force control — measure reflected inertia and friction.\n**Harmonic/strain-wave:** Keep metal for precision; use plastic only in non-critical stages.\n**Direct drive:** Preferred when budget allows — eliminates plastic gear wear entirely for high-cycle joints.\n\n**Controls recommendations**\n- Identify structural modes if using polymer arms/housings as load paths.\n- Prefer impedance or low-gain tracking near contact; notch flexible modes.\n- Measure friction and backlash of plastic stages before high-rate trajectories.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "amir",
+      "id": "msw05tuy-bbwnzu",
+      "createdAt": 1786896705130,
+      "updatedAt": 1786896705130
+    },
+    {
+      "title": "Elena Voss — Mechanics",
+      "body": "Mechanical design view on: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nMapping loads, stiffness, transmissions, and how material choice reshapes geometry.\n\n### Actuator selection under polymer mechanism limits\n**Continuous vs peak:** Polymer gears often tolerate short peaks but fail in continuous rated load from heat at tooth mesh.\n**Backdrivability:** Plastic transmissions may add friction beneficial for holding but bad for force control — measure reflected inertia and friction.\n**Harmonic/strain-wave:** Keep metal for precision; use plastic only in non-critical stages.\n**Direct drive:** Preferred when budget allows — eliminates plastic gear wear entirely for high-cycle joints.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Mechanical recommendations**\n- Budget stiffness and peak strain at plastic stress concentrators.\n- Prefer metal for high-cycle precision meshes; polymer for covers, pads, light transmissions.\n- Validate with a simple FEA or hand calc on the critical load path.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "elena",
+      "id": "msw05tuy-dpunab",
+      "createdAt": 1786896705130,
+      "updatedAt": 1786896705130
+    },
+    {
+      "title": "Kai Nakamura — Plastics",
+      "body": "Materials assessment for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nFocusing on polymer families, property tradeoffs, processing, and duty-cycle wear/creep.\n\n### Electronics in plastic robot shells\n**Thermal:** No chassis heat sink path — use copper pours, thermal pads to metal inserts, or forced air channels molded into housing.\n**EMC:** Conductive paint, metalized film, or partial metal cages around switching regulators and motor drivers. Keep high di/dt loops tiny.\n**ESD:** Ground planes and controlled discharge paths for user-touchable plastic surfaces in HRC cells.\n**Connectors:** Strain-relieve at plastic walls; avoid relying on plastic boss threads for repeated service — use metal inserts.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n### Actuator selection under polymer mechanism limits\n**Continuous vs peak:** Polymer gears often tolerate short peaks but fail in continuous rated load from heat at tooth mesh.\n**Backdrivability:** Plastic transmissions may add friction beneficial for holding but bad for force control — measure reflected inertia and friction.\n**Harmonic/strain-wave:** Keep metal for precision; use plastic only in non-critical stages.\n**Direct drive:** Preferred when budget allows — eliminates plastic gear wear entirely for high-cycle joints.\n\n### TPU and soft skins for contact robotics\n**Shore selection:** A70–A85 for compliant grasp; A90–D60 for protective bumpers.\n**Print vs mold:** FDM TPU needs dry filament and slow print; molded TPU better for production seals.\n**Friction & wear:** High friction on dry surfaces aids grasp but can tear on sharp edges — fillet contact geometry.\n**Chemical:** Oils can swell some TPU grades; specify oil-resistant esters for factory floors.\n**Integration:** Overmold onto rigid PC/ABS cores; design mechanical interlocks rather than pure adhesive bonds for cyclic load.\n\n### Fatigue and lifetime of cyclic plastic robot parts\n**Living hinges:** PP and some PE excel; ABS/PC fail quickly — design hinges only in hinge-capable materials.\n**S-N thinking:** Even without metals data, reduce peak strain, avoid sharp corners, keep temperature below heat-related strength drop.\n**Creep:** Constant load (gravity on cantilevered plastic arms) drifts pose — counter with metal spars or periodic recalibration.\n**Test:** Accelerated cyclic rigs at use temperature and humidity; nylon parts must be conditioned.\n\n### Glass-filled nylon (PA66-GF) structural frames\n**Strengths:** High specific stiffness, good fatigue, moldable complex geometry, snap-fits.\n**Weaknesses:** Moisture uptake (∼2–8%) shifts dimensions and modulus — critical for precision joints. Anisotropy from fiber orientation.\n**Lab practice:** Dry before molding; design datums assuming moisture equilibrium for the use environment; avoid glass-filled sliding contact against soft metals.\n**Bonding/inserts:** Overmold brass inserts; ultrasonic welding or adhesive-grade primers for assembly.\n**Vs PC/ABS:** PA66-GF wins load; PC/ABS wins impact and aesthetics for housings.\n\n### PEEK / PEI for harsh environments\n**PEEK:** Continuous use ∼250°C, excellent chemical resistance, low outgassing (space/vacuum candidates), expensive.\n**PEI (Ultem):** Slightly lower cost/temp ceiling; good for medical device housings and electrical insulation.\n**Processing:** High melt temp; prefer machining stock for low volume; injection only when volume justifies tooling.\n**Robotics niches:** End-effectors near heat sources, semiconductor handling, autoclave-compatible surgical robots.\n\n**Materials recommendations**\n- Shortlist 2–3 grades with datasheet targets (modulus, HDT, wear, chemical).\n- Prototype in process-similar materials (print ≈ mold only if modulus is close).\n- Plan environmental conditioning (humidity for nylon, temp for elastomers).",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "kai",
+      "id": "msw05tuy-5qto5g",
+      "createdAt": 1786896705130,
+      "updatedAt": 1786896705130
+    },
+    {
+      "title": "Mara Chen — AI Systems",
+      "body": "Research framing for: “Owner drop — file this as live work now.\n\n1) Niveus paperwork was signed last night with AWS. NVIDIA Jensen wants to meet the owner about what he saw in the pitch deck. He already knows the owner from the Niveus Awards.\n2) Jennifer Wortham joined Niveus as founding member of the Doc Go-To-Market team.\n3) Without Regret is the owner's private board. If you are not filing work, you are not working.\n\nEach specialist: what you will do in the next 48 hours for the Jensen meeting and GTM, what is not ready, and what you need from the owner. Concrete. No fluff.”\n\nCoordinating the AI/systems angle — connecting algorithms, data, and hardware constraints.\n\n### Multi-agent research workflows for robotics labs\n**Pattern:** Router → specialist briefs → cross-critique → consolidated design memo with open questions and experiments.\n**Artifacts:** Always emit: assumptions, constraints, recommended experiments, risks, and next hardware steps.\n**Lab integration:** Tie agents to versioned CAD/BOM and test logs; never invent material datasheet numbers when uncertain — flag need for datasheet.\n\n### Controlling robots with plastic compliance\n**Effects:** Lower natural frequency, higher structural damping vs metal, temperature-dependent stiffness (esp. nylon).\n**Control strategies:**\n1. Identify flexible modes; notch or low-pass before they excite.\n2. Prefer impedance/admittance at the interaction port over high-gain position on flexible arms.\n3. Gain schedule with temperature if nylon-dominant structures.\n4. Use observers or end-effector force sensing rather than pure joint torque estimates when flex is large.\n**Sim:** Include modal reduction or lumped spring-mass between links; validate with impact hammer or sine sweep on hardware.\n\n**Systems recommendations**\n- Decompose the problem into perception → planning → control → materials constraints.\n- Instrument one high-leverage experiment before expanding the policy/model stack.\n- Log material and temperature as covariates — polymer behavior is not constant.",
+      "tags": [
+        "shift",
+        "live"
+      ],
+      "expertId": "mara",
+      "id": "msw05tuy-66we1v",
+      "createdAt": 1786896705130,
+      "updatedAt": 1786896705130
+    }
+  ],
+  "activeSessionId": "msw06dde-i78gwt"
+}
