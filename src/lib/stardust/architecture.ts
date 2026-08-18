@@ -9,28 +9,8 @@ export const STARDUST_META = {
   role: "Physical execution layer",
   mandate: "It has to work in the real world. Reality over theory.",
   summary:
-    "A completely decentralized, pneumatically driven robotic body that operates without a central computational nervous system. Commands and power arrive across the Sheath’s material air-gap (dielectric spacing — not free-float maglev; magnets assist power/command only). Stardust grains (micro-nodes) fire joint pistons; motion heat coils under the skin shell through the chest-plate field (evaporator/condenser character) and returns as charge — dry energy loop, no liquid coolant. Built for biological-level dexterity and trauma-aware physical interaction with zero single points of mechanical failure.",
+    "A completely decentralized, pneumatically driven robotic body that operates without a central computational nervous system. Commands and power arrive across the Sheath’s material air-gap (dielectric spacing — not free-float maglev; magnets assist power/command only). Built for biological-level dexterity and trauma-aware physical interaction with zero single points of mechanical failure.",
   tagline: "Heavy-metal resilience meets trauma-aware precision.",
-} as const;
-
-/**
- * Full body energy loop — Everett-authored stack (videos + lab law).
- * Sheath powers the trunk; Stardust fires muscle; heat becomes charge. No water loop.
- */
-export const STARDUST_ENERGY_LOOP = {
-  law: "DRY energy loop only — no water, glycol, or liquid coolant trunk.",
-  chain: [
-    "SHEATH (mind house) sits on the neck of the robotic trunk — powers command/power across the material air-gap into the body.",
-    "STARDUST GRAINS — fine sand-scale microcomputers distributed in the matrix — tell micro-pneumatic pistons when to fire.",
-    "MICRO-PNEUMATIC MUSCLE — pistons / zone compressors drive smooth trauma-aware motion.",
-    "HEAT from movement coils under the skin shell through more Stardust paths.",
-    "CHEST PLATE FIELD — layered plates read as evaporator/condenser geometry; thermal path, not a solid dead plate.",
-    "CHARGE returns into the body energy web / toward Sheath sovereign core (LTO-class) via Stardust apportionment + PVDF kinetic harvest where the stack deforms.",
-  ],
-  chestPlateNote:
-    "Mid-torso plates are the visible condenser/evaporator character of the dry thermal return path under the skin shell.",
-  grainNote:
-    "Stardust is not metaphor only — sand-scale grains are the micro-node field that fires pistons and carries heat/charge routing.",
 } as const;
 
 export interface StardustPillar {
@@ -88,34 +68,6 @@ export const STARDUST_PILLARS: StardustPillar[] = [
     ],
   },
 ];
-
-/**
- * Specialist-panel design locks for micro-pneumatics (Robotics Division).
- * Architecture decisions from the research library + panel — NOT measured coupons.
- * Everett overrides in writing; until then this is the locked fork set for Product Lab packages.
- */
-export const STARDUST_PNEUMATICS_DESIGN_LOCKS = {
-  careContext:
-    "Trauma-aware muscle for bodies that work near people with dementia and memory care — yield under unexpected contact; no rigid industrial arm character.",
-  topology:
-    "ZONE COMPRESSOR + ISOLATION VALVES (locked design fork): arm / torso / hand zones each have a local micro-compressor class; hard isolation valves / check-valves so crush on one arm does not dump the whole matrix. Rejected for baseline: shared single industrial air trunk. Per-joint 1:1 compressors reserved as high-isolation upgrade path only (mass/heat cost).",
-  muscleMorphology:
-    "McKIBBEN BRAIDED SLEEVE over platinum-cure silicone bladder, Shore A20–A30 design target band (locked): force-dense contraction with physical compliance for trauma-aware contact. Pneunet chambers allowed on finger/fine DOF only. Not software-only yield.",
-  controlArchitecture:
-    "LOCAL PRESSURE LOOP + PWM / proportional valve at the zone or joint (locked): closed-loop sensors = local pressure; contact DOF may add flex/force estimate for impedance-style soft setpoints. Open-loop timed FM pulses only for coarse pose bootstrap — not primary care contact control. Bandwidth: soft chamber plant is low-Hz — do not copy hard servo rates.",
-  commandPath:
-    "Sheath FM wake → local valve sequence only. No central computational nervous system in the chassis. No chassis brain. Fail-closed: when FM carrier drops, valves default HOLD (lock last safe pressure / isolation closed) — state explicit; never rely on cloud.",
-  electricalAcoustic:
-    "Zone micro-compressor electrical draw budgeted body-side only (not Sheath LTO). Compressors fire for exact mm of needed motion — idle silent as design target; measured dB is first-article later. EMI keep-out between compressor PWM and local pressure sense.",
-  cotsSurveyClass:
-    "Survey class (not BOM lock): miniature diaphragm / piston micro-compressors · proportional + on/off valves (SMC / Festo / Clippard class) · medical/food-grade platinum silicone · braided McKibben sleeve stock. Distributor shortlist + datasheets before BOM — no invented part numbers.",
-  envelopeDesignTargets: [
-    "Duty: intermittent care-contact and mobility assist — not continuous industrial 24h shop-air",
-    "Pressure class: soft-robotics low-pressure design target band (document exact bar/psi at first coupon — do not invent measured values here)",
-    "Fail behavior: isolation closed + HOLD on carrier loss",
-    "Crush test claim path: zone isolation proven by design (valve shutoff) before claiming vascular resilience as measured",
-  ],
-} as const;
 
 export const STARDUST_ZONES = [
   { id: "neck", label: "Cervical mount", note: "Sheath interface · kinetic smooth zone" },

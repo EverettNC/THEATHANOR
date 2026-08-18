@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/team")({
-  ...pageHead("Inspectors"),
+  ...pageHead("Specialists"),
   component: TeamPage,
 });
 
@@ -16,14 +16,14 @@ function TeamPage() {
     <AthanorShell>
       <div className="space-y-6">
         <header className="space-y-2">
-          <Badge variant="warn">Central Lab · inspectors</Badge>
+          <Badge variant="warn">Central Lab · test crew</Badge>
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">
-            Central Lab inspectors
+            Who runs the test
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-fg-muted md:text-base">
-            Mara, Kai, Elena, Amir, Sophia, Leo, Rina, Felix. They inspect Central Lab
-            products only. Without Regret is a different lab — Vesper, Warden, Canon, Forge
-            (and Quill on the record). Those names do not work this desk.
+            These eight score every Central Lab / Product Lab run. Hit{" "}
+            <strong className="text-fg">Run test</strong> and they write the percent, the
+            findings, and the notes. They stay here. Without Regret has its own office team.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Button asChild size="sm" variant="accent">

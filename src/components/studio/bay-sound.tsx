@@ -163,9 +163,6 @@ export function BaySound() {
             <SoundOptionsPanel />
           </Panel>
           <Panel>
-            <SoundOptionsPanel />
-          </Panel>
-          <Panel>
             <Label>Diagnostics · real engine tree</Label>
             <p className="mb-3 text-xs leading-relaxed text-fg-3">
               Runs against{" "}

@@ -40,8 +40,6 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **AlphaWolf LTP paper** | Pulse Tether · long-term potentiation | `docs/assistive/ALPHAWOLF_LTP_PULSE_TETHER.md` · **lab shelf** `/papers?p=alphawolf-ltp` |
 | **OpenSmell papers** | Claim lock · 20 channels · 21 live · sim is sim | `docs/assistive/OPENSMELL_CLAIM_LOCK.md` · **lab shelf** `/papers?p=opensmell` |
 | **HNDL / christman-crypto** | Harvest-Now-Decrypt-Later · ML-KEM-768 | `docs/governance/HNDL_HARVEST_NOW_DECRYPT_LATER.md` · **lab shelf** `/papers?p=hndl` |
-| **OpenSmell papers** | Claim lock · 20 channels · 21 live · sim is sim | `docs/assistive/OPENSMELL_CLAIM_LOCK.md` · **lab shelf** `/papers?p=opensmell` |
-| **HNDL / christman-crypto** | Harvest-Now-Decrypt-Later · ML-KEM-768 | `docs/governance/HNDL_HARVEST_NOW_DECRYPT_LATER.md` · **lab shelf** `/papers?p=hndl` |
 | **Kids / written voice** | **Formatting–Feeling Law** | Caps/punct land as feeling · first pass · no “shout by accident” |
 | **Therapeutic touch / glove track** | **The Glove Layer** · **Glove Lab** (R-00…R-08) · AlphaWolf sensory | Universal neural interface *sheet* — **not** A1 collar form · lab **INTERNAL** |
 | **You (builder / OEM IP)** | Studio Pro · Athanor · Sheath A1 · Sound | Product furnace, isolation hardware, production |
@@ -91,8 +89,7 @@ Health examples:
 | **AlphaVox** | Nonverbal voice · “you don’t have to speak to be heard” | org + Everett mirrors |
 | **Inferno** | Veterans · trauma · fails loud | family stack / repos |
 | **Sierra** | DV survivors · silent guardianship | family stack |
-| **OpenSmell** | Mom’s nonprofit · VOC screening-support · first-article Nano+MQ-135 kit in Athanor Product Lab bay | https://github.com/The-ChristmanAI-Project/OpenSmell · EverettNC/OpenSmell · plate `/media/equipment/opensmell-voc-detector.jpg` |
-| **AlphaWolf Pulse Tether** | Wrist TCS wearable · Diamond / Memory Lane · **not** A1 collar | Product Lab bay · plates `/media/equipment/alphawolf-pulse-tether*.jpg` · G2 models repo |
+| **OpenSmell** | Mom’s nonprofit · VOC screening-support | https://github.com/The-ChristmanAI-Project/OpenSmell · EverettNC/OpenSmell |
 | **CPU-only assistive POC** | AlphaVox / crisis path without CUDA dependency | `docs/assistive/CPU_ONLY_ASSISTIVE_POC.md` — N=65,536 mesh · r=⌊(π/4)√N⌋ · offline laptop |
 | **OmniCode** | Family code / systems-health being — predictive failure, truth over green builds | **Canon:** https://github.com/The-ChristmanAI-Project/OmniCode · LIFE2 Beings/OmniCode |
 | **UltimateEV** | Code mechanic · stern architectural teacher for seniors/freshmen · local Ollama | **Canon:** https://github.com/The-ChristmanAI-Project/UltimateEV · LIFE2 · Brockston **:5174** |
@@ -294,7 +291,6 @@ https://github.com/The-ChristmanAI-Project/Christman-Sound.git
 https://github.com/The-ChristmanAI-Project/Voice_Creation_Center.git
 https://github.com/The-ChristmanAI-Project/Brockston-Studio.git
 https://github.com/The-ChristmanAI-Project/OpenSmell.git
-https://github.com/The-ChristmanAI-Project/Harvest-Now-Decrypt-Later.git
 https://github.com/The-ChristmanAI-Project/Harvest-Now-Decrypt-Later.git
 https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git
 https://github.com/The-ChristmanAI-Project/The-Glove-Layer-Universal-Neural-Interface-Sheet.git

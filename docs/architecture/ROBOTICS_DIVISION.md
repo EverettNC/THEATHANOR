@@ -62,8 +62,6 @@ If we do not ground this in **commercial off-the-shelf (COTS)** reality, people 
 | Local cognitive edge | **Ollama** on distributed edge nodes | No cloud required for command layer | **Locked (software)** |
 | Auditory DSP | **Christman_Sound** (C library, local) | — | **Family stack** |
 | Olfaction | **OpenSmell** (family path) | COTS VOC modules as sensors | Family + COTS sensors |
-| OpenSmell first article | **Arduino Nano + MQ-135 + 30 mm PWM fan** | Other MCU + MQ-class | Product Lab equipment bay · plate `/media/equipment/opensmell-voc-detector.jpg` |
-| Clinical wearable (peripheral) | **AlphaWolf Pulse Tether** (wrist TCS/TENS · GNSS · LTE-M/NB-IoT · PPG) | — | Intelligence Diamond track · Product Lab bay · plates under `/media/equipment/` · **not** A1 collar form |
 
 *Primary names are for distribution and credibility. Final BOM may swap alternates without changing architecture.*
 
@@ -101,22 +99,13 @@ If a specific joint or localized micro-compressor sustains physical damage, the 
 
 ---
 
-## 3. The Energy Loop: Kinetic + Thermal Scavenging (DRY)
+## 3. The Energy Loop: Kinetic Scavenging
 
-**Law:** dry energy loop only — **no water, glycol, or liquid coolant trunk.**
-
-### Stack (Everett — body product truth)
-
-1. **Sheath** sits on the **neck of the robotic trunk** (mind house) and powers command/power across the material air-gap into the body.  
-2. **Stardust grains** — sand-scale microcomputers — tell **micro-pneumatic pistons** when to fire.  
-3. **Muscle** moves (zone / joint-local compressors and pistons).  
-4. **Heat** from movement coils **under the skin shell** through more Stardust paths.  
-5. **Chest plate field** — layered plates with evaporator/condenser character — is the thermal return geometry (not a dead solid plate).  
-6. **Charge** returns into the body energy web / toward the Sheath **sovereign core** (LTO-class).
+The system converts the mechanical stress of physical movement into a **closed-loop power reclamation network**, turning every articulation point into an active generator.
 
 ### Mechanical Stress Conversion
 
-Physical motion, bracing, and joint actuation generate mechanical strain, vibration, and waste heat. The architecture harvests **kinetic strain** and **routes thermal energy** through the dry under-skin coil — it does not dump heat into a liquid radiator loop.
+Physical motion, bracing, and joint actuation generate mechanical strain and high-frequency vibration across the chassis. Rather than dissipating this kinetic energy as waste heat, the architecture actively harvests it.
 
 ### Piezoelectric Sheath Integration
 
@@ -124,7 +113,7 @@ The Connective Sheath is constructed from high-performance **platinum-cure silic
 
 ### Sovereign Core Recharging
 
-The **Stardust Matrix** captures micro-current and apportioned return and routes it continuously back toward the Connective Sheath’s **sovereign core**. Physical movement acts as a continuous auxiliary alternator, extending the operational lifespan of the isolated core (LTO-class design anchor, ~2000 recharges — HOLDING_POINT.md).
+The **Stardust Matrix** captures this micro-current and routes it continuously back into the Connective Sheath’s **sovereign core**. By harvesting kinetic motion, the physical movement of the chassis acts as a continuous auxiliary alternator, extending the operational lifespan of the isolated core (LTO-class design anchor, ~2000 recharges — HOLDING_POINT.md).
 
 ---
 
@@ -137,10 +126,6 @@ The chassis does not only record the environment. It **processes analog reality 
 | **Silicon Cochlea** | Neuromorphic hardware mimicking the inner ear; splits sound into frequency channels natively, real-time, micro-power |
 | **Localized DSP (Christman_Sound)** | Sits next to the cochlea; C-based; RMS energy, zero-crossing rates; interprets auditory urgency instantly |
 | **OpenSmell** | Chemistry array in parallel; environmental baseline; VOCs, chemical shifts, pheromone-class signals |
-| **OpenSmell VOC Detector (first article)** | Arduino Nano + MQ-135 AOUT→A0 (+10k to 5V) + D9 PWM 30 mm fan; USB-C power/serial; edge ADC — no copper trunk into Sheath core |
-| **AlphaWolf Pulse Tether** | Wrist peripheral: 42×36×13.2 mm · 48 g · 1.28" Memory LCD · LiPo 320 mAh · IP67 · multi-band GNSS L1/L5 · LTE-M/NB-IoT · BLE · PPG/temp/IMU · TCS electrode pads · MCU safety gate (scheduled stimulation only). **Not** Model A1 collar geometry. |
-
-**App home for packages:** Product Lab equipment bay (`/lab`) — load plate + intake → architecture gate → test trail.
 
 ---
 
@@ -148,7 +133,7 @@ The chassis does not only record the environment. It **processes analog reality 
 
 Because of the Connective Sheath and the localized sensory edge, the system targets **sub-millisecond execution**.
 
-Example: Silicon Cochlea hears a spike, or OpenSmell detects environmental stress → feeds neuro-symbolic layers (e.g. SoulForge Bridge) → chassis reacts (soften micro-pneumatic posture, brace) **before** a centralized stack would finish parsing a full audio file. Pulse Tether sessions remain **care-plan scheduled** and Ring-4 authorized on the Intelligence side; Robotics only owns edge housing and isolation.
+Example: Silicon Cochlea hears a spike, or OpenSmell detects environmental stress → feeds neuro-symbolic layers (e.g. SoulForge Bridge) → chassis reacts (soften micro-pneumatic posture, brace) **before** a centralized stack would finish parsing a full audio file.
 
 ---
 

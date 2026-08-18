@@ -8,9 +8,6 @@
 **Full compound session state (2026-08-09 EOD — Product Lab trail, Stardust pneumatics baseline, offerings split):**  
 [`docs/SESSION_HANDOFF.md`](docs/SESSION_HANDOFF.md) — start new chats there.
 
-**Full compound session state (2026-08-09 EOD — Product Lab trail, Stardust pneumatics baseline, offerings split):**  
-[`docs/SESSION_HANDOFF.md`](docs/SESSION_HANDOFF.md) — start new chats there.
-
 ---
 
 ## What this is
@@ -53,29 +50,6 @@ Custom over-shoulder envelopes are **out of A1 form**. Christman A1 does not cha
 4. **Planar Litz micro-coils** — magnetic scavenge + FM command carrier  
 
 ---
-
-## Engineering lock (Product Lab · 2026-08-09)
-
-**Status:** DESIGN ANCHOR — not claimed as first-article measured data until coupons run.  
-**Code source of truth:** `src/lib/sheath/architecture.ts` → `SHEATH_ENGINEERING_LOCK`
-
-| Gap / review finding | Lock (honest) |
-|----------------------|----------------|
-| Shore / modulus | Matrix **Shore A 40–55** · flare **A 60–75** · tensile ≥ 3 MPa · elongation ≥ 300% |
-| Temperature | Silicone may be −40…+150 °C; **assembly continuous rating = LTO/electronics limited** — do not quote silicone max as whole Sheath |
-| Isolation I/O | **Electrical non-path earned** (no copper / shared ground / charge pin). **Data non-path NOT earned** without hardened core parsers |
-| FM command | **OPEN** — prefer **rolling code / signed frame (one-way)**; no required return path; challenge-response only if core→chassis emitter is deliberately added |
-| Placement | LTO + planar Litz in **flare / lower anchor**; collar 0.65 in matrix = dielectric + sensory embeds |
-| Trauma step 5 | **IR/hipot pre/post cycle** (≥100 MΩ order target TBD); tear → fail-closed core |
-| Verdicts | **PROCEED-PAPER** vs **PROCEED-VALIDATED** (empirical gate); **safety blockers force HOLD** |
-| Frozen envelope | 13–15 in · 0.65 in · 4.5 in flare · +~3 in front drop · bare shoulders — **LOCKED for A1 mold tool** |
-| Litz + LTO | Planar Litz in flare · **Toshiba SCiB-class · ~2000 cycle anchor** · **21-year is design goal**, not derived calendar proof |
-| COTS trio | **Smooth-On** · **TE PVDF** · **New England Wire Litz** (+ Toshiba LTO class) |
-| Trauma yield | Collar-only protocol: crush · drop · cyclic flex · PMMA/PVDF delamination check |
-| Product Lab evidence | Split **Sourcing** vs **Empirical**; panel is **synthetic role rubrics**, not named human experts |
-
----
-
 
 ## Engineering lock (Product Lab · 2026-08-09)
 

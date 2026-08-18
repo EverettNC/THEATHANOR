@@ -1,10 +1,5 @@
-/**
- * Without Regret testers only. Not Central Lab.
- * Vesper / Canon / Quill / Forge / Warden.
- * Does not call Mara's panel.
- */
-
-import { OFFICE_TEAM, type OfficeMemberId } from "./office-team";
+import { evaluateProduct } from "@/lib/lab/evaluate";
+import type { ProductCategory, ProductIntake, TargetSystem } from "@/lib/lab/types";
 import { QEJC_SKU } from "./qejc";
 import type { OfficeProduct, OfficeTest } from "./types";
 
@@ -12,68 +7,78 @@ function uid() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-type Trio = { path: string; alt: string; third: string };
+function categoryOf(p: OfficeProduct): ProductCategory {
+  if (/QEJC|compressor/i.test(`${p.sku} ${p.category} ${p.name}`)) return "micro-compressor";
+  if (/gripper|soft/i.test(`${p.category} ${p.name}`)) return "silicone-elastomer";
+  if (/gear/i.test(`${p.category} ${p.name}`)) return "structure-plastic";
+  if (/sheath|loom|cable/i.test(`${p.category} ${p.name}`)) return "other";
+  return "other";
+}
 
-const OFFICE_TRIO: Record<OfficeMemberId, Trio> = {
-  vesper: {
-    path: "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click. No vendor kit.",
-    alt: "OPTION 2: freeze the sheath wall (given). Do not grow a chassis brain.",
-    third: "OPTION 3: one joint pocket. Do not open a full-limb article until K is named from a coupon we made.",
-  },
-  canon: {
-    path: "OPTION 1: file what is locked vs open. K is named. K value is empty. Empirical 0.",
-    alt: "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-    third: "OPTION 3: no public line until a coupon we made repeats.",
-  },
-  quill: {
-    path: "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-    alt: "OPTION 2: first-article sentence only. Not a production casing. Not a sheath program.",
-    third: "OPTION 3: internal locker copy. Not a press deck.",
-  },
-  forge: {
-    path: "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20–A30. We make the fail-closed valve.",
-    alt: "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Correct. Do not invent Nm.",
-    third: "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-  },
-  warden: {
-    path: "OPTION 1: inspect the clock. Working means they filed. Talk is idle.",
-    alt: "OPTION 2: fail-closed if field and light are both dark. That is the hold.",
-    third: "OPTION 3: this office does not use Central Lab names. Private roster only.",
-  },
-};
+function targetOf(p: OfficeProduct): TargetSystem {
+  if (/sheath/i.test(p.wing)) return "sheath";
+  if (/QEJC|compressor|gripper|gear/i.test(`${p.sku} ${p.category}`)) return "pneumatics";
+  return "general";
+}
+
+export function intakeFromOfficeProduct(p: OfficeProduct): ProductIntake {
+  const scratch = p.sku === QEJC_SKU || /QEJC|from scratch|we make/i.test(`${p.name} ${p.description}`);
+  return {
+    name: p.name,
+    vendor: scratch ? "none — we make the pair" : (p.manufacturerNotes ? "class only" : "unknown"),
+    partNumber: p.sku,
+    category: categoryOf(p),
+    targetSystem: targetOf(p),
+    useCase: [p.description, p.targetUse].filter(Boolean).join(" "),
+    specs: [
+      ...(p.materials ?? []),
+      p.manufacturerNotes,
+      scratch ? "Brand new duty. No vendor. Empirical 0." : "",
+    ]
+      .filter(Boolean)
+      .join("\n"),
+    datasheetNote: scratch
+      ? "No vendor datasheet. Internal locker only."
+      : p.manufacturerNotes || "No datasheet on this desk.",
+    claims: {
+      cotsAvailable: !scratch,
+      datasheetInHand: false,
+      traumaAwareCompliance: true,
+      decentralizedFriendly: true,
+      offlineEdgeOk: true,
+      isolationSafe: true,
+    },
+  };
+}
 
 export function runOfficeProductTest(p: OfficeProduct): OfficeTest {
-  const scratch = p.sku === QEJC_SKU || /QEJC|from scratch|we make/i.test(`${p.name} ${p.description}`);
-  const options = OFFICE_TEAM.flatMap((m) => {
-    const t = OFFICE_TRIO[m.id];
-    return [`${m.name}: ${t.path}`, `${m.name}: ${t.alt}`, `${m.name}: ${t.third}`];
-  });
-
+  const ev = evaluateProduct(intakeFromOfficeProduct(p));
+  const options = ev.specialistScores.flatMap((s) =>
+    [s.workingPath, s.alternate, s.third].filter(Boolean),
+  );
   return {
     id: uid(),
     productId: p.id,
     kind: "office-gate",
-    title: `${p.sku} · ${p.name} · under 95`,
-    status: "caution",
-    leadExpertId: "warden",
-    leadExpertName: "Warden",
-    summary: scratch
-      ? `${p.name} on Without Regret. Office testers: Vesper, Canon, Quill, Forge, Warden. Not Central Lab. Empirical 0. Under 95 until a coupon we made repeats. Three options filed per person.`
-      : `${p.name} on Without Regret. Same five. Not Mara's panel. Empirical 0. Under 95. Three options filed.`,
+    title: `${p.sku} · ${p.name} · ${ev.overallPercent}%`,
+    status: ev.verdict,
+    leadExpertId: ev.specialistScores[0]?.expertId ?? "office",
+    leadExpertName: "Without Regret desk",
+    summary: `${p.name} scored ${ev.overallPercent}% on this desk. Empirical ${ev.evidencePercent}%. ${
+      ev.overallPercent < 95
+        ? "Under 95% — three options filed per role."
+        : "Cleared 95%."
+    } This is a paper gate on this lab. Not metal. Not ready to ship unless empirical is real.`,
     method:
-      "Without Regret office gate. Vesper leads. Warden inspects. Forge builds. Canon records. Quill writes. No Central Lab roster.",
-    findings: OFFICE_TEAM.map((m) => `${m.name} · ${m.callsign}: coupon 0 · three options filed`),
+      "Independent Without Regret gate. Same honesty law. Brand-new duty uses from-scratch options. No vendor pull.",
+    findings: ev.specialistScores.map((s) => `${s.shortTitle}: ${s.score}%`),
     metrics: [
-      { label: "Fit", value: "0%", ok: false },
-      { label: "Empirical", value: "0%", ok: false },
-      { label: "Roster", value: "office five", ok: true },
+      { label: "Fit", value: `${ev.overallPercent}%`, ok: ev.overallPercent >= 95 },
+      { label: "Empirical", value: `${ev.evidencePercent}%`, ok: ev.evidencePercent > 0 },
+      { label: "Sourcing", value: `${ev.sourcingPercent}%`, ok: ev.sourcingPercent >= 50 },
     ],
-    recommendations: options,
-    openIssues: [
-      "First coupon not cut.",
-      "K value empty.",
-      "Public share locked.",
-    ],
+    recommendations: options.slice(0, 24) as string[],
+    openIssues: ev.blockers.length ? ev.blockers : ev.nextActions.slice(0, 6),
     mfgReady: false,
     createdAt: Date.now(),
   };

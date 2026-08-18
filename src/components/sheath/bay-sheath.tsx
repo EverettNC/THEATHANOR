@@ -19,6 +19,7 @@ import {
 } from "@/lib/sheath/architecture";
 import { SheathCanvas } from "./sheath-canvas";
 import { toast } from "sonner";
+import {
   ChevronLeft,
   ChevronRight,
   Download,
@@ -29,6 +30,7 @@ import { toast } from "sonner";
   Shield,
   Sparkles,
 } from "lucide-react";
+import {
   Badge,
   GhostButton,
   Label,

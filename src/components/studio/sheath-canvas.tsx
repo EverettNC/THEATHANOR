@@ -8,6 +8,7 @@ import {
 import { SHEATH_PHASES, SHEATH_PATENT_PLATES, type SheathPhaseId } from "@/lib/sheath/architecture";
 import { useStudio } from "@/lib/studio/store";
 import { toast } from "sonner";
+import {
   Download,
   Eye,
   EyeOff,
@@ -15,6 +16,7 @@ import { toast } from "sonner";
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import {
   GhostButton,
   Label,
   Panel,

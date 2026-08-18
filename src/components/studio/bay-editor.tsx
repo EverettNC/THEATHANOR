@@ -13,6 +13,7 @@ import {
 } from "@/lib/studio/editor-types";
 import { exportEditorWebm, renderEditorFrame } from "@/lib/studio/editor-export";
 import { toast } from "sonner";
+import {
   Download,
   Film,
   Pause,
@@ -23,6 +24,7 @@ import { toast } from "sonner";
   Type,
   Volume2,
 } from "lucide-react";
+import {
   Badge,
   GhostButton,
   Label,

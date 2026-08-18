@@ -3,7 +3,7 @@
 **Status:** Canon · Everett  
 **Date locked:** 2026-08-15  
 **Compound home:** THE ATHANOR  
-**Doors:** `/fleet` · `/train` · `/papers` · `/papers`
+**Doors:** `/fleet` · `/train` · `/papers`
 
 The Athanor is more than Robotics. The full **112-being fleet** is tested and trained here.
 
@@ -32,8 +32,6 @@ Product Lab scores **parts**. Fleet trains **beings**. The eight research specia
 ---
 
 ## Training law (DuPage)
-
-Full papers sit on the lab shelf (`/papers`): DuPage Method · AlphaWolf LTP · four-level memory.
 
 Full papers sit on the lab shelf (`/papers`): DuPage Method · AlphaWolf LTP · four-level memory.
 

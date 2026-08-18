@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
+import { EXPERTS } from "@/lib/research/experts";
 import { cn } from "@/lib/utils";
 import {
   clockState,
@@ -22,7 +23,6 @@ import {
   BUILD_START,
   FOUNDATION,
   GATE_MEANS,
-  HOW_WE_MAKE,
   MAKE_LAW,
   QEJC_GATES,
   QEJC_PRODUCT_ID,
@@ -169,10 +169,8 @@ export function WithoutRegretDesk() {
         </div>
         <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">Without Regret</h1>
         <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
-          {MAKE_LAW} This office is Vesper, Canon, Quill, Forge, and Warden — inspectors and
-          scientists of Without Regret. Not Central Lab. Not Mara, Kai, Elena, Amir, Sophia, Leo,
-          Rina, or Felix. Working means they filed in the last two hours. Last write{" "}
-          {formatWhen(last, now)}. {onClock} of {OFFICE_TEAM.length} on the clock.
+          {MAKE_LAW} Vesper, Canon, Quill, Forge, Warden. Working means they filed in the last two
+          hours. Last write {formatWhen(last, now)}. {onClock} of {OFFICE_TEAM.length} on the clock.
         </p>
         <div className="flex flex-wrap gap-2">
           <ReadButton text={QEJC_SPEECH} label="Without Regret" actionLabel="Read" prominent />
@@ -289,36 +287,6 @@ export function WithoutRegretDesk() {
             Click a plate. It opens. Gates are questions, not scores. Coupon 0 means we have not
             made one. The bench 60/60 is sim law, not this.
           </p>
-          <section className="rounded-xl border border-red/30 bg-red/5 p-4 md:p-5">
-            <p className="text-xs font-semibold uppercase tracking-wider text-red">Void</p>
-            <p className="mt-2 text-sm leading-relaxed text-fg-2">{HOW_WE_MAKE.voidArt}</p>
-          </section>
-          <section className="space-y-3 rounded-xl border border-amber/30 bg-amber-dim/20 p-4 md:p-5">
-            <h2 className="font-display text-lg font-semibold text-fg">{HOW_WE_MAKE.title}</h2>
-            <p className="text-sm leading-relaxed text-fg-2">{HOW_WE_MAKE.firstArticle}</p>
-            <div className="grid gap-3 md:grid-cols-2">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">
-                  Buy (entire list)
-                </p>
-                <ul className="mt-2 space-y-1 text-sm text-fg-2">
-                  {HOW_WE_MAKE.buy.map((line) => (
-                    <li key={line}>· {line}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-fg-subtle">
-                  We make
-                </p>
-                <ul className="mt-2 space-y-1 text-sm text-fg-2">
-                  {HOW_WE_MAKE.make.map((line) => (
-                    <li key={line}>· {line}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
           <section className="space-y-3">
             <h2 className="font-display text-lg font-semibold text-fg">Blueprint Everett locked</h2>
             <ol className="grid gap-2 md:grid-cols-2">
@@ -575,7 +543,8 @@ export function WithoutRegretDesk() {
         <ul className="space-y-2">
           {notebook.map((n) => {
             const open = openNote === n.id;
-            const who = getOfficeMember(n.expertId ?? "");
+            const who =
+              getOfficeMember(n.expertId ?? "") ?? EXPERTS.find((e) => e.id === n.expertId);
             return (
               <li key={n.id} className="rounded-lg border border-line bg-panel px-3 py-3">
                 <button

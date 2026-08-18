@@ -93,21 +93,6 @@ export function subjectFromIntake(
     };
   }
 
-  // Sensory equipment — keep separate trail lanes so tests don't pile under one bucket
-  if (/pulse tether|aw-pulse-tether/i.test(name) || mpn.includes("AW-PULSE")) {
-    return {
-      key: "lab/alphawolf-pulse-tether",
-      label: "Lab · AlphaWolf Pulse Tether",
-      family: "lab",
-    };
-  }
-  if (/opensmell|mq-135|mq135|os-voc/i.test(name) || mpn.includes("OS-VOC")) {
-    return {
-      key: "lab/opensmell-voc",
-      label: "Lab · OpenSmell VOC",
-      family: "lab",
-    };
-  }
   if (mpn.startsWith("INT-")) {
     const tid = mpn.replace(/^INT-/, "").toLowerCase();
     return {

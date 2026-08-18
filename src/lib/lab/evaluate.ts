@@ -63,7 +63,7 @@ function claimsPositive(text: string, phrases: string[]): boolean {
       const window = t.slice(Math.max(0, idx - 100), Math.min(t.length, idx + p.length + 40));
       // Negation / prohibition windows — "must not hardwire copper" is NOT a claim
       const negated =
-        /out of scope|do not|don't|does not|must not|shall not|without\b|avoid|exclude|never use|not evaluate|no\s+central|no\s+copper|no\s+rigid|not hardwire|zero exposed|not a |not the |not continuous|not depend|rejected for|reject\b|not require|do not score|must not hardwire|rather than|instead of/i.test(
+        /out of scope|do not|don't|does not|must not|shall not|without\b|avoid|exclude|never use|not evaluate|no\s+central|no\s+copper|no\s+shop|not hardwire|zero exposed|not a |not the |not the product|separate .*test|not require|do not score|must not hardwire/i.test(
           window,
         );
       if (!negated) return true;
@@ -217,7 +217,7 @@ function primaryExperts(
     other: ["mara", "kai", "elena", "amir", "sophia", "leo", "rina", "felix"],
   };
 
-  const base = new Set(map[category] ?? map.other);
+  const base = new Set(map[category]);
   if (target === "stardust") {
     base.add("felix");
     base.add("mara");
@@ -416,17 +416,8 @@ function evalElena(intake: ProductIntake, text: string, evidence: number): Domai
     );
   }
 
-  // Only if they *claim* to depend on shop air — not if they reject / out-of-scope it
-  if (
-    claimsPositive(text, [
-      "central compressor",
-      "shop air only",
-      "plant air",
-      "shop-air",
-      "shared single industrial air trunk",
-      "depends on shop air",
-    ])
-  ) {
+  // Only if they *claim* to depend on shop air — not if they list it as out of scope
+  if (claimsPositive(text, ["central compressor", "shop air only", "plant air", "shop-air"])) {
     score -= 20;
     risks.push("Central shop-air dependency breaks decentralized micro-pneumatics.");
     requiredNext.push("Remove shop-air / central compressor dependency or redesign for joint-local air.");
@@ -466,21 +457,6 @@ function evalAmir(intake: ProductIntake, text: string, evidence: number): Domain
     );
   }
 
-  // Full control package: interface + bandwidth target + closed-loop sensors + fail latency
-  if (
-    hasAny(text, ["control interface"]) &&
-    hasAny(text, ["bandwidth design target", "hz class", "≤ 50 hz", "1–10 hz", "1-10 hz"]) &&
-    hasAny(text, ["closed-loop sensors", "closed-loop"])
-  ) {
-    score += 10;
-    findings.push("Control interface, bandwidth, and closed-loop sensors are package-locked as design targets.");
-  }
-
-  if (hasAny(text, ["response time design target", "fail-closed", "fail-soft", "safety gate"])) {
-    score += 6;
-    findings.push("Fail-off / safety response path stated.");
-  }
-
   if (hasAny(text, ["impedance", "compliance control", "force control", "soft contact"])) {
     score += 8;
     findings.push("Interaction control friendly.");
@@ -509,27 +485,7 @@ function evalSophia(intake: ProductIntake, text: string, evidence: number): Doma
   const requiredNext: string[] = [];
 
   if (intake.targetSystem === "sensory" || intake.category === "sensor") {
-    if (
-      hasAny(text, [
-        "camera",
-        "mic",
-        "microphone",
-        "imu",
-        "force",
-        "tactile",
-        "voc",
-        "smell",
-        "cochlea",
-        "pvdf",
-        "mq-135",
-        "mq135",
-        "ppg",
-        "optical hr",
-        "gnss",
-        "gps",
-        "accelerometer",
-      ])
-    ) {
+    if (hasAny(text, ["camera", "mic", "microphone", "imu", "force", "tactile", "voc", "smell", "cochlea", "pvdf"])) {
       score += 14;
       findings.push("Sensing modality identified.");
     } else {
@@ -539,33 +495,6 @@ function evalSophia(intake: ProductIntake, text: string, evidence: number): Doma
   } else {
     score = 62; // not primary — mild pass unless red flag
     findings.push("Perception is secondary for this category; no vision blockers flagged.");
-  }
-
-  if (hasAny(text, ["opensmell", "mq-135", "mq135", "voc detector", "olfaction"])) {
-    score += 8;
-    findings.push("OpenSmell / VOC chemistry path at sensory edge.");
-  }
-
-  // Explicit modality + sample rate + edge DSP table earns the perception package bar
-  if (
-    hasAny(text, ["modality =", "perception / edge dsp"]) &&
-    hasAny(text, ["sample rate", "hz class", "1–10 hz", "1-10 hz", "~25 hz", "~50 hz"]) &&
-    hasAny(text, ["edge dsp"])
-  ) {
-    score += 8;
-    findings.push("Modality, sample-rate targets, and edge DSP path are package-locked.");
-  }
-
-  if (hasAny(text, ["pulse tether", "tcs", "tens", "transcutaneous", "stimulation driver"])) {
-    score += 6;
-    findings.push("Pulse Tether / TCS wearable sensing+actuation stack recognized.");
-    if (!hasAny(text, ["safety gate", "hard current", "scheduled", "circuit breaker", "not overridable"])) {
-      requiredNext.push(
-        "Document MCU safety gate, hard current caps, and scheduled-session-only stimulation law.",
-      );
-    } else {
-      findings.push("Stimulation safety architecture language present.");
-    }
   }
 
   if (hasAny(text, ["gloss", "transparent", "translucent"]) && hasAny(text, ["vision", "camera"])) {
@@ -589,16 +518,7 @@ function evalLeo(intake: ProductIntake, text: string, evidence: number): DomainE
     findings.push("Soft / trauma-aware path supported.");
   }
 
-  // Positive claim of rigid industrial character only — "no rigid industrial arm" is NOT a ding
-  if (
-    claimsPositive(text, [
-      "rigid metal only",
-      "industrial arm only",
-      "no compliance",
-      "rigid industrial arm",
-      "rigid servo only",
-    ])
-  ) {
+  if (hasAny(text, ["rigid metal only", "industrial arm", "no compliance"])) {
     score -= 16;
     risks.push("Rigid industrial character conflicts with trauma-aware chassis goals.");
   }
@@ -683,15 +603,6 @@ function evalFelix(intake: ProductIntake, text: string, evidence: number): Domai
   ) {
     score -= 14;
     requiredNext.push("Specify voltage, current, bus, and EMI constraints.");
-  }
-
-  // Full electrical package for wearables / edge modules
-  if (
-    hasAny(text, ["electrical / emi", "emi keep-out", "emi:"]) &&
-    hasAny(text, ["volt", "v ", "mah", "5 v", "3.3 v", "4.2 v"])
-  ) {
-    score += 8;
-    findings.push("Voltage/current/bus and EMI keep-out are package-locked as design targets.");
   }
 
   if (hasAny(text, ["litz", "induction", "isolation", "galvanic", "air-gap", "contactless"])) {
@@ -889,24 +800,6 @@ function buildOfferings(scores: SpecialistScore[]): {
     }));
 }
 
-
-function buildPanelPrescription(scores: SpecialistScore[]): string[] {
-  const bar = VERDICT_THRESHOLDS.mustPrescribeBelow;
-  const lines: string[] = [];
-  for (const s of scores) {
-    const recs = s.recommendations ?? [];
-    if (s.score < bar) {
-      // Under 80: surface path + alt (not a single shrug line)
-      for (const r of recs.slice(0, 2)) {
-        lines.push(`**${s.shortTitle}** (${s.score}%): ${r}`);
-      }
-    } else if (recs[0]) {
-      lines.push(`**${s.shortTitle}** (${s.score}%): ${recs[0]}`);
-    }
-  }
-  return lines.slice(0, 16);
-}
-
 function verdictFrom(
   overall: number,
   sourcing: number,
@@ -996,7 +889,7 @@ function isAlreadyLocked(item: string, text: string): boolean {
   const i = item.toLowerCase();
   if (/isolation i\/o|malware non-path|optical \/ acoustic/i.test(i) && hasAny(text, ["isolation i/o", "pmma micro-fiber"]))
     return true;
-  if (/shore|tensile|continuous-temp|durometer/i.test(i) && hasAny(text, ["shore a 40", "shore a 60", "≥ 3 mpa", "3 mpa", "shore a soft-contact", "shore a20", "shore a 20"]))
+  if (/shore|tensile|continuous-temp|durometer/i.test(i) && hasAny(text, ["shore a 40", "shore a 60", "≥ 3 mpa", "3 mpa"]))
     return true;
   if (/freeze a1|envelope drawing|13–15|13-15/i.test(i) && hasAny(text, ["locked for a1 mold", "frozen a1"]))
     return true;
@@ -1006,134 +899,6 @@ function isAlreadyLocked(item: string, text: string): boolean {
     return true;
   if (/trauma yield|drop \/ crush|elastomer collar/i.test(i) && hasAny(text, ["trauma yield protocol", "quasi-static crush"]))
     return true;
-
-  /* ── Sensory / equipment packages (Pulse Tether, OpenSmell, edge) ── */
-  if (
-    /system interface diagram|high-leverage experiment/i.test(i) &&
-    hasAny(text, ["system interface diagram", "high-leverage experiment"])
-  )
-    return true;
-  if (
-    /control interface|bandwidth|closed-loop/i.test(i) &&
-    hasAny(text, ["control interface", "closed-loop sensors", "bandwidth design target"])
-  )
-    return true;
-  if (
-    /modality|sample rate|edge dsp/i.test(i) &&
-    hasAny(text, ["edge dsp", "sample rate", "modality ="])
-  )
-    return true;
-  if (
-    /voltage, current, bus|emi constraints/i.test(i) &&
-    hasAny(text, ["electrical / emi", "emi keep-out", "emi:"])
-  )
-    return true;
-  if (
-    /compliance \(shore|contact safety|unexpected resistance/i.test(i) &&
-    hasAny(text, [
-      "shore a soft-contact",
-      "yield under unexpected",
-      "non-contact chemistry",
-      "contact safety",
-    ])
-  )
-    return true;
-  if (
-    /distributor|moq|lead time|cots alternate/i.test(i) &&
-    hasAny(text, ["digi-key", "mouser", "moq", "distributor stock"])
-  )
-    return true;
-  if (
-    /datasheet grade|shore\/modulus|shortlist 2 alternates/i.test(i) &&
-    hasAny(text, ["datasheet", "design target", "tear-down plate", "wiring plate"])
-  )
-    return true;
-  if (
-    /envelope, loads, and duty cycle/i.test(i) &&
-    hasAny(text, ["duty cycle", "dimensions:", "envelope / duty"])
-  )
-    return true;
-  /* Sensory-lane prove-out defaults — locked once package has design targets */
-  if (
-    /fail-closed session|safety gate under forced/i.test(i) &&
-    hasAny(text, ["high-leverage experiment", "safety gate", "fail-closed"])
-  )
-    return true;
-  if (
-    /lock control interface numbers|fail-off latency/i.test(i) &&
-    hasAny(text, ["control interface", "bandwidth design target", "response time design target"])
-  )
-    return true;
-  if (
-    /sample-rate table|edge dsp block/i.test(i) &&
-    hasAny(text, ["edge dsp", "sample rate", "modality ="])
-  )
-    return true;
-  if (
-    /voltage\/current\/bus\/emi budget|stim or heater rails/i.test(i) &&
-    hasAny(text, ["electrical / emi", "emi keep-out", "emi:"])
-  )
-    return true;
-  if (
-    /module envelope \+ duty|session minutes/i.test(i) &&
-    hasAny(text, ["duty cycle", "envelope / duty", "dimensions:"])
-  )
-    return true;
-  if (
-    /contact safety \(electrode|non-contact air path\)/i.test(i) &&
-    hasAny(text, ["hard current", "non-contact chemistry", "circuit breaker"])
-  )
-    return true;
-  if (
-    /distributor shortlist|vendor datasheet before bom/i.test(i) &&
-    hasAny(text, ["digi-key", "mouser", "datasheet", "tear-down plate"])
-  )
-    return true;
-  if (
-    /strap shore band|biocompatible material/i.test(i) &&
-    hasAny(text, ["shore a soft-contact", "medical-grade silicone", "non-contact chemistry"])
-  )
-    return true;
-
-  /* ── Stardust micro-pneumatics design locks (specialist panel) ── */
-  if (
-    /command path|fail-closed when carrier|fm wake → local valve/i.test(i) &&
-    hasAny(text, ["sheath fm wake", "fail-closed", "local valve sequence", "design locks"])
-  )
-    return true;
-  if (
-    /topology fork|per-joint vs zone|zone compressor/i.test(i) &&
-    hasAny(text, ["zone compressor + isolation", "locked design fork", "isolation valves"])
-  )
-    return true;
-  if (
-    /bladder\/sleeve|shore a10|mckibben|material band/i.test(i) &&
-    hasAny(text, ["mckibben braided", "shore a20", "shore a20–a30", "platinum-cure silicone bladder"])
-  )
-    return true;
-  if (
-    /control fork|open-loop timed|local pressure loop|fail-closed valve default/i.test(i) &&
-    hasAny(text, ["local pressure loop", "pwm / proportional", "fail-closed"])
-  )
-    return true;
-  if (
-    /cots survey|mini diaphragm|datasheet links/i.test(i) &&
-    hasAny(text, ["cots survey class", "smc / festo / clippard", "survey class"])
-  )
-    return true;
-  if (
-    /joint compressor electrical|emi against passive/i.test(i) &&
-    hasAny(text, ["electrical / acoustic", "emi keep-out", "body-side only"])
-  )
-    return true;
-  if (
-    /actuator morphology|mckibben vs bellows|air-yield path/i.test(i) &&
-    hasAny(text, ["mckibben braided", "trauma-aware contact", "not software-only yield"])
-  )
-    return true;
-  if (/evaluate research option/i.test(i) && hasAny(text, ["design locks · micro-pneumatics", "locked design fork"]))
-    return true;
-
   return false;
 }
 
@@ -1205,30 +970,16 @@ function ensureSolutions(
           sophia: "Specify tactile acoustic-return SNR and encoding so glove pressure never needs copper into Sheath.",
           amir: "Define FM wake band for passive micro-nodes: fail-closed when carrier absent; no autonomous chassis brain.",
         }
-      : intake.targetSystem === "sensory" ||
-          intake.category === "sensor" ||
-          intake.category === "electronics"
-        ? {
-            // Sensory / wearable / edge electronics — not Sheath mold or limb pneumatics
-            mara: "Prove fail-closed session / Safety Gate under forced over-limit cloud command (protocol → then coupon).",
-            kai: "If skin/soft contact: lock strap Shore band + biocompatible material note; else N/A for air-path sensors.",
-            elena: "Freeze module envelope + duty (session minutes vs continuous baseline) on the critical wear path.",
-            amir: "Lock control interface numbers: bus, bandwidth Hz, closed-loop abort sensors, fail-off latency.",
-            sophia: "Lock modality + sample-rate table + edge DSP block; keep classifier claims screening-only.",
-            leo: "Document contact safety (electrode current caps / non-contact air path) under unexpected use.",
-            rina: "Name distributor shortlist or explicit custom stack; attach vendor datasheet before BOM lock.",
-            felix: "Close voltage/current/bus/EMI budget including stim or heater rails vs quiet sense paths.",
-          }
-        : {
-            mara: "Add system interface diagram and one high-leverage experiment before expanding scope.",
-            kai: "Attach datasheet grade + Shore/modulus/temp; shortlist 2 alternates.",
-            elena: "List envelope, loads, and duty cycle numbers on the critical load path.",
-            amir: "State control interface, bandwidth, and sensors for closed-loop use.",
-            sophia: "Name modality, sample rate, and edge DSP path.",
-            leo: "Specify compliance (Shore / yield) and contact safety under unexpected resistance.",
-            rina: "Confirm distributor, MOQ, and lead time or name COTS alternate.",
-            felix: "Specify voltage, current, bus, and EMI constraints.",
-          };
+      : {
+          mara: "Add system interface diagram and one high-leverage experiment before expanding scope.",
+          kai: "Attach datasheet grade + Shore/modulus/temp; shortlist 2 alternates.",
+          elena: "List envelope, loads, and duty cycle numbers on the critical load path.",
+          amir: "State control interface, bandwidth, and sensors for closed-loop use.",
+          sophia: "Name modality, sample rate, and edge DSP path.",
+          leo: "Specify compliance (Shore / yield) and contact safety under unexpected resistance.",
+          rina: "Confirm distributor, MOQ, and lead time or name COTS alternate.",
+          felix: "Specify voltage, current, bus, and EMI constraints.",
+        };
 
   const next: string[] = [];
   const patched = scores.map((s) => {
@@ -1408,10 +1159,6 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     sheathOnly,
   );
   specialistScores = prescribed.scores;
-  const panelPrescription =
-    prescribed.panel.length > 0
-      ? prescribed.panel
-      : buildPanelPrescription(specialistScores);
 
   // FM auth + hardened parsers as required next when sheath mind-house only
   const nextActions = [...ensured.nextActions];
@@ -1556,20 +1303,16 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     : stardustOnly
       ? "Chassis package incomplete and/or fit under proceed line — body not first-article proven; Sheath isolation is a separate test."
       : "Safety blockers open and/or package incomplete.";
-  const prescribeNote =
-    overall < VERDICT_THRESHOLDS.mustPrescribeBelow
-      ? " Panel must leave three options (under 95% law) — not a dead end."
-      : "";
   const summary =
     verdict === "proceed-validated"
       ? `${intake.name || "Part"} PROCEED-VALIDATED at ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Package + measured support clear the gate.`
       : verdict === "proceed-paper"
         ? `${intake.name || "Part"} PROCEED-PAPER at ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Architecture package complete; coupons/first-article still open.`
         : verdict === "caution"
-          ? `${intake.name || "Part"} is ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Below bar — use panel WORKING PATH + ALTERNATE.${prescribeNote}`
+          ? `${intake.name || "Part"} is ${overall}% fit (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. Usable only with fixes — non-safety gaps remain.`
           : verdict === "hold"
-            ? `${intake.name || "Part"} HOLD at ${overall}% (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. ${holdWhy}${prescribeNote}`
-            : `${intake.name || "Part"} rejected at ${overall}%. Do not BOM primary as written — panel ALTERNATE paths are required.${prescribeNote}`;
+            ? `${intake.name || "Part"} HOLD at ${overall}% (sourcing ${sourcing}% · empirical ${empirical}%)${scopeNote}. ${holdWhy}`
+            : `${intake.name || "Part"} rejected at ${overall}%. Architecture or isolation conflicts — do not BOM.`;
 
   return {
     id: uid(),
@@ -1577,7 +1320,7 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     intake: { ...intake, claims: { ...intake.claims } },
     specialistScores,
     offerings,
-    panelPrescription,
+    panelPrescription: prescribed.panel,
     overallPercent: overall,
     evidencePercent: sourcing,
     sourcingPercent: sourcing,
@@ -1588,9 +1331,9 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     blockers: uniqueBlockers,
     nextActions: uniqueNext,
     engineNote:
-      "Product Lab gate: scores your package (fit / sourcing / empirical / closure). Separate section — Specialist offerings — lists design forks from the lab research library. Instant and local (no live model call). Live multi-agent prose stays on Intelligence → Research + Conductor.",
+      "Product Lab gate: scores the package, then each role under 95% must return three options to test. Brand-new duty has no vendor. Library offerings stay separate. Instant and local. Live multi-agent prose stays on Intelligence → Research + Conductor.",
     panelNote:
-      "Foreman law: under 95% a role MUST return three options that can still ship. Never score-and-shrug. Not a human sign-off.",
+      "Three layers per role: (1) score, (2) three options when under 95%, (3) research-library offerings. Not a human sign-off.",
     closureNote,
     closurePass,
     closureCornersPass,

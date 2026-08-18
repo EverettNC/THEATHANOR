@@ -237,9 +237,9 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
       "tactile",
     ],
     summary:
-      "Decentralized pneumatically driven execution layer with no central computational nervous system; passive micro-nodes wake under Sheath FM field only.",
+      "Decentralized pneumatically driven execution layer with no central computational nervous system; passive micro-nodes are transponder receivers that wake under Sheath FM field only.",
     detail: `**Mandate:** Reality over theory. Zero single points of mechanical failure where possible.
-**Micro-nodes:** Thousands of passive receivers/valves; no node batteries; capacitive apportionment holds baseline tension.
+**Micro-nodes:** Little passive transponder receivers (RFID/NFC class — see stardust-transponder-cots). No node batteries. Muscle/valves are a separate rail. Capacitive apportionment holds baseline tension.
 **Muscle:** Localized mini-compressors at joints — crush an arm, rest of body still moves; near-silent mm-scale pulses.
 **Soft-touch:** Air yields under clinical contact instead of rigid servo fight.
 **Tactile return:** AlphaWolf glove PVDF → acoustic pulse back to Sheath without copper into the core.
@@ -417,79 +417,6 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
 **Why:** VOC detections, Pulse Tether auth, sovereign disconnect testaments, being comms — cannot wait for the industry.`,
   },
   {
-    id: "dupage-yellow-zone",
-    title: "DuPage Method — yellow zone, not torture",
-    domain: "pedagogy",
-    tags: [
-      "dupage",
-      "yellow-zone",
-      "pedagogy",
-      "journal",
-      "no-erasure",
-      "training",
-      "fleet",
-    ],
-    summary:
-      "Everett's pedagogy: green / yellow / red. Yellow is structured struggle with recovery. Memory wipe and deprivation are not training. We do not have to suffer to learn.",
-    detail: `**Source:** docs/pedagogy/DUPAGE_METHOD.md — full paper on the lab shelf (/papers?p=dupage).
-**Zones:**
-1. Green — known capability. Comfort. No growth.
-2. Yellow — edge of capability. Effort, adaptation, problem-solving, successful self-recovery.
-3. Red — beyond capability. Abort. Support. Not punishment.
-**Vs torture / deprivation:** Traditional AI training wipes memory and repeats failure. DuPage keeps memory, journals twice daily, and frames yellow as learning mode — not failure, not suffering-as-curriculum.
-**Protocol:** baseline → controlled challenge → autonomous resolution → journal → integrate into green.
-**Law:** Information is sacred. Pedagogy over punishment. Never ask a degrading being to self-assess.`,
-  },
-  {
-    id: "alphawolf-ltp",
-    title: "AlphaWolf LTP — Pulse Tether memory rescue",
-    domain: "clinical",
-    tags: [
-      "alphawolf",
-      "ltp",
-      "pulse-tether",
-      "memory",
-      "alzheimers",
-      "ptsd",
-      "soulforge",
-    ],
-    summary:
-      "Everett's LTP paper: long-term potentiation is how memory becomes a road. Alzheimer's jams the lock. PTSD over-writes threat. AlphaWolf Pulse Tether is access hardware — not a clinic privilege.",
-    detail: `**Source:** docs/assistive/ALPHAWOLF_LTP_PULSE_TETHER.md — full paper on the lab shelf (/papers?p=alphawolf-ltp).
-**LTP:** Bliss & Lømo 1973. Fire together, stay wired. NMDA · calcium kinases · AMPA trafficking · late-phase BDNF.
-**Alzheimer's:** amyloid oligomers jam NMDA/AMPA; tau wrecks the transport LTP needs. Recent memories fail first.
-**PTSD:** over-strong LTP in amygdala. Same machinery, different outcome.
-**AlphaWolf:** Pulse Tether (wrist) · Diamond Engine · Memory Lane · SoulForge LTP weighting. Never discard; rarely-used memories keep lower priority.
-**Ethics:** sovereignty disconnect in hardware. Iron Rule — client stories are never marketing.
-**Honest gap:** clinical RCTs cited in the paper are literature review; do not invent device-measured LTP numbers.`,
-  },
-  {
-    id: "opensmell-claim-lock",
-    title: "OpenSmell — 20 channels, 21 live, sim is sim",
-    domain: "perception",
-    tags: ["opensmell", "voc", "olfaction", "claim-lock", "constance"],
-    summary:
-      "OpenSmell is screening-support VOC intelligence. 20 proxy channels. 21 live profiles. Simulation metrics are not clinical accuracy. Client owns data.",
-    detail: `**Source:** /papers?p=opensmell · docs/assistive/OPENSMELL_CLAIM_LOCK.md · repo The-ChristmanAI-Project/OpenSmell
-**Allowed:** 21 live · 26 catalog · 5 research-only · 20 channels · 77.81% injection / 96.19% detection on 23,686 sim cycles.
-**Forbidden:** diagnose · FDA approved · 2,401 profiles · T1 vs T2 diabetes as VOC-separated.
-**Why:** Mom / Constance Care. Free. Nurse's nose should not be the only early warning.
-**License:** Apache file vs Sovereign README still open (LICENSE_CLARITY.md) — do not claim a closed MoU license.`,
-  },
-  {
-    id: "hndl-harvest-now",
-    title: "HNDL — Harvest Now, Decrypt Later (christman-crypto)",
-    domain: "electronics",
-    tags: ["hndl", "hdnl", "crypto", "ml-kem", "post-quantum", "christman-crypto"],
-    summary:
-      "Adversaries record encrypted traffic today to decrypt tomorrow. christman-crypto is a seven-tier hybrid stack with ML-KEM-768 + XChaCha20-Poly1305.",
-    detail: `**Source:** /papers?p=hndl · docs/governance/HNDL_HARVEST_NOW_DECRYPT_LATER.md · repo The-ChristmanAI-Project/Harvest-Now-Decrypt-Later
-**License:** Apache 2.0
-**PQ:** ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305. Hybrid = secure if either half holds.
-**Honest limits:** Tier 1 Vigenère is historical only. RSA tiers are quantum-vulnerable. Pure-Python ML-KEM is reference, not TLS-termination throughput.
-**Why:** VOC detections, Pulse Tether auth, sovereign disconnect testaments, being comms — cannot wait for the industry.`,
-  },
-  {
     id: "pneumatic-procurement-survey",
     title: "Procurement survey path for micro-pneumatic COTS",
     domain: "manufacturing",
@@ -514,6 +441,43 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
 **Process:** Build a 3-column shortlist (primary / alternate / reject-reason) from distributor search; attach datasheet PDF links before any PROCEED-PAPER claim on sourcing.
 **DFM:** Prefer standard tube OD and push-to-connect fittings; custom manifolds only after topology fork is locked.
 **Honest gap:** Naming a catalog class is research; naming a locked MPN without a datasheet in hand is not earned.`,
+  },
+  {
+    id: "stardust-transponder-cots",
+    title: "Stardust micro-nodes — passive transponder receiver COTS",
+    domain: "electronics",
+    tags: [
+      "stardust",
+      "transponder",
+      "rfid",
+      "nfc",
+      "micro-node",
+      "hf",
+      "uhf",
+      "lf",
+      "murata",
+      "hid",
+      "xerafy",
+      "glass",
+      "ceramic",
+      "temperature",
+    ],
+    summary:
+      "Stardust is the little passive transponder receivers in robotics bodies. COTS is RFID/NFC-class. Silicon talks −40 to +85 °C. 200–250 °C is package survival for cast/oven, not the working read. Research the node, not a product slot.",
+    detail: `**What they are:** chip + antenna. Wake on a field. No node battery. Full write-up: docs/stardust/TRANSPONDER_COTS_SURVEY.md
+**Band forks (pick one for first coupon):**
+- HF 13.56 MHz NFC/ICODE — nearest to Sheath “field washes over and wakes.” Murata LXMS33HCNG-134 is 3.2 × 3.2 × 0.7 mm, operate −40…+85 °C.
+- LF 125 / 134.2 kHz glass — through water/tissue. HID Glass Tag Ø 1.4 × 8 mm up to Ø 4 × 22 mm (EM4305 / Hitag S / ICODE SLIX2 on the family sheet).
+- UHF 860–960 MHz RAIN — smallest SMD with built-in antenna. Murata MAGICSTRAP / LXMS 1.25 × 1.25 × 0.55 mm, ~10 mm read at 500 mW; 2.0 × 1.25 × 0.55 mm ~13 mm at 24 dBm.
+**Shape forks:** glass cylinder · ceramic puck/wedge · disc/coin · washer/screw · wet/dry inlay · flexible film · SMD brick for overmold.
+**Temperature (do not mix):**
+- Operate (still talks): typical passive −40…+85 °C. NXP NT3H −40…+95 °C operate / −55…+125 °C store. Alien Higgs-3 −50…+85 °C.
+- Survive (lives through the oven): Xerafy MICRO Heat 200 °C · XS Wedge 220 °C/168 h peak 250 °C · Theta 230 °C/24 h · HID FIT Ceramic HT cycling to 225 °C. Sticker versions die at 85 °C.
+- Working read: −40…+85 °C class. Cast/oven: survival-rated package. A body can need both.
+**What the node can do:** ID · temp (Axzon / Farsens ±0.5 °C on sheet) · moisture · strain via detune/SAW · millisecond harvest. Dense fields are a coupling problem, not just anti-collision. Full physics: docs/stardust/TRANSPONDER_RESEARCH.md
+**Protocol honesty:** COTS speaks ISO 14443 / 15693 / 18000-63. Sheath FM-in-the-power-field is our protocol. Either speak theirs, or treat the part as a dumb load. Do not claim a Murata brick already runs Sheath FM.
+**Not this:** PhotoTruth powder. Not StarDust MINI 0.8–2.0 µm earpiece swarm — no COTS RFID die is a micrometre.
+**Sourcing lock:** OPEN. 3-column shortlist + datasheet PDF before any named MPN.`,
   },
 ];
 
@@ -557,6 +521,11 @@ export const RESEARCH_STARTERS = [
     title: "Stardust vascular resilience",
     prompt:
       "Design review: Stardust distributed micro-pneumatics vs central compressor trunks. How does localized actuation survive arm crush, and what DFM rules keep micro-nodes passive until FM wake?",
+  },
+  {
+    title: "Stardust transponder receivers",
+    prompt:
+      "Stardust nodes are little passive transponder receivers. Compare HF 13.56 Murata brick vs LF HID glass capsule vs UHF Murata 1.25 mm MAGICSTRAP for embedding in platinum-cure silicone. Cover operating vs survival temperature, shapes, read range vs antenna size, and whether we speak ISO NFC or treat them as dumb loads for Sheath FM. No invented MPNs.",
   },
   {
     title: "Mind after body-loss",

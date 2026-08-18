@@ -25,10 +25,7 @@ import {
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { SpeechDock } from "@/components/research/read-aloud";
-import { LabRecoveryBoot } from "@/components/athanor/lab-recovery-boot";
 import { COMPOUND_LAW, HONESTY_LAW } from "@/lib/athanor/law";
-import { CREW_BAR } from "@/lib/lab/auto-crew";
-import { useAutoCrew } from "@/lib/lab/use-auto-crew";
 
 /** One conductor. Three doors. Order is law. */
 const PRIMARY = [
@@ -43,7 +40,7 @@ const ROBOTICS = [
   { to: "/sheath", label: "The Sheath", icon: Shield },
   { to: "/stardust", label: "Stardust", icon: Sparkles },
   { to: "/lab", label: "Product Lab", icon: FlaskConical },
-  { to: "/team", label: "Inspectors", icon: Users },
+  { to: "/team", label: "Test crew", icon: Users },
   { to: "/trail", label: "Test trail", icon: GitBranch },
 ] as const;
 
@@ -96,31 +93,6 @@ function NavLink({
   );
 }
 
-function CrewStrip() {
-  const { last, error, open } = useAutoCrew();
-  const line = error
-    ? `Crew miss: ${error}`
-    : last
-      ? `${last.desk === "without-regret" ? "Without Regret" : "Central Lab"} · ${last.label} · ${last.percent}% · ${last.verdict}${
-          last.underBar
-            ? ` · ${last.options} options filed · still under ${CREW_BAR}`
-            : ` · cleared ${CREW_BAR}`
-        } · empirical ${last.empirical}%`
-      : `Crew is on. They pick the next product. You do not assign. Bar is ${CREW_BAR}.`;
-  return (
-    <p
-      className="border-b border-teal/25 bg-teal/10 px-4 py-2 text-xs leading-relaxed text-teal md:px-8"
-      role="status"
-    >
-      <span className="font-semibold uppercase tracking-wider">
-        Crew {open.open}/{open.total} open
-      </span>
-      {" · "}
-      {line}
-    </p>
-  );
-}
-
 export function AthanorShell({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
@@ -161,10 +133,10 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Intelligence Division
+        Robotics Division
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Intelligence Division">
-        {INTEL.map((item) => (
+      <nav className="flex flex-col gap-0.5" aria-label="Robotics Division">
+        {ROBOTICS.map((item) => (
           <NavLink
             key={item.to}
             {...item}
@@ -175,10 +147,10 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Robotics Division
+        Intelligence Division
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Robotics Division">
-        {ROBOTICS.map((item) => (
+      <nav className="flex flex-col gap-0.5" aria-label="Intelligence Division">
+        {INTEL.map((item) => (
           <NavLink
             key={item.to}
             {...item}
@@ -260,8 +232,6 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
           >
             {HONESTY_LAW}
           </p>
-
-          <CrewStrip />
 
           <main id="main-content" className="flex-1 px-4 py-6 pb-36 md:px-8 md:py-8 md:pb-40">
             {children}

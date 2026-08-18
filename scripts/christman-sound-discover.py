@@ -96,8 +96,6 @@ def wav_options(root: Path | None) -> list[dict]:
                 being = being.replace(junk, "")
             if "phrase" in being or being.startswith("ref_sample"):
                 continue
-            if "phrase" in being or being.startswith("ref_sample"):
-                continue
             key = f"{being}:{p}"
             if key in seen:
                 continue

@@ -68,8 +68,6 @@ export interface ResearchSession {
   updatedAt: number;
 }
 
-type NotebookDraft = Omit<NotebookEntry, "id" | "createdAt" | "updatedAt">;
-
 interface LabState {
   sessions: ResearchSession[];
   activeSessionId: string | null;
@@ -78,35 +76,13 @@ interface LabState {
   setActiveSession: (id: string | null) => void;
   appendMessage: (sessionId: string, message: ChatMessage) => void;
   deleteSession: (id: string) => void;
-  addNotebook: (entry: NotebookDraft) => string;
-  /** Atomic multi-note write — used by Product Lab so specialist notes don't race-lose */
-  addNotebookMany: (entries: NotebookDraft[]) => string[];
+  addNotebook: (entry: Omit<NotebookEntry, "id" | "createdAt" | "updatedAt">) => string;
   updateNotebook: (id: string, patch: Partial<Pick<NotebookEntry, "title" | "body" | "tags" | "expertId">>) => void;
   deleteNotebook: (id: string) => void;
 }
 
 function uid() {
   return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
-}
-
-function mergeNotebook(a: NotebookEntry[], b: NotebookEntry[]): NotebookEntry[] {
-  const byId = new Map<string, NotebookEntry>();
-  // Prefer higher updatedAt; keep both stores' notes
-  for (const n of a) byId.set(n.id, n);
-  for (const n of b) {
-    const prev = byId.get(n.id);
-    if (!prev || (n.updatedAt ?? 0) >= (prev.updatedAt ?? 0)) byId.set(n.id, n);
-  }
-  // Also de-dupe near-identical product-lab titles+body prefixes (restored vs original)
-  const seenContent = new Set<string>();
-  const out: NotebookEntry[] = [];
-  for (const n of [...byId.values()].sort((x, y) => y.updatedAt - x.updatedAt)) {
-    const sig = `${n.title}::${n.body.slice(0, 80)}`;
-    if (seenContent.has(sig)) continue;
-    seenContent.add(sig);
-    out.push(n);
-  }
-  return out.slice(0, 200);
 }
 
 export const useLabStore = create<LabState>()(
@@ -158,24 +134,15 @@ export const useLabStore = create<LabState>()(
       },
 
       addNotebook: (entry) => {
-        const ids = get().addNotebookMany([entry]);
-        return ids[0]!;
-      },
-
-      addNotebookMany: (entries) => {
-        if (!entries.length) return [];
+        const id = uid();
         const now = Date.now();
-        const created: NotebookEntry[] = entries.map((entry, i) => ({
-          ...entry,
-          expertId: entry.expertId,
-          id: `${uid()}-${i}`,
-          createdAt: now + i,
-          updatedAt: now + i,
-        }));
         set((s) => ({
-          notebook: mergeNotebook(created, s.notebook),
+          notebook: [
+            { ...entry, id, createdAt: now, updatedAt: now },
+            ...s.notebook,
+          ].slice(0, 100),
         }));
-        return created.map((c) => c.id);
+        return id;
       },
 
       updateNotebook: (id, patch) => {
@@ -190,45 +157,6 @@ export const useLabStore = create<LabState>()(
         set((s) => ({ notebook: s.notebook.filter((n) => n.id !== id) }));
       },
     }),
-    {
-      name: "athanor-intelligence-v1",
-      merge: (persisted, current) => {
-        const p = (persisted ?? {}) as Partial<LabState>;
-        const pNotes = Array.isArray(p.notebook) ? p.notebook : [];
-        const cNotes = Array.isArray(current.notebook) ? current.notebook : [];
-        return {
-          ...current,
-          ...p,
-          notebook: mergeNotebook(pNotes, cNotes),
-          sessions: Array.isArray(p.sessions) ? p.sessions : current.sessions,
-          activeSessionId:
-            p.activeSessionId !== undefined ? p.activeSessionId : current.activeSessionId,
-        };
-      },
-      onRehydrateStorage: () => (state) => {
-        if (!state) return;
-        // Merge vault notes so host-split / LS wipe can't orphan specialist notes
-        void (async () => {
-          try {
-            const { vaultAllNotes, vaultPutNotes } = await import("@/lib/lab/vault");
-            const vaultNotes = await vaultAllNotes();
-            if (vaultNotes.length) {
-              useLabStore.getState().addNotebookMany(
-                vaultNotes.map((n) => ({
-                  title: n.title,
-                  body: n.body,
-                  tags: n.tags,
-                  expertId: n.expertId,
-                })),
-              );
-            }
-            // Mirror current notebook into vault
-            await vaultPutNotes(useLabStore.getState().notebook);
-          } catch (e) {
-            console.warn("[intelligence] vault note merge skipped", e);
-          }
-        })();
-      },
-    },
+    { name: "athanor-intelligence-v1" },
   ),
 );

@@ -8,10 +8,13 @@ import {
 } from "@/lib/sheath/canvas";
 import { SHEATH_PHASES, SHEATH_PATENT_PLATES, type SheathPhaseId } from "@/lib/sheath/architecture";
 import { runTestFromSheathCanvas } from "@/lib/lab/from-sheath-canvas";
-import { recordLabRun } from "@/lib/lab/record-lab-run";
+import { useProductLabStore } from "@/lib/lab/store";
+import { buildTestNotebookEntries } from "@/lib/lab/write-test-notes";
+import { useLabStore } from "@/lib/research/store";
 import type { LabEvaluation } from "@/lib/lab/types";
 import { toast } from "sonner";
 import { PrescriptionBlock } from "@/components/athanor/prescription-block";
+import {
   Download,
   Eye,
   EyeOff,
@@ -20,6 +23,7 @@ import { PrescriptionBlock } from "@/components/athanor/prescription-block";
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
+import {
   GhostButton,
   Label,
   Panel,
@@ -53,6 +57,8 @@ export function SheathCanvas({
   const [plateOverride, setPlateOverride] = useState<string | null>(null);
   const [lastTest, setLastTest] = useState<LabEvaluation | null>(null);
   const [testing, setTesting] = useState(false);
+  const addEvaluation = useProductLabStore((s) => s.addEvaluation);
+  const addNotebook = useLabStore((s) => s.addNotebook);
 
   const state: SheathCanvasState = {
     phaseId,
@@ -112,7 +118,7 @@ export function SheathCanvas({
   const runCanvasTest = () => {
     setTesting(true);
     try {
-      const { evaluation: raw } = runTestFromSheathCanvas({
+      const { evaluation } = runTestFromSheathCanvas({
         phaseId,
         mode,
         upperText,
@@ -121,19 +127,17 @@ export function SheathCanvas({
         showDimensions,
         showSpecs,
       });
-      const { evaluation: stamped, notesFiled } = recordLabRun(raw);
+      const stamped = addEvaluation(evaluation);
+      const notes = buildTestNotebookEntries(stamped);
+      for (const n of notes) {
+        addNotebook(n);
+      }
       setLastTest(stamped);
       const run =
         stamped.trailRunNumber != null ? `run #${stamped.trailRunNumber}` : "run";
-      if (notesFiled === 0) {
-        toast.error(
-          `Sheath ${run} · ${stamped.overallPercent}% ${stamped.verdict} — 0 notes filed`,
-        );
-      } else {
-        toast.success(
-          `Sheath ${run} · ${stamped.overallPercent}% ${stamped.verdict} · ${notesFiled} notes filed`,
-        );
-      }
+      toast.success(
+        `Sheath ${run} · ${stamped.overallPercent}% ${stamped.verdict} · trail + notes`,
+      );
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Test failed";
       toast.error(msg);

@@ -147,14 +147,6 @@ export const OPEN_SOURCE: OpenSourceEntry[] = [
     visibility: "public",
   },
   {
-    id: "christman-ai-compound",
-    name: "THE-CHRISTMAN-AI-COMPOUND",
-    role: "99 recorded specialist blueprints. Source of the Athanor Fleet yard. Clinical stack / Constance Care nodes.",
-    github: "https://github.com/EverettNC/THE-CHRISTMAN-AI-COMPOUND.git",
-    license: "See repo",
-    visibility: "public",
-  },
-  {
     id: "athanor",
     name: "THE ATHANOR",
     role: "This compound. Hardware + Fleet 112 + papers.",

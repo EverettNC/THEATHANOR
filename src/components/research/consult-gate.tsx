@@ -15,6 +15,7 @@ import {
 } from "@/lib/research/consult-gate";
 import { ReadButton } from "@/components/research/read-aloud";
 import { TalkMic } from "@/components/research/talk-mic";
+import {
   bytesLabel,
   isReadableSource,
   kindFromFile,
@@ -25,6 +26,7 @@ import { blobToCritiqueJpeg } from "@/lib/research/read-photo";
 import { runFloorReply, runOneFloorCritique } from "@/lib/research/floor-critique";
 import { defaultChamber } from "@/lib/research/streams";
 import { useConductorStore } from "@/lib/conductor/store";
+import {
   allPresenters,
   houseStartup,
   useSponsoredStartups,
@@ -52,12 +54,6 @@ export function ConsultGate() {
   const castVote = useConsultGate((s) => s.castVote);
   const decide = useConsultGate((s) => s.decide);
 
-  const recorded = useSponsoredStartups((s) => s.startups);
-  const addStartup = useSponsoredStartups((s) => s.addStartup);
-  const presenters = allPresenters(recorded);
-  const [startupId, setStartupId] = useState(houseStartup().id);
-  const [newName, setNewName] = useState("");
-  const [newLine, setNewLine] = useState("");
   const recorded = useSponsoredStartups((s) => s.startups);
   const addStartup = useSponsoredStartups((s) => s.addStartup);
   const presenters = allPresenters(recorded);
@@ -521,7 +517,6 @@ function PresentationView({
   const throughN = votes.filter((v) => v.vote === "through").length;
   const killN = votes.filter((v) => v.vote === "kill").length;
   const holdN = votes.filter((v) => v.vote === "hold").length;
-  const holdN = votes.filter((v) => v.vote === "hold").length;
   const desks = EXPERTS.map((e) => critiques.find((c) => c.expertId === e.id) ?? null);
   const floorSpeech = desks
     .filter((c): c is FloorCritique => Boolean(c?.content))
@@ -535,7 +530,6 @@ function PresentationView({
     <article className="space-y-4">
       <div>
         <p className="font-mono text-[10px] uppercase text-fg-subtle">{row.verdict}</p>
-        <p className="text-xs text-teal">{row.startupName ?? "Christman house"}</p>
         <p className="text-xs text-teal">{row.startupName ?? "Christman house"}</p>
         <h2 className="font-display text-xl font-semibold text-fg">{row.title}</h2>
         {row.notes ? <p className="mt-1 text-sm text-fg-muted">{row.notes}</p> : null}
@@ -816,5 +810,89 @@ function SpecialistDesk({
         </Button>
       </div>
     </article>
+  );
+}
+
+function ArtifactView({ art }: { art: ConsultArtifact }) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [html, setHtml] = useState<string | null>(null);
+
+  useEffect(() => {
+    let revoke: string | null = null;
+    let dead = false;
+    void vaultGet(art.id).then(async (blob) => {
+      if (!blob || dead) return;
+      if (art.kind === "html" || art.kind === "code" || isReadableSource(art.name, art.mime, art.kind)) {
+        setHtml(await blob.text());
+        return;
+      }
+      const u = URL.createObjectURL(blob);
+      revoke = u;
+      setUrl(u);
+    });
+    return () => {
+      dead = true;
+      if (revoke) URL.revokeObjectURL(revoke);
+    };
+  }, [art.id, art.kind]);
+
+  const meta = useMemo(() => {
+    const dim = art.width && art.height ? `${art.width}×${art.height}` : art.mime;
+    return `${art.name} · ${dim} · ${bytesLabel(art.bytes)} · full quality`;
+  }, [art]);
+
+  if (art.kind === "image" && url) {
+    return (
+      <figure className="space-y-1">
+        <img src={url} alt={art.name} className="max-w-full border border-line" />
+        <figcaption className="font-mono text-[11px] text-fg-subtle">{meta}</figcaption>
+      </figure>
+    );
+  }
+  if (art.kind === "video" && url) {
+    return (
+      <figure className="space-y-1">
+        <video src={url} controls className="max-h-[70vh] w-full bg-void" />
+        <figcaption className="font-mono text-[11px] text-fg-subtle">{meta}</figcaption>
+      </figure>
+    );
+  }
+  if (art.kind === "audio" && url) {
+    return (
+      <figure className="space-y-1">
+        <audio src={url} controls className="w-full" />
+        <figcaption className="font-mono text-[11px] text-fg-subtle">{meta}</figcaption>
+      </figure>
+    );
+  }
+  if (art.kind === "html" && html != null) {
+    return (
+      <figure className="space-y-1">
+        <iframe
+          title={art.name}
+          sandbox="allow-scripts"
+          srcDoc={html}
+          className="h-[70vh] w-full border border-line bg-void"
+        />
+        <figcaption className="font-mono text-[11px] text-fg-subtle">{meta}</figcaption>
+      </figure>
+    );
+  }
+  if ((art.kind === "code" || isReadableSource(art.name, art.mime, art.kind)) && html != null) {
+    return (
+      <figure className="space-y-1">
+        <pre className="max-h-[28rem] overflow-auto border border-line bg-void p-3 font-mono text-[11px] leading-relaxed text-fg-2">
+          {html}
+        </pre>
+        <figcaption className="font-mono text-[11px] text-fg-subtle">{meta}</figcaption>
+      </figure>
+    );
+  }
+
+  return (
+    <p className="rounded-lg border border-line bg-panel-2 px-3 py-2 text-xs text-fg-muted">
+      {meta}
+      {!url && art.kind !== "html" ? " · loading full file…" : ""}
+    </p>
   );
 }

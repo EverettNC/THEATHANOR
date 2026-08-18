@@ -55,7 +55,6 @@ I (the agent) own the **map and the clean cut**. You own **direction and product
 |------|----------------|------|
 | **Kids · beings · Sanctuary · Forge** | **Christman AI Stack** | **http://localhost:3000/** |
 | **112-berth test / train** | **Athanor Fleet** | `http://localhost:8080/fleet` |
-| **112-berth test / train** | **Athanor Fleet** | `http://localhost:8080/fleet` |
 | **99 recorded blueprints** | **THE-CHRISTMAN-AI-COMPOUND** | `~/THE-CHRISTMAN-AI-COMPOUND` |
 | Sheath product / dims / patent | **Athanor** | `http://localhost:8080/sheath` |
 | Mind–body tests | **Athanor** | `http://localhost:8080/integration` |

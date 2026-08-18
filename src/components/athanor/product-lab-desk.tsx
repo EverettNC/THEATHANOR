@@ -344,9 +344,6 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
                     {s.third ? (
                       <p className="mt-1 text-xs leading-snug text-fg-muted">{s.third}</p>
                     ) : null}
-                    {s.third ? (
-                      <p className="mt-1 text-xs leading-snug text-fg-muted">{s.third}</p>
-                    ) : null}
                   </div>
                 ) : null}
                 {s.requiredNext.filter((n) => !/research option/i.test(n)).length > 0 && (
@@ -547,16 +544,6 @@ export function ProductLabDesk({
             <Button type="button" size="sm" variant="secondary" onClick={buildOne}>
               <Hammer className="h-3.5 w-3.5" />
               {firstArticle ? "Rebuild first article" : "Build one · left-arm zone"}
-            </Button>
-            <Button type="button" size="sm" variant="accent" onClick={testQejc}>
-              <FlaskConical className="h-3.5 w-3.5" />
-              Put testers on QEJC-01
-            </Button>
-            <Button type="button" size="sm" variant="accent" onClick={workSolutions}>
-              <Sparkles className="h-3.5 w-3.5" />
-              {solutionPending
-                ? `Work solutions · ${SOLUTIONS.filter((s) => !stampedIds.has(s.id)).length} unstamped`
-                : "Solutions stamped"}
             </Button>
             <Button type="button" size="sm" variant="accent" onClick={testQejc}>
               <FlaskConical className="h-3.5 w-3.5" />

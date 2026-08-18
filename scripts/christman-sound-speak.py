@@ -105,10 +105,6 @@ def main() -> int:
             voice = args[i + 1]
             i += 2
             continue
-        if args[i] == "--voice" and i + 1 < len(args):
-            voice = args[i + 1]
-            i += 2
-            continue
         positional.append(args[i])
         i += 1
     text = " ".join(positional).strip() or os.environ.get("SPEAK_TEXT", "").strip()

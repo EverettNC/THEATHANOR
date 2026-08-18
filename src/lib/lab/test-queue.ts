@@ -26,7 +26,7 @@ export { FAMILY_LABEL };
 export function runDeskJob(id: DeskJobId): LabEvaluation {
   const entry = getCatalogEntry(id);
   if (!entry) throw new Error(`Unknown desk job: ${id}`);
-  return recordLabRun(entry.run()).evaluation;
+  return recordLabRun(entry.run());
 }
 
 export function catalogIdFromPartNumber(partNumber: string): DeskJobId | null {
@@ -35,11 +35,11 @@ export function catalogIdFromPartNumber(partNumber: string): DeskJobId | null {
   const mpn = raw.toUpperCase();
   const sheath = mpn.match(/^SHEATH-A1-P([1-4])$/);
   if (sheath) return `sheath-p${sheath[1]}`;
-  if (mpn === "QEJC-01" || mpn.startsWith("QEJC")) return "qejc-01";
   if (mpn.startsWith("STARDUST-FA-")) return "stardust-fa-arm-l";
+  if (mpn === "QEJC-01" || mpn.startsWith("QEJC")) return "qejc-01";
   if (mpn.startsWith("SYS-")) {
     const id = `sys-${mpn.replace(/^SYS-/, "").toLowerCase().replace(/_/g, "-")}`;
-    return PRODUCT_CATALOG.some((e) => e.id === id) ? id : null;
+    return PRODUCT_CATALOG.some((e) => e.id === id) ? id : id;
   }
   const star = mpn.match(/^STARDUST-(.+)$/);
   if (star) return `stardust-${star[1].toLowerCase()}`;
@@ -47,7 +47,7 @@ export function catalogIdFromPartNumber(partNumber: string): DeskJobId | null {
   return PRODUCT_CATALOG.some((e) => e.id === id) ? id : null;
 }
 
-/** Latest stamp per catalog product. Repeats do not count twice. */
+/** Unique catalog products already on the trail. Repeats do not count twice. */
 export function stampedCatalogIds(history: LabEvaluation[]): Set<DeskJobId> {
   const seen = new Set<DeskJobId>();
   for (const ev of history) {

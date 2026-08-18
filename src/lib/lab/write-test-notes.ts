@@ -91,15 +91,6 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
       ? ev.panelPrescription.map((p) => `- ${p}`).join("\n")
       : "- none — every role cleared 95%",
     ``,
-    `## Panel USE THIS (foreman board)`,
-    `When fit is under paper, every role must prescribe — education, not a shrug.`,
-    (ev.panelPrescription?.length
-      ? ev.panelPrescription.map((p) => `- ${p}`).join("\n")
-      : ev.specialistScores
-          .filter((s) => (s.recommendations?.length ?? 0) > 0)
-          .map((s) => `- **${s.shortTitle}** (${s.score}%): ${s.recommendations![0]}`)
-          .join("\n")) || "- (none — all roles at paper line or prescriptions missing)",
-    ``,
     `## Panel scores`,
     ...ev.specialistScores.map(
       (s) =>
@@ -207,11 +198,6 @@ export function buildTestNotebookEntries(ev: LabEvaluation): NotebookWrite[] {
             .map((n) => `- ${n}`)
             .join("\n") || "- (none)"
         : "- (none)",
-      ``,
-      `## USE THIS (prescription)`,
-      s.recommendations?.length
-        ? s.recommendations.map((r) => `- ${r}`).join("\n")
-        : "- (role did not leave a prescription — incomplete education)",
     ].join("\n");
 
     entries.push({

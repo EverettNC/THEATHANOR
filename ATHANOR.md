@@ -33,9 +33,6 @@ Compound where tech meets the crucible.
 **Fleet Division** (112 berths · test + DuPage train) — full canon:
 [`docs/architecture/FLEET_DIVISION.md`](docs/architecture/FLEET_DIVISION.md)
 
-**Fleet Division** (112 berths · test + DuPage train) — full canon:
-[`docs/architecture/FLEET_DIVISION.md`](docs/architecture/FLEET_DIVISION.md)
-
 **Robotics Division** (physical infrastructure & integration) — full canon:
 [`docs/architecture/ROBOTICS_DIVISION.md`](docs/architecture/ROBOTICS_DIVISION.md)
 
@@ -43,7 +40,7 @@ Compound where tech meets the crucible.
 
 **Stardust Matrix** — physical energy web of the chassis; readiness; energy apportionment; wear dispersed.
 
-**Micro-pneumatics** — muscle at the joints (proximity principle). Sensory edge — Silicon Cochlea · Christman_Sound · OpenSmell · AlphaWolf Pulse Tether (clinical peripheral). Product Lab equipment bay: `/lab`.
+**Micro-pneumatics** — muscle at the joints (proximity principle). Sensory edge — Silicon Cochlea · Christman_Sound · OpenSmell.
 
 **Integration** — cognitive-physical bridge under test (T1–T7).
 

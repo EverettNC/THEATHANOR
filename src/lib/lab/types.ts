@@ -48,11 +48,7 @@ export const VERDICT_THRESHOLDS = {
   safetyForcesHold: true,
   cautionMinOverall: 55,
   holdMinOverall: 40,
-  /**
-   * Foreman law (Everett): under this score a specialist MUST return
-   * three options. They keep testing until a product clears this bar.
-   * Do not invent measurements to manufacture the number.
-   */
+  /** Below this, a specialist must return three options to test — never a gap list alone */
   mustPrescribeBelow: 95,
 } as const;
 
@@ -98,17 +94,11 @@ export interface SpecialistScore {
    * Shown in a separate "offerings" area — not mixed into score findings.
    */
   researchOptions?: string[];
-  /**
-   * When score is below PROCEED paper line, this role MUST say what to use next.
-   * Foreman rule: a low score without a prescription is incomplete work.
-   * Design / architecture only — not invented measured coupons.
-   */
-  recommendations?: string[];
-  /** OPTION 1 — architecture / class. Not a measured coupon. */
+  /** Option 1 — architecture / class. Not invented measurements. */
   workingPath?: string;
-  /** OPTION 2 */
+  /** Option 2 if the first is blocked */
   alternate?: string;
-  /** OPTION 3 */
+  /** Option 3 — required when under mustPrescribeBelow */
   third?: string;
 }
 
@@ -129,10 +119,7 @@ export interface LabEvaluation {
    * score, blockers, and required-next gaps. This is what they are proposing.
    */
   offerings?: SpecialistOffering[];
-  /**
-   * Foreman board: when fit < proceed-paper, the panel must leave a USE THIS list.
-   * Aggregated from each role’s recommendations — education with a score, not a score alone.
-   */
+  /** Panel-level USE THIS lines (roles under mustPrescribeBelow) */
   panelPrescription?: string[];
   /** Weighted overall 0–100 — “will this work for us” */
   overallPercent: number;
@@ -178,19 +165,6 @@ export interface LabEvaluation {
   trailPriorVerdict?: Verdict;
   /** Fit delta vs prior same subject (percentage points) */
   trailFitDelta?: number;
-
-  /* ── Filed specialist notes (trail is source of truth) ── */
-  /** Snapshot of notebook entries written for this run — never drop these */
-  filedNotes?: Array<{
-    title: string;
-    body: string;
-    tags: string[];
-    expertId?: ExpertId;
-  }>;
-  notesFiledAt?: number;
-  notesFiledCount?: number;
-  /** Ids returned when notes were written into intelligence notebook */
-  notebookNoteIds?: string[];
 }
 
 export const CATEGORY_LABELS: Record<ProductCategory, string> = {

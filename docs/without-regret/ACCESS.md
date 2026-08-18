@@ -32,8 +32,7 @@ EverettNC/THEATHANOR
 JSON. Keys: `products` · `tests` · `sessions` (briefs) · `notebook` · `activeSessionId` · `updatedAt`.
 
 - **Working** on the desk = a brief, test, or note filed in the last two hours.
-- Last desk write before this publish: **2026-08-16** — 3 products, 6 tests, 2 briefs, 16 notes (Niveus drop + demo tests).  
-- **2026-08-18** — Quantum-Entangled Joint Compressors™ claimed on this desk for trademarking (product `wr-qejc-2026-08-18`). 4 products, 17 notes.
+- Last desk write before this publish: **2026-08-16** — 3 products, 6 tests, 2 briefs, 16 notes (Niveus drop + demo tests).
 
 ---
 
