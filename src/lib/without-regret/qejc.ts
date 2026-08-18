@@ -217,7 +217,7 @@ export const GATE_MEANS: Record<string, string> = {
 export const QEJC_GATES = [
   {
     kind: "materials",
-    lead: "Kai Nakamura",
+    lead: "Forge",
     title: "Housing / bladder / seal stack",
     status: "conditional",
     metrics: [
@@ -229,7 +229,7 @@ export const QEJC_GATES = [
   },
   {
     kind: "mechanical",
-    lead: "Elena Voss",
+    lead: "Forge",
     title: "Joint load path & compressor mount",
     status: "conditional",
     metrics: [
@@ -241,7 +241,7 @@ export const QEJC_GATES = [
   },
   {
     kind: "wear",
-    lead: "Kai Nakamura",
+    lead: "Canon",
     title: "Cycle, leak, and pair drift",
     status: "conditional",
     metrics: [
@@ -253,7 +253,7 @@ export const QEJC_GATES = [
   },
   {
     kind: "environmental",
-    lead: "Rina Okonkwo",
+    lead: "Warden",
     title: "Temp, humidity, stored air",
     status: "conditional",
     metrics: [
@@ -265,7 +265,7 @@ export const QEJC_GATES = [
   },
   {
     kind: "manufacturability",
-    lead: "Rina Okonkwo",
+    lead: "Forge",
     title: "Pair DFM & service split",
     status: "fail",
     metrics: [
@@ -277,7 +277,7 @@ export const QEJC_GATES = [
   },
   {
     kind: "electrical",
-    lead: "Felix Ortega",
+    lead: "Forge",
     title: "Valve drive & pair sync line",
     status: "conditional",
     metrics: [
@@ -289,7 +289,7 @@ export const QEJC_GATES = [
   },
   {
     kind: "safety",
-    lead: "Mara Chen",
+    lead: "Vesper",
     title: "Pressure, stored energy, fail-safe",
     status: "conditional",
     metrics: [
