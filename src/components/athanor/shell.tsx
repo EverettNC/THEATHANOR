@@ -189,20 +189,6 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Hands-free
-      </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Hands-free">
-        {HANDS_FREE.map((item) => (
-          <NavLink
-            key={item.to}
-            {...item}
-            active={isActive(item.to)}
-            onClick={() => setOpen(false)}
-          />
-        ))}
-      </nav>
-
-      <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
         Hands-free · Foundry
       </p>
       <nav className="flex flex-col gap-0.5" aria-label="Hands-free and Foundry">

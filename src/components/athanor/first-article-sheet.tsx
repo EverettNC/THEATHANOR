@@ -10,9 +10,6 @@ import {
   evaluationToSpeechText,
   firstArticleSpeechText,
 } from "@/lib/lab/speak";
-  evaluationToSpeechText,
-  firstArticleSpeechText,
-} from "@/lib/lab/speak";
 
 export function FirstArticleSheet({
   lock,

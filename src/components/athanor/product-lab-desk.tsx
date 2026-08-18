@@ -9,7 +9,6 @@ import {
   FlaskConical,
   Hammer,
   Sparkles,
-  Sparkles,
   ShieldX,
   XCircle,
 } from "lucide-react";
@@ -21,6 +20,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { evaluateProduct } from "@/lib/lab/evaluate";
 import { useProductLabStore } from "@/lib/lab/store";
 import { buildTestNotebookEntries } from "@/lib/lab/write-test-notes";
+import {
   CATEGORY_LABELS,
   TARGET_LABELS,
   emptyIntake,
@@ -37,17 +37,14 @@ import { PrescriptionBlock } from "@/components/athanor/prescription-block";
 import { FirstArticleSheet } from "@/components/athanor/first-article-sheet";
 import { stampFirstArticle } from "@/lib/lab/first-article";
 import { SOLUTIONS } from "@/lib/lab/solutions";
-  catalogIdFromPartNumber,
-  nextSolutionJob,
-  runDeskJob,
-  stampedCatalogIds,
-} from "@/lib/lab/test-queue";
+import {
   catalogIdFromPartNumber,
   nextSolutionJob,
   runDeskJob,
   stampedCatalogIds,
 } from "@/lib/lab/test-queue";
 import { ReadButton } from "@/components/research/read-aloud";
+import {
   centralLabSpeechText,
   evaluationToSpeechText,
 } from "@/lib/lab/speak";
@@ -461,48 +458,6 @@ export function ProductLabDesk({
       stamped.trailRunNumber != null ? `#${stamped.trailRunNumber}` : "run";
     toast.success(
       `Built one · ${run} · ${stamped.overallPercent}% ${stamped.verdict}`,
-    );
-  }
-
-  function testQejc() {
-    setError(null);
-    const stamped = runDeskJob("qejc-01");
-    setIntake(stamped.intake);
-    setResult(stamped);
-    const run =
-      stamped.trailRunNumber != null ? `#${stamped.trailRunNumber}` : "run";
-    toast.success(
-      `QEJC-01 · ${run} · ${stamped.overallPercent}% ${stamped.verdict} · under 95% files three options`,
-    );
-  }
-
-  const stampedIds = stampedCatalogIds(history);
-  const solutionPending = nextSolutionJob(stampedIds);
-  const latestBySolution = new Map(
-    history.flatMap((ev) => {
-      const id = catalogIdFromPartNumber(ev.intake.partNumber);
-      return id ? ([[id, ev]] as const) : [];
-    }),
-  );
-
-  function workSolutions() {
-    setError(null);
-    const done = stampedCatalogIds(useProductLabStore.getState().history);
-    const pending = SOLUTIONS.filter((s) => !done.has(s.id));
-    if (pending.length === 0) {
-      toast.message("All six system packages already stamped. Re-run only if the package changes.");
-      return;
-    }
-    let last = null as LabEvaluation | null;
-    for (const spec of pending) {
-      last = runDeskJob(spec.id);
-    }
-    if (last) {
-      setIntake(last.intake);
-      setResult(last);
-    }
-    toast.success(
-      `Stamped ${pending.length} system package${pending.length === 1 ? "" : "s"} the market does not sell as a kit.`,
     );
   }
 
