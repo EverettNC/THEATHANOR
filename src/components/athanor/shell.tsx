@@ -43,7 +43,7 @@ const ROBOTICS = [
   { to: "/sheath", label: "The Sheath", icon: Shield },
   { to: "/stardust", label: "Stardust", icon: Sparkles },
   { to: "/lab", label: "Product Lab", icon: FlaskConical },
-  { to: "/team", label: "Test crew", icon: Users },
+  { to: "/team", label: "Inspectors", icon: Users },
   { to: "/trail", label: "Test trail", icon: GitBranch },
 ] as const;
 
