@@ -545,10 +545,12 @@ export function ProductLabDesk({
               <Hammer className="h-3.5 w-3.5" />
               {firstArticle ? "Rebuild first article" : "Build one · left-arm zone"}
             </Button>
+{!central ? (
             <Button type="button" size="sm" variant="accent" onClick={testQejc}>
               <FlaskConical className="h-3.5 w-3.5" />
               Put testers on QEJC-01
             </Button>
+            ) : null}
             <Button type="button" size="sm" variant="accent" onClick={workSolutions}>
               <Sparkles className="h-3.5 w-3.5" />
               {solutionPending

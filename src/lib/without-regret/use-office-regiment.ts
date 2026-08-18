@@ -28,6 +28,11 @@ function flushVault() {
 }
 
 export function useOfficeRegiment() {
+  const DUTY_PAUSED = true; // tab freeze. Vault stays. Turn back on when Everett says.
+  if (DUTY_PAUSED) {
+    return { last: null, error: null, open: countUnderBar(), onDuty: false as const };
+  }
+
   const [last, setLast] = useState<RegimentTick | null>(null);
   const [error, setError] = useState<string | null>(null);
   const open = countUnderBar();

@@ -168,7 +168,7 @@ export function WithoutRegretDesk() {
           <Badge variant="warn">Without Regret</Badge>
           <Badge variant="accent">This lab only</Badge>
           <Badge variant={clockTone(deskState)}>{clockLabel(deskState)}</Badge>
-          <Badge variant="success">On duty</Badge>
+          {regiment.onDuty ? <Badge variant="success">On duty</Badge> : <Badge variant="warn">Duty paused</Badge>}
         </div>
         <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">Without Regret</h1>
         <p className="max-w-3xl text-base leading-relaxed text-fg-muted">

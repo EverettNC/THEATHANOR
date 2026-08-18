@@ -93,12 +93,44 @@ function NavLink({
   );
 }
 
+function doorOf(pathname: string): "central" | "without-regret" | "floor" | "other" {
+  if (pathname === "/without-regret" || pathname.startsWith("/without-regret/")) {
+    return "without-regret";
+  }
+  if (pathname === "/floor" || pathname.startsWith("/floor/")) return "floor";
+  if (
+    pathname === "/" ||
+    pathname.startsWith("/lab") ||
+    pathname.startsWith("/team") ||
+    pathname.startsWith("/trail") ||
+    pathname.startsWith("/robotics") ||
+    pathname.startsWith("/sheath") ||
+    pathname.startsWith("/stardust")
+  ) {
+    return "central";
+  }
+  return "other";
+}
+
 export function AthanorShell({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
+  const door = doorOf(pathname);
 
   const isActive = (to: string, exact?: boolean) =>
     exact ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
+
+  const primary =
+    door === "central"
+      ? PRIMARY.filter((i) => i.to === "/")
+      : door === "without-regret"
+        ? PRIMARY.filter((i) => i.to === "/without-regret")
+        : door === "floor"
+          ? PRIMARY.filter((i) => i.to === "/floor")
+          : PRIMARY;
+  const showRobotics = door === "central" || door === "other";
+  const showIntel = door === "other";
+  const foundry = door === "other" ? FOUNDRY_RACK : FOUNDRY_RACK.filter((i) => i.to === "/conductor");
 
   const nav = (
     <>
@@ -119,10 +151,10 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </a>
 
       <p className="mb-2 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Labs
+        {door === "central" ? "Central Lab" : door === "without-regret" ? "Without Regret" : door === "floor" ? "The Floor" : "Labs"}
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Labs">
-        {PRIMARY.map((item) => (
+      <nav className="flex flex-col gap-0.5" aria-label="This door">
+        {primary.map((item) => (
           <NavLink
             key={item.to}
             {...item}
@@ -132,10 +164,12 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
         ))}
       </nav>
 
+      {showRobotics ? (
+        <>
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Robotics Division
+        Robotics
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Robotics Division">
+      <nav className="flex flex-col gap-0.5" aria-label="Robotics">
         {ROBOTICS.map((item) => (
           <NavLink
             key={item.to}
@@ -145,7 +179,11 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
           />
         ))}
       </nav>
+        </>
+      ) : null}
 
+      {showIntel ? (
+        <>
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
         Intelligence Division
       </p>
@@ -159,12 +197,14 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
           />
         ))}
       </nav>
+        </>
+      ) : null}
 
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Hands-free · Foundry
+        Conductor
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Hands-free and Foundry">
-        {FOUNDRY_RACK.map((item) => (
+      <nav className="flex flex-col gap-0.5" aria-label="Conductor">
+        {foundry.map((item) => (
           <NavLink
             key={item.to}
             {...item}
