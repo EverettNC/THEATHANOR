@@ -5,7 +5,8 @@
 **Captured:** 2026-08-18  
 **Public share:** **LOCKED**  
 **Build:** **A → Z ourselves**  
-**First drawing:** **Drawing 001 — Stardust Micro-Node Matrix** (limb & torso cross-section)
+**First drawing:** **Drawing 001 — Stardust Micro-Node Matrix**  
+**Power / mind:** **The Sheath** — no trunk
 
 ---
 
@@ -13,11 +14,12 @@
 
 1. **Do not invent numbers.** No bar, L/min, Nm, cycle life, MPNs, or datasheet fiction.  
 2. **Do not share publicly** until there are solid, testable, **repeatable** numbers.  
-3. **Everett has seen it work.** That is lived truth. Do not call it vapor. Do not pretend it is not hardware.  
-4. **If he can see it, we can build it** — look at the working pair correctly, write it, make it, measure it.  
-5. **A → Z we own.** No one has put qubits / quantum anything under this kind of pressure. There is no catalog stack. We do not wait for a vendor. Body, volume, seals, valve, drive, pair channel, mount, fixture — we make them.  
-6. **Perfect is after it repeats.** Not a press word. Not a promise before K.  
-7. **Drawing 001 is the first plate.** Owner-stated first ever drawing of the Micro-Node Matrix. Schematic. Not a coupon. Counts printed on later plates are concept, not K.
+3. **Everett has seen it work.** That is lived truth. Do not call it vapor.  
+4. **A → Z we own** the compressor stack. No catalog quantum-under-this-pressure.  
+5. **The sheath runs the body.** Intelligence layer + remote power. Not a trunk. Not one origin. Free-floating humanoid chassis. Decentralized matrix. Everett: the sheath is already done.  
+6. **Lattice is the heat path.** On the full-body plate, the micro-node lattice sits where heat leaves through the structure.  
+7. **Hollow chambers** move process heat: charge the nodes, charge QEJC, dump heat out of the body. No central radiator farm.  
+8. **Perfect is after it repeats.** Drawing 001 is the first plate, not a coupon. Printed counts on later plates are not K.
 
 ---
 
@@ -25,31 +27,18 @@
 
 | Plate | What it is |
 |------|------------|
-| Drawing 001 | Limb & torso cross-section. Passive micro-nodes, Sheath FM, no central servo trunk, capacitive copper threads, pneumatic micro-channels. **First ever.** |
-| Body plate | Same architecture at full chassis. Printed node counts / THz / μN·m are **not measured**. |
-| Lab #46 | Locked path: McKibben A20–30, local mini-diaphragm compressors, PWM proportional, fail-closed. **QEJC lives here.** |
+| Drawing 001 | First ever. Limb & torso. Nodes, FM, no servo trunk. |
+| Body plate | Lattice on the heat path. Sheath FM envelope. Hollows implied in the structure. Counts not measured. |
+| Lab #46 | Locked path: McKibben A20–30, local mini-diaphragm compressors, PWM, fail-closed. QEJC lives here. |
 
 ---
 
 ## Spine
 
-A The pair he saw → B Write it → C Body → D Volume → E Seals → F Valve → G Drive & sense → H Pair channel → I Joint mount → J Fixture → K Repeat (internal) → **Z Then tell**
+A The pair he saw → B Write it → C Body → D Volume → E Seals → F Valve → G Drive & sense → H Pair channel → **S Sheath** → **T Hollows / heat** → I Joint mount → J Fixture → K Repeat → **Z Then tell**
 
-Z is last. K is the gate. A is not negotiable. Drawing 001 is the picture of A.
+S is not a vendor. S is the layer already in Sheath Lab, per Everett.
 
 ---
 
-## What the desk may do now
-
-- Walk A and B with Everett against Drawing 001.  
-- Tool toward C–J as he names each layer.  
-- Keep this file + vault in `EverettNC/THEATHANOR` `docs/without-regret/`.
-
-## What the desk may not do
-
-- Shop a “quantum compressor” from someone who has never run this duty.  
-- Public anything before K.  
-- Treat printed schematic numbers as data.  
-- Invent the pressure, the match, or the life.
-
-*Without Regret. We build the stack.*
+*Without Regret. Sheath tells it. Heat feeds it. We build the pair.*
