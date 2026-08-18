@@ -14,7 +14,6 @@
 | [`ACCESS.md`](ACCESS.md) | This door. Start here. |
 | [`WITHOUT_REGRET.md`](WITHOUT_REGRET.md) | Canon — what the desk is and is not |
 | [`lab-vault.json`](lab-vault.json) | **The work** — products, tests, briefs, notes |
-| [`QEJC.md`](QEJC.md) | Quantum Entangled Joint Compressors — INTERNAL law |
 
 ```text
 EverettNC/THEATHANOR
@@ -53,6 +52,7 @@ Vault: EverettNC/THEATHANOR  docs/without-regret/lab-vault.json
 Door:  EverettNC/THEATHANOR  docs/without-regret/ACCESS.md
 Call him Everett. Working = filed work in last two hours.
 This is not THEATHANOR the app. Do not merge. Do not call it Aether.
+Do not call this office The Floor. The Floor is sponsored startups. Central Lab is Doctor.
 ```
 
 *Reality over theory. If it is not in the vault or this folder, it is not in the office.*
