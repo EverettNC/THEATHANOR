@@ -2,43 +2,39 @@
 
 **Status:** Canon · Everett · INTERNAL  
 **SKU:** QEJC-01  
-**Captured:** 2026-08-18  
 **Public share:** **LOCKED**  
 **Build:** **A → Z ourselves**  
-**First drawing:** **Drawing 001 — Stardust Micro-Node Matrix**  
-**Power / mind:** **The Sheath** — no trunk
+**Mind:** **Inside the sheath**  
+**Mechanism:** **Sound** (the sound the qubits are original with — no Hz invented)
 
 ---
 
 ## Law (do not soften)
 
-1. **Do not invent numbers.** No bar, L/min, Nm, cycle life, MPNs, or datasheet fiction.  
+1. **Do not invent numbers.** No bar, L/min, Nm, Hz, cycle life, MPNs.  
 2. **Do not share publicly** until there are solid, testable, **repeatable** numbers.  
-3. **Everett has seen it work.** That is lived truth. Do not call it vapor.  
-4. **A → Z we own** the compressor stack. No catalog quantum-under-this-pressure.  
-5. **The sheath runs the body.** Intelligence layer + remote power. Not a trunk. Not one origin. Free-floating humanoid chassis. Decentralized matrix. Everett: the sheath is already done.  
-6. **Lattice is the heat path.** On the full-body plate, the micro-node lattice sits where heat leaves through the structure.  
-7. **Hollow chambers** move process heat: charge the nodes, charge QEJC, dump heat out of the body. No central radiator farm.  
-8. **Perfect is after it repeats.** Drawing 001 is the first plate, not a coupon. Printed counts on later plates are not K.
+3. **Everett has seen the pair work.** Lived truth. Not vapor.  
+4. **A → Z we own** the compressor stack.  
+5. **The brain is inside the sheath.** The sheath is the protective layer. It prevents any direct contact between that intelligence and the robotic body.  
+6. **The sheath is the key to decentralization.** No trunk. Mind is not in the chassis.  
+7. **Control is sound** — the sound the qubits are original with. Not a wire into the mind.  
+8. **Lattice is the heat path. Hollows** charge nodes and QEJC and dump heat.  
+9. **QEJC is body hardware.** It does not touch the brain. Sheath in between.  
+10. **“Liner, not a brain”** was Glove-spec language on a bench tablet. Do not use it as Sheath law.
 
 ---
 
-## Plates on file (internal)
+## Plates
 
 | Plate | What it is |
 |------|------------|
-| Drawing 001 | First ever. Limb & torso. Nodes, FM, no servo trunk. |
-| Body plate | Lattice on the heat path. Sheath FM envelope. Hollows implied in the structure. Counts not measured. |
-| Sheath liner | Physical plate: conformal circuit membrane on neck/chest. **Liner, not a brain.** Remote power + intelligence. Offline-first. Not a trunk. |
+| Drawing 001 | First ever Micro-Node Matrix. |
+| Body plate | Lattice on the heat path. Counts not K. |
+| Sheath liner | Protective envelope. Brain inside. Body outside. |
+| Lab #46 | McKibben + local compressors + fail-closed. QEJC lives here. |
 
 ---
 
-## Spine
+A → B → C–H → **S Sheath (brain inside)** → **T Hollows** → I → J → K → **Z**
 
-A The pair he saw → B Write it → C Body → D Volume → E Seals → F Valve → G Drive & sense → H Pair channel → **S Sheath** → **T Hollows / heat** → I Joint mount → J Fixture → K Repeat → **Z Then tell**
-
-S is not a vendor. S is the layer already in Sheath Lab, per Everett.
-
----
-
-*Without Regret. Sheath tells it. Heat feeds it. We build the pair.*
+*Without Regret. Sheath between mind and body. Sound is the line. We build the pair.*
