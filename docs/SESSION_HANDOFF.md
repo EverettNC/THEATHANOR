@@ -151,3 +151,12 @@ Sheath still HOLD on isolation FA + FM auth OPEN; power Closure arithmetic close
 ---
 
 *Trail is the record. Offerings are the proposals. Score is the gate. Live prose is Research. Reality over theory.*
+
+---
+
+## Private office (Without Regret)
+
+Grok terminals: **`docs/without-regret/ACCESS.md`**.  
+Vault (the work): **`docs/without-regret/lab-vault.json`**.  
+This is Everett's private board. **Not** this app. Do not merge over THEATHANOR `/src`.
+
