@@ -49,6 +49,7 @@ import {
   evaluationToSpeechText,
 } from "@/lib/lab/speak";
 import { EXPERTS } from "@/lib/research/experts";
+import { useCentralRegiment } from "@/lib/lab/use-central-regiment";
 
 function verdictMeta(v: Verdict) {
   switch (v) {
@@ -380,6 +381,7 @@ export function ProductLabDesk({
   /** Home / main room — you are already in. */
   central?: boolean;
 }) {
+  const regiment = useCentralRegiment(central);
   const [intake, setIntake] = useState<ProductIntake>(emptyIntake);
   const [result, setResult] = useState<LabEvaluation | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -508,6 +510,13 @@ export function ProductLabDesk({
               {central ? "Central Lab · you're in" : "Robotics · Product Lab"}
             </Badge>
             <Badge variant="accent">Real gate · not research theater</Badge>
+            {central ? (
+              regiment.onDuty ? (
+                <Badge variant="success">On duty</Badge>
+              ) : (
+                <Badge variant="warn">Duty paused</Badge>
+              )
+            ) : null}
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-fg md:text-4xl">
             {central ? "Central Lab" : "Product Lab"}
@@ -528,6 +537,16 @@ export function ProductLabDesk({
             </Link>
             . Conductor API key powers deeper Research consults; this gate runs even offline.
           </p>
+          {central && regiment.last ? (
+            <p className="text-xs text-fg-subtle">
+              {regiment.last.label} · {regiment.last.percent}% ·{" "}
+              {regiment.last.underBar ? "under 95" : "at bar"} ·{" "}
+              {regiment.last.options} options
+            </p>
+          ) : null}
+          {central && regiment.error ? (
+            <p className="text-xs text-amber">{regiment.error}</p>
+          ) : null}
           <div className="flex flex-wrap gap-2">
             <ReadButton
               text={
