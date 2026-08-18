@@ -273,8 +273,8 @@ export function WithoutRegretDesk() {
         <Card className="border-line bg-panel">
           <CardContent className="space-y-3 p-4 md:p-6">
             <p className="text-sm text-amber">
-              This bench is sim law. Not metal. 60/60 means the script matches the five cases. It
-              does not mean QEJC is built or ready to ship.
+              This bench is sim law. Not metal. 60/60 means the script matches the five cases.
+              It is not K. It does not become the number. The council does not take it by default.
             </p>
             <QejcBench />
           </CardContent>
