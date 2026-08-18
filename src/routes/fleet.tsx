@@ -1,6 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { pageHead } from "@/lib/athanor/page-title";
-import { pageHead } from "@/lib/athanor/page-title";
 import { useMemo, useState } from "react";
 import {
   GraduationCap,
@@ -236,9 +235,6 @@ function FleetYardPage() {
                     <Badge variant="accent">{WING_LABEL[selected.being.wing]}</Badge>
                   )}
                 </div>
-                {selected.being.division ? (
-                  <p className="text-xs text-fg-subtle">{selected.being.division}</p>
-                ) : null}
                 {selected.being.division ? (
                   <p className="text-xs text-fg-subtle">{selected.being.division}</p>
                 ) : null}

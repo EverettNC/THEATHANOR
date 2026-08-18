@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/athanor/page-title";
-import { pageHead } from "@/lib/athanor/page-title";
 import {
   Download,
   Link2,

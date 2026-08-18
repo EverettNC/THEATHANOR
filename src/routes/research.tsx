@@ -1,6 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { pageHead } from "@/lib/athanor/page-title";
-import { pageHead } from "@/lib/athanor/page-title";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ImagePlus,
@@ -15,7 +14,6 @@ import {
 } from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
 import { ConsultGate } from "@/components/research/consult-gate";
-import { ConsultGate } from "@/components/research/consult-gate";
 import { ResearchResultView } from "@/components/research/research-result-view";
 import { EXPERTS, getExpert, type ExpertId } from "@/lib/research/experts";
 import { RESEARCH_STARTERS } from "@/lib/research/knowledge";
@@ -29,8 +27,6 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
-import { TalkMic } from "@/components/research/talk-mic";
-import { speech } from "@/lib/speech";
 import { TalkMic } from "@/components/research/talk-mic";
 import { speech } from "@/lib/speech";
 import { z } from "zod";
@@ -56,7 +52,6 @@ function ResearchPage() {
   const setActiveSession = useLabStore((s) => s.setActiveSession);
   const appendMessage = useLabStore((s) => s.appendMessage);
   const deleteSession = useLabStore((s) => s.deleteSession);
-  const addNotebook = useLabStore((s) => s.addNotebook);
   const addNotebook = useLabStore((s) => s.addNotebook);
 
   const [mode, setMode] = useState<"solo" | "team" | "full">(search.mode ?? "team");
@@ -151,9 +146,6 @@ function ResearchPage() {
         content: result.summary,
         createdAt: Date.now(),
         result,
-      });
-      void speech.speak(`${result.title}. ${result.summary}`, {
-        label: `Read back ${result.title.slice(0, 40)}`,
       });
       void speech.speak(`${result.title}. ${result.summary}`, {
         label: `Read back ${result.title.slice(0, 40)}`,
@@ -412,12 +404,6 @@ function ResearchPage() {
                     setQuery((q) => (q.trim() ? `${q.trim()} ${text}` : text));
                   }}
                 />
-                <TalkMic
-                  className="sm:h-[96px]"
-                  onHeard={(text) => {
-                    setQuery((q) => (q.trim() ? `${q.trim()} ${text}` : text));
-                  }}
-                />
                 <Button
                   type="button"
                   size="lg"
@@ -478,18 +464,6 @@ function ResearchPage() {
                     <p className="text-[11px] font-medium uppercase tracking-wider text-fg-subtle">
                       Everett
                     </p>
-                    {m.photos?.length ? (
-                      <div className="mt-2 flex flex-wrap gap-2">
-                        {m.photos.map((p, i) => (
-                          <img
-                            key={`${m.id}-${i}`}
-                            src={p.dataUrl}
-                            alt={p.name}
-                            className="max-h-48 max-w-full rounded-lg border border-line object-contain"
-                          />
-                        ))}
-                      </div>
-                    ) : null}
                     {m.photos?.length ? (
                       <div className="mt-2 flex flex-wrap gap-2">
                         {m.photos.map((p, i) => (

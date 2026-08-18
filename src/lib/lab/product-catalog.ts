@@ -13,7 +13,6 @@ import {
 } from "./from-sheath-canvas";
 import { runTestFromStardust, type StardustFocus } from "./from-stardust";
 import { evaluateFirstArticle } from "./first-article";
-import { evaluateFirstArticle } from "./first-article";
 import { SOLUTIONS, evaluateSolution } from "./solutions";
 import type { ProductCategory, ProductIntake, TargetSystem } from "./types";
 import type { LabEvaluation } from "./types";
@@ -464,18 +463,6 @@ export const PRODUCT_CATALOG: CatalogEntry[] = [
   sheathJob(2, "Sheath P2 · sensory"),
   sheathJob(3, "Sheath P3 · Litz / power"),
   sheathJob(4, "Sheath P4 · field interface"),
-  {
-    id: "stardust-fa-arm-l",
-    label: "First article · Left-arm zone",
-    family: "stardust",
-    run: () => evaluateFirstArticle(),
-  },
-  ...SOLUTIONS.map((s) => ({
-    id: s.id,
-    label: s.name,
-    family: "solution" as const,
-    run: () => evaluateSolution(s.id),
-  })),
   {
     id: "stardust-fa-arm-l",
     label: "First article · Left-arm zone",

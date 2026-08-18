@@ -21,7 +21,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { evaluateProduct } from "@/lib/lab/evaluate";
 import { useProductLabStore } from "@/lib/lab/store";
 import { buildTestNotebookEntries } from "@/lib/lab/write-test-notes";
-import {
   CATEGORY_LABELS,
   TARGET_LABELS,
   emptyIntake,
@@ -38,25 +37,20 @@ import { PrescriptionBlock } from "@/components/athanor/prescription-block";
 import { FirstArticleSheet } from "@/components/athanor/first-article-sheet";
 import { stampFirstArticle } from "@/lib/lab/first-article";
 import { SOLUTIONS } from "@/lib/lab/solutions";
-import {
   catalogIdFromPartNumber,
   nextSolutionJob,
   runDeskJob,
   stampedCatalogIds,
 } from "@/lib/lab/test-queue";
-import { SOLUTIONS } from "@/lib/lab/solutions";
-import {
   catalogIdFromPartNumber,
   nextSolutionJob,
   runDeskJob,
   stampedCatalogIds,
 } from "@/lib/lab/test-queue";
 import { ReadButton } from "@/components/research/read-aloud";
-import {
   centralLabSpeechText,
   evaluationToSpeechText,
 } from "@/lib/lab/speak";
-import { EXPERTS } from "@/lib/research/experts";
 import { EXPERTS } from "@/lib/research/experts";
 
 function verdictMeta(v: Verdict) {

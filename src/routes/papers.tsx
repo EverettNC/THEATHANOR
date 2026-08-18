@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/athanor/page-title";
-import { pageHead } from "@/lib/athanor/page-title";
 import { BookOpen, FlaskConical, GraduationCap } from "lucide-react";
 import { z } from "zod";
 import { AthanorShell } from "@/components/athanor/shell";

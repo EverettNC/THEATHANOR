@@ -12,8 +12,6 @@ import { recordLabRun } from "@/lib/lab/record-lab-run";
 import type { LabEvaluation } from "@/lib/lab/types";
 import { toast } from "sonner";
 import { PrescriptionBlock } from "@/components/athanor/prescription-block";
-import { PrescriptionBlock } from "@/components/athanor/prescription-block";
-import {
   Download,
   Eye,
   EyeOff,
@@ -22,7 +20,6 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import {
   GhostButton,
   Label,
   Panel,

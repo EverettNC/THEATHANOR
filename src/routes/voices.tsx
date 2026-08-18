@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { pageHead } from "@/lib/athanor/page-title";
 import { pageHead } from "@/lib/athanor/page-title";
 import { RotateCcw, Volume2 } from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
@@ -17,10 +15,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import {
-  discoveredVoiceChoices,
-  SoundOptionsPanel,
-} from "@/components/research/sound-options";
 import {
   discoveredVoiceChoices,
   SoundOptionsPanel,

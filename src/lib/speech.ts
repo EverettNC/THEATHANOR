@@ -84,13 +84,6 @@ function ttsPrefer(): "auto" | "christman" | "neural" {
   return "auto";
 }
 
-function ttsPrefer(): "auto" | "christman" | "neural" {
-  const engine = getVoiceSettingsSnapshot().engine;
-  if (engine === "christman") return "christman";
-  if (engine === "neural") return "neural";
-  return "auto";
-}
-
 function resolveVoice(opts?: SpeakOptions): ResolvedProfile {
   const settings = getVoiceSettingsSnapshot();
   let cfg: ExpertVoiceConfig = settings.narrator;

@@ -1,9 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/athanor/page-title";
-import { pageHead } from "@/lib/athanor/page-title";
 import { useEffect, useMemo, useState } from "react";
 import { BookOpen, GraduationCap, Pause, Play } from "lucide-react";
-import { YELLOW_ZONE_LAW } from "@/lib/lab/papers";
 import { YELLOW_ZONE_LAW } from "@/lib/lab/papers";
 import { z } from "zod";
 import { toast } from "sonner";
@@ -55,10 +53,6 @@ function TrainFloorPage() {
     : sessions.find((s) => s.id === activeId && !s.endedAt);
   const onPorch = being ? porchIds.includes(being.id) : false;
   const neverPublic = being?.clientFacing === "never";
-
-  useEffect(() => {
-    if (neverPublic && kind === "test") setKind("yellow-zone");
-  }, [neverPublic, kind]);
 
   useEffect(() => {
     if (neverPublic && kind === "test") setKind("yellow-zone");
@@ -182,22 +176,6 @@ function TrainFloorPage() {
               HNDL
             </Link>
             {" · "}
-            <Link
-              to="/papers"
-              search={{ p: "opensmell" }}
-              className="text-teal underline-offset-2 hover:underline"
-            >
-              OpenSmell
-            </Link>
-            {" · "}
-            <Link
-              to="/papers"
-              search={{ p: "hndl" }}
-              className="text-teal underline-offset-2 hover:underline"
-            >
-              HNDL
-            </Link>
-            {" · "}
             <Link to="/fleet" className="text-teal underline-offset-2 hover:underline">
               Yard
             </Link>
@@ -235,12 +213,6 @@ function TrainFloorPage() {
             {onPorch ? (
               <p className="rounded-lg border border-amber/30 bg-amber-dim/40 px-3 py-2 text-sm text-amber">
                 On the front porch with Derek Senior. Restore from the yard before training.
-              </p>
-            ) : null}
-            {neverPublic ? (
-              <p className="rounded-lg border border-line bg-panel-2 px-3 py-2 text-sm text-fg-2">
-                {being?.name} is never client-side. Yellow zone only. They write the
-                journal here — not a public test.
               </p>
             ) : null}
             {neverPublic ? (

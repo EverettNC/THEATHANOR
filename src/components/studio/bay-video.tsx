@@ -12,7 +12,6 @@ import { useStudioJob } from "@/lib/studio/use-job";
 import { produceCut } from "@/lib/studio/produce";
 import { toast } from "sonner";
 import { Clapperboard, Download, Play } from "lucide-react";
-import {
   Badge,
   GhostButton,
   Label,

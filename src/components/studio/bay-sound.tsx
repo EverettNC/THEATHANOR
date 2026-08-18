@@ -18,8 +18,6 @@ import {
 } from "./ui-bits";
 import { SoundOptionsPanel } from "@/components/research/sound-options";
 import { speakChristmanSound } from "@/lib/sound/speak.server";
-import { SoundOptionsPanel } from "@/components/research/sound-options";
-import { speakChristmanSound } from "@/lib/sound/speak.server";
 
 type DiagKind = "preflight" | "tracer";
 

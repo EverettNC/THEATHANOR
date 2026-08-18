@@ -6,8 +6,6 @@ import appCss from "../styles.css?url";
 const APP_NAME = "THE ATHANOR";
 const APP_DESC =
   "THE ATHANOR — The Tower Furnace. Compound is the map. Robotics first. Intelligence below. Hands-free at the Foundry.";
-const APP_DESC =
-  "THE ATHANOR — The Tower Furnace. Compound is the map. Robotics first. Intelligence below. Hands-free at the Foundry.";
 const host = import.meta.env.VITE_PUBLIC_HOSTNAME;
 const ogImage = host
   ? `https://og.grok.me/v1/card.png?host=${encodeURIComponent(host)}&title=${encodeURIComponent(APP_NAME)}`

@@ -1,12 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/athanor/page-title";
-import { pageHead } from "@/lib/athanor/page-title";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { AthanorShell } from "@/components/athanor/shell";
 import { ReadButton } from "@/components/research/read-aloud";
 import { KNOWLEDGE } from "@/lib/research/knowledge";
-import { INTEL_SPECIALTIES, clipSpecialties } from "@/lib/intel/specialties";
 import { INTEL_SPECIALTIES, clipSpecialties } from "@/lib/intel/specialties";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -72,35 +70,6 @@ function LibraryPage() {
               className="pl-9 min-h-11"
               aria-label="Search library"
             />
-          </div>
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Clip by intelligence specialty">
-            <button
-              type="button"
-              onClick={() => setSpecialty("all")}
-              aria-pressed={specialty === "all"}
-              className={`min-h-10 rounded-full border px-3 py-1.5 text-xs font-medium ${
-                specialty === "all"
-                  ? "border-accent/40 bg-accent-dim text-accent"
-                  : "border-border bg-surface text-fg-muted hover:text-fg"
-              }`}
-            >
-              All racks
-            </button>
-            {INTEL_SPECIALTIES.map((s) => (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => setSpecialty(s.id)}
-                aria-pressed={specialty === s.id}
-                className={`min-h-10 rounded-full border px-3 py-1.5 text-xs font-medium ${
-                  specialty === s.id
-                    ? "border-accent/40 bg-accent-dim text-accent"
-                    : "border-border bg-surface text-fg-muted hover:text-fg"
-                }`}
-              >
-                {s.label.split("·")[0].trim()}
-              </button>
-            ))}
           </div>
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="Clip by intelligence specialty">
             <button

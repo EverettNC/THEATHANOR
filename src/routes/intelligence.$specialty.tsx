@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/lib/athanor/page-title";
-import { pageHead } from "@/lib/athanor/page-title";
 import { AthanorShell } from "@/components/athanor/shell";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";

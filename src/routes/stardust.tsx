@@ -24,7 +24,9 @@ import {
   runTestFromStardust,
   type StardustFocus,
 } from "@/lib/lab/from-stardust";
-import { recordLabRun } from "@/lib/lab/record-lab-run";
+import { useProductLabStore } from "@/lib/lab/store";
+import { buildTestNotebookEntries } from "@/lib/lab/write-test-notes";
+import { useLabStore } from "@/lib/research/store";
 import type { LabEvaluation } from "@/lib/lab/types";
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
@@ -53,24 +55,28 @@ function StardustPage() {
     STARDUST_REEL[0]!.id,
   );
   const activeReel = STARDUST_REEL.find((c) => c.id === reelId) ?? STARDUST_REEL[0]!;
+  const addEvaluation = useProductLabStore((s) => s.addEvaluation);
+  const firstArticle = useProductLabStore((s) => s.firstArticle);
+  const addNotebook = useLabStore((s) => s.addNotebook);
+
   const runTest = (focusOverride?: StardustFocus) => {
     const f = focusOverride ?? focus;
     setTesting(true);
     try {
-      const { evaluation: raw } = runTestFromStardust(f);
-      const { evaluation: stamped, notesFiled } = recordLabRun(raw);
+      const { evaluation } = runTestFromStardust(f);
+      const stamped = addEvaluation(evaluation);
+      const notes = buildTestNotebookEntries(stamped);
+      for (const n of notes) addNotebook(n);
       setLastTest(stamped);
       const run = stamped.trailRunNumber != null ? `#${stamped.trailRunNumber}` : "run";
       const label = `${stamped.overallPercent}% ${stamped.verdict}`;
       // HOLD/CAUTION are real gate results, not crashes — don't toast.error them
-      if (notesFiled === 0) {
-        toast.error(`Stardust ${run} · ${label} — 0 notes filed`);
-      } else if (stamped.verdict === "hold" || stamped.verdict === "reject") {
+      if (stamped.verdict === "hold" || stamped.verdict === "reject") {
         toast.message(`Stardust ${run} · ${label}`, {
-          description: `Trail + ${notesFiled} notes filed`,
+          description: "Trail + Notebook updated",
         });
       } else {
-        toast.success(`Stardust ${run} · ${label} · ${notesFiled} notes filed`);
+        toast.success(`Stardust ${run} · ${label} · trail + notes`);
       }
     } catch (e) {
       const msg = e instanceof Error ? e.message : "Stardust test failed";

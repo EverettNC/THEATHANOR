@@ -9,7 +9,6 @@ import {
   PRODUCT_CATALOG,
   type CatalogFamily,
 } from "./product-catalog";
-import {
   catalogIdFromPartNumber,
   runDeskJob,
   type DeskJob,

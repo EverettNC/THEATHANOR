@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { pageHead } from "@/lib/athanor/page-title";
-import { pageHead } from "@/lib/athanor/page-title";
 import { StudioShell } from "@/components/studio/shell";
 import { BayCommand } from "@/components/studio/bay-command";
 import { BayVoice } from "@/components/studio/bay-voice";
