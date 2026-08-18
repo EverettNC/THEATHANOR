@@ -83,8 +83,8 @@ export const FOUNDATION = [
   {
     id: "k-name",
     lock: "Pair-match = time-to-peak delta, left vs right",
-    class: "Metric named. Value empty until a coupon we made repeats.",
-    more: "K is a name, not a number. The bench 60/60 is sim law, not K. K stays empty until a coupon we made repeats on a fixture we made.",
+    class: "Metric named. Value empty. Coupon is not K. Click is not K.",
+    more: "K is a name, not a number. The bench 60/60 is sim law, not K. The bench does not become the number. The three-option council does not inherit one. K stays empty.",
   },
   {
     id: "drive",

@@ -16,7 +16,7 @@ const OFFICE_TRIO: Record<OfficeMemberId, Trio> = {
   vesper: {
     path: "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
     alt: "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-    third: "OPTION 3: one joint pocket. No full-limb article until K is named from a coupon we made.",
+    third: "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
   },
   canon: {
     path: "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
@@ -46,7 +46,7 @@ export function officeTurnsForProduct(sku: string) {
     return {
       memberId: m.id,
       memberName: m.name,
-      content: `${sku}\n${t.path}\n${t.alt}\n${t.third}\nEmpirical 0. Under 95 until a coupon we made repeats.`,
+      content: `${sku}\n${t.path}\n${t.alt}\n${t.third}\nEmpirical 0. K empty. Bench is not the number.`,
     };
   });
 }
@@ -64,7 +64,7 @@ export function runOfficeProductTest(p: OfficeProduct): OfficeTest {
     leadExpertId: "warden",
     leadExpertName: "Warden",
     summary: scratch
-      ? `${p.name}. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. Under 95 until a coupon we made repeats.`
+      ? `${p.name}. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.`
       : `${p.name}. Same five. Empirical 0. Under 95.`,
     method: "Without Regret office gate. Not Central Lab.",
     findings: OFFICE_TEAM.map((m) => `${m.name} · ${m.callsign}: coupon 0 · three options filed`),
