@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
-import { EXPERTS } from "@/lib/research/experts";
 import { cn } from "@/lib/utils";
 import {
   clockState,
@@ -16,8 +15,7 @@ import {
   lastFiledForOfficeMember,
 } from "@/lib/without-regret/clock";
 import { OFFICE_TEAM, getOfficeMember } from "@/lib/without-regret/office-team";
-import { useOfficeRegiment } from "@/lib/without-regret/use-office-regiment";
-import { runOfficeTeam } from "@/lib/without-regret/office-team.server";
+import { runOfficeRest, talkToVesper } from "@/lib/without-regret/office-team.server";
 import { saveOfficeVault } from "@/lib/without-regret/persist.server";
 import {
   BLUEPRINT,
@@ -67,7 +65,6 @@ function flushVault() {
 }
 
 export function WithoutRegretDesk() {
-  const regiment = useOfficeRegiment();
   const products = useOfficeVault((s) => s.products);
   const tests = useOfficeVault((s) => s.tests);
   const sessions = useOfficeVault((s) => s.sessions);
@@ -79,6 +76,13 @@ export function WithoutRegretDesk() {
 
   const [room, setRoom] = useState<Room>("board");
   const [drop, setDrop] = useState("");
+  const [lastJob, setLastJob] = useState("");
+  const [vesperReply, setVesperReply] = useState<{
+    memberId: string;
+    memberName: string;
+    content: string;
+    live: boolean;
+  } | null>(null);
   const [busy, setBusy] = useState(false);
   const [openBrief, setOpenBrief] = useState<string | null>(sessions[0]?.id ?? null);
   const [openNote, setOpenNote] = useState<string | null>(notebook[0]?.id ?? null);
@@ -103,22 +107,50 @@ export function WithoutRegretDesk() {
   const qejc = products.find((p) => p.id === QEJC_PRODUCT_ID || p.sku === QEJC_SKU) ?? products[0];
   const rest = products.filter((p) => p.id !== qejc?.id);
 
-  async function putThemOnIt() {
+  async function tellVesper() {
     const q = drop.trim();
     if (!q) {
-      toast.error("Write the drop first.");
+      toast.error("Tell Vesper what to test.");
       return;
     }
     setBusy(true);
     try {
-      const { turns } = await runOfficeTeam({ data: { query: q } });
-      fileOfficeTurns(q, turns);
-      setDrop("");
-      setRoom("notes");
+      const { turn } = await talkToVesper({ data: { query: q } });
+      if (turn.live) fileOfficeTurns(q, [turn]);
+      setLastJob(q);
+      setVesperReply(turn);
       flushVault();
-      toast.success("Office filed. Clock is from this drop.");
+      toast.success(turn.live ? "Vesper named the job." : "Vesper line is dark. Not working.");
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Office missed. Drop is not filed.");
+      toast.error(err instanceof Error ? err.message : "Vesper missed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function putRestOnIt() {
+    const q = lastJob.trim();
+    if (!q) {
+      toast.error("No job named. Tell Vesper first.");
+      return;
+    }
+    setBusy(true);
+    try {
+      const named = vesperReply
+        ? `Job Everett named: ${q}\n\nVesper restated:\n${vesperReply.content}`
+        : q;
+      const { turns } = await runOfficeRest({ data: { query: named } });
+      const live = turns.filter((t) => t.live);
+      if (live.length) fileOfficeTurns(q, live);
+      flushVault();
+      setRoom("notes");
+      toast.success(
+        live.length
+          ? `Canon, Quill, Forge, Warden on the named job. ${live.length} live.`
+          : "Line dark. Four filed offline. Not working.",
+      );
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Office missed. Job is not filed.");
     } finally {
       setBusy(false);
     }
@@ -127,7 +159,7 @@ export function WithoutRegretDesk() {
   function fileOwnerOnly() {
     const q = drop.trim();
     if (!q) {
-      toast.error("Write the drop first.");
+      toast.error("Write the note first.");
       return;
     }
     dropNote("Owner drop", q);
@@ -168,7 +200,7 @@ export function WithoutRegretDesk() {
           <Badge variant="warn">Without Regret</Badge>
           <Badge variant="accent">This lab only</Badge>
           <Badge variant={clockTone(deskState)}>{clockLabel(deskState)}</Badge>
-          {regiment.onDuty ? <Badge variant="success">On duty</Badge> : <Badge variant="warn">Duty paused</Badge>}
+          <Badge variant="warn">Duty paused</Badge>
         </div>
         <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">Without Regret</h1>
         <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
@@ -244,40 +276,70 @@ export function WithoutRegretDesk() {
                 </li>
               ))}
             </ul>
-            {regiment.last && (
-              <p className="text-xs text-fg-subtle">
-                {regiment.last.names ?? "Vesper, Canon, Quill, Forge, Warden"} ·{" "}
-                {regiment.last.sku} · Fit {regiment.last.fit}% · 5 filed ·{" "}
-                {regiment.last.liveCount ?? 0} live ·{" "}
-                {regiment.last.underBar ? "under 95" : "at bar"} · {regiment.last.note}
-              </p>
-            )}
-            {regiment.error && <p className="text-xs text-amber">{regiment.error}</p>}
           </section>
 
           <Card className="border-line bg-panel">
             <CardContent className="space-y-3 p-4 md:p-5">
-              <h2 className="font-display text-lg font-semibold text-fg">Drop box</h2>
+              <h2 className="font-display text-lg font-semibold text-fg">Talk to Vesper</h2>
               <p className="text-xs text-fg-subtle">
-                Put them on it. They file. Clock moves. No invented numbers.
+                You tell Vesper what to test. He tells the other four. Not Mara.
               </p>
               <Textarea
                 value={drop}
                 onChange={(e) => setDrop(e.target.value)}
                 rows={5}
-                placeholder="Name the problem. What they file. What you need."
+                placeholder="Tell Vesper what to test."
               />
               <div className="flex flex-wrap gap-2">
-                <Button className="min-h-11" disabled={busy} onClick={() => void putThemOnIt()}>
+                <Button className="min-h-11" disabled={busy} onClick={() => void tellVesper()}>
                   {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-                  Put them on it
+                  Tell Vesper
                 </Button>
+                {lastJob ? (
+                  <Button
+                    variant="secondary"
+                    className="min-h-11"
+                    disabled={busy}
+                    onClick={() => void putRestOnIt()}
+                  >
+                    {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+                    Vesper, put them on it
+                  </Button>
+                ) : null}
                 <Button variant="secondary" className="min-h-11" disabled={busy} onClick={fileOwnerOnly}>
                   File owner note
                 </Button>
               </div>
+              {lastJob ? (
+                <p className="text-xs text-fg-subtle">Named job: {lastJob}</p>
+              ) : (
+                <p className="text-xs text-fg-subtle">
+                  No job named. Testers do not invent one. They do not pick leftover vault junk.
+                </p>
+              )}
             </CardContent>
           </Card>
+
+          {vesperReply && (
+            <section className="space-y-3 rounded-xl border border-line bg-panel p-4 md:p-5">
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="font-display text-lg font-semibold text-fg">Vesper</h2>
+                <Badge variant={vesperReply.live ? "success" : "warn"}>
+                  {vesperReply.live ? "Live" : "Line dark"}
+                </Badge>
+                <ReadButton
+                  text={vesperReply.content}
+                  label="Vesper"
+                  voiceId="orion"
+                  actionLabel="Read"
+                  prominent
+                />
+              </div>
+              <pre className="max-h-80 overflow-auto whitespace-pre-wrap font-sans text-sm leading-relaxed text-fg-2">
+                {vesperReply.content}
+              </pre>
+            </section>
+          )}
         </div>
       )}
 
@@ -555,8 +617,7 @@ export function WithoutRegretDesk() {
         <ul className="space-y-2">
           {notebook.map((n) => {
             const open = openNote === n.id;
-            const who =
-              getOfficeMember(n.expertId ?? "") ?? EXPERTS.find((e) => e.id === n.expertId);
+            const who = getOfficeMember(n.expertId ?? "");
             return (
               <li key={n.id} className="rounded-lg border border-line bg-panel px-3 py-3">
                 <button

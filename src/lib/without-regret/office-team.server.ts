@@ -9,36 +9,84 @@ export type OfficeTurn = {
   live: boolean;
 };
 
+const REST = OFFICE_TEAM.filter((m) => m.id !== "vesper");
+
+const LOCK_LAW = [
+  "Lock law: Coupon is not K. Click is not K. Bench is not the number. Empirical 0. K empty.",
+  "Do not invent Hz, bar, L/min, Nm, cycle life, MPNs, or serial numbers.",
+  "If you do not know the next test, do not invent one. File: no job named, not working.",
+  "Do not pick leftover vault products. Do not run a canned Fit 0% office-gate to look busy.",
+  "A result only counts if Everett, through Vesper, named the job.",
+  "Dark line is offline. Do not mark working. Do not substitute OFFICE_TRIO.",
+].join("\n");
+
 function offlineLine(m: OfficeMember, query: string) {
   return `${m.name} (${m.callsign}) — live line is dark. Standing post: ${m.job}\n\nHeard: “${query.slice(0, 240)}”\nI cannot file a live brief until the line is up. I am still on this desk. Do not mark me working until I write for real.`;
 }
 
-export const runOfficeTeam = createServerFn({ method: "POST" })
-  .validator((input: { query: string }) => {
-    if (!input || typeof input.query !== "string" || !input.query.trim()) {
-      throw new Error("Say what you need.");
-    }
-    return { query: input.query.trim().slice(0, 4000) };
-  })
+function namedQuery(input: { query: string }) {
+  if (!input || typeof input.query !== "string" || !input.query.trim()) {
+    throw new Error("Say what you need.");
+  }
+  return { query: input.query.trim().slice(0, 4000) };
+}
+
+async function oneTurn(member: OfficeMember, query: string, extra: string[]): Promise<OfficeTurn> {
+  const system = [
+    member.standingOrders,
+    "Desk: Without Regret. Owner: Everett. Private team. No public product voice.",
+    `Job on the door: ${member.job}`,
+    ...extra,
+    "Answer in your own voice. Short. No markdown theater. No emoji.",
+    LOCK_LAW,
+  ].join("\n");
+  const live = await callModel(system, query);
+  const text = live?.content?.trim();
+  return {
+    memberId: member.id,
+    memberName: member.name,
+    content: text || offlineLine(member, query),
+    live: Boolean(text),
+  };
+}
+
+export const talkToVesper = createServerFn({ method: "POST" })
+  .validator(namedQuery)
+  .handler(async ({ data }): Promise<{ turn: OfficeTurn }> => {
+    const vesper = OFFICE_TEAM.find((m) => m.id === "vesper");
+    if (!vesper) throw new Error("Vesper is not on this desk.");
+    const turn = await oneTurn(vesper, data.query, [
+      "Everett is talking to you. You are the only person he is talking to.",
+      "Name the test job in plain words. Restate the job in your own words before anyone else files.",
+      "If you are unclear, ask Everett one question. Do not guess.",
+      "Do not pick leftover vault products. Do not invent a test to look busy.",
+    ]);
+    return { turn };
+  });
+
+export const runOfficeRest = createServerFn({ method: "POST" })
+  .validator(namedQuery)
   .handler(async ({ data }): Promise<{ turns: OfficeTurn[] }> => {
+    const extra = [
+      "Vesper named this job. Everett named it through Vesper. Test this job. Not leftover vault junk.",
+      "If the job is not named, file: no job named, not working. Do not invent a test.",
+      "Do not pick leftover vault products. Do not run a canned Fit 0% office-gate.",
+      "Stay in your lane. Do not speak for the others.",
+    ];
+    const turns = await Promise.all(REST.map((m) => oneTurn(m, data.query, extra)));
+    return { turns };
+  });
+
+export const runOfficeTeam = createServerFn({ method: "POST" })
+  .validator(namedQuery)
+  .handler(async ({ data }): Promise<{ turns: OfficeTurn[] }> => {
+    const extra = [
+      "You are speaking with the rest of the private office. Stay in your lane. Do not speak for the others.",
+      "If no job is named, file: no job named, not working. Do not invent a test. Do not pick leftover vault products.",
+    ];
     const turns: OfficeTurn[] = [];
     for (const member of OFFICE_TEAM) {
-      const system = [
-        member.standingOrders,
-        "Desk: Without Regret. Owner: Everett. Private team. No public product voice.",
-        `Job on the door: ${member.job}`,
-        "You are speaking with the rest of the private office. Stay in your lane. Do not speak for the others.",
-        "Answer in your own voice. Short. No markdown theater. No emoji.",
-        "Do not invent Hz, bar, L/min, Nm, cycle life, MPNs, or serial numbers. K is empty. Empirical 0.",
-      ].join("\n");
-      const live = await callModel(system, data.query);
-      const text = live?.content?.trim();
-      turns.push({
-        memberId: member.id,
-        memberName: member.name,
-        content: text || offlineLine(member, data.query),
-        live: Boolean(text),
-      });
+      turns.push(await oneTurn(member, data.query, extra));
     }
     return { turns };
   });
