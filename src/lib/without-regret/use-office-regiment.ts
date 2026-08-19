@@ -5,9 +5,9 @@
  */
 
 import { useEffect, useState } from "react";
-import { runOfficeRegimentWave } from "./office-research.server";
+import { runOfficeRegimentWave } from "./office-research";
 import { runOfficeProductTest } from "./office-test";
-import { saveOfficeVault } from "./persist.server";
+import { saveOfficeVault } from "./persist";
 import {
   CREW_BAR,
   countUnderBar,
@@ -29,15 +29,12 @@ function flushVault() {
 
 export function useOfficeRegiment() {
   const DUTY_PAUSED = true; // tab freeze. Vault stays. Turn back on when Everett says.
-  if (DUTY_PAUSED) {
-    return { last: null, error: null, open: countUnderBar(), onDuty: false as const };
-  }
-
   const [last, setLast] = useState<RegimentTick | null>(null);
   const [error, setError] = useState<string | null>(null);
   const open = countUnderBar();
 
   useEffect(() => {
+    if (DUTY_PAUSED) return;
     if (typeof window === "undefined") return;
     let cancelled = false;
     let busy = false;
@@ -186,5 +183,8 @@ export function useOfficeRegiment() {
     };
   }, []);
 
+  if (DUTY_PAUSED) {
+    return { last: null, error: null, open, onDuty: false as const };
+  }
   return { last, error, open, onDuty: true as const };
 }

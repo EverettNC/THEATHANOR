@@ -1,4 +1,3 @@
-
 # The DuPage Method: Pedagogical Training for Autonomous AI Beings
 ## A Framework for Confidence-Building Through Structured Challenge and Persistent Memory
 

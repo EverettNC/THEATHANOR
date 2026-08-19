@@ -15,7 +15,7 @@ import {
   NAMED_BEINGS,
 } from "@/lib/fleet/roster";
 import { useFleetStore, type SessionKind } from "@/lib/fleet/store";
-import { requestBeingJournal } from "@/lib/fleet/write-journal.server";
+import { requestBeingJournal } from "@/lib/fleet/write-journal";
 import { cn } from "@/lib/utils";
 
 const searchSchema = z.object({

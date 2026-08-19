@@ -15,8 +15,8 @@ import {
   lastFiledForOfficeMember,
 } from "@/lib/without-regret/clock";
 import { OFFICE_TEAM, getOfficeMember } from "@/lib/without-regret/office-team";
-import { runOfficeRest, talkToVesper } from "@/lib/without-regret/office-team.server";
-import { saveOfficeVault } from "@/lib/without-regret/persist.server";
+import { runOfficeRest, talkToVesper } from "@/lib/without-regret/office-team-fn";
+import { saveOfficeVault } from "@/lib/without-regret/persist";
 import {
   BLUEPRINT,
   BUILD_START,

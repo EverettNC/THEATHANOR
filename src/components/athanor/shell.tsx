@@ -93,44 +93,17 @@ function NavLink({
   );
 }
 
-function doorOf(pathname: string): "central" | "without-regret" | "floor" | "other" {
-  if (pathname === "/without-regret" || pathname.startsWith("/without-regret/")) {
-    return "without-regret";
-  }
-  if (pathname === "/floor" || pathname.startsWith("/floor/")) return "floor";
-  if (
-    pathname === "/" ||
-    pathname.startsWith("/lab") ||
-    pathname.startsWith("/team") ||
-    pathname.startsWith("/trail") ||
-    pathname.startsWith("/robotics") ||
-    pathname.startsWith("/sheath") ||
-    pathname.startsWith("/stardust")
-  ) {
-    return "central";
-  }
-  return "other";
-}
-
 export function AthanorShell({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const [open, setOpen] = useState(false);
-  const door = doorOf(pathname);
 
   const isActive = (to: string, exact?: boolean) =>
     exact ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
 
-  const primary =
-    door === "central"
-      ? PRIMARY.filter((i) => i.to === "/")
-      : door === "without-regret"
-        ? PRIMARY.filter((i) => i.to === "/without-regret")
-        : door === "floor"
-          ? PRIMARY.filter((i) => i.to === "/floor")
-          : PRIMARY;
-  const showRobotics = door === "central" || door === "other";
-  const showIntel = door === "other";
-  const foundry = door === "other" ? FOUNDRY_RACK : FOUNDRY_RACK.filter((i) => i.to === "/conductor");
+  const primary = PRIMARY;
+  const showRobotics = true;
+  const showIntel = true;
+  const foundry = FOUNDRY_RACK;
 
   const nav = (
     <>
@@ -151,7 +124,7 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </a>
 
       <p className="mb-2 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        {door === "central" ? "Central Lab" : door === "without-regret" ? "Without Regret" : door === "floor" ? "The Floor" : "Labs"}
+        Workspaces & Doors
       </p>
       <nav className="flex flex-col gap-0.5" aria-label="This door">
         {primary.map((item) => (

@@ -17,7 +17,7 @@ import {
   TextArea,
 } from "./ui-bits";
 import { SoundOptionsPanel } from "@/components/research/sound-options";
-import { speakChristmanSound } from "@/lib/sound/speak.server";
+import { speakChristmanSound } from "@/lib/sound/speak";
 
 type DiagKind = "preflight" | "tracer";
 

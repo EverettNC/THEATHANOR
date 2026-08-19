@@ -145,7 +145,7 @@ ${grounding}`;
       );
     }
 
-    let critiques = parseCritiques(live.content);
+    const critiques = parseCritiques(live.content);
     if (critiques.length === 0) {
       return offlineHold(
         `Live reply from ${live.provider} did not parse into specialist votes. HOLD.`,

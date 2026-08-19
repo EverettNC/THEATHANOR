@@ -1,0 +1,6 @@
+{
+  "name": "The Athanor",
+  "description": "A comprehensive research, robotics, and voice synthesis platform and workbench.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

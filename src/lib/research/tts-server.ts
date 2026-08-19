@@ -1,5 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
-import { speakChristmanSound } from "@/lib/sound/speak.server";
+import { speakChristmanSound } from "@/lib/sound/speak";
 
 /** Cap TTS payload — keep spend bounded; client chunks longer text. */
 const MAX_TTS_CHARS = 2500;

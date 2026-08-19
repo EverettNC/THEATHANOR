@@ -3,7 +3,7 @@
  * Same rule: test the product. Under 95, file three options. Repeat.
  */
 
-import { saveOfficeVault } from "./persist.server";
+import { saveOfficeVault } from "./persist";
 import { runOfficeProductTest } from "./office-test";
 import { useOfficeVault } from "./vault";
 import type { CrewTick } from "@/lib/lab/auto-crew";
