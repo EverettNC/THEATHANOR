@@ -25,6 +25,7 @@ import {
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { SpeechDock } from "@/components/research/read-aloud";
+import { CrewDuty } from "@/components/athanor/crew-duty";
 import { COMPOUND_LAW, HONESTY_LAW } from "@/lib/athanor/law";
 
 /** One conductor. Three doors. Order is law. */
@@ -245,6 +246,7 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
           >
             {HONESTY_LAW}
           </p>
+          <CrewDuty />
 
           <main id="main-content" className="flex-1 px-4 py-6 pb-36 md:px-8 md:py-8 md:pb-40">
             {children}

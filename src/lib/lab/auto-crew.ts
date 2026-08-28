@@ -42,11 +42,17 @@ export function latestByCatalog(history: LabEvaluation[]): Map<string, LabEvalua
   return latest;
 }
 
+const QEJC_ID = "qejc-01";
+
 /** Oldest unstamped product, else oldest product still under 95. */
-export function nextCrewJob(history: LabEvaluation[]): DeskJob | null {
+export function nextCrewJob(
+  history: LabEvaluation[],
+  skipIds?: Set<string>,
+): DeskJob | null {
   const latest = latestByCatalog(history);
   let pick: { job: DeskJob; at: number } | null = null;
   for (const e of PRODUCT_CATALOG) {
+    if (skipIds?.has(e.id)) continue;
     const ev = latest.get(e.id);
     const needs = !ev || ev.overallPercent < CREW_BAR;
     if (!needs) continue;
@@ -55,6 +61,16 @@ export function nextCrewJob(history: LabEvaluation[]): DeskJob | null {
     if (!pick || at < pick.at) pick = { job, at };
   }
   return pick?.job ?? null;
+}
+
+/** Central Lab walk — QEJC stays on Without Regret. */
+export function nextCentralJob(
+  history: LabEvaluation[],
+  skipIds?: Set<string>,
+): DeskJob | null {
+  const skip = new Set(skipIds);
+  skip.add(QEJC_ID);
+  return nextCrewJob(history, skip);
 }
 
 export function countOpenJobs(history: LabEvaluation[]): { open: number; total: number } {
@@ -75,11 +91,17 @@ export function optionCount(ev: LabEvaluation): number {
   );
 }
 
-export function runCrewTick(): CrewTick | null {
+export function runCrewTick(skipIds?: Set<string>): CrewTick | null {
   const history = useProductLabStore.getState().history;
-  const job = nextCrewJob(history);
+  const job = nextCentralJob(history, skipIds);
   if (!job) return null;
-  const ev = runDeskJob(job.id);
+  let ev;
+  try {
+    ev = runDeskJob(job.id, "compact");
+  } catch (err) {
+    skipIds?.add(job.id);
+    throw err;
+  }
   return {
     at: Date.now(),
     desk: "central",

@@ -1,10 +1,10 @@
 /**
  * Without Regret testers work this desk without Everett assigning.
- * Same rule: test the product. Under 95, file three options. Repeat.
+ * Local gate only. Live five-way LLM waves froze the tab — those stay
+ * on the Vesper button, not this loop.
  */
 
-import { saveOfficeVault } from "./persist";
-import { runOfficeProductTest } from "./office-test";
+import { officeTurnsForProduct, runOfficeProductTest } from "./office-test";
 import { useOfficeVault } from "./vault";
 import type { CrewTick } from "@/lib/lab/auto-crew";
 import { CREW_BAR } from "@/lib/lab/auto-crew";
@@ -29,6 +29,7 @@ export function runOfficeCrewTick(): CrewTick | null {
 
   let pick = products[0];
   let oldest = Number.POSITIVE_INFINITY;
+  let found = false;
   for (const p of products) {
     const last = latestTestFor(p.id);
     const fit = fitOf(last);
@@ -38,19 +39,17 @@ export function runOfficeCrewTick(): CrewTick | null {
     if (at < oldest) {
       oldest = at;
       pick = p;
+      found = true;
     }
   }
-
-  const last = latestTestFor(pick.id);
-  const fit = fitOf(last);
-  if (last && fit != null && fit >= CREW_BAR) return null;
+  if (!found) return null;
 
   const rec = runOfficeProductTest(pick);
   vault.fileProductTest(rec);
-  const snap = useOfficeVault.getState().snapshot();
-  void saveOfficeVault({ data: snap }).catch(() => {
-    /* locker write is best-effort */
-  });
+  vault.fileOfficeTurns(
+    `${pick.sku} · ${pick.name} · regiment`,
+    officeTurnsForProduct(pick.sku),
+  );
 
   const nextFit = fitOf(rec) ?? 0;
   return {

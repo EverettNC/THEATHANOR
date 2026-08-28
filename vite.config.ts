@@ -111,7 +111,7 @@ function authPopupPlugin(): Plugin {
 export default defineConfig(({ command }) => ({
   server: {
     host: "0.0.0.0",
-    port: 3000,
+    port: 8080,
     strictPort: true,
     allowedHosts: true,
   },

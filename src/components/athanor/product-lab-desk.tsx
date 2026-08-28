@@ -381,7 +381,7 @@ export function ProductLabDesk({
   /** Home / main room — you are already in. */
   central?: boolean;
 }) {
-  const regiment = useCentralRegiment(central);
+  const regiment = useCentralRegiment(true);
   const [intake, setIntake] = useState<ProductIntake>(emptyIntake);
   const [result, setResult] = useState<LabEvaluation | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -510,13 +510,11 @@ export function ProductLabDesk({
               {central ? "Central Lab · you're in" : "Robotics · Product Lab"}
             </Badge>
             <Badge variant="accent">Real gate · not research theater</Badge>
-            {central ? (
-              regiment.onDuty ? (
-                <Badge variant="success">On duty</Badge>
-              ) : (
-                <Badge variant="warn">Duty paused</Badge>
-              )
-            ) : null}
+            {regiment.onDuty ? (
+              <Badge variant="success">On duty</Badge>
+            ) : (
+              <Badge variant="warn">Duty paused</Badge>
+            )}
           </div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-fg md:text-4xl">
             {central ? "Central Lab" : "Product Lab"}
@@ -525,9 +523,9 @@ export function ProductLabDesk({
             <strong className="text-fg">
               {central ? "You are in the desk." : "Your test desk."}
             </strong>{" "}
-            Build one is the left-arm zone first article — forks locked, no fake MPN. Or enter a
-            part, hit run — specialists score fit %. Under 95% they file three options to
-            test. Brand-new duty has no vendor. Stamp the{" "}
+            Mara's eight are already walking the catalog. They do not sit. Under 95% they
+            file three options. Build one is the left-arm zone first article — forks locked,
+            no fake MPN. Or enter a part and hit run. Stamp the{" "}
             <Link to="/trail" className="text-teal underline-offset-2 hover:underline">
               Test trail
             </Link>
@@ -537,16 +535,16 @@ export function ProductLabDesk({
             </Link>
             . Conductor API key powers deeper Research consults; this gate runs even offline.
           </p>
-          {central && regiment.last ? (
+          {regiment.last ? (
             <p className="text-xs text-fg-subtle">
-              {regiment.last.label} · {regiment.last.percent}% ·{" "}
-              {regiment.last.underBar ? "under 95" : "at bar"} ·{" "}
-              {regiment.last.options} options
+              Last stamp · {regiment.last.label} · {regiment.last.percent}% ·{" "}
+              {regiment.last.underBar ? "under 95" : "at bar"} · {regiment.last.options}{" "}
+              options
             </p>
-          ) : null}
-          {central && regiment.error ? (
-            <p className="text-xs text-amber">{regiment.error}</p>
-          ) : null}
+          ) : (
+            <p className="text-xs text-fg-subtle">On duty · waiting first stamp</p>
+          )}
+          {regiment.error ? <p className="text-xs text-amber">{regiment.error}</p> : null}
           <div className="flex flex-wrap gap-2">
             <ReadButton
               text={
@@ -604,8 +602,8 @@ export function ProductLabDesk({
                 Test crew · they run the gate
               </h2>
               <p className="mt-1 max-w-2xl text-xs leading-relaxed text-fg-subtle">
-                Hit Run test and these eight score the part. Central Lab testers. Not the
-                Without Regret office team.
+                These eight score every catalog part on a loop. Hit Run test to put them on
+                a part you named. Not the Without Regret office five.
               </p>
             </div>
             <Button asChild size="sm" variant="secondary">
@@ -819,23 +817,25 @@ export function ProductLabDesk({
 
           {/* Results */}
           <div className="space-y-4">
-            {firstArticle || result?.intake.partNumber === "STARDUST-FA-ARM-L" ? (
+            {firstArticle || (result ?? history[0])?.intake.partNumber === "STARDUST-FA-ARM-L" ? (
               <FirstArticleSheet
                 lock={firstArticle}
                 result={
-                  result?.intake.partNumber === "STARDUST-FA-ARM-L" ? result : null
+                  (result ?? history[0])?.intake.partNumber === "STARDUST-FA-ARM-L"
+                    ? (result ?? history[0])
+                    : null
                 }
               />
             ) : null}
-            {result ? (
-              <ResultPanel result={result} />
+            {result ?? history[0] ? (
+              <ResultPanel result={result ?? history[0]!} />
             ) : (
               <Card className="border-dashed border-line-2 bg-panel/60">
                 <CardContent className="flex min-h-[280px] flex-col items-center justify-center gap-3 p-8 text-center">
                   <FlaskConical className="h-8 w-8 text-fg-subtle" />
                   <p className="max-w-sm text-sm text-fg-muted">
-                    Fill intake and run the panel. Each specialist returns a %, findings, risks, and
-                    required next steps. Overall fit % is the lab answer.
+                    Testers are on duty. First stamp lands here. Or fill intake and run the
+                    panel yourself.
                   </p>
                 </CardContent>
               </Card>

@@ -30,6 +30,7 @@ import {
   QEJC_SPEECH,
   QEJC_SPINE,
 } from "@/lib/without-regret/qejc";
+import { useOfficeRegiment } from "@/lib/without-regret/use-office-regiment";
 import { useOfficeVault } from "@/lib/without-regret/vault";
 import { toast } from "sonner";
 
@@ -65,6 +66,7 @@ function flushVault() {
 }
 
 export function WithoutRegretDesk() {
+  const regiment = useOfficeRegiment();
   const products = useOfficeVault((s) => s.products);
   const tests = useOfficeVault((s) => s.tests);
   const sessions = useOfficeVault((s) => s.sessions);
@@ -200,12 +202,19 @@ export function WithoutRegretDesk() {
           <Badge variant="warn">Without Regret</Badge>
           <Badge variant="accent">This lab only</Badge>
           <Badge variant={clockTone(deskState)}>{clockLabel(deskState)}</Badge>
-          <Badge variant="warn">Duty paused</Badge>
+          {regiment.onDuty ? (
+            <Badge variant="success">On duty</Badge>
+          ) : (
+            <Badge variant="warn">Duty paused</Badge>
+          )}
         </div>
         <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">Without Regret</h1>
         <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
-          {MAKE_LAW} Vesper, Canon, Quill, Forge, Warden. Working means they filed in the last two
-          hours. Last write {formatWhen(last, now)}. {onClock} of {OFFICE_TEAM.length} on the clock.
+          {MAKE_LAW} Vesper, Canon, Quill, Forge, Warden. They walk this vault without waiting.
+          Working means they filed in the last two hours. Last write {formatWhen(last, now)}.{" "}
+          {onClock} of {OFFICE_TEAM.length} on the clock.
+          {regiment.last ? ` Last stamp · ${regiment.last.note}` : ""}
+          {regiment.error ? ` Duty error · ${regiment.error}` : ""}
         </p>
         <div className="flex flex-wrap gap-2">
           <ReadButton text={QEJC_SPEECH} label="Without Regret" actionLabel="Read" prominent />

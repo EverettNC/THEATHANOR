@@ -3,11 +3,16 @@ import { buildTestNotebookEntries } from "./write-test-notes";
 import { useLabStore } from "@/lib/research/store";
 import type { LabEvaluation } from "./types";
 
-/** Stamp trail + write specialist notes. Call only from a user click. */
-export function recordLabRun(evaluation: LabEvaluation): LabEvaluation {
+/** Stamp trail. Full notes on a click. Compact = one summary so auto-duty does not flood. */
+export function recordLabRun(
+  evaluation: LabEvaluation,
+  notes: "full" | "compact" | "none" = "full",
+): LabEvaluation {
   const stamped = useProductLabStore.getState().addEvaluation(evaluation);
-  const notes = buildTestNotebookEntries(stamped);
+  if (notes === "none") return stamped;
+  const entries = buildTestNotebookEntries(stamped);
   const add = useLabStore.getState().addNotebook;
-  for (const n of notes) add(n);
+  const toWrite = notes === "compact" ? entries.slice(0, 1) : entries;
+  for (const n of toWrite) add(n);
   return stamped;
 }

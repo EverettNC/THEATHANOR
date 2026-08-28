@@ -23,10 +23,13 @@ export const TEST_QUEUE: DeskJob[] = PRODUCT_CATALOG.map((e) => ({
 
 export { FAMILY_LABEL };
 
-export function runDeskJob(id: DeskJobId): LabEvaluation {
+export function runDeskJob(
+  id: DeskJobId,
+  notes: "full" | "compact" | "none" = "full",
+): LabEvaluation {
   const entry = getCatalogEntry(id);
   if (!entry) throw new Error(`Unknown desk job: ${id}`);
-  return recordLabRun(entry.run());
+  return recordLabRun(entry.run(), notes);
 }
 
 export function catalogIdFromPartNumber(partNumber: string): DeskJobId | null {
