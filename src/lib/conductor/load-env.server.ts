@@ -61,6 +61,8 @@ export function sanitizeApiKey(raw: string | undefined | null): string | undefin
     k === "$NVIDIA_API_KEY" ||
     k === "$XAI_API_KEY" ||
     k === "$NEBIUS_API_KEY" ||
+    k === "$ANTHROPIC_API_KEY" ||
+    k === "$OPUS5_API_KEY" ||
     k.startsWith("$")
   ) {
     return undefined;

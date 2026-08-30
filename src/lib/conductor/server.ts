@@ -28,10 +28,53 @@ async function callChat(
   user: string,
 ): Promise<{ ok: true; data: CallOk } | { ok: false; err: CallErr }> {
   try {
+    const isOpus5 =
+      p.name === "opus5" || p.baseUrl.includes("api.anthropic.com");
+    const maxTokens = Math.min(Math.max(p.maxTokens, 64), 256);
+
+    if (isOpus5) {
+      const res = await fetch(`${p.baseUrl.replace(/\/$/, "")}/messages`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": p.apiKey ?? "",
+          "anthropic-version": "2023-06-01",
+        },
+        body: JSON.stringify({
+          model: p.model,
+          max_tokens: maxTokens,
+          system,
+          messages: [{ role: "user", content: user }],
+        }),
+      });
+      const raw = await res.text();
+      if (!res.ok) {
+        return {
+          ok: false,
+          err: {
+            status: res.status,
+            error: `HTTP ${res.status}: ${raw.slice(0, 280).replace(/\s+/g, " ")}`,
+          },
+        };
+      }
+      let parsed: { content?: { type?: string; text?: string }[] };
+      try {
+        parsed = JSON.parse(raw) as typeof parsed;
+      } catch {
+        return { ok: false, err: { error: "Invalid JSON from Opus 5" } };
+      }
+      const content =
+        parsed.content?.map((block) => block.text ?? "").join("").trim() || "";
+      if (!content) {
+        return { ok: false, err: { error: "Empty Opus 5 content. Check model name and key." } };
+      }
+      return { ok: true, data: { content, truncated: false } };
+    }
+
     const body: Record<string, unknown> = {
       model: p.model,
       temperature: 0.2,
-      max_tokens: Math.min(Math.max(p.maxTokens, 64), 256),
+      max_tokens: maxTokens,
       messages: [
         ...(p.noThink ? [{ role: "system", content: "/no_think" }] : []),
         { role: "system", content: system },
@@ -122,9 +165,9 @@ export const probeConductor = createServerFn({ method: "POST" })
       return {
         ok: false,
         error:
-          "No provider has a usable API key. Paste a real key in Conductor (not $NVIDIA_API_KEY), or put NVIDIA_API_KEY in project .env and restart the app.",
+          "No provider has a usable API key. Paste a real key in a Conductor drop box.",
         tried,
-        detail: `env nvidia=${env.nvidiaEnv} nebius=${env.nebiusEnv} xai=${env.xaiEnv}`,
+        detail: `env nvidia=${env.nvidiaEnv} nebius=${env.nebiusEnv} xai=${env.xaiEnv} opus5=${env.opus5Env}`,
       };
     }
 

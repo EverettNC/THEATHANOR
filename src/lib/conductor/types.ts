@@ -1,8 +1,22 @@
 /** Conductor — Everett controls which brain the compound talks to. */
 
-export type ProviderId = "nvidia" | "nvidia2" | "nebius" | "xai" | "custom" | "offline";
+export type ProviderId =
+  | "nvidia"
+  | "nvidia2"
+  | "nebius"
+  | "xai"
+  | "opus5"
+  | "custom"
+  | "offline";
 
-export const PROVIDER_SLOT_IDS = ["nvidia", "nvidia2", "nebius", "xai", "custom"] as const;
+export const PROVIDER_SLOT_IDS = [
+  "nvidia",
+  "nvidia2",
+  "nebius",
+  "xai",
+  "opus5",
+  "custom",
+] as const;
 
 export interface ProviderSlot {
   id: ProviderId;
@@ -42,10 +56,13 @@ export const DEFAULT_XAI_MODEL = "grok-4.5";
 export const DEFAULT_NEBIUS_URL = "https://api.studio.nebius.com/v1";
 /** Open-weight workhorse on Nebius Studio — change in Conductor if they issued you another. */
 export const DEFAULT_NEBIUS_MODEL = "meta-llama/Llama-3.3-70B-Instruct";
+export const DEFAULT_OPUS5_URL = "https://api.anthropic.com/v1";
+/** Claude family seat — model field is the drop-box, change if Anthropic ships another id. */
+export const DEFAULT_OPUS5_MODEL = "claude-opus-4-5";
 
 export function defaultConductorConfig(): ConductorConfig {
   return {
-    order: ["nvidia", "nvidia2", "nebius", "xai", "custom"],
+    order: ["nvidia", "nvidia2", "nebius", "xai", "opus5", "custom"],
     forceOffline: false,
     liveLabAssist: false,
     updatedAt: Date.now(),
@@ -88,6 +105,16 @@ export function defaultConductorConfig(): ConductorConfig {
         model: DEFAULT_XAI_MODEL,
         apiKey: "",
         maxTokens: 2800,
+        noThink: false,
+      },
+      opus5: {
+        id: "opus5",
+        label: "Opus 5 · Claude family",
+        enabled: false,
+        baseUrl: DEFAULT_OPUS5_URL,
+        model: DEFAULT_OPUS5_MODEL,
+        apiKey: "",
+        maxTokens: 8000,
         noThink: false,
       },
       custom: {

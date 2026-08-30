@@ -52,7 +52,9 @@ function SlotCard({
                     ? "info"
                     : slot.id === "xai"
                       ? "warn"
-                      : "default"
+                      : slot.id === "opus5"
+                        ? "info"
+                        : "default"
               }
             >
               {slot.id}
@@ -140,10 +142,12 @@ function ConductorPage() {
     nvidiaEnv: boolean;
     nebiusEnv?: boolean;
     xaiEnv: boolean;
+    opus5Env?: boolean;
     nvidiaModel: string;
     nvidiaModel2?: string;
     nebiusModel?: string;
     xaiModel: string;
+    opus5Model?: string;
   } | null>(null);
   const [probing, setProbing] = useState(false);
   const [probeNote, setProbeNote] = useState<string | null>(null);
@@ -177,7 +181,7 @@ function ConductorPage() {
     }
   }
 
-  const slots: SlotId[] = ["nvidia", "nvidia2", "nebius", "xai", "custom"];
+  const slots: SlotId[] = ["nvidia", "nvidia2", "nebius", "xai", "opus5", "custom"];
 
   return (
     <AthanorShell>
@@ -229,10 +233,14 @@ function ConductorPage() {
                 <Badge variant={env?.xaiEnv ? "success" : "default"}>
                   xAI env {env?.xaiEnv ? "set" : "missing"}
                 </Badge>
+                <Badge variant={env?.opus5Env ? "success" : "default"}>
+                  Opus 5 env {env?.opus5Env ? "set" : "missing"}
+                </Badge>
                 {env && (
                   <span className="text-fg-subtle">
                     defaults · {env.nvidiaModel} · {env.nvidiaModel2 ?? "super"} ·{" "}
-                    {env.nebiusModel ?? "nebius"} · {env.xaiModel}
+                    {env.nebiusModel ?? "nebius"} · {env.xaiModel} ·{" "}
+                    {env.opus5Model ?? "opus5"}
                   </span>
                 )}
               </div>
@@ -302,7 +310,9 @@ function ConductorPage() {
               size="sm"
               variant="secondary"
               onClick={() =>
-                setConfig({ order: ["nvidia", "nvidia2", "nebius", "xai", "custom"] })
+                setConfig({
+                  order: ["nvidia", "nvidia2", "nebius", "xai", "opus5", "custom"],
+                })
               }
             >
               Ultra → Super → Nebius
@@ -312,7 +322,9 @@ function ConductorPage() {
               size="sm"
               variant="secondary"
               onClick={() =>
-                setConfig({ order: ["nvidia2", "nebius", "nvidia", "xai", "custom"] })
+                setConfig({
+                  order: ["nvidia2", "nebius", "nvidia", "xai", "opus5", "custom"],
+                })
               }
             >
               Super → Nebius (floor)
@@ -322,7 +334,9 @@ function ConductorPage() {
               size="sm"
               variant="secondary"
               onClick={() =>
-                setConfig({ order: ["nebius", "nvidia2", "nvidia", "xai", "custom"] })
+                setConfig({
+                  order: ["nebius", "nvidia2", "nvidia", "xai", "opus5", "custom"],
+                })
               }
             >
               Nebius first
@@ -332,7 +346,9 @@ function ConductorPage() {
               size="sm"
               variant="secondary"
               onClick={() =>
-                setConfig({ order: ["xai", "nvidia", "nvidia2", "nebius", "custom"] })
+                setConfig({
+                  order: ["xai", "nvidia", "nvidia2", "nebius", "opus5", "custom"],
+                })
               }
             >
               xAI → NVIDIA
@@ -342,10 +358,24 @@ function ConductorPage() {
               size="sm"
               variant="secondary"
               onClick={() =>
-                setConfig({ order: ["custom", "nvidia", "nvidia2", "nebius", "xai"] })
+                setConfig({
+                  order: ["custom", "nvidia", "nvidia2", "nebius", "xai", "opus5"],
+                })
               }
             >
               Custom first (Ollama)
+            </Button>
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              onClick={() =>
+                setConfig({
+                  order: ["opus5", "nvidia", "nvidia2", "nebius", "xai", "custom"],
+                })
+              }
+            >
+              Opus 5 first
             </Button>
           </div>
         </section>
@@ -389,7 +419,9 @@ function ConductorPage() {
           <CardContent className="space-y-2 p-4 text-sm text-fg-2">
             <p className="font-semibold text-amber">Making it real</p>
             <ol className="list-decimal space-y-1 pl-5 text-fg-muted">
-              <li>Paste a real NVIDIA or xAI key here (or set env on the server).</li>
+              <li>
+                Paste a real key in a drop box: NVIDIA, Nebius, xAI, or Opus 5 (Claude family).
+              </li>
               <li>Hit <strong className="text-fg">Test connection</strong> until you see Live.</li>
               <li>
                 Run <Link to="/research" className="text-teal underline-offset-2 hover:underline">Research</Link>{" "}

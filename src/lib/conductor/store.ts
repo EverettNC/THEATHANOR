@@ -76,6 +76,18 @@ export const useConductorStore = create<ConductorState>()(
               ? [...order.slice(0, i + 1), "nebius", ...order.slice(i + 1)]
               : ["nebius", ...order];
         }
+        slots.opus5 = {
+          ...fresh.slots.opus5,
+          ...incoming.config.slots.opus5,
+          id: "opus5",
+        };
+        if (!order.includes("opus5")) {
+          const i = order.indexOf("xai");
+          order =
+            i >= 0
+              ? [...order.slice(0, i + 1), "opus5", ...order.slice(i + 1)]
+              : [...order.filter((id) => id !== "custom"), "opus5", "custom"];
+        }
         return {
           ...current,
           ...incoming,
