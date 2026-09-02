@@ -67,3 +67,6 @@ public/downloads/*.tar.gz
 public/downloads/*.zip
 !public/downloads/*.json
 !public/downloads/*.md
+
+# test ledger run history — append-only local record, not source
+.testledger/

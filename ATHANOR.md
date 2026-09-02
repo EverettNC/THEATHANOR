@@ -11,6 +11,7 @@ Compound where tech meets the crucible.
 | **Papers** | `/papers` | DuPage · AlphaWolf LTP · OpenSmell · HNDL |
 | **Robotics Division** | `/robotics` | Below the fleet · Sheath · Stardust · lab · trail |
 | The Sheath | `/sheath` | House of the brain · A1 product deck |
+| **Biological Testing** | `/bio` | Castor · Pollux · Chiron · OpenSmell sim · HIPAA-aligned · not the collar |
 | Stardust | `/stardust` | Energy web · micro-pneumatics path |
 | Integration | `/integration` | Mind + body under test |
 | **Intelligence Division** | `/research` | Mind systems + research console |

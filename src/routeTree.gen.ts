@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BioRouteImport } from './routes/bio'
 import { Route as ConductorRouteImport } from './routes/conductor'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as FloorRouteImport } from './routes/floor'
@@ -41,6 +42,11 @@ import { Route as ApiStudioJobsJobIdStreamRouteImport } from './routes/api/studi
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BioRoute = BioRouteImport.update({
+  id: '/bio',
+  path: '/bio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConductorRoute = ConductorRouteImport.update({
@@ -182,6 +188,7 @@ const ApiStudioJobsJobIdStreamRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/bio': typeof BioRoute
   '/conductor': typeof ConductorRoute
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
@@ -212,6 +219,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/bio': typeof BioRoute
   '/conductor': typeof ConductorRoute
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
@@ -243,6 +251,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/bio': typeof BioRoute
   '/conductor': typeof ConductorRoute
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
@@ -275,6 +284,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bio'
     | '/conductor'
     | '/fleet'
     | '/floor'
@@ -305,6 +315,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bio'
     | '/conductor'
     | '/fleet'
     | '/floor'
@@ -335,6 +346,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/bio'
     | '/conductor'
     | '/fleet'
     | '/floor'
@@ -366,6 +378,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BioRoute: typeof BioRoute
   ConductorRoute: typeof ConductorRoute
   FleetRoute: typeof FleetRoute
   FloorRoute: typeof FloorRoute
@@ -400,6 +413,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bio': {
+      id: '/bio'
+      path: '/bio'
+      fullPath: '/bio'
+      preLoaderRoute: typeof BioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/conductor': {
@@ -620,6 +640,7 @@ const ApiStudioJobsRouteWithChildren = ApiStudioJobsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BioRoute: BioRoute,
   ConductorRoute: ConductorRoute,
   FleetRoute: FleetRoute,
   FloorRoute: FloorRoute,

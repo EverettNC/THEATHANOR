@@ -11,6 +11,7 @@ import {
   GitBranch,
   GraduationCap,
   HeartHandshake,
+  TestTubes,
   LayoutDashboard,
   LayoutGrid,
   Menu,
@@ -62,6 +63,9 @@ const FOUNDRY_RACK = [
   { to: "/foundry", label: "Foundry", icon: Clapperboard },
   { to: "/conductor", label: "Conductor", icon: Cable },
 ] as const;
+
+/** Own wing. Not the sheath. Not Foundry. */
+const BIO = [{ to: "/bio", label: "Biological Testing", icon: TestTubes }] as const;
 
 function NavLink({
   to,
@@ -155,6 +159,20 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </nav>
         </>
       ) : null}
+
+      <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
+        Biological Testing
+      </p>
+      <nav className="flex flex-col gap-0.5" aria-label="Biological Testing">
+        {BIO.map((item) => (
+          <NavLink
+            key={item.to}
+            {...item}
+            active={isActive(item.to)}
+            onClick={() => setOpen(false)}
+          />
+        ))}
+      </nav>
 
       {showIntel ? (
         <>
