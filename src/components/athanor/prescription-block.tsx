@@ -1,4 +1,7 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 import type { LabEvaluation } from "@/lib/lab/types";
+import { Button } from "@/components/ui/button";
 
 export function PrescriptionBlock({
   result,
@@ -19,9 +22,25 @@ export function PrescriptionBlock({
           : "rounded-xl border border-amber/25 bg-amber/5 p-4"
       }
     >
-      <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-amber">
-        Three options · under 95%
-      </p>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold uppercase tracking-wider text-amber">
+          Three options · under 95%
+        </p>
+        {!compact ? (
+          <Button asChild size="sm" variant="accent">
+            <Link
+              to="/research"
+              search={{
+                mode: "full",
+                q: `Under 95%. Return three options to test for each weak role. Brand-new duty has no vendor. Library offerings stay separate. Do not invent MPNs.`,
+              }}
+            >
+              Load Intelligence
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </Button>
+        ) : null}
+      </div>
       {panel.length > 0 ? (
         <ul className="space-y-1.5 text-sm text-fg-2">
           {(compact ? panel.slice(0, 4) : panel).map((p) => (

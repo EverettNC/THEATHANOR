@@ -206,7 +206,7 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
         ))}
       </nav>
 
-      <div className="mt-auto space-y-2 border-t border-line pt-4">
+      <div className="mt-6 space-y-2 border-t border-line pt-4">
         <p className="px-2 text-xs font-medium leading-relaxed text-amber">{HONESTY_LAW}</p>
         <p className="px-2 text-[11px] leading-relaxed text-fg-subtle">{COMPOUND_LAW}</p>
         <div className="flex items-center gap-2 px-2 text-[11px] text-fg-subtle">
@@ -228,7 +228,7 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
 
       <div className="mx-auto flex min-h-dvh max-w-[1520px]">
         <aside
-          className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col border-r border-line bg-void/80 p-4 backdrop-blur-xl md:flex"
+          className="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col overflow-y-auto overscroll-contain border-r border-line bg-void/80 p-4 backdrop-blur-xl md:flex"
           aria-label="Athanor navigation"
         >
           {nav}
@@ -253,7 +253,10 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
           </header>
 
           {open ? (
-            <div id="athanor-mobile-nav" className="border-b border-line bg-void p-4 md:hidden">
+            <div
+              id="athanor-mobile-nav"
+              className="max-h-[70dvh] overflow-y-auto overscroll-contain border-b border-line bg-void p-4 md:hidden"
+            >
               {nav}
             </div>
           ) : null}

@@ -336,7 +336,7 @@ const EDGE_PARTS: ProductIntake[] = [
       "Keep compressor duty fire-for-mm so this path stays viable",
       "Sourcing: family stack locked as software; hardware cochlea COTS still open",
     ],
-    datasheetNote: "Robotics Division §4 · engines/Christman-Sound.",
+    datasheetNote: "Robotics Division §4 · GitHub Christman-Sound.",
     cotsAvailable: false,
     datasheetInHand: true,
   }),

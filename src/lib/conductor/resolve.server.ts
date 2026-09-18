@@ -16,7 +16,7 @@ import {
   DEFAULT_OPUS5_URL,
   PROVIDER_SLOT_IDS,
 } from "./types";
-import { ensureServerEnv, sanitizeApiKey } from "./load-env.server";
+import { ensureServerEnv, nvidiaKeySource, sanitizeApiKey } from "./load-env.server";
 
 export interface ResolvedProvider {
   name: string;
@@ -42,7 +42,9 @@ function envProviders(): ResolvedProvider[] {
     {
       name: "nvidia2",
       baseUrl: process.env.NVIDIA_BASE_URL ?? DEFAULT_NVIDIA_URL,
-      apiKey: sanitizeApiKey(process.env.NVIDIA_API_KEY),
+      apiKey:
+        sanitizeApiKey(process.env.NVIDIA_API_KEY_2) ||
+        sanitizeApiKey(process.env.NVIDIA_API_KEY),
       model: process.env.NVIDIA_MODEL_2 ?? DEFAULT_NVIDIA_MODEL_2,
       noThink: !thinkingOn,
       maxTokens: Number(process.env.NVIDIA_MAX_TOKENS_2) || 6000,
@@ -133,6 +135,7 @@ export function envKeyStatus() {
   ensureServerEnv();
   return {
     nvidiaEnv: Boolean(sanitizeApiKey(process.env.NVIDIA_API_KEY)),
+    nvidiaSource: nvidiaKeySource(),
     nebiusEnv: Boolean(sanitizeApiKey(process.env.NEBIUS_API_KEY)),
     xaiEnv: Boolean(sanitizeApiKey(process.env.XAI_API_KEY)),
     opus5Env: Boolean(

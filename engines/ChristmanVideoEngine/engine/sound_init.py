@@ -1,19 +1,12 @@
 """
 Mount Christman-Sound for CVE pipelines.
 
-Christman-Sound (core.py + CHRISTMAN_EAR_CANAL + christman_voice_sdk) is the
-third TCAP engine: ToneScore™, empathy modes, TTS, hearing, music, nonverbal.
-
-Layout (canonical):
-  Christman-Sound/
-    core.py
-    CHRISTMAN_EAR_CANAL/   → EAR, SPEAK, TONE, OCR, …
-    christman_voice_sdk/   → audio, engines, synthesis, tone, utils, …
+Christman-Sound (core.py + christman_voice_sdk) is the mouth.
+christman_ear_canal is dead. Do not restore it.
 
 Resolution order:
   1. CHRISTMAN_SOUND_ROOT env
-  2. Sibling ../Christman-Sound (Everett layout)
-  3. Bundled ChristmanVideoEngine/Christman-Sound (public fallback)
+  2. ~/Christman-Sound (GitHub clone)
 """
 
 from __future__ import annotations
@@ -46,14 +39,13 @@ def resolve_sound_root() -> Path:
         return Path(env).expanduser().resolve()
 
     candidates = [
-        CVE_ROOT.parent / "Christman-Sound",
+        Path.home() / "Christman-Sound",
         Path("/Users/EverettN/Christman-Sound"),
-        CVE_ROOT / "Christman-Sound",
     ]
     for path in candidates:
         if (path / "core.py").is_file():
             return path.resolve()
-    return (CVE_ROOT / "Christman-Sound").resolve()
+    return (Path.home() / "Christman-Sound").resolve()
 
 
 def resolve_sdk_dir(root: Path | None = None) -> Path | None:
@@ -96,13 +88,6 @@ def bootstrap_sound(*, required: bool = False) -> Path:
         sdk_str = str(sdk_dir)
         if sdk_str not in sys.path:
             sys.path.insert(0, sdk_str)
-
-    try:
-        from CHRISTMAN_EAR_CANAL._paths import ensure_family_paths
-
-        ensure_family_paths()
-    except ImportError:
-        pass
 
     if sdk_dir is not None:
         _register_voice_sdk_package(root, sdk_dir)
@@ -156,7 +141,7 @@ def sound_health(*, deep: bool = False) -> dict[str, Any]:
     sdk_dir = resolve_sdk_dir(root)
     core_ok = (root / "core.py").is_file()
     dsp_ok = (root / "christman_dsp.so").is_file()
-    ear_ok = (root / "CHRISTMAN_EAR_CANAL" / "SPEAK.py").is_file()
+    ear_ok = False
 
     speak_ok = False
     synthesis_ok = False
@@ -164,7 +149,9 @@ def sound_health(*, deep: bool = False) -> dict[str, Any]:
     if deep and core_ok:
         try:
             bootstrap_sound()
-            from CHRISTMAN_EAR_CANAL import speak  # noqa: F401
+            from christman_voice_sdk.synthesis.voice_synthesis import (  # noqa: F401
+                SpeechSynthesisEngine,
+            )
 
             speak_ok = True
             core_mod = sys.modules.get("christman_voice_sdk.core")
@@ -195,7 +182,7 @@ def sound_health(*, deep: bool = False) -> dict[str, Any]:
             "Takotsubo Physics Layer",
             "11 Christman Emotion Labels",
             "XTTS / Shorty synthesis",
-            "CHRISTMAN_EAR_CANAL (listen, speak, tone, OCR)",
+            "christman_voice_sdk mill (canal is dead)",
             "Music engine",
             "Nonverbal / temporal engine",
             "Speech-to-speech pipeline",

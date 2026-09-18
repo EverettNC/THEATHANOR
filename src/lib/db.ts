@@ -22,6 +22,7 @@ export interface Sql {
 const globalRef = globalThis as typeof globalThis & {
   __pgSqlPromise__?: Promise<Sql>;
   __pgliteInstance__?: Promise<import("@electric-sql/pglite").PGlite>;
+  __pgliteClient__?: import("@electric-sql/pglite").PGlite;
   __pgliteMigrateChain__?: Promise<void>;
 };
 
@@ -65,7 +66,15 @@ function createNeonSql(): Promise<Sql> {
 }
 
 async function createPgliteSql(): Promise<Sql> {
+  if (globalRef.__pgliteClient__) {
+    const live = globalRef.__pgliteClient__;
+    return toSql(async <T>(text: string, params: unknown[]) => {
+      const result = await live.query<T>(text, params);
+      return result.rows;
+    });
+  }
   globalRef.__pgliteInstance__ ??= (async () => {
+    if (globalRef.__pgliteClient__) return globalRef.__pgliteClient__;
     const { PGlite } = await import("@electric-sql/pglite");
     const pg = new PGlite({
       parsers: {
@@ -78,12 +87,14 @@ async function createPgliteSql(): Promise<Sql> {
     await pg.exec(
       "create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())",
     );
+    globalRef.__pgliteClient__ = pg;
     return pg;
   })().catch((err) => {
-    globalRef.__pgliteInstance__ = undefined;
+    if (!globalRef.__pgliteClient__) globalRef.__pgliteInstance__ = undefined;
     throw err;
   });
-  const pg = await globalRef.__pgliteInstance__;
+  const pg = globalRef.__pgliteClient__ ?? (await globalRef.__pgliteInstance__);
+  if (!pg) throw new Error("PGLite instance failed to initialize");
 
   const migrate = async (): Promise<void> => {
     const migrations = import.meta.glob("/migrations/*.sql", {
@@ -160,6 +171,5 @@ if (typeof window === "undefined" && dbSource === "pglite") {
   globalBoot.__pgBootstrapPromise__ ??= ensureDbReady().catch((err) => {
     globalBoot.__pgBootstrapPromise__ = undefined;
     console.error("[db] PGLite bootstrap failed:", err);
-    throw err;
   });
 }

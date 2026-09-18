@@ -24,7 +24,7 @@ Compound where tech meets the crucible.
 | Product | What it is | Where it lives |
 | --- | --- | --- |
 | **Christman AI Stack** | **Kids / care · Sanctuary · Forge · day-to-day home** | **http://localhost:3000/** · `~/Downloads/christman-ai-stack3` |
-| **Christman-Sound** | Beings have **vocals** — SPEAK, ToneScore, identity | `engines/Christman-Sound` + family GitHub |
+| **Christman-Sound** | Beings have **vocals** — mill, ToneScore, identity | GitHub clone `~/Christman-Sound` |
 | **CHRISTMAN_STUDIO_PRO** | **Production studio** — image/video/cuts (incl. kids media) | Separate app **:8090** (not Athanor Foundry) |
 
 **Never forget the kids on :3000.** Sound is not “studio bleed.” Studio production UI is. Beings speaking is Sound’s job.
@@ -71,10 +71,13 @@ CPU-only assistive POC: `docs/assistive/CPU_ONLY_ASSISTIVE_POC.md`
 | Item | Value |
 | --- | --- |
 | **Role** | Beings have vocals — not production music plates |
-| **GitHub (canon)** | https://github.com/EverettNC/Christman-Sound.git (org mirror: The-ChristmanAI-Project) |
-| **Monorepo slot** | `engines/Christman-Sound` |
+| **GitHub (canon)** | https://github.com/EverettNC/Christman-Sound.git |
+| **Working clone** | `/Users/EverettN/Christman-Sound` |
+| **Ear** | Corti — https://github.com/EverettNC/CORTI.git |
+| **Hardener** | CMI — https://github.com/EverettNC/CMI_hardened.git |
 | **Also here** | `engines/Voice_Creation_Center` (voice registry / express path) |
 | **Pin note** | `engines/CHRISTMAN_SOUND_PIN.md` |
+| **Dead** | `christman_ear_canal` — do not restore |
 
 **Image & video for product:** monorepo still holds `engines/ChristmanImageEngine` + `engines/ChristmanVideoEngine` so we can **show** Sheath/Stardust product (plates, demos, kids lessons).  
 **Studio Pro** owns the full cut / project / beings production deck. Do **not** re-import that Foundry *UI* into the Sheath exclusive surface — engines are fine; studio vault bleed is not.

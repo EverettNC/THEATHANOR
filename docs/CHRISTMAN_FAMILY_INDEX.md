@@ -30,7 +30,7 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Clinical care beings** | AlphaVox · AlphaWolf · Inferno · Sierra · family stack | Hearing, memory, trauma, safety — not demo toys |
 | **Security perimeter** | **Guardian** (Security Layer · port **8007**) | Envelope seal · integrity · not the Virtus/Aegis quartet |
 | **Family code health** | **OmniCode** | Systems-health guardian — finds breaks before they hit users |
-| **Southern / regional culture design** | **Cletus** (design law) | “Where Cletus will work, Claude won’t” — local culture, not one America model |
+| **Southern / regional culture design** | **Cletus** (design law) | `/Users/EverettN/Cletus` · voice mill seated · engine `NOT_YET_IMPLEMENTED` · “Where Cletus will work, Claude won’t” |
 | **Southern AI therapists (Yorkie)** | **Cletus · Penny** | Vision track · **not public** · Yorkie **git access revoked** (overclaims) · Everett restores only |
 | **Shared cognitive library** | **CHRISTMAN_MIND** | Shared tone / format brains · path seen under DerekMCP · kids should import, not fork |
 | **Fusion / protector** | **Virtus · AEGIS** | Backbone + outside guardian · wire real traffic before ship claims |
@@ -72,7 +72,7 @@ Health examples:
 | --- | --- | --- | --- |
 | **ChristmanVideoEngine (CVE)** | **Kids** — offline educational video, AAC/nonverbal lessons, `kids_large` captions, CapCut replacement | **Canon:** https://github.com/The-ChristmanAI-Project/ChristmanVideoEngine.git *(public)* · mirror EverettNC | **LIFE2:** `/Volumes/LIFE2/ChristmanVideoEngine` · monorepo: `engines/ChristmanVideoEngine` |
 | **ChristmanImageEngine (CIE)** | **Kids / beings** — own image gen (not a wrapper); feeds CVE B-roll | **Canon:** https://github.com/The-ChristmanAI-Project/ChristmanImageEngine.git *(public)* · EverettNC mirror may be corrupt | monorepo: `engines/ChristmanImageEngine` · **:8619** |
-| **Christman-Sound** | Family voice / ToneScore / DSP · beings **hear** | **Canon:** https://github.com/The-ChristmanAI-Project/Christman-Sound.git *(public)* · also EverettNC | `/Users/EverettN/Christman-Sound` · `engines/Christman-Sound` · LIFE2 |
+| **Christman-Sound** | Family voice / ToneScore · beings **speak** | **Canon:** https://github.com/EverettNC/Christman-Sound.git | `/Users/EverettN/Christman-Sound` (fresh GitHub clone). Canal is dead. Corti is the ear. |
 | **Voice Creation Center** | Voice cast / express | https://github.com/The-ChristmanAI-Project/Voice_Creation_Center.git | LIFE2 · monorepo `engines/Voice_Creation_Center` |
 
 **Doctrine:** tools process *sound*; beings **hear**. Acoustic hardware (PVDF) is the carrier; carbon-facing copy says hearing.
@@ -101,7 +101,7 @@ Health examples:
 | **WeGotThis** | Clinical Truth Engine (CTE) — Marrow/Hepatic/Renal/Oncologic support modules · zero hallucination · provenance | **Canon:** https://github.com/The-ChristmanAI-Project/WeGotThis · LIFE2 `WeGotThis-main` · personal EverettNC/WeGotThis |
 | **DuPage Method** | Pedagogical training of autonomous beings (yellow zone, journals, CSS) | `docs/pedagogy/DUPAGE_METHOD.md` · LIFE2 outline archive |
 | **Formatting–Feeling Law** | Humans read formatting as feeling; silicon as function · kids nudge, not shame | `docs/pedagogy/FORMATTING_FEELING_LAW.md` · `~/AlphaVox/backend/formatting_feeling_law.py` · `POST /api/learning/formatting-feeling` |
-| **Cletus** | Regional design law (South / local pace) — not a full engine tree located yet | Named in Nebius partner deck cultural law |
+| **Cletus** | Regional design law (South / local pace) — being tree started 2026-09-09 at `/Users/EverettN/Cletus`. Voice mill seated. Engine `NOT_YET_IMPLEMENTED`. Not public. | Named in Nebius partner deck cultural law · face + IDENTITY seated |
 | **Cletus · Penny (Yorkie)** | Southern AI therapists — vision track | **Not public** · git access **revoked** (out-of-world claims) · MOM private note |
 | **CHRISTMAN_MIND** | Shared cognitive library (tone modes, formatting-feeling, carbon-silicon bridge) | `~/DerekMCPServer/christman_mind` · stop duplicate tone stacks in kids |
 | **Clarity Jane** | Resonance / entropy — front-of-table alignment insight | Empathy = leakage, not a compartment |

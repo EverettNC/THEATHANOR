@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { ExternalLink, Loader2 } from "lucide-react";
+import { LabBreakdown } from "@/components/athanor/lab-breakdown";
 import { QejcBench } from "@/components/athanor/qejc-bench";
 import { ReadButton } from "@/components/research/read-aloud";
 import { ResearchResultView } from "@/components/research/research-result-view";
@@ -197,6 +198,7 @@ export function WithoutRegretDesk() {
 
   return (
     <div className="space-y-8">
+      <LabBreakdown here="without-regret" />
       <header className="space-y-3">
         <div className="flex flex-wrap gap-2">
           <Badge variant="warn">Without Regret</Badge>

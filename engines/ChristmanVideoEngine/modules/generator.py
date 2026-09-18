@@ -134,20 +134,12 @@ class VideoGenerator:
 
         bootstrap_sound()
         sdk_available = False
-        speak = None
         try:
-            from CHRISTMAN_EAR_CANAL import speak as ear_speak
+            from christman_voice_sdk.synthesis.voice_synthesis import synthesize_speech
 
-            speak = ear_speak
             sdk_available = True
         except ImportError:
-            pass
-        if not sdk_available:
-            try:
-                from christman_voice_sdk import synthesize_speech, resolve_voice_params
-                sdk_available = True
-            except ImportError:
-                print("[VideoGenerator] WARNING: Christman Voice SDK not available, TTS clips will be silent")
+            print("[VideoGenerator] WARNING: Christman Voice SDK not available, TTS clips will be silent")
 
         if not sdk_available:
             return tts_map
@@ -163,24 +155,20 @@ class VideoGenerator:
                 try:
                     print(f"[VideoGenerator] Generating TTS: '{clip.tts_text[:50]}...' (voice={clip.tts_voice}, emotion={clip.tts_emotion})")
 
-                    result = speak(
-                        text=clip.tts_text,
-                        emotion=clip.tts_emotion or "warm",
-                        being=clip.tts_voice or "derek",
-                        allow_fallback=False,
-                        play=False,
+                    path = synthesize_speech(
+                        clip.tts_text,
+                        params={"emotion": clip.tts_emotion or "warm"},
                     )
 
-                    if result.get("wav") and Path(result["wav"]).exists():
+                    if path and Path(path).exists():
                         import shutil
-                        shutil.copy2(result["wav"], output_wav)
+                        shutil.copy2(path, output_wav)
                         tts_map[clip_id] = str(output_wav)
                         print(f"[VideoGenerator] TTS saved: {output_wav}")
                     else:
-                        err = result.get("xtts_error") or result.get("engine") or "unknown"
                         print(
                             f"[VideoGenerator] WARNING: TTS failed for {clip_id} "
-                            f"(being={clip.tts_voice}, emotion={clip.tts_emotion}): {err}"
+                            f"(being={clip.tts_voice}, emotion={clip.tts_emotion})"
                         )
 
                 except Exception as e:

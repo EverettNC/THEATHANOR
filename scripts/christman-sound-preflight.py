@@ -2,7 +2,7 @@
 """
 HARPO bridge — run Christman-Sound universal preflight, emit JSON on stdout.
 
-Uses CHRISTMAN_SOUND_ROOT or /Users/EverettN/Christman-Sound, then monorepo engines/.
+Uses CHRISTMAN_SOUND_ROOT or ~/Christman-Sound (GitHub clone). No engines/ cache.
 """
 from __future__ import annotations
 
@@ -20,9 +20,6 @@ def resolve_root() -> Path:
     home = Path.home() / "Christman-Sound"
     if home.is_dir() and (home / "christman_preflight.py").is_file():
         return home.resolve()
-    here = Path(__file__).resolve().parent.parent / "engines" / "Christman-Sound"
-    if here.is_dir() and (here / "christman_preflight.py").is_file():
-        return here.resolve()
     raise SystemExit(
         json.dumps(
             {

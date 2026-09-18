@@ -4,7 +4,7 @@
 Local workbench for **The Connective Sheath**, Stardust Chassis, Integration, and Intelligence.
 
 **Split:**  
-- **Christman-Sound** = beings have **vocals** (`engines/Christman-Sound`)  
+- **Christman-Sound** = beings have **vocals** (GitHub clone `~/Christman-Sound`; canal is dead)  
 - **CIE / CVE** = image & video engines **kept here** under `engines/` for **showing products** (start when needed: `:8619` / `:8618`)  
 - **CHRISTMAN_STUDIO_PRO** = full production *deck* (cuts / project vault / bays) — separate app `:8090`  
 

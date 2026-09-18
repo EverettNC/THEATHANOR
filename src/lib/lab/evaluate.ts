@@ -23,7 +23,7 @@ import type {
 import { VERDICT_THRESHOLDS } from "./types";
 import { checkClosure, checkInheritance, type PhaseReport } from "./gates";
 import { SHEATH_A1_POWER_GATES, SHEATH_A1_POWER_TARGETS } from "./sheath-power-gates";
-import { attachPrescriptions } from "./prescribe";
+import { attachPrescriptions, isBrandNewDuty } from "./prescribe";
 
 function uid() {
   return `lab_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -79,15 +79,21 @@ function clamp(n: number, lo = 0, hi = 100) {
 
 /** Citation / package completeness — NOT measured coupons */
 export function scoreSourcing(intake: ProductIntake): number {
+  const scratch = isBrandNewDuty(intake);
   let s = 0;
   if (intake.name.trim().length >= 2) s += 12;
-  if (intake.vendor.trim().length >= 2) s += 10;
-  if (intake.partNumber.trim().length >= 1) s += 10;
+  if (scratch) {
+    s += 20;
+  } else {
+    if (intake.vendor.trim().length >= 2) s += 10;
+    if (intake.partNumber.trim().length >= 1) s += 10;
+  }
   if (intake.useCase.trim().length >= 20) s += 18;
   else if (intake.useCase.trim().length >= 5) s += 8;
   if (intake.specs.trim().length >= 40) s += 22;
   else if (intake.specs.trim().length >= 10) s += 10;
-  if (intake.datasheetNote.trim().length >= 3 || intake.claims.datasheetInHand) s += 15;
+  if (scratch) s += 15;
+  else if (intake.datasheetNote.trim().length >= 3 || intake.claims.datasheetInHand) s += 15;
   if (intake.category !== "other") s += 8;
   if (intake.targetSystem !== "general") s += 5;
   return clamp(s);
@@ -1331,7 +1337,7 @@ export function evaluateProduct(intake: ProductIntake): LabEvaluation {
     blockers: uniqueBlockers,
     nextActions: uniqueNext,
     engineNote:
-      "Product Lab gate: scores the package, then each role under 95% must return three options to test. Brand-new duty has no vendor. Library offerings stay separate. Instant and local. Live multi-agent prose stays on Intelligence → Research + Conductor.",
+      "Product Lab gate: scores the package, then each role under 95% must return three options to test. Brand-new duty has no vendor. Library offerings stay separate. Live multi-agent prose loads on Intelligence → Research (full lab).",
     panelNote:
       "Three layers per role: (1) score, (2) three options when under 95%, (3) research-library offerings. Not a human sign-off.",
     closureNote,

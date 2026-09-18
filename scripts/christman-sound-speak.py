@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """
-HARPO bridge — call real Christman-Sound SPEAK and emit JSON on stdout.
+HARPO bridge — GitHub Christman-Sound mill. Emit JSON on stdout.
 
-Primary root: CHRISTMAN_SOUND_ROOT or /Users/EverettN/Christman-Sound
-Fallback: engines/Christman-Sound next to this monorepo.
-
+Root: CHRISTMAN_SOUND_ROOT or ~/Christman-Sound.
+christman_ear_canal is dead. No engines/ cache. No Apple say. No gTTS.
 Never pretends success without a wav path.
 """
 from __future__ import annotations
@@ -13,10 +12,6 @@ import json
 import os
 import sys
 from pathlib import Path
-import shutil
-import subprocess
-import tempfile
-import time
 
 
 def resolve_root() -> Path:
@@ -26,10 +21,6 @@ def resolve_root() -> Path:
     home = Path.home() / "Christman-Sound"
     if home.is_dir():
         return home.resolve()
-    # monorepo engines copy (may lack christman_dsp.so)
-    here = Path(__file__).resolve().parent.parent / "engines" / "Christman-Sound"
-    if here.is_dir():
-        return here.resolve()
     raise SystemExit(
         json.dumps(
             {
@@ -40,55 +31,60 @@ def resolve_root() -> Path:
     )
 
 
-def _gtts_wav(text: str) -> str | None:
-    try:
-        from gtts import gTTS
-    except Exception:
-        return None
-    try:
-        mp3 = Path(tempfile.gettempdir()) / f"christman_gtts_{int(time.time() * 1000)}.mp3"
-        gTTS(text=text, lang="en").save(str(mp3))
-        if mp3.is_file() and mp3.stat().st_size > 200:
-            return str(mp3)
-    except Exception:
-        return None
+def resolve_plate(root: Path, being: str) -> Path | None:
+    name = being.strip().lower() or "daniel"
+    aliases = {
+        "derek": "daniel",
+        "brockston": "daniel",
+        "default": "daniel",
+    }
+    stem = aliases.get(name, name)
+    centers = [
+        root / "models" / "reference_audio",
+        root / "models" / "voices",
+        Path.home() / "Voice_Creation_Center",
+        Path(__file__).resolve().parent.parent / "engines" / "Voice_Creation_Center",
+        Path.home() / "AlphaVox" / "data" / "voice_samples" / stem,
+        Path.home() / "Cletus",
+    ]
+    filenames = [
+        f"{stem}.wav",
+        f"{stem}_voice.wav",
+        "daniel.wav",
+    ]
+    for folder in centers:
+        if not folder.is_dir():
+            continue
+        for fn in filenames:
+            candidate = folder / fn
+            if candidate.is_file() and candidate.stat().st_size > 1000:
+                return candidate
     return None
 
 
-def _say_named(text: str, voice: str) -> str | None:
-    if not shutil.which("say"):
-        return None
-    aiff = Path(tempfile.gettempdir()) / f"christman_say_{int(time.time() * 1000)}.aiff"
-    wav = aiff.with_suffix(".wav")
-    try:
-        cmd = ["say", "-o", str(aiff), text]
-        if voice:
-            cmd[1:1] = ["-v", voice]
-        subprocess.run(cmd, check=True, timeout=30)
-        if shutil.which("afconvert"):
-            subprocess.run(
-                ["afconvert", "-f", "WAVE", "-d", "LEI16", str(aiff), str(wav)],
-                check=True,
-                timeout=10,
-            )
-            if wav.is_file():
-                return str(wav)
-        if aiff.is_file():
-            return str(aiff)
-    except Exception:
-        return None
-    finally:
-        if aiff.is_file() and wav.is_file():
-            aiff.unlink(missing_ok=True)
-    return None
+def fail(root: Path, being: str, emotion: str, error: str, engine: str = "none") -> int:
+    print(
+        json.dumps(
+            {
+                "ok": False,
+                "root": str(root),
+                "status": "failed",
+                "engine": engine,
+                "wav": None,
+                "being": being,
+                "emotion": emotion,
+                "error": error,
+                "played": False,
+            }
+        )
+    )
+    return 1
 
 
 def main() -> int:
-    text = ""
-    being = "derek"
+    being = "daniel"
     emotion = "warm"
     voice = ""
-    # argv: text [--being x] [--emotion y]
     args = sys.argv[1:]
     i = 0
     positional: list[str] = []
@@ -105,6 +101,9 @@ def main() -> int:
             voice = args[i + 1]
             i += 2
             continue
+        if args[i] in ("--no-fallback", "--no_fallback", "--allow-fallback"):
+            i += 1
+            continue
         positional.append(args[i])
         i += 1
     text = " ".join(positional).strip() or os.environ.get("SPEAK_TEXT", "").strip()
@@ -114,66 +113,63 @@ def main() -> int:
 
     root = resolve_root()
     sys.path.insert(0, str(root))
+    sdk = root / "christman_voice_sdk"
+    if sdk.is_dir():
+        sys.path.insert(0, str(sdk))
     os.chdir(root)
 
-    result = None
+    if (root / "CHRISTMAN_EAR_CANAL").exists():
+        return fail(root, being, emotion, "christman_ear_canal is dead. Do not restore it.")
+
+    plate = resolve_plate(root, being)
+    if plate is None:
+        return fail(root, being, emotion, "No house plate on disk. Voice Creation Center owns the packs.")
+
     try:
-        from CHRISTMAN_EAR_CANAL.SPEAK import speak
-
-        result = speak(
-            text,
-            emotion=emotion,
-            being=being,
-            play=False,
-            allow_fallback=True,
-        )
+        from christman_voice_sdk.synthesis.voice_synthesis import SpeechSynthesisEngine
     except Exception as e:
-        result = {"status": "failed", "engine": "none", "error": f"SPEAK import failed: {e}", "wav": None}
+        return fail(root, being, emotion, f"Sound mill import failed: {e}")
 
-    # If SPEAK only had say fallback or failed, try gTTS (no torch) then say with named voice
-    wav = result.get("wav") if result else None
-    engine_used = (result or {}).get("engine")
-    if not wav or engine_used == "macos_say_fallback":
-        gtts_wav = _gtts_wav(text)
-        if gtts_wav:
-            result = {
-                "status": "spoken",
-                "engine": "gtts",
-                "wav": gtts_wav,
-                "played": False,
-                "being": being,
-                "error": None,
-            }
-        elif voice and voice != "default":
-            say_wav = _say_named(text, voice)
-            if say_wav:
-                result = {
-                    "status": "spoken",
-                    "engine": "macos_say",
-                    "wav": say_wav,
-                    "played": False,
-                    "being": being,
-                    "voice": voice,
-                    "error": None,
-                }
+    mill = SpeechSynthesisEngine(reference_audio=str(plate))
+    wav = mill.generate_speech_audio(
+        text,
+        emotion_params={"emotion": emotion},
+        play_audio=False,
+    )
+    engine = getattr(mill, "last_engine", "none") or "none"
+    if engine in {"macos_say_fallback", "macos_say", "christman_dsp"}:
+        return fail(
+            root,
+            being,
+            emotion,
+            "House mill did not speak. Native/DSP fallback is blocked.",
+            engine=engine,
+        )
+    if not wav or not Path(str(wav)).is_file() or Path(str(wav)).stat().st_size < 1000:
+        return fail(
+            root,
+            being,
+            emotion,
+            getattr(mill, "last_error", None) or "Sound mill wrote no wav.",
+            engine=engine,
+        )
 
-    wav = result.get("wav")
-    ok = result.get("status") == "spoken" and bool(wav) and Path(str(wav)).is_file()
     out = {
-        "ok": ok,
+        "ok": True,
         "root": str(root),
-        "status": result.get("status"),
-        "engine": result.get("engine"),
-        "wav": wav,
-        "being": result.get("being", being),
+        "status": "spoken",
+        "engine": engine,
+        "wav": str(wav),
+        "being": being,
         "emotion": emotion,
-        "error": result.get("error"),
-        "played": result.get("played", False),
+        "voice": voice or None,
+        "plate": str(plate),
+        "error": None,
+        "played": False,
+        "bytes": Path(str(wav)).stat().st_size,
     }
-    if ok and wav:
-        out["bytes"] = Path(str(wav)).stat().st_size
     print(json.dumps(out))
-    return 0 if ok else 1
+    return 0
 
 
 if __name__ == "__main__":

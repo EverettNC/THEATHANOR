@@ -59,7 +59,7 @@ I (the agent) own the **map and the clean cut**. You own **direction and product
 | Sheath product / dims / patent | **Athanor** | `http://localhost:8080/sheath` |
 | Mind–body tests | **Athanor** | `http://localhost:8080/integration` |
 | Research specialists | **Athanor** | `http://localhost:8080/research` |
-| Beings have a voice | **Christman-Sound** | `engines/Christman-Sound` |
+| Beings have a voice | **Christman-Sound** | GitHub clone `~/Christman-Sound` |
 | Kids educational video / AAC lessons | **CVE + Studio** | Studio Pro + kids media path |
 | Make product images / reels | **Studio Pro** | `http://localhost:8090` |
 
@@ -101,7 +101,7 @@ App still serves: **Compound · Intelligence · Sheath · Stardust · Integratio
 | Research a hard problem | `http://localhost:8080/research` |
 | Mind–body test | `http://localhost:8080/integration` |
 | Make a plate / reel / score | **CHRISTMAN_STUDIO_PRO** `:8090` |
-| Being vocals / Sound engine | `engines/Christman-Sound` + pin note |
+| Being vocals / Sound engine | `~/Christman-Sound` + pin note |
 
 Start Athanor: `sh startup.sh` or `npm run dev` → **:8080**.  
 Kids stack (when down): from `~/Downloads/christman-ai-stack3` (or stack2) → usually **:3000** — **check it’s up before a kids session.**

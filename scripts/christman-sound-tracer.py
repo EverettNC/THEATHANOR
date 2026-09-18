@@ -21,9 +21,6 @@ def resolve_root() -> Path:
     home = Path.home() / "Christman-Sound"
     if home.is_dir() and (home / "christman_tracer_1.py").is_file():
         return home.resolve()
-    here = Path(__file__).resolve().parent.parent / "engines" / "Christman-Sound"
-    if here.is_dir() and (here / "christman_tracer_1.py").is_file():
-        return here.resolve()
     raise SystemExit(
         json.dumps(
             {

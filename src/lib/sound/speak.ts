@@ -27,17 +27,30 @@ export const speakChristmanSound = createServerFn({ method: "POST" })
     },
   )
   .handler(async ({ data }): Promise<ChristmanSpeakResult> => {
-    const args = [data.text, "--being", data.being, "--emotion", data.emotion];
+    const args = [data.text, "--being", data.being, "--emotion", data.emotion, "--no-fallback"];
     if (data.voice) args.push("--voice", data.voice);
     const { data: raw, stderr } = await runPythonJson(
       "christman-sound-speak.py",
       args,
       45_000,
     );
-    if (!raw || !raw.ok || typeof raw.wav !== "string") {
+    const engine = String(raw?.engine ?? "");
+    if (
+      !raw ||
+      !raw.ok ||
+      typeof raw.wav !== "string" ||
+      engine === "macos_say_fallback" ||
+      engine === "macos_say" ||
+      engine === "christman_dsp"
+    ) {
       return {
         ok: false,
-        error: String(raw?.error ?? (stderr.trim() || "Christman-Sound did not speak")),
+        error: String(
+          raw?.error ??
+            (engine.startsWith("macos")
+              ? "Apple say is not the house mouth. Christman-Sound did not speak."
+              : stderr.trim() || "Christman-Sound did not speak"),
+        ),
         fallback: true,
       };
     }

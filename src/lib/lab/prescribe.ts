@@ -225,11 +225,20 @@ const FROM_SCRATCH: Partial<Record<ExpertId, Trio>> = {
   },
 };
 
-function fromScratch(intake: ProductIntake, text: string) {
-  const blob = `${intake.name} ${intake.partNumber} ${intake.vendor} ${intake.useCase} ${text}`;
-  return /QEJC|quantum.?entangled.?joint|from scratch|no vendor|we make the pair|brand new duty/i.test(
-    blob,
-  );
+/** Brand-new duty. Nobody sells it. No vendor to pull a part from. */
+export function isBrandNewDuty(intake: ProductIntake, text = ""): boolean {
+  const blob = `${intake.name} ${intake.partNumber} ${intake.vendor} ${intake.useCase} ${intake.specs} ${text}`;
+  if (
+    /QEJC|quantum.?entangled.?joint|from scratch|no vendor|we make the pair|brand new duty|nobody sells/i.test(
+      blob,
+    )
+  ) {
+    return true;
+  }
+  if (!intake.claims.cotsAvailable && /none|n\/a|make|scratch/i.test(intake.vendor)) {
+    return true;
+  }
+  return false;
 }
 
 function book(
@@ -259,7 +268,7 @@ export function attachPrescriptions(
     /STARDUST-PNEUMATICS/i.test(intake.partNumber) ||
     /\bdistributed micro-pneumatics\b|\bmicro-pneumatic\b/i.test(text);
 
-  const pairs = book(stardustOnly, sheathOnly, pneumo, fromScratch(intake, text));
+  const pairs = book(stardustOnly, sheathOnly, pneumo, isBrandNewDuty(intake, text));
   const bar = VERDICT_THRESHOLDS.mustPrescribeBelow;
   const panel: string[] = [];
 

@@ -21,7 +21,8 @@ class ChristmanOrchestrator:
         return "READY" in result.stdout or "READY WITH WARNINGS" in result.stdout
 
     def speak(self, text, emotion="warm"):
-        """Invoke Christman-Sound SPEAK.py."""
-        from CHRISTMAN_EAR_CANAL import speak
+        """Invoke GitHub Christman-Sound mill. Canal is dead."""
+        from christman_voice_sdk.synthesis.voice_synthesis import synthesize_speech
+
         print(f"[Orchestrator] Speaking: {text}")
-        speak(text, emotion=emotion)
+        synthesize_speech(text, params={"emotion": emotion})

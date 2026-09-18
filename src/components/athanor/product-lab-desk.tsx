@@ -369,7 +369,7 @@ function ResultPanel({ result }: { result: LabEvaluation }) {
 
       <p className="text-[11px] leading-relaxed text-fg-subtle">
         Gate = score + trail. Under 95% a role files three options to test. Offerings =
-        research-library forks. Live multi-agent prose = Intelligence → Research + Conductor.
+        research-library forks — separate. Live multi-agent prose loads on Intelligence →.
       </p>
     </div>
   );
@@ -586,11 +586,14 @@ export function ProductLabDesk({
             <Button asChild size="sm" variant="secondary">
               <Link to="/papers">Everett’s papers</Link>
             </Button>
-            <Button asChild size="sm" variant="ghost">
-              <Link to="/robotics">
-                Robotics
+            <Button asChild size="sm" variant="accent">
+              <Link to="/research" search={{ mode: "full" }}>
+                Intelligence · multi-agent
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+            </Button>
+            <Button asChild size="sm" variant="ghost">
+              <Link to="/robotics">Robotics</Link>
             </Button>
           </div>
         </header>

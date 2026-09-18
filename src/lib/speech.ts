@@ -220,13 +220,11 @@ class SpeechController {
     this.queue = chunkText(cleaned, MAX_CHUNK);
     this.index = 0;
 
-    // Browser-first for reliability (preview iframe + accessibility).
-    // Neural only when forced, or when auto and we still believe neural works.
-    const tryNeuralNow =
-      this.profile.forceNeural ||
-      (!this.profile.forceBrowser && this.neuralAvailable !== false);
+    const tryHouse =
+      !this.profile.forceBrowser &&
+      (this.profile.forceNeural || this.neuralAvailable !== false);
 
-    if (this.profile.forceBrowser || !tryNeuralNow) {
+    if (this.profile.forceBrowser || !tryHouse) {
       return this.startBrowser(gen);
     }
 
@@ -246,7 +244,8 @@ class SpeechController {
 
     this.neuralAvailable = false;
 
-    if (this.profile.forceNeural) {
+    // Apple say is not the house mouth. Only use it if Everett picked Browser.
+    if (!this.profile.forceBrowser) {
       this.status = "idle";
       this.label = null;
       this.voiceName = null;
@@ -255,7 +254,6 @@ class SpeechController {
       return false;
     }
 
-    // Fallback: browser speech (gesture already unlocked at click)
     return this.startBrowser(gen);
   }
 
@@ -354,7 +352,7 @@ class SpeechController {
     audio.onerror = () => {
       if (gen !== this.generation) return;
       this.clearAudio();
-      if (this.profile.forceNeural) {
+      if (!this.profile.forceBrowser) {
         this.status = "idle";
         this.emit();
         return;
@@ -372,7 +370,7 @@ class SpeechController {
     } catch {
       if (gen !== this.generation) return;
       this.clearAudio();
-      if (this.profile.forceNeural) {
+      if (!this.profile.forceBrowser) {
         this.status = "idle";
         this.emit();
         return;
@@ -412,7 +410,7 @@ class SpeechController {
       });
       if (gen !== this.generation) return;
       if (!result.ok) {
-        if (this.profile.forceNeural) {
+        if (!this.profile.forceBrowser) {
           this.status = "idle";
           this.emit();
           return;
@@ -428,7 +426,7 @@ class SpeechController {
       await this.playNeuralChunk(result.audioBase64, result.contentType, gen);
     } catch {
       if (gen !== this.generation) return;
-      if (this.profile.forceNeural) {
+      if (!this.profile.forceBrowser) {
         this.status = "idle";
         this.emit();
         return;

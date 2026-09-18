@@ -4,6 +4,30 @@ import { speakChristmanSound } from "@/lib/sound/speak";
 /** Cap TTS payload — keep spend bounded; client chunks longer text. */
 const MAX_TTS_CHARS = 2500;
 
+const HOUSE_MALE = new Set([
+  "brockston",
+  "daniel",
+  "cletus",
+  "derek",
+  "rex",
+  "leo",
+  "atlas",
+  "orion",
+  "rigel",
+]);
+const HOUSE_FEMALE = new Set(["eve", "ara", "luna", "sal"]);
+
+function houseBeing(voiceId: string): string {
+  const raw = (voiceId || "").trim();
+  if (raw.startsWith("being:")) return raw.slice(6) || "brockston";
+  if (raw.startsWith("say:")) return "brockston";
+  const id = raw.toLowerCase();
+  if (HOUSE_FEMALE.has(id)) return "eve";
+  if (HOUSE_MALE.has(id)) return id === "daniel" || id === "cletus" ? id : "brockston";
+  if (/^[a-z][a-z0-9_-]{1,24}$/.test(id)) return id;
+  return "brockston";
+}
+
 export type TtsResult =
   | {
       ok: true;
@@ -43,17 +67,8 @@ export const synthesizeSpeech = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }): Promise<TtsResult> => {
     if (data.prefer !== "neural") {
-      const being = data.voiceId.startsWith("being:")
-        ? data.voiceId.slice(6)
-        : data.voiceId.startsWith("say:")
-          ? "brockston"
-          : /^[a-z][a-z0-9_-]{1,24}$/.test(data.voiceId) &&
-              !["eve", "ara", "leo", "rex", "sal", "rigel", "luna", "atlas", "orion"].includes(
-                data.voiceId,
-              )
-            ? data.voiceId
-            : "brockston";
-      const voice = data.voiceId.startsWith("say:") ? data.voiceId.slice(4) : "";
+      const being = houseBeing(data.voiceId);
+      const voice = "";
       const house = await speakChristmanSound({
         data: { text: data.text, being, voice, emotion: "warm" },
       });

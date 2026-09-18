@@ -1,15 +1,12 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "THE ATHANOR";
 const APP_DESC =
   "THE ATHANOR — The Tower Furnace. Compound is the map. Robotics first. Intelligence below. Hands-free at the Foundry.";
-const host = import.meta.env.VITE_PUBLIC_HOSTNAME;
-const ogImage = host
-  ? `https://og.grok.me/v1/card.png?host=${encodeURIComponent(host)}&title=${encodeURIComponent(APP_NAME)}`
-  : undefined;
+// The share card is served from this lab, not from anyone else's card service.
+const ogImage = "/og/athanor.png";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -51,9 +48,7 @@ function RootDocument() {
         <HeadContent />
       </head>
       <body className="min-h-dvh bg-night text-fg-2 antialiased">
-        <AuthProvider>
           <Outlet />
-        </AuthProvider>
         <Toaster
           theme="dark"
           position="bottom-right"

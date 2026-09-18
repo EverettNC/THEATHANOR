@@ -102,6 +102,23 @@ export interface SpecialistScore {
   third?: string;
 }
 
+export type PackageAxisId =
+  | "engine"
+  | "power"
+  | "speed"
+  | "storage"
+  | "package"
+  | "control";
+
+export interface PackageAxisScore {
+  id: PackageAxisId;
+  label: string;
+  score: number;
+  underBar: boolean;
+  /** Three options to test — not library offerings */
+  options: [string, string, string] | null;
+}
+
 /** One specialist's upgrade / design offerings for the trail */
 export interface SpecialistOffering {
   expertId: ExpertId;
@@ -138,10 +155,12 @@ export interface LabEvaluation {
   blockers: string[];
   nextActions: string[];
   /**
-   * Honest engine label — architecture gate is local/instant;
-   * live model consults are Research via Conductor.
+   * Honest engine label — score is local; three-options prose
+   * loads on Intelligence multi-agent. Library offerings stay separate.
    */
   engineNote?: string;
+  /** Engine · Power · Speed · Storage · Package · Control */
+  packageAxes?: PackageAxisScore[];
   /** Panel is synthetic roles, not human experts */
   panelNote?: string;
   /** Design-target consistency (power corners, etc.) */

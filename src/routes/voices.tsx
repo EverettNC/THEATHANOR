@@ -86,8 +86,10 @@ function VoicesPage() {
             Voices & languages
           </h1>
           <p className="max-w-2xl text-sm leading-relaxed text-fg-muted md:text-base">
-            Christman-Sound speaks first. The house keeps searching for new engines and
-            voice plates. Assign one to each specialist. Settings stay in this browser.
+            Christman-Sound is the mouth — male plates on disk now (Brockston, Daniel,
+            Cletus). Female plates are missing from disk; drop a wav in the house
+            profiles if you need a woman for the video. Apple say is off unless you
+            pick Browser.
           </p>
         </header>
 

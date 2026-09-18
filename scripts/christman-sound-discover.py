@@ -21,9 +21,6 @@ def resolve_root() -> Path | None:
     home = Path.home() / "Christman-Sound"
     if home.is_dir():
         return home.resolve()
-    here = Path(__file__).resolve().parent.parent / "engines" / "Christman-Sound"
-    if here.is_dir():
-        return here.resolve()
     return None
 
 
@@ -140,6 +137,9 @@ def main() -> int:
     root = resolve_root()
     if root:
         sys.path.insert(0, str(root))
+        sdk = root / "christman_voice_sdk"
+        if sdk.is_dir():
+            sys.path.insert(0, str(sdk))
 
     engines = []
 
@@ -160,13 +160,15 @@ def main() -> int:
     sdk_err = "root missing"
     if root:
         try:
-            from CHRISTMAN_EAR_CANAL.SPEAK import speak  # noqa: F401
+            from christman_voice_sdk.synthesis.voice_synthesis import (  # noqa: F401
+                SpeechSynthesisEngine,
+            )
 
             sdk_ok = True
-            sdk_err = "SPEAK importable"
+            sdk_err = "christman_voice_sdk mill importable"
         except Exception as e:
             sdk_err = f"{type(e).__name__}: {e}".split("\n")[0][:160]
-    add_engine("christman-speak", "Christman-Sound SPEAK", sdk_ok, sdk_err)
+    add_engine("christman-speak", "Christman-Sound mill", sdk_ok, sdk_err)
 
     xai = bool(os.environ.get("XAI_API_KEY", "").strip())
     add_engine("xai", "xAI neural TTS", xai, "key present" if xai else "no XAI_API_KEY")

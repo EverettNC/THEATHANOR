@@ -140,6 +140,7 @@ function ConductorPage() {
 
   const [env, setEnv] = useState<{
     nvidiaEnv: boolean;
+    nvidiaSource?: string | null;
     nebiusEnv?: boolean;
     xaiEnv: boolean;
     opus5Env?: boolean;
@@ -225,7 +226,7 @@ function ConductorPage() {
               </p>
               <div className="flex flex-wrap gap-2 text-xs">
                 <Badge variant={env?.nvidiaEnv ? "success" : "default"}>
-                  NVIDIA env {env?.nvidiaEnv ? "set" : "missing"}
+                  NVIDIA env {env?.nvidiaEnv ? `set · ${env.nvidiaSource ?? "NVIDIA_API_KEY"}` : "missing"}
                 </Badge>
                 <Badge variant={env?.nebiusEnv ? "success" : "default"}>
                   Nebius env {env?.nebiusEnv ? "set" : "missing"}

@@ -104,8 +104,8 @@ export function SoundOptionsPanel({
         <>
           <p className="text-xs text-fg-muted">
             SPEAK {scan.speakWorks ? "can talk" : "is dark"} · {scan.counts.enginesReady}/
-            {scan.counts.engines} engines · {scan.counts.beings} beings ·{" "}
-            {scan.counts.wavs} plates · {scan.counts.macosVoices} macOS voices
+            {scan.counts.engines} engines · {scan.counts.beings} house plates ·{" "}
+            {scan.counts.wavs} wavs. Apple say is not listed as a house voice.
           </p>
           <ul className="flex flex-wrap gap-1.5">
             {scan.engines.map((e) => (
@@ -141,14 +141,19 @@ export function SoundOptionsPanel({
   );
 }
 
+const MALE_BEINGS = new Set(["brockston", "daniel", "cletus", "derek"]);
+const FEMALE_BEINGS = new Set(["eve", "ara", "luna", "sal", "seraphina", "penny"]);
+
 export function discoveredVoiceChoices(scan: SoundDiscovery | null): { id: string; label: string }[] {
   if (!scan) return [];
   const out: { id: string; label: string }[] = [];
-  for (const b of scan.beings) {
-    out.push({ id: `being:${b}`, label: `Christman · ${b}` });
-  }
-  for (const v of scan.voices.slice(0, 40)) {
-    out.push({ id: v.id, label: `say · ${v.name} (${v.lang ?? ""})` });
-  }
+  const males = scan.beings.filter((b) => MALE_BEINGS.has(b.toLowerCase()));
+  const females = scan.beings.filter((b) => FEMALE_BEINGS.has(b.toLowerCase()));
+  const rest = scan.beings.filter(
+    (b) => !MALE_BEINGS.has(b.toLowerCase()) && !FEMALE_BEINGS.has(b.toLowerCase()),
+  );
+  for (const b of males) out.push({ id: `being:${b}`, label: `Male · ${b}` });
+  for (const b of females) out.push({ id: `being:${b}`, label: `Female · ${b}` });
+  for (const b of rest) out.push({ id: `being:${b}`, label: `Christman · ${b}` });
   return out;
 }

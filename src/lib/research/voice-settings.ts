@@ -60,11 +60,11 @@ export function resolvedVoiceId(cfg: ExpertVoiceConfig): string {
 export const useVoiceSettings = create<VoiceSettingsState>()(
   persist(
     (set) => ({
-      // Christman-Sound first when Auto. Browser is the last door.
-      engine: "auto",
+      // Christman-Sound is the mouth. Apple say is not.
+      engine: "christman",
       defaultLanguage: "en",
       narrator: {
-        voiceId: LAB_NARRATOR_VOICE,
+        voiceId: "being:brockston",
         language: "en",
         customVoiceId: "",
       },

@@ -19,7 +19,6 @@ import { Route as IntegrationRouteImport } from './routes/integration'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as LabRouteImport } from './routes/lab'
 import { Route as LibraryRouteImport } from './routes/library'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as PapersRouteImport } from './routes/papers'
 import { Route as ResearchRouteImport } from './routes/research'
@@ -32,7 +31,6 @@ import { Route as TrainRouteImport } from './routes/train'
 import { Route as VoicesRouteImport } from './routes/voices'
 import { Route as WithoutRegretRouteImport } from './routes/without-regret'
 import { Route as IntelligenceSpecialtyRouteImport } from './routes/intelligence.$specialty'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as ApiStudioHealthRouteImport } from './routes/api/studio/health'
 import { Route as ApiStudioJobsRouteImport } from './routes/api/studio/jobs'
 import { Route as ApiStudioSoundDiagRouteImport } from './routes/api/studio/sound-diag'
@@ -87,11 +85,6 @@ const LabRoute = LabRouteImport.update({
 const LibraryRoute = LibraryRouteImport.update({
   id: '/library',
   path: '/library',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const NotebookRoute = NotebookRouteImport.update({
@@ -154,11 +147,6 @@ const IntelligenceSpecialtyRoute = IntelligenceSpecialtyRouteImport.update({
   path: '/$specialty',
   getParentRoute: () => IntelligenceRoute,
 } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ApiStudioHealthRoute = ApiStudioHealthRouteImport.update({
   id: '/api/studio/health',
   path: '/api/studio/health',
@@ -197,7 +185,6 @@ export interface FileRoutesByFullPath {
   '/intelligence': typeof IntelligenceRouteWithChildren
   '/lab': typeof LabRoute
   '/library': typeof LibraryRoute
-  '/login': typeof LoginRoute
   '/notebook': typeof NotebookRoute
   '/papers': typeof PapersRoute
   '/research': typeof ResearchRoute
@@ -210,7 +197,6 @@ export interface FileRoutesByFullPath {
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/studio/health': typeof ApiStudioHealthRoute
   '/api/studio/jobs': typeof ApiStudioJobsRouteWithChildren
   '/api/studio/sound-diag': typeof ApiStudioSoundDiagRoute
@@ -228,7 +214,6 @@ export interface FileRoutesByTo {
   '/intelligence': typeof IntelligenceRouteWithChildren
   '/lab': typeof LabRoute
   '/library': typeof LibraryRoute
-  '/login': typeof LoginRoute
   '/notebook': typeof NotebookRoute
   '/papers': typeof PapersRoute
   '/research': typeof ResearchRoute
@@ -241,7 +226,6 @@ export interface FileRoutesByTo {
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/studio/health': typeof ApiStudioHealthRoute
   '/api/studio/jobs': typeof ApiStudioJobsRouteWithChildren
   '/api/studio/sound-diag': typeof ApiStudioSoundDiagRoute
@@ -260,7 +244,6 @@ export interface FileRoutesById {
   '/intelligence': typeof IntelligenceRouteWithChildren
   '/lab': typeof LabRoute
   '/library': typeof LibraryRoute
-  '/login': typeof LoginRoute
   '/notebook': typeof NotebookRoute
   '/papers': typeof PapersRoute
   '/research': typeof ResearchRoute
@@ -273,7 +256,6 @@ export interface FileRoutesById {
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
   '/api/studio/health': typeof ApiStudioHealthRoute
   '/api/studio/jobs': typeof ApiStudioJobsRouteWithChildren
   '/api/studio/sound-diag': typeof ApiStudioSoundDiagRoute
@@ -293,7 +275,6 @@ export interface FileRouteTypes {
     | '/intelligence'
     | '/lab'
     | '/library'
-    | '/login'
     | '/notebook'
     | '/papers'
     | '/research'
@@ -306,7 +287,6 @@ export interface FileRouteTypes {
     | '/voices'
     | '/without-regret'
     | '/intelligence/$specialty'
-    | '/api/auth/$'
     | '/api/studio/health'
     | '/api/studio/jobs'
     | '/api/studio/sound-diag'
@@ -324,7 +304,6 @@ export interface FileRouteTypes {
     | '/intelligence'
     | '/lab'
     | '/library'
-    | '/login'
     | '/notebook'
     | '/papers'
     | '/research'
@@ -337,7 +316,6 @@ export interface FileRouteTypes {
     | '/voices'
     | '/without-regret'
     | '/intelligence/$specialty'
-    | '/api/auth/$'
     | '/api/studio/health'
     | '/api/studio/jobs'
     | '/api/studio/sound-diag'
@@ -355,7 +333,6 @@ export interface FileRouteTypes {
     | '/intelligence'
     | '/lab'
     | '/library'
-    | '/login'
     | '/notebook'
     | '/papers'
     | '/research'
@@ -368,7 +345,6 @@ export interface FileRouteTypes {
     | '/voices'
     | '/without-regret'
     | '/intelligence/$specialty'
-    | '/api/auth/$'
     | '/api/studio/health'
     | '/api/studio/jobs'
     | '/api/studio/sound-diag'
@@ -387,7 +363,6 @@ export interface RootRouteChildren {
   IntelligenceRoute: typeof IntelligenceRouteWithChildren
   LabRoute: typeof LabRoute
   LibraryRoute: typeof LibraryRoute
-  LoginRoute: typeof LoginRoute
   NotebookRoute: typeof NotebookRoute
   PapersRoute: typeof PapersRoute
   ResearchRoute: typeof ResearchRoute
@@ -399,7 +374,6 @@ export interface RootRouteChildren {
   TrainRoute: typeof TrainRoute
   VoicesRoute: typeof VoicesRoute
   WithoutRegretRoute: typeof WithoutRegretRoute
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiStudioHealthRoute: typeof ApiStudioHealthRoute
   ApiStudioJobsRoute: typeof ApiStudioJobsRouteWithChildren
   ApiStudioSoundDiagRoute: typeof ApiStudioSoundDiagRoute
@@ -476,13 +450,6 @@ declare module '@tanstack/react-router' {
       path: '/library'
       fullPath: '/library'
       preLoaderRoute: typeof LibraryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/notebook': {
@@ -569,13 +536,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntelligenceSpecialtyRouteImport
       parentRoute: typeof IntelligenceRoute
     }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/api/studio/health': {
       id: '/api/studio/health'
       path: '/api/studio/health'
@@ -649,7 +609,6 @@ const rootRouteChildren: RootRouteChildren = {
   IntelligenceRoute: IntelligenceRouteWithChildren,
   LabRoute: LabRoute,
   LibraryRoute: LibraryRoute,
-  LoginRoute: LoginRoute,
   NotebookRoute: NotebookRoute,
   PapersRoute: PapersRoute,
   ResearchRoute: ResearchRoute,
@@ -661,7 +620,6 @@ const rootRouteChildren: RootRouteChildren = {
   TrainRoute: TrainRoute,
   VoicesRoute: VoicesRoute,
   WithoutRegretRoute: WithoutRegretRoute,
-  ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiStudioHealthRoute: ApiStudioHealthRoute,
   ApiStudioJobsRoute: ApiStudioJobsRouteWithChildren,
   ApiStudioSoundDiagRoute: ApiStudioSoundDiagRoute,
