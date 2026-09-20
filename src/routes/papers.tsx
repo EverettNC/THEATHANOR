@@ -91,9 +91,22 @@ function PapersPage() {
                 <p className="mt-1 font-mono text-[11px] text-fg-subtle">{paper.source}</p>
               </div>
             </div>
-            <p className="mb-6 rounded-lg border border-amber/25 bg-amber-dim/30 px-3 py-2 text-sm leading-relaxed text-fg-2">
+            <p className="mb-4 rounded-lg border border-amber/25 bg-amber-dim/30 px-3 py-2 text-sm leading-relaxed text-fg-2">
               {paper.law}
             </p>
+            {paper.pdf && (
+              <p className="mb-6">
+                <a
+                  href={paper.pdf}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-teal/40 px-3 py-2 text-sm font-medium text-teal transition-colors hover:bg-teal/10"
+                >
+                  <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                  Read it as it was typeset
+                </a>
+              </p>
+            )}
             <div className="max-w-none space-y-3 font-sans text-sm leading-relaxed text-fg-2">
               {paper.body.split("\n").map((line, i) => {
                 if (line.startsWith("# ")) {

@@ -8,23 +8,27 @@ import alphawolfLtp from "./corpus/alphawolf-ltp.md?raw";
 import fourLevel from "./corpus/four-level-memory.md?raw";
 import opensmell from "./corpus/opensmell.md?raw";
 import hndl from "./corpus/hndl.md?raw";
+import universalHarness from "./corpus/universal-harness.md?raw";
 
 export type LabPaperId =
   | "dupage"
   | "alphawolf-ltp"
   | "four-level-memory"
   | "opensmell"
-  | "hndl";
+  | "hndl"
+  | "universal-harness";
 
 export type LabPaper = {
   id: LabPaperId;
   title: string;
   subtitle: string;
   author: string;
-  shelf: "pedagogy" | "memory" | "clinical" | "olfaction" | "crypto";
+  shelf: "pedagogy" | "memory" | "clinical" | "olfaction" | "crypto" | "harness";
   source: string;
   law: string;
   body: string;
+  /** A PDF of the same paper, served from this lab. */
+  pdf?: string;
 };
 
 export const LAB_PAPERS: LabPaper[] = [
@@ -80,6 +84,18 @@ export const LAB_PAPERS: LabPaper[] = [
     source: "docs/governance/HNDL_HARVEST_NOW_DECRYPT_LATER.md",
     law: "Adversaries record today to decrypt tomorrow. PQ hybrid: secure if either half holds. Tier 1 Vigenère is history, not a secret store.",
     body: hndl,
+  },
+  {
+    id: "universal-harness",
+    title: "The Universal Harness",
+    subtitle:
+      "A removable connection between a being and temporary reasoning. Two beings through one unmodified package.",
+    author: "Everett Nathaniel Christman",
+    shelf: "harness",
+    source: "Universal Harness v0.6 · AUDIT.md · HARNESS_INTEGRATION_REPORT.md",
+    law: "The being keeps its identity, its decisions, its permissions and its memory. The model supplies thought for one event and keeps nothing. The harness mounts, does its work, and comes off clean. Ownership never moves.",
+    body: universalHarness,
+    pdf: "/papers/The-Universal-Harness-2026-09.pdf",
   },
 ];
 

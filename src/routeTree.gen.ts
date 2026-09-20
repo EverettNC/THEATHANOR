@@ -10,11 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArenaRouteImport } from './routes/arena'
 import { Route as BioRouteImport } from './routes/bio'
 import { Route as ConductorRouteImport } from './routes/conductor'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as FloorRouteImport } from './routes/floor'
 import { Route as FoundryRouteImport } from './routes/foundry'
+import { Route as HarnessRouteImport } from './routes/harness'
 import { Route as IntegrationRouteImport } from './routes/integration'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as LabRouteImport } from './routes/lab'
@@ -31,6 +33,7 @@ import { Route as TrainRouteImport } from './routes/train'
 import { Route as VoicesRouteImport } from './routes/voices'
 import { Route as WithoutRegretRouteImport } from './routes/without-regret'
 import { Route as IntelligenceSpecialtyRouteImport } from './routes/intelligence.$specialty'
+import { Route as ApiArenaSplatRouteImport } from './routes/api/arena/$'
 import { Route as ApiStudioHealthRouteImport } from './routes/api/studio/health'
 import { Route as ApiStudioJobsRouteImport } from './routes/api/studio/jobs'
 import { Route as ApiStudioSoundDiagRouteImport } from './routes/api/studio/sound-diag'
@@ -40,6 +43,11 @@ import { Route as ApiStudioJobsJobIdStreamRouteImport } from './routes/api/studi
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ArenaRoute = ArenaRouteImport.update({
+  id: '/arena',
+  path: '/arena',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BioRoute = BioRouteImport.update({
@@ -65,6 +73,11 @@ const FloorRoute = FloorRouteImport.update({
 const FoundryRoute = FoundryRouteImport.update({
   id: '/foundry',
   path: '/foundry',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HarnessRoute = HarnessRouteImport.update({
+  id: '/harness',
+  path: '/harness',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IntegrationRoute = IntegrationRouteImport.update({
@@ -147,6 +160,11 @@ const IntelligenceSpecialtyRoute = IntelligenceSpecialtyRouteImport.update({
   path: '/$specialty',
   getParentRoute: () => IntelligenceRoute,
 } as any)
+const ApiArenaSplatRoute = ApiArenaSplatRouteImport.update({
+  id: '/api/arena/$',
+  path: '/api/arena/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiStudioHealthRoute = ApiStudioHealthRouteImport.update({
   id: '/api/studio/health',
   path: '/api/studio/health',
@@ -176,11 +194,13 @@ const ApiStudioJobsJobIdStreamRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/arena': typeof ArenaRoute
   '/bio': typeof BioRoute
   '/conductor': typeof ConductorRoute
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
   '/foundry': typeof FoundryRoute
+  '/harness': typeof HarnessRoute
   '/integration': typeof IntegrationRoute
   '/intelligence': typeof IntelligenceRouteWithChildren
   '/lab': typeof LabRoute
@@ -197,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
+  '/api/arena/$': typeof ApiArenaSplatRoute
   '/api/studio/health': typeof ApiStudioHealthRoute
   '/api/studio/jobs': typeof ApiStudioJobsRouteWithChildren
   '/api/studio/sound-diag': typeof ApiStudioSoundDiagRoute
@@ -205,11 +226,13 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/arena': typeof ArenaRoute
   '/bio': typeof BioRoute
   '/conductor': typeof ConductorRoute
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
   '/foundry': typeof FoundryRoute
+  '/harness': typeof HarnessRoute
   '/integration': typeof IntegrationRoute
   '/intelligence': typeof IntelligenceRouteWithChildren
   '/lab': typeof LabRoute
@@ -226,6 +249,7 @@ export interface FileRoutesByTo {
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
+  '/api/arena/$': typeof ApiArenaSplatRoute
   '/api/studio/health': typeof ApiStudioHealthRoute
   '/api/studio/jobs': typeof ApiStudioJobsRouteWithChildren
   '/api/studio/sound-diag': typeof ApiStudioSoundDiagRoute
@@ -235,11 +259,13 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/arena': typeof ArenaRoute
   '/bio': typeof BioRoute
   '/conductor': typeof ConductorRoute
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
   '/foundry': typeof FoundryRoute
+  '/harness': typeof HarnessRoute
   '/integration': typeof IntegrationRoute
   '/intelligence': typeof IntelligenceRouteWithChildren
   '/lab': typeof LabRoute
@@ -256,6 +282,7 @@ export interface FileRoutesById {
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
+  '/api/arena/$': typeof ApiArenaSplatRoute
   '/api/studio/health': typeof ApiStudioHealthRoute
   '/api/studio/jobs': typeof ApiStudioJobsRouteWithChildren
   '/api/studio/sound-diag': typeof ApiStudioSoundDiagRoute
@@ -266,11 +293,13 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/arena'
     | '/bio'
     | '/conductor'
     | '/fleet'
     | '/floor'
     | '/foundry'
+    | '/harness'
     | '/integration'
     | '/intelligence'
     | '/lab'
@@ -287,6 +316,7 @@ export interface FileRouteTypes {
     | '/voices'
     | '/without-regret'
     | '/intelligence/$specialty'
+    | '/api/arena/$'
     | '/api/studio/health'
     | '/api/studio/jobs'
     | '/api/studio/sound-diag'
@@ -295,11 +325,13 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/arena'
     | '/bio'
     | '/conductor'
     | '/fleet'
     | '/floor'
     | '/foundry'
+    | '/harness'
     | '/integration'
     | '/intelligence'
     | '/lab'
@@ -316,6 +348,7 @@ export interface FileRouteTypes {
     | '/voices'
     | '/without-regret'
     | '/intelligence/$specialty'
+    | '/api/arena/$'
     | '/api/studio/health'
     | '/api/studio/jobs'
     | '/api/studio/sound-diag'
@@ -324,11 +357,13 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/arena'
     | '/bio'
     | '/conductor'
     | '/fleet'
     | '/floor'
     | '/foundry'
+    | '/harness'
     | '/integration'
     | '/intelligence'
     | '/lab'
@@ -345,6 +380,7 @@ export interface FileRouteTypes {
     | '/voices'
     | '/without-regret'
     | '/intelligence/$specialty'
+    | '/api/arena/$'
     | '/api/studio/health'
     | '/api/studio/jobs'
     | '/api/studio/sound-diag'
@@ -354,11 +390,13 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArenaRoute: typeof ArenaRoute
   BioRoute: typeof BioRoute
   ConductorRoute: typeof ConductorRoute
   FleetRoute: typeof FleetRoute
   FloorRoute: typeof FloorRoute
   FoundryRoute: typeof FoundryRoute
+  HarnessRoute: typeof HarnessRoute
   IntegrationRoute: typeof IntegrationRoute
   IntelligenceRoute: typeof IntelligenceRouteWithChildren
   LabRoute: typeof LabRoute
@@ -374,6 +412,7 @@ export interface RootRouteChildren {
   TrainRoute: typeof TrainRoute
   VoicesRoute: typeof VoicesRoute
   WithoutRegretRoute: typeof WithoutRegretRoute
+  ApiArenaSplatRoute: typeof ApiArenaSplatRoute
   ApiStudioHealthRoute: typeof ApiStudioHealthRoute
   ApiStudioJobsRoute: typeof ApiStudioJobsRouteWithChildren
   ApiStudioSoundDiagRoute: typeof ApiStudioSoundDiagRoute
@@ -387,6 +426,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/arena': {
+      id: '/arena'
+      path: '/arena'
+      fullPath: '/arena'
+      preLoaderRoute: typeof ArenaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/bio': {
@@ -422,6 +468,13 @@ declare module '@tanstack/react-router' {
       path: '/foundry'
       fullPath: '/foundry'
       preLoaderRoute: typeof FoundryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/harness': {
+      id: '/harness'
+      path: '/harness'
+      fullPath: '/harness'
+      preLoaderRoute: typeof HarnessRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/integration': {
@@ -536,6 +589,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IntelligenceSpecialtyRouteImport
       parentRoute: typeof IntelligenceRoute
     }
+    '/api/arena/$': {
+      id: '/api/arena/$'
+      path: '/api/arena/$'
+      fullPath: '/api/arena/$'
+      preLoaderRoute: typeof ApiArenaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/studio/health': {
       id: '/api/studio/health'
       path: '/api/studio/health'
@@ -600,11 +660,13 @@ const ApiStudioJobsRouteWithChildren = ApiStudioJobsRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArenaRoute: ArenaRoute,
   BioRoute: BioRoute,
   ConductorRoute: ConductorRoute,
   FleetRoute: FleetRoute,
   FloorRoute: FloorRoute,
   FoundryRoute: FoundryRoute,
+  HarnessRoute: HarnessRoute,
   IntegrationRoute: IntegrationRoute,
   IntelligenceRoute: IntelligenceRouteWithChildren,
   LabRoute: LabRoute,
@@ -620,6 +682,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrainRoute: TrainRoute,
   VoicesRoute: VoicesRoute,
   WithoutRegretRoute: WithoutRegretRoute,
+  ApiArenaSplatRoute: ApiArenaSplatRoute,
   ApiStudioHealthRoute: ApiStudioHealthRoute,
   ApiStudioJobsRoute: ApiStudioJobsRouteWithChildren,
   ApiStudioSoundDiagRoute: ApiStudioSoundDiagRoute,

@@ -17,8 +17,10 @@ import {
   Menu,
   Mic,
   NotebookPen,
+  Scale,
   Shield,
   Sparkles,
+  Swords,
   Users,
   X,
   type LucideIcon,
@@ -55,6 +57,12 @@ const INTEL = [
   { to: "/library", label: "Library", icon: BookOpen },
   { to: "/papers", label: "Papers", icon: FileText },
   { to: "/notebook", label: "Notebook", icon: NotebookPen },
+] as const;
+
+/** Harness — its own rack. The arena, the mandates, and the paper stay together. */
+const HARNESS = [
+  { to: "/arena", label: "The Arena", icon: Swords },
+  { to: "/harness", label: "Mandates", icon: Scale },
 ] as const;
 
 /** Hands-free parks with the Foundry — always there, for Everett. */
@@ -191,6 +199,20 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       </nav>
         </>
       ) : null}
+
+      <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
+        Harness
+      </p>
+      <nav className="flex flex-col gap-0.5" aria-label="Harness">
+        {HARNESS.map((item) => (
+          <NavLink
+            key={item.to}
+            {...item}
+            active={isActive(item.to)}
+            onClick={() => setOpen(false)}
+          />
+        ))}
+      </nav>
 
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
         Conductor

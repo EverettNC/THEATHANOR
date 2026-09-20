@@ -70,3 +70,8 @@ public/downloads/*.zip
 
 # test ledger run history — append-only local record, not source
 .testledger/
+
+# Arena — keys and run output stay local
+arena/.env
+arena/receipts/
+arena/rounds/
