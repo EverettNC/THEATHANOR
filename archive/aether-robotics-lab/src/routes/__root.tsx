@@ -1,5 +1,4 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
 import { CreatedWithGrokBanner } from "@/components/created-with-grok-banner";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
@@ -40,18 +39,16 @@ export const Route = createRootRoute({
       </head>
       <body>
         <CreatedWithGrokBanner />
-        <AuthProvider>
-          <Outlet />
-          <Toaster
-            theme="dark"
-            position="bottom-right"
-            toastOptions={{
-              classNames: {
-                toast: "bg-surface border-border text-fg",
-              },
-            }}
-          />
-        </AuthProvider>
+        <Outlet />
+        <Toaster
+          theme="dark"
+          position="bottom-right"
+          toastOptions={{
+            classNames: {
+              toast: "bg-surface border-border text-fg",
+            },
+          }}
+        />
         <Scripts />
       </body>
     </html>
