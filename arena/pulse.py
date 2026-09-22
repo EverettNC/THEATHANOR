@@ -9,6 +9,10 @@ clear (so the Arena can show it) and, beside it, a sealed copy:
     computer as long as either half holds.
   * RSA-PSS-4096 signs the receipt's SHA-256 and the sealed bundle, so any
     later edit to either is caught.
+  * When liboqs is installed, ML-DSA-87 (NIST FIPS 204, Dilithium) signs the
+    same line too, so the signature also holds against a quantum computer.
+    Without liboqs the receipt says "classical only"; it never claims a
+    post-quantum signature it did not make.
 
 Keys live outside every repo, in ~/.christman/hndl (HNDL_KEYS to move it).
 The decapsulation key and the signing key never leave that folder and are
@@ -31,6 +35,12 @@ import sys
 import time
 from pathlib import Path
 
+import logging
+
+# liboqs-python logs a notice at import. Receipts leave on stdout as pure JSON;
+# nothing else may print there, so its chatter stays below WARNING.
+logging.getLogger("oqs").setLevel(logging.WARNING)
+
 ARENA = Path(__file__).resolve().parent
 if str(ARENA) not in sys.path:
     sys.path.insert(0, str(ARENA))
@@ -40,14 +50,53 @@ RECEIPTS = ARENA / "receipts"
 KEYS = Path(os.environ.get("HNDL_KEYS", str(Path.home() / ".christman" / "hndl"))).expanduser()
 KEM = "ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305, HKDF-SHA256"
 SIG = "RSA-PSS-4096, SHA-256"
+PQ_SIG = "ML-DSA-87 (FIPS 204)"
+
+
+def _pq_signer():
+    """ML-DSA-87 with a persistent family key, or None when liboqs is absent."""
+    # liboqs-python builds liboqs from source on first import when it cannot find
+    # it. That must never happen inside an event, so only import once it is built.
+    home = Path(os.environ.get("OQS_INSTALL_PATH", str(Path.home() / "_oqs")))
+    if not any((home / sub).glob("liboqs.so*") for sub in ("lib", "lib64")):
+        return None
+    try:
+        # liboqs-python prints a notice on import. Receipts are read from stdout
+        # as JSON, so that line would break every event; keep it off stdout.
+        import contextlib
+        import io
+
+        with contextlib.redirect_stdout(io.StringIO()):
+            import oqs
+    except Exception:  # noqa: BLE001 - unusable liboqs means classical only
+        return None
+
+    if "ML-DSA-87" not in oqs.get_enabled_sig_mechanisms():
+        return None
+    KEYS.mkdir(parents=True, exist_ok=True)
+    pk_p, sk_p = KEYS / "mldsa87.pub", KEYS / "mldsa87.key"
+    if not (pk_p.is_file() and sk_p.is_file()):
+        with oqs.Signature("ML-DSA-87") as sig:
+            pk = sig.generate_keypair()
+            sk = sig.export_secret_key()
+        pk_p.write_bytes(pk)
+        _private(sk_p, sk)
+    return oqs, pk_p.read_bytes(), sk_p
 
 
 def _crypto():
     root = house("Harvest-Now-Decrypt-Later")
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))
-    from christman_crypto import DigitalSigner
-    from christman_crypto.postquantum import HybridPQCipher
+    import contextlib
+    import io
+
+    # HNDL's Tier 6 imports liboqs-python, which binds a log handler to stdout
+    # at import. Import with stdout redirected so that handler never reaches
+    # the receipt stream.
+    with contextlib.redirect_stdout(io.StringIO()):
+        from christman_crypto import DigitalSigner
+        from christman_crypto.postquantum import HybridPQCipher
 
     return root, HybridPQCipher, DigitalSigner
 
@@ -101,7 +150,18 @@ def seal(receipt: dict) -> dict:
         bundle = HybridPQCipher(768).encrypt(ek, clear)
         receipt_sha = hashlib.sha256(clear).hexdigest()
         sealed_sha = hashlib.sha256(bundle).hexdigest()
-        signature = signer.sign(_signed_message(receipt_sha, sealed_sha))
+        signed = _signed_message(receipt_sha, sealed_sha)
+        signature = signer.sign(signed)
+        pq = _pq_signer()
+        pq_block: dict = {"pq_signature": None, "pq_signature_alg": None,
+                          "signature_strength": "classical only (liboqs not present)"}
+        if pq is not None:
+            oqs, pq_pk, pq_sk_p = pq
+            with oqs.Signature("ML-DSA-87", pq_sk_p.read_bytes()) as pq_sig:
+                pq_signature = pq_sig.sign(signed)
+            pq_block = {"pq_signature": base64.b64encode(pq_signature).decode(),
+                        "pq_signature_alg": PQ_SIG, "pq_signer_key": _fingerprint(pq_pk),
+                        "signature_strength": "post-quantum and classical (both must verify)"}
         (RECEIPTS / f"{name}.hndl").write_bytes(bundle)
         pulse = {
             "sealed": True,
@@ -114,6 +174,7 @@ def seal(receipt: dict) -> dict:
             "family_key": _fingerprint(ek),
             "signer_key": _fingerprint(public),
             "signature": base64.b64encode(signature).decode(),
+            **pq_block,
             "hndl": str(root),
             "seconds": round(time.time() - started, 2),
             "at": stamp,
@@ -148,6 +209,18 @@ def verify(clear_path: Path) -> dict:
         _signed_message(seal_meta["receipt_sha256"], seal_meta["sealed_sha256"]),
         base64.b64decode(seal_meta["signature"]),
     )
+    pq_ok = None
+    if seal_meta.get("pq_signature"):
+        pq = _pq_signer()
+        if pq is None:
+            pq_ok = "liboqs missing on this machine; cannot check the ML-DSA signature"
+        else:
+            oqs, pq_pk, _sk = pq
+            with oqs.Signature("ML-DSA-87") as pq_sig:
+                pq_ok = pq_sig.verify(
+                    _signed_message(seal_meta["receipt_sha256"], seal_meta["sealed_sha256"]),
+                    base64.b64decode(seal_meta["pq_signature"]), pq_pk,
+                )
     try:
         opened = HybridPQCipher(768).decrypt(dk_p.read_bytes(), bundle)
         opens = True
@@ -159,6 +232,7 @@ def verify(clear_path: Path) -> dict:
         "receipt_unchanged": receipt_sha == seal_meta["receipt_sha256"],
         "seal_unchanged": sealed_sha == seal_meta["sealed_sha256"],
         "signature_valid": signature_ok,
+        "pq_signature_valid": pq_ok,
         "opens_with_family_key": opens,
         "opened_matches_receipt": opens and opened == clear,
     }
@@ -176,6 +250,7 @@ def status() -> dict:
         "last": last,
         "kem": KEM,
         "signature_alg": SIG,
+        "pq_signature": PQ_SIG if _pq_signer() is not None else "not available (liboqs missing)",
     }
 
 
