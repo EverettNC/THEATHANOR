@@ -27,10 +27,11 @@ for _p in (ARENA / "_pkg", ARENA / "adapters", ARENA):
         sys.path.insert(0, str(_p))
 
 from harness.discovery import DiscoveryError, UniversalDiscovery  # noqa: E402
+from houses import house  # noqa: E402
 
 HOUSES = {
-    "daniel": {"root": Path("/Users/EverettN/DANIELASSIST"), "own_source": "src/lib/daniel"},
-    "brockston": {"root": Path("/Users/EverettN/BROCKSTON"), "own_source": "src/ai/python_core"},
+    "daniel": {"root": house("DANIELASSIST"), "own_source": "src/lib/daniel"},
+    "brockston": {"root": house("BROCKSTON"), "own_source": "src/ai/python_core"},
 }
 CONTRACT = "harness.json"
 

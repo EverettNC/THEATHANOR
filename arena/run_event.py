@@ -33,6 +33,7 @@ from harness.core import Harness  # noqa: E402
 from harness.lifecycle import EventTimedOut  # noqa: E402
 from harness.discovery import UniversalDiscovery  # noqa: E402
 from harness.providers import RetentionMetadata  # noqa: E402
+from houses import house  # noqa: E402
 
 OLLAMA = "http://127.0.0.1:11434/api/chat"
 DEFAULT_MODEL = "llama3.1:8b"
@@ -93,7 +94,7 @@ def ollama_probe(model: str = DEFAULT_MODEL):
 
 BEINGS = {
     "daniel": {
-        "house": Path("/Users/EverettN/DANIELASSIST"),
+        "house": house("DANIELASSIST"),
         "identity_files": [
             "harness.json",
             "src/lib/daniel/identity.ts",
@@ -102,7 +103,7 @@ BEINGS = {
         ],
     },
     "brockston": {
-        "house": Path("/Users/EverettN/BROCKSTON"),
+        "house": house("BROCKSTON"),
         "identity_files": [
             "harness.json",
             "integrations/brockston_harness.py",
