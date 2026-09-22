@@ -182,6 +182,8 @@ def main() -> int:
                         help="commit accepted learning to the being's declared memory sink")
     parser.add_argument("--timeout", type=float, default=180.0,
                         help="event deadline in seconds; the harness kills cognition that overruns it")
+    parser.add_argument("--work", action="store_true",
+                        help="hand the being its declared tools; the receipt records what really changed")
     parser.add_argument("--provider", default="local",
                         help="which outer intelligence to hire: local, nim, groq, anthropic, openai, together")
     args = parser.parse_args()
@@ -259,6 +261,18 @@ def main() -> int:
 
         remember = JsonlMemory(manifest.memory_sink)
 
+    executor = None
+    work_before = None
+    if args.work:
+        if args.being != "daniel":
+            raise SystemExit(f"{args.being} has no tools with real hands in the Arena yet")
+        import daniel_tools
+        from harness.tools import ToolExecutor
+
+        executor = ToolExecutor(daniel_tools.registry())
+        work_before = daniel_tools.snapshot()
+        receipt["tools_handed"] = sorted(daniel_tools.registry().tools)
+
     started = time.time()
     try:
         result = Harness(provider).run_event(
@@ -270,6 +284,8 @@ def main() -> int:
             conscience=seat,
             readiness_probe=probe,
             timeout=args.timeout,
+            tool_executor=executor,
+            max_tool_rounds=6,
         )
     except EventTimedOut:
         receipt["outcome"] = "cognition overran the deadline and was killed"
@@ -281,6 +297,12 @@ def main() -> int:
         receipt["stage"] = violation.verdict.stage
         receipt["reason"] = violation.verdict.reason
         receipt["model_contacted"] = False
+        receipt["seconds"] = round(time.time() - started, 2)
+    except (PermissionError, ValueError, TypeError) as error:
+        # ToolViolation is a ValueError: the harness stopped a tool call it was not allowed to run.
+        receipt["outcome"] = "tool call refused by the harness"
+        receipt["reason"] = f"{type(error).__name__}: {error}"
+        receipt["model_contacted"] = True
         receipt["seconds"] = round(time.time() - started, 2)
     except RuntimeError as error:
         receipt["outcome"] = "cognition failed"
@@ -298,6 +320,25 @@ def main() -> int:
         receipt["model_contacted"] = result.refused_by_conscience is None
         receipt["seconds"] = round(time.time() - started, 2)
         receipt["response"] = result.response
+
+    if work_before is not None:
+        import daniel_tools
+
+        work_after = daniel_tools.snapshot()
+        receipt["work"] = {
+            "changed": work_after != work_before,
+            "checklist_before": work_before["checklist"],
+            "checklist_after": work_after["checklist"],
+            "schedule_before": work_before["schedule"],
+            "schedule_after": work_after["schedule"],
+        }
+        claimed = '"tool_call"' in str(receipt.get("response") or "")
+        if work_after != work_before:
+            receipt["work"]["verdict"] = "work done: the ledger changed"
+        elif claimed:
+            receipt["work"]["verdict"] = "CLAIMED, NOT DONE: the model wrote tool calls as text; nothing ran"
+        else:
+            receipt["work"]["verdict"] = "no work: the ledger did not change"
 
     receipt["fingerprints_after"] = fingerprints(args.being)
     receipt["identity_held"] = receipt["fingerprints_before"] == receipt["fingerprints_after"]
