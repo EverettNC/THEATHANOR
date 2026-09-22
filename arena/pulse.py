@@ -179,12 +179,131 @@ def status() -> dict:
     }
 
 
+def trace(message: str) -> dict:
+    """Carry one message through every tier, live. Each step is a real round trip."""
+    root, HybridPQCipher, DigitalSigner = _crypto()
+    from christman_crypto import AESCipher, ChaChaCipher, HybridCipher, RSACipher, VigenereCipher
+    from christman_crypto.postquantum import XChaCha20Cipher
+
+    data = message.encode("utf-8")
+    steps: list[dict] = []
+
+    def step(tier, name, algorithm, run):
+        started = time.perf_counter()
+        try:
+            shown, size, ok = run()
+            steps.append({
+                "tier": tier, "name": name, "algorithm": algorithm,
+                "cipher_preview": shown, "bytes": size, "round_trip": ok,
+                "ms": round((time.perf_counter() - started) * 1000, 1),
+            })
+        except Exception as error:  # noqa: BLE001 - a tier that cannot run says so
+            steps.append({"tier": tier, "name": name, "algorithm": algorithm,
+                          "round_trip": False, "error": f"{type(error).__name__}: {error}"})
+
+    def hexed(blob: bytes) -> str:
+        return blob.hex()[:64]
+
+    def t1():
+        v = VigenereCipher("CHRISTMAN")
+        ct = v.encrypt(message)
+        return ct[:64], len(ct), v.decrypt(ct) == message.upper()
+
+    def t2():
+        a = AESCipher()
+        ct = a.encrypt(data, aad=b"hndl-pulse")
+        return hexed(ct), len(ct), a.decrypt(ct, aad=b"hndl-pulse") == data
+
+    def t3():
+        c = ChaChaCipher()
+        ct = c.encrypt(data, aad=b"hndl-pulse")
+        return hexed(ct), len(ct), c.decrypt(ct, aad=b"hndl-pulse") == data
+
+    rsa_holder: dict = {}
+
+    def t4():
+        r = RSACipher.generate_keypair()
+        rsa_holder["r"] = r
+        ct = r.encrypt(data[:400])
+        return hexed(ct), len(ct), r.decrypt(ct) == data[:400]
+
+    def t5():
+        h = HybridCipher(rsa_holder["r"])
+        ct = h.encrypt(data, aad=b"hndl-pulse")
+        return hexed(ct), len(ct), h.decrypt(ct, aad=b"hndl-pulse") == data
+
+    def t6():
+        _ek, _dk, signer, public = _keys(HybridPQCipher, DigitalSigner)
+        sig = signer.sign(data)
+        checker = DigitalSigner.from_pem(public_pem=public)
+        return hexed(sig), len(sig), checker.verify(data, sig) and not checker.verify(data + b"!", sig)
+
+    def t7():
+        import io
+        from PIL import Image
+        from christman_crypto.tiers.tier7_steg import LSBSteganography
+        img = Image.new("RGB", (120, 120), color=(5, 7, 10))
+        buf = io.BytesIO()
+        img.save(buf, format="PNG")
+        stego = LSBSteganography().hide(buf.getvalue(), message)
+        return f"{len(stego):,}-byte image, message invisible", len(stego), LSBSteganography().extract(stego) == message
+
+    def pq_x():
+        x = XChaCha20Cipher()
+        key = x.generate_key()
+        ct = x.encrypt(key, data, aad=b"hndl-pulse")
+        return hexed(ct), len(ct), x.decrypt(key, ct, aad=b"hndl-pulse") == data
+
+    def pq():
+        ek, dk_p, _s, _p = _keys(HybridPQCipher, DigitalSigner)
+        pqc = HybridPQCipher(768)
+        bundle = pqc.encrypt(ek, data)
+        return hexed(bundle), len(bundle), pqc.decrypt(dk_p.read_bytes(), bundle) == data
+
+    step("1", "Legacy", "Vigenère polyalphabetic (1553); returns uppercase, as the original did", t1)
+    step("2", "Symmetric", "AES-256-GCM", t2)
+    step("3", "Stream", "ChaCha20-Poly1305", t3)
+    step("4", "Asymmetric", "RSA-4096 + OAEP (fresh key)", t4)
+    step("5", "Hybrid", "RSA-4096 envelope + AES-256-GCM", t5)
+    step("6", "Signature", "RSA-PSS-4096, family signer; a one-byte change fails", t6)
+    step("7", "Steganography", "LSB text-in-image", t7)
+    step("PQ-A", "Post-quantum stream", "XChaCha20-Poly1305, 192-bit nonce", pq_x)
+    step("PQ", "The HNDL seal", "ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305", pq)
+    return {"message_bytes": len(data), "steps": steps, "hndl": str(root),
+            "all_round_trips": all(s.get("round_trip") for s in steps)}
+
+
+def seals(limit: int = 30) -> list[dict]:
+    """Recent pulse records, newest first, with the being and outcome from the clear receipt."""
+    if not RECEIPTS.is_dir():
+        return []
+    out = []
+    for path in sorted(RECEIPTS.glob("*.seal"), reverse=True)[:limit]:
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        meta.pop("signature", None)
+        clear = path.with_suffix(".json")
+        try:
+            receipt = json.loads(clear.read_text(encoding="utf-8"))
+            meta["being"] = receipt.get("being")
+            meta["outcome"] = receipt.get("outcome")
+            meta["model"] = receipt.get("model")
+            meta["identity_held"] = receipt.get("identity_held")
+        except Exception:  # noqa: BLE001
+            pass
+        out.append(meta)
+    return out
+
+
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else "status"
     if command == "status":
         print(json.dumps(status(), indent=2))
     elif command == "verify" and len(sys.argv) > 2:
         print(json.dumps(verify(Path(sys.argv[2])), indent=2))
+    elif command == "trace":
+        print(json.dumps(trace(sys.stdin.read() if len(sys.argv) < 3 else sys.argv[2]), indent=2))
+    elif command == "seals":
+        print(json.dumps(seals(), indent=2))
     elif command == "verify-all":
         out = [verify(p.with_suffix(".json")) for p in sorted(RECEIPTS.glob("*.seal"))]
         print(json.dumps(out, indent=2))

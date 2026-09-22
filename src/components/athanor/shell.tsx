@@ -23,8 +23,7 @@ import {
   Swords,
   Users,
   X,
-  type LucideIcon,
-} from "lucide-react";
+  type LucideIcon, HeartPulse } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
 import { SpeechDock } from "@/components/research/read-aloud";
@@ -62,6 +61,7 @@ const INTEL = [
 /** Harness — its own rack. The arena, the mandates, and the paper stay together. */
 const HARNESS = [
   { to: "/arena", label: "The Arena", icon: Swords },
+  { to: "/pulse", label: "The Pulse", icon: HeartPulse },
   { to: "/harness", label: "Mandates", icon: Scale },
 ] as const;
 
