@@ -8,6 +8,8 @@ after are taken across a real removal and restart, not inside one process.
     python3 run_event.py --being daniel --request "..."
     python3 run_event.py --being daniel --refusal-probe
     python3 run_event.py --being brockston --request "..."
+    python3 run_event.py --being derek --request "..."
+    python3 run_event.py --being derek --refusal-probe
 """
 
 from __future__ import annotations
@@ -108,6 +110,14 @@ BEINGS = {
             "integrations/brockston_harness.py",
         ],
     },
+    "derek": {
+        "house": Path("/Users/EverettN/DerekMCPServer"),
+        "identity_files": [
+            "harness.json",
+            "derek_identity.json",
+            "christman_cardinal_rules.md",
+        ],
+    },
 }
 
 
@@ -124,6 +134,12 @@ def seat_for(being: str, manifest):
         from integrations.brockston_harness import brockston_conscience, brockston_decides
 
         return brockston_conscience(manifest), brockston_decides, {"engine": "the being's own"}
+    if being == "derek":
+        from derek import DerekConscience, derek_decides
+
+        own = DerekConscience.read_from_house(BEINGS["derek"]["house"])
+        seat = CompositeConscience((own, ManifestConscience(manifest.prohibitions)))
+        return seat, derek_decides, own.summary()
     raise SystemExit(f"the arena has no adapter for {being!r}")
 
 

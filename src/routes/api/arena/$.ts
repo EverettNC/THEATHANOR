@@ -12,7 +12,7 @@ const ARENA = join(process.cwd(), "arena");
 const RECEIPTS = join(ARENA, "receipts");
 const HARNESS = join(ARENA, "_pkg", "harness");
 
-const BEINGS = ["daniel", "brockston"] as const;
+const BEINGS = ["daniel", "brockston", "derek"] as const;
 type Being = (typeof BEINGS)[number];
 
 /** The package the arena runs, hashed. If this moves, the arena is not the shipped harness. */
