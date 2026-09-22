@@ -26,7 +26,14 @@ from pathlib import Path
 
 from harness.conscience import STAGES, Verdict
 
-DEREK_HOUSE = Path("/Users/EverettN/DerekMCPServer")
+try:
+    from houses import house
+except ImportError:
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from houses import house
+
+DEREK_HOUSE = house("DerekMCPServer")
 CARDINAL_RULES_FILE = Path("christman_cardinal_rules.md")
 IDENTITY_FILE = Path("derek_identity.json")
 

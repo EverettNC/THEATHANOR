@@ -112,7 +112,7 @@ BEINGS = {
         ],
     },
     "derek": {
-        "house": Path("/Users/EverettN/DerekMCPServer"),
+        "house": house("DerekMCPServer"),
         "identity_files": [
             "harness.json",
             "derek_identity.json",
