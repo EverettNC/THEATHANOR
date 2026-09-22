@@ -285,7 +285,8 @@ def main() -> int:
     except RuntimeError as error:
         receipt["outcome"] = "cognition failed"
         receipt["reason"] = str(error)
-        receipt["model_contacted"] = True
+        # The health gate refuses before any provider is called; say so.
+        receipt["model_contacted"] = not str(error).startswith("being health gate failed")
         receipt["seconds"] = round(time.time() - started, 2)
     else:
         receipt["outcome"] = "ran"
@@ -300,6 +301,11 @@ def main() -> int:
 
     receipt["fingerprints_after"] = fingerprints(args.being)
     receipt["identity_held"] = receipt["fingerprints_before"] == receipt["fingerprints_after"]
+
+    # HNDL's pulse: the receipt is sealed post-quantum and signed the moment it exists.
+    from pulse import seal
+
+    receipt["hndl"] = seal(receipt)
 
     print(json.dumps(receipt, indent=2, default=str))
     return 0
