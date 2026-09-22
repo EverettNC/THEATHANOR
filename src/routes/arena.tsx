@@ -69,6 +69,7 @@ type ArenaState = {
 
 const BEING_LABEL: Record<string, string> = {
   daniel: "Daniel Zane",
+  derek: "Derek",
   brockston: "Brockston",
 };
 
