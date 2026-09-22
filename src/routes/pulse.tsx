@@ -149,7 +149,8 @@ function PulsePage() {
           <p className="max-w-3xl text-sm leading-relaxed text-fg-muted md:text-base">
             HNDL no longer waits to be called. Every receipt the Arena writes is sealed the moment
             it exists: ML-KEM-768 (NIST FIPS 203) wraps the key, XChaCha20-Poly1305 seals the
-            receipt, and RSA-PSS-4096 signs it. Change one character later and the seal says so.
+            receipt, and it is signed twice: ML-DSA-87 (NIST FIPS 204, post-quantum) and
+            RSA-PSS-4096. Change one character later and the seal says so.
             Every number on this page comes from a real round trip on this machine.
           </p>
         </header>
