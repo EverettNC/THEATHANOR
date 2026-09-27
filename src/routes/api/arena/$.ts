@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
+import { ensureServerEnv } from "@/lib/conductor/load-env.server";
 
 const run = promisify(execFile);
 
@@ -40,6 +41,8 @@ const KEY_ENV: Record<string, string> = {
 const sessionKeys = new Map<string, string>();
 
 function envForRun(): NodeJS.ProcessEnv {
+  // Same seat as the Conductor: ~/.env, project .env, NVIDIA_NEMO_* aliases.
+  ensureServerEnv();
   const env: NodeJS.ProcessEnv = { ...process.env };
   for (const [provider, value] of sessionKeys) {
     const name = KEY_ENV[provider];

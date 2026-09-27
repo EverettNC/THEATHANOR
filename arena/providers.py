@@ -328,12 +328,13 @@ def models(provider_key: str) -> list[str]:
 
 
 def _load_arena_env() -> None:
-    """The page's lamp must read the same keys the run does: the arena's own .env.
+    """The page's lamp must read the same keys the run does: the same seat the
+    Conductor uses (shell, ~/.env, the lab's .env, the arena's .env).
 
     Presence only is ever reported. The value never leaves this process."""
-    from run_event import load_env
+    from run_event import seat_keys
 
-    load_env(ARENA / ".env")
+    seat_keys()
 
 
 if __name__ == "__main__":

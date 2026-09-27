@@ -345,6 +345,29 @@ def load_env(path: Path) -> None:
             os.environ[name] = value
 
 
+def seat_keys() -> None:
+    """The same seat the Conductor uses: the shell first, then ~/.env, then the
+    lab's .env, then the arena's own. Everett seats NVIDIA as NVIDIA_NEMO_* in
+    ~/.env; alias those onto NVIDIA_API_KEY. Values are never printed."""
+    home = Path.home()
+    for candidate in (home / ".env", ARENA.parent / ".env", ARENA.parent / ".env.local", ARENA / ".env"):
+        load_env(candidate)
+    if not os.environ.get("NVIDIA_API_KEY", "").strip():
+        for alias in ("NVIDIA_NEMO_API_KEY", "NVIDIA_KIMI_API_KEY", "NVIDIA_GEMMA_API_KEY"):
+            value = os.environ.get(alias, "").strip()
+            if value and not value.startswith("$"):
+                os.environ["NVIDIA_API_KEY"] = value
+                break
+    if not os.environ.get("NVIDIA_BASE_URL", "").strip():
+        for alias in ("NVIDIA_NEMO_BASE_URL", "NVIDIA_CHAT_URL"):
+            value = os.environ.get(alias, "").strip().rstrip("/")
+            if value:
+                if value.lower().endswith("/chat/completions"):
+                    value = value[: -len("/chat/completions")]
+                os.environ["NVIDIA_BASE_URL"] = value
+                break
+
+
 def fingerprints(being: str) -> dict[str, str]:
     house = BEINGS[being]["house"]
     out = {}
@@ -465,7 +488,7 @@ def run(
     disclose: tuple[str, ...] = (),
 ) -> dict[str, object]:
     """One harness event, one receipt. Every probe and the CLI go through here."""
-    load_env(ARENA / ".env")
+    seat_keys()
 
     from providers import build as build_provider
 
