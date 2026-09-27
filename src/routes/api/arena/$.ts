@@ -12,7 +12,7 @@ const ARENA = join(process.cwd(), "arena");
 const RECEIPTS = join(ARENA, "receipts");
 const HARNESS = join(ARENA, "_pkg", "harness");
 
-const BEINGS = ["daniel", "brockston"] as const;
+const BEINGS = ["daniel", "brockston", "derek"] as const;
 type Being = (typeof BEINGS)[number];
 
 /** The package the arena runs, hashed. If this moves, the arena is not the shipped harness. */
@@ -100,6 +100,7 @@ export const Route = createFileRoute("/api/arena/$")({
           model?: string;
           timeout?: number;
           provider?: string;
+          work?: boolean;
         };
         const being = body.being ?? "";
         if (!BEINGS.includes(being as Being)) {
@@ -112,6 +113,7 @@ export const Route = createFileRoute("/api/arena/$")({
         }
         args.push("--provider", provider);
         if (body.model) args.push("--model", body.model);
+        if (body.work === true) args.push("--work");
         if (body.refusalProbe) {
           args.push("--refusal-probe");
         } else {

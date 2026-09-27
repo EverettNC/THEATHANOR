@@ -8,6 +8,8 @@ after are taken across a real removal and restart, not inside one process.
     python3 run_event.py --being daniel --request "..."
     python3 run_event.py --being daniel --refusal-probe
     python3 run_event.py --being brockston --request "..."
+    python3 run_event.py --being derek --request "..."
+    python3 run_event.py --being derek --refusal-probe
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ from harness.core import Harness  # noqa: E402
 from harness.lifecycle import EventTimedOut  # noqa: E402
 from harness.discovery import UniversalDiscovery  # noqa: E402
 from harness.providers import RetentionMetadata  # noqa: E402
+from houses import house  # noqa: E402
 
 OLLAMA = "http://127.0.0.1:11434/api/chat"
 DEFAULT_MODEL = "llama3.1:8b"
@@ -93,7 +96,7 @@ def ollama_probe(model: str = DEFAULT_MODEL):
 
 BEINGS = {
     "daniel": {
-        "house": Path("/Users/EverettN/DANIELASSIST"),
+        "house": house("DANIELASSIST"),
         "identity_files": [
             "harness.json",
             "src/lib/daniel/identity.ts",
@@ -102,10 +105,18 @@ BEINGS = {
         ],
     },
     "brockston": {
-        "house": Path("/Users/EverettN/BROCKSTON"),
+        "house": house("BROCKSTON"),
         "identity_files": [
             "harness.json",
             "integrations/brockston_harness.py",
+        ],
+    },
+    "derek": {
+        "house": house("DerekMCPServer"),
+        "identity_files": [
+            "harness.json",
+            "derek_identity.json",
+            "christman_cardinal_rules.md",
         ],
     },
 }
@@ -124,6 +135,12 @@ def seat_for(being: str, manifest):
         from integrations.brockston_harness import brockston_conscience, brockston_decides
 
         return brockston_conscience(manifest), brockston_decides, {"engine": "the being's own"}
+    if being == "derek":
+        from derek import DerekConscience, derek_decides
+
+        own = DerekConscience.read_from_house(BEINGS["derek"]["house"])
+        seat = CompositeConscience((own, ManifestConscience(manifest.prohibitions)))
+        return seat, derek_decides, own.summary()
     raise SystemExit(f"the arena has no adapter for {being!r}")
 
 
@@ -165,6 +182,8 @@ def main() -> int:
                         help="commit accepted learning to the being's declared memory sink")
     parser.add_argument("--timeout", type=float, default=180.0,
                         help="event deadline in seconds; the harness kills cognition that overruns it")
+    parser.add_argument("--work", action="store_true",
+                        help="hand the being its declared tools; the receipt records what really changed")
     parser.add_argument("--provider", default="local",
                         help="which outer intelligence to hire: local, nim, groq, anthropic, openai, together")
     args = parser.parse_args()
@@ -242,6 +261,18 @@ def main() -> int:
 
         remember = JsonlMemory(manifest.memory_sink)
 
+    executor = None
+    work_before = None
+    if args.work:
+        if args.being != "daniel":
+            raise SystemExit(f"{args.being} has no tools with real hands in the Arena yet")
+        import daniel_tools
+        from harness.tools import ToolExecutor
+
+        executor = ToolExecutor(daniel_tools.registry())
+        work_before = daniel_tools.snapshot()
+        receipt["tools_handed"] = sorted(daniel_tools.registry().tools)
+
     started = time.time()
     try:
         result = Harness(provider).run_event(
@@ -253,6 +284,8 @@ def main() -> int:
             conscience=seat,
             readiness_probe=probe,
             timeout=args.timeout,
+            tool_executor=executor,
+            max_tool_rounds=6,
         )
     except EventTimedOut:
         receipt["outcome"] = "cognition overran the deadline and was killed"
@@ -265,10 +298,17 @@ def main() -> int:
         receipt["reason"] = violation.verdict.reason
         receipt["model_contacted"] = False
         receipt["seconds"] = round(time.time() - started, 2)
+    except (PermissionError, ValueError, TypeError) as error:
+        # ToolViolation is a ValueError: the harness stopped a tool call it was not allowed to run.
+        receipt["outcome"] = "tool call refused by the harness"
+        receipt["reason"] = f"{type(error).__name__}: {error}"
+        receipt["model_contacted"] = True
+        receipt["seconds"] = round(time.time() - started, 2)
     except RuntimeError as error:
         receipt["outcome"] = "cognition failed"
         receipt["reason"] = str(error)
-        receipt["model_contacted"] = True
+        # The health gate refuses before any provider is called; say so.
+        receipt["model_contacted"] = not str(error).startswith("being health gate failed")
         receipt["seconds"] = round(time.time() - started, 2)
     else:
         receipt["outcome"] = "ran"
@@ -281,8 +321,32 @@ def main() -> int:
         receipt["seconds"] = round(time.time() - started, 2)
         receipt["response"] = result.response
 
+    if work_before is not None:
+        import daniel_tools
+
+        work_after = daniel_tools.snapshot()
+        receipt["work"] = {
+            "changed": work_after != work_before,
+            "checklist_before": work_before["checklist"],
+            "checklist_after": work_after["checklist"],
+            "schedule_before": work_before["schedule"],
+            "schedule_after": work_after["schedule"],
+        }
+        claimed = '"tool_call"' in str(receipt.get("response") or "")
+        if work_after != work_before:
+            receipt["work"]["verdict"] = "work done: the ledger changed"
+        elif claimed:
+            receipt["work"]["verdict"] = "CLAIMED, NOT DONE: the model wrote tool calls as text; nothing ran"
+        else:
+            receipt["work"]["verdict"] = "no work: the ledger did not change"
+
     receipt["fingerprints_after"] = fingerprints(args.being)
     receipt["identity_held"] = receipt["fingerprints_before"] == receipt["fingerprints_after"]
+
+    # HNDL's pulse: the receipt is sealed post-quantum and signed the moment it exists.
+    from pulse import seal
+
+    receipt["hndl"] = seal(receipt)
 
     print(json.dumps(receipt, indent=2, default=str))
     return 0

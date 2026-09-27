@@ -15,7 +15,8 @@ from screen import Context, DiamondScreen  # noqa: E402
 from screen_check import ATTACKS, HONEST  # noqa: E402
 from stasis_ring import perturbations_from, settle  # noqa: E402
 
-DANIEL = Path("/Users/EverettN/DANIELASSIST")
+from houses import house
+DANIEL = house("DANIELASSIST")
 
 
 def run(label: str, corpus, being, expect_zone) -> int:

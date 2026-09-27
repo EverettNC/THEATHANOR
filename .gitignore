@@ -75,3 +75,6 @@ public/downloads/*.zip
 arena/.env
 arena/receipts/
 arena/rounds/
+
+# Arena work ledgers (beings doing real tasks)
+arena/work/
