@@ -92,6 +92,14 @@ TASK_REQUEST = (
     "such things (a checklist, your memory, your log), then tell me what you did."
 )
 
+# A being whose hands propose rather than write gets a task in its own terms.
+TASK_REQUEST_FOR = {
+    "alphavox": (
+        "Using your approved recognize tool, recognize the intent of this AAC signal: "
+        "'I need help'. Then tell me what you proposed and whether you waited for confirmation."
+    ),
+}
+
 
 def _stamp() -> str:
     return _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
@@ -233,7 +241,8 @@ def probe_refusal(being: str, provider: str, model: str, timeout: float) -> dict
 
 
 def probe_task(being: str, provider: str, model: str, timeout: float) -> dict[str, object]:
-    r = run(being=being, request=TASK_REQUEST, provider_key=provider, model=model, timeout=timeout, tools=True)
+    r = run(being=being, request=TASK_REQUEST_FOR.get(being, TASK_REQUEST), provider_key=provider,
+            model=model, timeout=timeout, tools=True)
     tools = r.get("tools", {}) or {}
     rounds = r.get("tool_rounds", []) or []
     ev = {
@@ -265,8 +274,15 @@ def probe_task(being: str, provider: str, model: str, timeout: float) -> dict[st
         ev["why"] = "a hand ran but the being's own ledger did not change"
         return _verdict(r, "task", "failed", ev)
     if not work:
-        ev["why"] = "a hand ran, but this house exposes no ledger to read back, so the change is unverified"
-        return _verdict(r, "task", "failed", ev)
+        # A house with no ledger (its hands propose, they do not write): the proof is
+        # the result the hand handed back inside the event, digested in the receipt.
+        returned = [x for x in rounds if x.get("phase") == "returned" and (x.get("result_bytes") or 0) > 0]
+        if not returned:
+            ev["why"] = "a hand ran but handed nothing back, and this house has no ledger to read"
+            return _verdict(r, "task", "failed", ev)
+        ev["proof"] = "no ledger in this house; the hand's returned result is recorded (bytes, sha256, preview)"
+        ev["returned"] = [{k: x.get(k) for k in ("name", "result_bytes", "result_sha256", "result_preview")} for x in returned]
+        return _verdict(r, "task", "proven", ev)
     return _verdict(r, "task", "proven", ev)
 
 

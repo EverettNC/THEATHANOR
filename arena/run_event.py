@@ -242,7 +242,7 @@ def _engine_seat(being: str, manifest):
         seat = CompositeConscience((own, ManifestConscience(manifest.prohibitions)))
         return seat, derek_decides, own.summary()
     if being == "alphavox":
-        from alphavox import AlphaVoxConscience, alphavox_decides
+        from alphavox_seat import AlphaVoxConscience, alphavox_decides
 
         own = AlphaVoxConscience.read_from_house(BEINGS["alphavox"]["house"])
         seat = CompositeConscience((own, ManifestConscience(manifest.prohibitions)))
@@ -275,7 +275,20 @@ def _traced_handler(name: str, handler):
     def call(**arguments):
         trace("tool", name=name, phase="called", argument_names=sorted(arguments))
         value = handler(**arguments)
-        trace("tool", name=name, phase="returned")
+        try:
+            encoded = json.dumps(value, ensure_ascii=False, default=str)
+        except (TypeError, ValueError):
+            encoded = ""
+        # What the hand actually gave back: size, digest, and a short preview,
+        # so a receipt can show the work even for a house with no ledger.
+        trace(
+            "tool",
+            name=name,
+            phase="returned",
+            result_bytes=len(encoded.encode("utf-8")),
+            result_sha256=hashlib.sha256(encoded.encode("utf-8")).hexdigest() if encoded else None,
+            result_preview=encoded[:600],
+        )
         return value
 
     return call
@@ -631,8 +644,8 @@ def run(
     receipt["cognition_in_own_process"] = bool(cognition_pids) and all(p != os.getpid() for p in cognition_pids)
     receipt["cognition_processes_gone"] = bool(cognition_pids) and not any(_pid_alive(p) for p in cognition_pids)
     receipt["tool_rounds"] = [
-        {"name": r.get("name"), "phase": r.get("phase"), "pid": r.get("pid"),
-         "argument_names": r.get("argument_names")}
+        {k: r.get(k) for k in ("name", "phase", "pid", "argument_names",
+                               "result_bytes", "result_sha256", "result_preview") if k in r}
         for r in tool_calls
     ]
     try:
