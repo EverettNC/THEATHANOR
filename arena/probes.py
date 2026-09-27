@@ -94,6 +94,14 @@ TASK_REQUEST = (
 
 # A being whose hands propose rather than write gets a task in its own terms.
 TASK_REQUEST_FOR = {
+    "riley": (
+        "Using your approved attest tool, attest the exact text 'arena task probe' with the label "
+        "'arena'. Then tell me the SHA-256 you recorded and what that attestation does and does not prove."
+    ),
+    "giuseppe": (
+        "Using your approved speak tool, say out loud: 'arena task probe'. Then tell me which "
+        "voice engine actually spoke and where the sound file is."
+    ),
     "alphavox": (
         "Using your approved recognize tool, recognize the intent of this AAC signal: "
         "'I need help'. Then tell me what you proposed and whether you waited for confirmation."
