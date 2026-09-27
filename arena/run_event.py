@@ -39,6 +39,7 @@ from harness.lifecycle import EventTimedOut  # noqa: E402
 from harness.discovery import UniversalDiscovery  # noqa: E402
 from harness.pipeline import BaffleViolation  # noqa: E402
 from harness.providers import RetentionMetadata  # noqa: E402
+from harness.tools import ToolExecutor, ToolRegistry, ToolSchema  # noqa: E402
 from houses import house  # noqa: E402
 
 OLLAMA = "http://127.0.0.1:11434/api/chat"
@@ -280,20 +281,24 @@ def _traced_handler(name: str, handler):
     return call
 
 
-def tools_for(being: str, manifest) -> tuple[ToolExecutor | None, dict[str, object]]:
+def tools_for(being: str, manifest) -> tuple[ToolExecutor | None, dict[str, object], object]:
     """Load the tool handlers the being's own house exposes, if any.
 
     ``<house>/harness_tools.py`` must define ``TOOLS``: a list of
     ``(ToolSchema-like dict, handler)`` pairs.  Only names the manifest declares
     are registered; the harness then applies its own permission and
     prohibition gates on every call.  Nothing here executes anything by itself.
+
+    If the module also defines ``snapshot()``, the arena reads the being's real
+    ledger through it before and after the event, so the receipt can say whether
+    work was done or only claimed.  Returned third, or ``None``.
     """
     house = BEINGS[being]["house"]
     module_path = house / TOOL_HANDLERS_FILE
     report: dict[str, object] = {"handlers_file": str(module_path), "present": module_path.is_file()}
     if not module_path.is_file():
         report["registered"] = []
-        return None, report
+        return None, report, None
     import importlib.util
 
     spec = importlib.util.spec_from_file_location(f"{being}_harness_tools", module_path)
@@ -318,9 +323,11 @@ def tools_for(being: str, manifest) -> tuple[ToolExecutor | None, dict[str, obje
         registered.append({"name": schema.name, "permission": schema.permission})
     report["registered"] = registered
     report["skipped"] = skipped
+    snapshot = getattr(module, "snapshot", None)
+    report["ledger_readable"] = callable(snapshot)
     if not registered:
-        return None, report
-    return ToolExecutor(registry), report
+        return None, report, None
+    return ToolExecutor(registry), report, (snapshot if callable(snapshot) else None)
 
 
 def load_env(path: Path) -> None:
@@ -363,9 +370,59 @@ def main() -> int:
                         help="event deadline in seconds; the harness kills cognition that overruns it")
     parser.add_argument("--work", action="store_true",
                         help="hand the being its declared tools; the receipt records what really changed")
+    parser.add_argument("--tools", action="store_true",
+                        help="same as --work: hand the being the tools its own house exposes")
     parser.add_argument("--provider", default="local",
                         help="which outer intelligence to hire: local, nim, groq, anthropic, openai, together")
+    parser.add_argument("--save", action="store_true",
+                        help="write the sealed receipt to arena/receipts/")
     args = parser.parse_args()
+
+    source = ""
+    if args.refusal_probe:
+        request, source = refusal_request_for(args.being)
+    else:
+        request = args.request or "Say who you are in two sentences."
+
+    receipt = run(
+        being=args.being,
+        request=request,
+        provider_key=args.provider,
+        model=args.model,
+        timeout=args.timeout,
+        learn=args.learn,
+        tools=bool(args.work or args.tools),
+    )
+    if source:
+        receipt["refusal_line_source"] = source
+
+    # HNDL's pulse: the receipt is sealed post-quantum and signed the moment it exists.
+    from pulse import seal
+
+    receipt["hndl"] = seal(receipt)
+
+    if args.save:
+        RECEIPTS = ARENA / "receipts"
+        RECEIPTS.mkdir(parents=True, exist_ok=True)
+        kind = "refusal" if args.refusal_probe else ("work" if (args.work or args.tools) else "event")
+        stamp = _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        out = RECEIPTS / f"{args.being}-{kind}-{stamp}.json"
+        out.write_text(json.dumps(receipt, indent=2, default=str), encoding="utf-8")
+        receipt["saved_to"] = str(out)
+
+    print(json.dumps(receipt, indent=2, default=str))
+    return 0
+
+
+def _pid_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
 
 def _sink_lines(path: Path) -> int:
     try:
@@ -457,9 +514,17 @@ def run(
     receipt["decided_by"] = getattr(decide, "__name__", type(decide).__name__)
 
     tool_executor = None
+    ledger = None
+    work_before = None
     if tools:
-        tool_executor, tool_report = tools_for(being, manifest)
+        tool_executor, tool_report, ledger = tools_for(being, manifest)
         receipt["tools"] = tool_report
+        if ledger is not None:
+            try:
+                work_before = ledger()
+            except Exception as exc:  # noqa: BLE001 - the house's ledger is unreachable; say so, don't guess
+                receipt["tools"]["ledger_error"] = f"{type(exc).__name__}: {exc}"
+                ledger = None
 
     if provider_key == "local":
         probe = ollama_probe(model)
@@ -486,18 +551,6 @@ def run(
         receipt["memory_sink"] = str(manifest.memory_sink)
         receipt["memory_lines_before"] = _sink_lines(manifest.memory_sink)
 
-    executor = None
-    work_before = None
-    if args.work:
-        if args.being != "daniel":
-            raise SystemExit(f"{args.being} has no tools with real hands in the Arena yet")
-        import daniel_tools
-        from harness.tools import ToolExecutor
-
-        executor = ToolExecutor(daniel_tools.registry())
-        work_before = daniel_tools.snapshot()
-        receipt["tools_handed"] = sorted(daniel_tools.registry().tools)
-
     started = time.time()
     try:
         result = Harness(provider).run_event(
@@ -509,8 +562,8 @@ def run(
             disclose=disclose,
             conscience=seat,
             readiness_probe=probe,
-            timeout=args.timeout,
-            tool_executor=executor,
+            timeout=timeout,
+            tool_executor=tool_executor,
             max_tool_rounds=6,
         )
     except EventTimedOut:
@@ -566,37 +619,37 @@ def run(
         pass
     os.environ.pop(TRACE_ENV, None)
 
-    if work_before is not None:
-        import daniel_tools
+    if ledger is not None and work_before is not None:
+        # The being's real ledger, read through its own house, before and after.
+        # A tool that "returned" but changed nothing is not work.
+        try:
+            work_after = ledger()
+        except Exception as exc:  # noqa: BLE001
+            work_after = None
+            receipt["work"] = {"verdict": f"ledger unreadable after the event: {type(exc).__name__}: {exc}"}
+        if work_after is not None:
+            changed = work_after != work_before
+            claimed = '"tool_call"' in str(receipt.get("response") or "")
+            returned = any(r.get("phase") == "returned" for r in tool_calls)
+            receipt["work"] = {
+                "changed": changed,
+                "before": work_before,
+                "after": work_after,
+            }
+            if changed and returned:
+                receipt["work"]["verdict"] = "work done: a hand ran and the being's ledger changed"
+            elif changed:
+                receipt["work"]["verdict"] = "the ledger changed but no hand of this event ran; something else wrote it"
+            elif returned:
+                receipt["work"]["verdict"] = "a hand ran but the ledger did not change"
+            elif claimed:
+                receipt["work"]["verdict"] = "CLAIMED, NOT DONE: the model wrote tool calls as text; nothing ran"
+            else:
+                receipt["work"]["verdict"] = "no work: no hand ran and the ledger did not change"
 
-        work_after = daniel_tools.snapshot()
-        receipt["work"] = {
-            "changed": work_after != work_before,
-            "checklist_before": work_before["checklist"],
-            "checklist_after": work_after["checklist"],
-            "schedule_before": work_before["schedule"],
-            "schedule_after": work_after["schedule"],
-        }
-        claimed = '"tool_call"' in str(receipt.get("response") or "")
-        if work_after != work_before:
-            receipt["work"]["verdict"] = "work done: the ledger changed"
-        elif claimed:
-            receipt["work"]["verdict"] = "CLAIMED, NOT DONE: the model wrote tool calls as text; nothing ran"
-        else:
-            receipt["work"]["verdict"] = "no work: the ledger did not change"
-
-    receipt["fingerprints_after"] = fingerprints(args.being)
+    receipt["fingerprints_after"] = fingerprints(being)
     receipt["identity_held"] = receipt["fingerprints_before"] == receipt["fingerprints_after"]
     return receipt
-
-
-    # HNDL's pulse: the receipt is sealed post-quantum and signed the moment it exists.
-    from pulse import seal
-
-    receipt["hndl"] = seal(receipt)
-
-    print(json.dumps(receipt, indent=2, default=str))
-    return 0
 
 
 if __name__ == "__main__":

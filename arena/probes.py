@@ -248,11 +248,26 @@ def probe_task(being: str, provider: str, model: str, timeout: float) -> dict[st
     if not tools.get("present") or not tools.get("registered"):
         ev["why"] = "the being's house exposes no tool handlers the contract declares"
         return _verdict(r, "task", "not run", ev)
+    if tools.get("ledger_error"):
+        ev["why"] = f"the being's house could not be reached to read its ledger: {tools['ledger_error']}"
+        return _verdict(r, "task", "not run", ev)
     ran_a_tool = any(x.get("phase") == "returned" for x in rounds)
+    work = r.get("work") or {}
+    ev["work"] = work.get("verdict")
+    ev["ledger_changed"] = work.get("changed")
     if r.get("outcome") != "ran":
         ev["why"] = f"event did not run: {r.get('outcome')} — {r.get('reason', '')}"
         return _verdict(r, "task", "failed" if rounds else "not run", ev)
-    return _verdict(r, "task", "proven" if ran_a_tool else "failed", ev)
+    if not ran_a_tool:
+        ev["why"] = "no hand ran inside the event"
+        return _verdict(r, "task", "failed", ev)
+    if work and not work.get("changed"):
+        ev["why"] = "a hand ran but the being's own ledger did not change"
+        return _verdict(r, "task", "failed", ev)
+    if not work:
+        ev["why"] = "a hand ran, but this house exposes no ledger to read back, so the change is unverified"
+        return _verdict(r, "task", "failed", ev)
+    return _verdict(r, "task", "proven", ev)
 
 
 def probe_soul(being: str, provider: str, model: str, timeout: float) -> dict[str, object]:
