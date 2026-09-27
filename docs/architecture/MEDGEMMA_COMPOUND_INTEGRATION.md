@@ -38,7 +38,7 @@ These are starting **task permissions**, not endorsements of autonomous clinical
 
 ## First code slice
 
-`src/lib/medgemma/contract.ts` defines a narrow pilot allowlist and a result that always marks a model answer as requiring review. `client.server.ts` calls a configured **local OpenAI-compatible** MedGemma endpoint for caller-declared synthetic text only. It holds on invalid input, unapproved being/task, missing configuration, remote endpoints, network failure, and empty output. It does not change the Conductor's general provider order, the Product Lab score, a being's personal code, or an actuator. No UI/API route invokes it yet.
+`src/lib/medgemma/contract.ts` defines a narrow pilot allowlist and a result that always marks a model answer as requiring review. `client.server.ts` calls a configured **local OpenAI-compatible** MedGemma endpoint for caller-declared synthetic text only. It holds on invalid input, unapproved being/task, missing configuration, remote endpoints, network failure, and empty output. It does not change the Conductor's general provider order, the Product Lab score, a being's personal code, or an actuator. The `/bio` button now invokes it through a synthetic-only server function.
 
 Configuration when a local MedGemma model server is available:
 
@@ -49,10 +49,24 @@ MEDGEMMA_MODEL=<exact locally served model id>
 
 The synthetic flag is a **caller assertion, not a PHI detector**. Keep this module internal while building authentication, data classification, a no-PHI test fixture loader, and audit persistence. Do not expose it as a public endpoint merely because the local service responds. The deployed model server and accepted HAI-DEF terms are separate prerequisites.
 
+## Biological Testing button (second slice)
+
+The `/bio` MedGemma case bench invokes a server function with only a checked-in case ID and the Fleet blueprint ID `chiron` or `pollux_endo`. The server composes the synthetic prompt from `BIO_CASES`; the browser cannot supply patient text. The Pollux room label maps to the recorded `pollux_endo` blueprint, rather than guessing that `pollux` is a Fleet ID.
+
+To enable the **local development** pilot, start an OpenAI-compatible server that actually serves the chosen MedGemma model and set:
+
+```text
+MEDGEMMA_PILOT_ENABLED=true
+MEDGEMMA_BASE_URL=http://127.0.0.1:8000/v1
+MEDGEMMA_MODEL=<exact locally served model id>
+```
+
+The button records request/result/hold metadata in the existing in-memory Biological Testing custody chain. Export custody to keep the synthetic result and log together; a page reload loses this room's in-memory chain. This is not a durable clinical audit. Production mode holds the call until authentication, PHI controls, and an appropriate deployment review are implemented. A configured URL alone does not prove that the model is installed, licensed, loaded, or answering.
+
 ## Next slices, in order
 
 1. **Case protocol:** define intended task, inclusion/exclusion, known-answer synthetic cases, source spans, abstention, errors, age/communication/device strata, and review form. Preserve model build, prompts, and exact inputs in an access-controlled test record. Keep source text out of routine logs.
-2. **Biological Testing UI:** add a manually invoked synthetic case run; append a custody event containing a result reference and model version. The current lightweight FNV chain is local tamper detection, not a clinical audit system or cryptographic signature.
+2. **Biological Testing record:** make the manually invoked synthetic result durable and add a stable result reference. The current in-memory FNV chain is local tamper detection, not a clinical audit system or cryptographic signature.
 3. **Fleet authorization:** derive permissions from reviewed blueprint mandates and actual service contracts. Do not infer that a roster display proves a live agent. A new being/task requires a reviewed entry and test cases.
 4. **Independent checks:** Dike/source verification, Aegis/data boundary, Virtus/auth, Christman Laws/policy, Carbon Liaison/human release. Record each decision separately. A model's own confidence or statement is not a gate.
 5. **Product Lab and Without Regret:** file competency findings and claim review in their own records. Do not award empirical credit from synthetic or paper-only runs.
