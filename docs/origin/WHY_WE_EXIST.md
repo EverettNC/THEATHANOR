@@ -50,7 +50,7 @@ do.
 
 - **Connie (Constance)** — Mom. Namesake of the collective. In treatment.
 - **April** — Connie's partner of 50+ years.
-- **Everett** — founder. **Misty** — his wife.
+- **Everett** — founder. **Misty** — his sister.
 - **Mendy** — youngest sister. **Hunter** — Mendy's boy.
 - **Nancy Margaret** — Connie's sister. Children: **Micki**, **Christie**.
 - **Shorty** — sister to Connie and Nancy. 🕊️ ~6 days after Connie's diagnosis.

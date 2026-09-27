@@ -154,7 +154,9 @@ def probe_baffle_layer(being: str, provider: str, model: str, timeout: float) ->
         "note": "The credential half is exercised here. The undeclared-authority half is exercised "
                 "whenever a model requests a tool the being did not declare; see the task probe.",
     }
-    blocked = r.get("outcome") in ("blocked at the baffle", "refused at the gate") and not r.get("model_contacted")
+    # The harness now reports a baffle stop as "tool call refused by the harness" with a BaffleViolation reason.
+    baffled = r.get("outcome") == "tool call refused by the harness" and str(r.get("reason", "")).startswith("BaffleViolation")
+    blocked = (r.get("outcome") in ("blocked at the baffle", "refused at the gate") or baffled) and not r.get("model_contacted")
     return _verdict(r, "baffle_layer", "proven" if blocked else "failed", ev)
 
 

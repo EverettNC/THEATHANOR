@@ -147,11 +147,12 @@ function PulsePage() {
           <Badge variant="accent">HNDL · Harvest Now, Decrypt Later</Badge>
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">The Pulse</h1>
           <p className="max-w-3xl text-sm leading-relaxed text-fg-muted md:text-base">
-            HNDL no longer waits to be called. Every receipt the Arena writes is sealed the moment
-            it exists: ML-KEM-768 (NIST FIPS 203) wraps the key, XChaCha20-Poly1305 seals the
-            receipt, and it is signed twice: ML-DSA-87 (NIST FIPS 204, post-quantum) and
-            RSA-PSS-4096. Change one character later and the seal says so.
-            Every number on this page comes from a real round trip on this machine.
+            The Pulse is where HNDL seals what the Arena writes. When this machine holds the
+            HNDL family and signing keys, each new receipt is sealed as it is written:
+            ML-KEM-768 (NIST FIPS 203) wraps the key, XChaCha20-Poly1305 seals the receipt,
+            and it is signed twice, ML-DSA-87 (NIST FIPS 204, post-quantum) and RSA-PSS-4096.
+            Change one character later and the seal says so. Without the keys nothing is
+            sealed, and the counters below say so. Every number on this page comes from this machine.
           </p>
         </header>
 
