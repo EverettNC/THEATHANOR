@@ -316,7 +316,17 @@ def models(provider_key: str) -> list[str]:
     return sorted(entry.get("id", "") for entry in body.get("data", []) if entry.get("id"))
 
 
+def _load_arena_env() -> None:
+    """The page's lamp must read the same keys the run does: the arena's own .env.
+
+    Presence only is ever reported. The value never leaves this process."""
+    from run_event import load_env
+
+    load_env(ARENA / ".env")
+
+
 if __name__ == "__main__":
+    _load_arena_env()
     if len(sys.argv) > 2 and sys.argv[1] == "--models":
         print(json.dumps(models(sys.argv[2]), indent=2))
     else:
