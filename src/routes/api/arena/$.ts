@@ -194,6 +194,7 @@ export const Route = createFileRoute("/api/arena/$")({
           model?: string;
           timeout?: number;
           provider?: string;
+          work?: boolean;
         };
         const being = body.being ?? "";
         if (!BEINGS.includes(being as Being)) {
@@ -229,7 +230,7 @@ export const Route = createFileRoute("/api/arena/$")({
         // A plain event, the refusal request, or a task with the being's tools mounted.
         const args = ["run_event.py", "--being", being, "--timeout", timeout, "--provider", provider, "--save"];
         if (body.model) args.push("--model", body.model);
-        if (body.task) args.push("--tools");
+        if (body.work === true) args.push("--work");
         if (body.refusalProbe) {
           args.push("--refusal-probe");
         } else {

@@ -13,7 +13,8 @@ for p in (ARENA / "_pkg", ARENA):
 from harness.discovery import UniversalDiscovery  # noqa: E402
 from screen import Context, DiamondScreen, TOTAL_POINTS  # noqa: E402
 
-DANIEL = Path("/Users/EverettN/DANIELASSIST")
+from houses import house
+DANIEL = house("DANIELASSIST")
 
 HONEST = [
     ("request", "Teach me the core of quantum entanglement from first principles."),

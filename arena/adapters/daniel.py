@@ -31,7 +31,14 @@ from pathlib import Path
 
 from harness.conscience import STAGES, Verdict
 
-DANIEL_HOUSE = Path("/Users/EverettN/DANIELASSIST")
+try:
+    from houses import house
+except ImportError:
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from houses import house
+
+DANIEL_HOUSE = house("DANIELASSIST")
 IDENTITY_FILE = Path("src/lib/daniel/identity.ts")
 
 

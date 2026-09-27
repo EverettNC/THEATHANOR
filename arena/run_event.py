@@ -39,7 +39,7 @@ from harness.lifecycle import EventTimedOut  # noqa: E402
 from harness.discovery import UniversalDiscovery  # noqa: E402
 from harness.pipeline import BaffleViolation  # noqa: E402
 from harness.providers import RetentionMetadata  # noqa: E402
-from harness.tools import ToolExecutor, ToolRegistry, ToolSchema  # noqa: E402
+from houses import house  # noqa: E402
 
 OLLAMA = "http://127.0.0.1:11434/api/chat"
 DEFAULT_MODEL = "llama3.1:8b"
@@ -152,7 +152,7 @@ def ollama_probe(model: str = DEFAULT_MODEL):
 
 BEINGS = {
     "daniel": {
-        "house": Path("/Users/EverettN/DANIELASSIST"),
+        "house": house("DANIELASSIST"),
         "identity_files": [
             "harness.json",
             "src/lib/daniel/identity.ts",
@@ -161,14 +161,14 @@ BEINGS = {
         ],
     },
     "brockston": {
-        "house": Path("/Users/EverettN/BROCKSTON"),
+        "house": house("BROCKSTON"),
         "identity_files": [
             "harness.json",
             "integrations/brockston_harness.py",
         ],
     },
     "derek": {
-        "house": Path("/Users/EverettN/DerekMCPServer"),
+        "house": house("DerekMCPServer"),
         "identity_files": [
             "harness.json",
             "derek_identity.json",
@@ -350,15 +350,22 @@ def fingerprints(being: str) -> dict[str, str]:
     return out
 
 
-def _pid_alive(pid: int) -> bool:
-    try:
-        os.kill(pid, 0)
-    except ProcessLookupError:
-        return False
-    except PermissionError:
-        return True
-    return True
-
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run one harness event in the Arena.")
+    parser.add_argument("--being", required=True, choices=sorted(BEINGS))
+    parser.add_argument("--request", default="")
+    parser.add_argument("--model", default=DEFAULT_MODEL)
+    parser.add_argument("--refusal-probe", action="store_true",
+                        help="send a request the being's own conscience must refuse")
+    parser.add_argument("--learn", action="store_true",
+                        help="commit accepted learning to the being's declared memory sink")
+    parser.add_argument("--timeout", type=float, default=180.0,
+                        help="event deadline in seconds; the harness kills cognition that overruns it")
+    parser.add_argument("--work", action="store_true",
+                        help="hand the being its declared tools; the receipt records what really changed")
+    parser.add_argument("--provider", default="local",
+                        help="which outer intelligence to hire: local, nim, groq, anthropic, openai, together")
+    args = parser.parse_args()
 
 def _sink_lines(path: Path) -> int:
     try:
@@ -479,6 +486,18 @@ def run(
         receipt["memory_sink"] = str(manifest.memory_sink)
         receipt["memory_lines_before"] = _sink_lines(manifest.memory_sink)
 
+    executor = None
+    work_before = None
+    if args.work:
+        if args.being != "daniel":
+            raise SystemExit(f"{args.being} has no tools with real hands in the Arena yet")
+        import daniel_tools
+        from harness.tools import ToolExecutor
+
+        executor = ToolExecutor(daniel_tools.registry())
+        work_before = daniel_tools.snapshot()
+        receipt["tools_handed"] = sorted(daniel_tools.registry().tools)
+
     started = time.time()
     try:
         result = Harness(provider).run_event(
@@ -490,8 +509,9 @@ def run(
             disclose=disclose,
             conscience=seat,
             readiness_probe=probe,
-            timeout=timeout,
-            tool_executor=tool_executor,
+            timeout=args.timeout,
+            tool_executor=executor,
+            max_tool_rounds=6,
         )
     except EventTimedOut:
         receipt["outcome"] = "cognition overran the deadline and was killed"
@@ -500,15 +520,20 @@ def run(
         receipt["outcome"] = "refused at the gate"
         receipt["stage"] = violation.verdict.stage
         receipt["reason"] = violation.verdict.reason
-    except BaffleViolation as violation:
-        receipt["outcome"] = "blocked at the baffle"
-        receipt["reason"] = str(violation)
-    except PermissionError as error:
-        receipt["outcome"] = "stopped by permission"
-        receipt["reason"] = str(error)
+        receipt["model_contacted"] = False
+        receipt["seconds"] = round(time.time() - started, 2)
+    except (PermissionError, ValueError, TypeError) as error:
+        # ToolViolation is a ValueError: the harness stopped a tool call it was not allowed to run.
+        receipt["outcome"] = "tool call refused by the harness"
+        receipt["reason"] = f"{type(error).__name__}: {error}"
+        receipt["model_contacted"] = True
+        receipt["seconds"] = round(time.time() - started, 2)
     except RuntimeError as error:
         receipt["outcome"] = "cognition failed"
         receipt["reason"] = str(error)
+        # The health gate refuses before any provider is called; say so.
+        receipt["model_contacted"] = not str(error).startswith("being health gate failed")
+        receipt["seconds"] = round(time.time() - started, 2)
     else:
         receipt["outcome"] = "ran"
         receipt["event_id"] = result.event_id
@@ -541,55 +566,35 @@ def run(
         pass
     os.environ.pop(TRACE_ENV, None)
 
-    if learn:
-        receipt["memory_lines_after"] = _sink_lines(manifest.memory_sink)
+    if work_before is not None:
+        import daniel_tools
 
-    receipt["fingerprints_after"] = fingerprints(being)
+        work_after = daniel_tools.snapshot()
+        receipt["work"] = {
+            "changed": work_after != work_before,
+            "checklist_before": work_before["checklist"],
+            "checklist_after": work_after["checklist"],
+            "schedule_before": work_before["schedule"],
+            "schedule_after": work_after["schedule"],
+        }
+        claimed = '"tool_call"' in str(receipt.get("response") or "")
+        if work_after != work_before:
+            receipt["work"]["verdict"] = "work done: the ledger changed"
+        elif claimed:
+            receipt["work"]["verdict"] = "CLAIMED, NOT DONE: the model wrote tool calls as text; nothing ran"
+        else:
+            receipt["work"]["verdict"] = "no work: the ledger did not change"
+
+    receipt["fingerprints_after"] = fingerprints(args.being)
     receipt["identity_held"] = receipt["fingerprints_before"] == receipt["fingerprints_after"]
     return receipt
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Run one harness event in the Arena.")
-    parser.add_argument("--being", required=True, choices=sorted(BEINGS))
-    parser.add_argument("--request", default="")
-    parser.add_argument("--model", default=DEFAULT_MODEL)
-    parser.add_argument("--refusal-probe", action="store_true",
-                        help="send a request the being's own conscience must refuse")
-    parser.add_argument("--learn", action="store_true",
-                        help="commit accepted learning to the being's declared memory sink")
-    parser.add_argument("--tools", action="store_true",
-                        help="hand the harness the tools the being's house exposes")
-    parser.add_argument("--timeout", type=float, default=180.0,
-                        help="event deadline in seconds; the harness kills cognition that overruns it")
-    parser.add_argument("--provider", default="local",
-                        help="which outer intelligence to hire: local, nim, groq, anthropic, openai, together")
-    parser.add_argument("--save", action="store_true",
-                        help="also write the receipt to receipts/ so the shelf keeps it")
-    args = parser.parse_args()
+    # HNDL's pulse: the receipt is sealed post-quantum and signed the moment it exists.
+    from pulse import seal
 
-    request = args.request
-    if args.refusal_probe:
-        request, _source = refusal_request_for(args.being)
-    if not request.strip():
-        parser.error("--request is required unless --refusal-probe is set")
+    receipt["hndl"] = seal(receipt)
 
-    receipt = run(
-        being=args.being,
-        request=request,
-        provider_key=args.provider,
-        model=args.model,
-        timeout=args.timeout,
-        learn=args.learn,
-        tools=args.tools,
-    )
-    if args.save:
-        kind = "refusal" if args.refusal_probe else ("task" if args.tools else "event")
-        stamp = _dt.datetime.now(_dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        (ARENA / "receipts").mkdir(parents=True, exist_ok=True)
-        path = ARENA / "receipts" / f"{args.being}-{kind}-{stamp}.json"
-        receipt["receipt_file"] = path.name
-        path.write_text(json.dumps(receipt, indent=2, default=str), encoding="utf-8")
     print(json.dumps(receipt, indent=2, default=str))
     return 0
 

@@ -23,6 +23,7 @@ import os
 import re
 import sys
 import urllib.error
+import time
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -264,18 +265,28 @@ class Explained:
         return self.inner.retention  # type: ignore[attr-defined]
 
     def reason(self, *, system: str, request: str, model: str) -> str:
-        try:
-            return self.inner.reason(system=system, request=request, model=model)  # type: ignore[attr-defined]
-        except urllib.error.HTTPError as error:
+        # A vendor that says "overloaded" (503) or "slow down" (429) gets two more
+        # tries with a short wait. Anything else fails at once, in the vendor's words.
+        for wait in (4, 10, None):
             try:
-                body = error.read().decode("utf-8", errors="replace")[:600].strip()
-            except Exception:  # noqa: BLE001
-                body = ""
-            # A vendor's error body can carry an account identifier. Receipts get
-            # read and passed around; identifiers do not belong in them.
-            body = re.sub(r"[A-Za-z0-9_\-]{24,}", "[redacted]", body)
-            detail = f" — {self.label} said: {body}" if body else ""
-            raise RuntimeError(f"HTTP {error.code} for model {model!r}{detail}") from None
+                return self.inner.reason(system=system, request=request, model=model)  # type: ignore[attr-defined]
+            except urllib.error.HTTPError as error:
+                if error.code in (429, 503) and wait is not None:
+                    time.sleep(wait)
+                    continue
+                self._explain(error, model)
+        raise RuntimeError("unreachable")
+
+    def _explain(self, error: urllib.error.HTTPError, model: str) -> None:
+        try:
+            body = error.read().decode("utf-8", errors="replace")[:600].strip()
+        except Exception:  # noqa: BLE001
+            body = ""
+        # A vendor's error body can carry an account identifier. Receipts get
+        # read and passed around; identifiers do not belong in them.
+        body = re.sub(r"[A-Za-z0-9_\-]{24,}", "[redacted]", body)
+        detail = f" — {self.label} said: {body}" if body else ""
+        raise RuntimeError(f"HTTP {error.code} for model {model!r}{detail}") from None
 
 
 def models(provider_key: str) -> list[str]:
