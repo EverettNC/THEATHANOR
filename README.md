@@ -24,8 +24,8 @@ We need image/video. We address them as **engines + Studio**, not as Foundry stu
 
 | Mode | Host | Port | Open in browser |
 |------|------|------|-----------------|
-| **Dev (normal)** | `0.0.0.0` | **8080** | http://localhost:8080 |
-| Preview (prod build) | `0.0.0.0` | **8080** | http://localhost:8080 |
+| **Dev (normal)** | `0.0.0.1` | **8080** | http://localhost:8080 |
+| Preview (prod build) | `0.0.0.1` | **8080** | http://localhost:8080 |
 
 **Not** 5173, 3000, or 5174. Vite is locked to **8080** in `package.json` (`npm run dev`).
 
@@ -58,9 +58,9 @@ Some rooms are fully local; others need a **key** or a **side engine**.
 | Office / door | URL | Works with only :8080? | What makes it *live* |
 |---------------|-----|------------------------|----------------------|
 | **Compound home** | http://localhost:8080/ | Yes | — |
-| **Intelligence** (research desk) | `/research` | Yes (offline briefs) | **`XAI_API_KEY`** → live Grok specialists |
+| **Intelligence** (research desk) | `/research` | Yes (offline briefs) ||
 | **Team** (8 specialist offices) | `/team` | Yes (roster UI) | Same key for live consults from Research |
-| **Library / Notebook / Voices** | `/library` `/notebook` `/voices` | Yes | Optional xAI TTS for Speak |
+| **Library / Notebook / Voices** | `/library` `/notebook` `/voices` | Yes | 
 | **The Sheath** | `/sheath` | Yes | Product canvas — no extra server |
 | **Stardust Chassis** | `/stardust` | Yes | Architecture UI — no extra server |
 | **Integration** (T1–T7) | `/integration` | Yes | In-browser sim — no extra server |
@@ -81,13 +81,7 @@ Some rooms are fully local; others need a **key** or a **side engine**.
 1. Keep Athanor on **:8080**.
 2. Export an xAI key in the **same shell** that starts the app (or your launch env):
 
-```bash
-export XAI_API_KEY="xai-..."   # your key
-# then restart the app so the server process sees it
-cd /path/to/this/folder
-# stop old dev if needed, then:
-npm run dev
-```
+
 
 3. Open **http://localhost:8080/research**  
    - Mode **Solo / Team / Full**  
@@ -102,7 +96,7 @@ Team roster only (no chat): **http://localhost:8080/team**
 
 ```text
 1. Athanor          → :8080     sh startup.sh / npm run dev
-2. XAI_API_KEY      → env       Intelligence live offices (optional)
+
 ```
 
 You do **not** need Studio Pro, CIE/CVE, Brockston, or the big Stack for Sheath / Research / Integration / Stardust.
@@ -130,7 +124,7 @@ Open **http://localhost:8080** then use the compound doors (or go direct):
 | **The Sheath** | `/sheath` | Air-gapped dielectric housing of the AI core |
 | **Stardust Chassis** | `/stardust` | Decentralized pneumatic body |
 | Integration | `/integration` | Mind + body test scenarios (T1–T7) |
-| Sign-in | `/login` | Better Auth (Google / X / optional email) |
+
 
 ### Canon (short)
 
