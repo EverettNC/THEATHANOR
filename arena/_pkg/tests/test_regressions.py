@@ -118,7 +118,7 @@ class Regressions(unittest.TestCase):
         with self.assertRaises(PermissionError):
             Harness(MockProvider()).run_event(being, "q", "m", **owner_callbacks(being))
 
-    def test_identity_disclosure_is_opt_in(self):
+    def test_model_is_told_who_the_being_is_but_never_its_permissions(self):
         call_log = self.root / "provider-calls.jsonl"
         class Provider:
             def reason(self, **kwargs):
@@ -126,13 +126,15 @@ class Regressions(unittest.TestCase):
                     stream.write(json.dumps(kwargs) + "\n")
                 return "answer"
         harness = Harness(Provider())
-        harness.run_event(self.being, "q", "m")
-        calls = [json.loads(line) for line in call_log.read_text(encoding="utf-8").splitlines()]
-        self.assertNotIn("private identity", calls[-1]["system"])
-        self.assertNotIn(self.being.being_id, calls[-1]["system"])
-        harness.run_event(self.being, "q", "m", disclose=("identity",))
+        harness.run_event(self.being, "q", "m", recall=None)
         calls = [json.loads(line) for line in call_log.read_text(encoding="utf-8").splitlines()]
         self.assertIn("private identity", calls[-1]["system"])
+        self.assertIn("observe", calls[-1]["system"])
+        self.assertNotIn("request_reasoning", calls[-1]["system"])
+        self.assertNotIn(self.being.being_id, calls[-1]["system"])
+        harness.run_event(self.being, "q", "m", disclose=(), recall=None)
+        calls = [json.loads(line) for line in call_log.read_text(encoding="utf-8").splitlines()]
+        self.assertNotIn("private identity", calls[-1]["system"])
 
     def test_baffled_request_is_the_only_provider_request(self):
         call_log = self.root / "baffled-call.json"

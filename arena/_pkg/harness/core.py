@@ -16,6 +16,7 @@ from .decision import BeingDecision, DecisionKind, DecisionProtocol, Offer
 from .lifecycle import Lifecycle
 from .pipeline import BafflePolicy, EventAuthority
 from .providers import Provider
+from .recall import Recall, recall_from_sink
 from .tools import ToolCall, ToolExecutor, ToolResult
 
 
@@ -30,6 +31,15 @@ class HarnessResult:
     decision: str = "reject"
     modified_by_being: bool = False
     refused_by_conscience: str | None = None
+    # "model" when the answer came down from the model this event;
+    # "held" when the being answered from what it already holds and no model was called.
+    source: str = "model"
+
+
+# Upward through the baffle by default: who the being is, so the model knows
+# the being it serves. Never permissions, never memory. A being may withhold
+# by passing a narrower tuple, or disclose=() for nothing.
+DEFAULT_DISCLOSURE: tuple[str, ...] = ("name", "identity", "capabilities", "talents", "skills")
 
 
 class Harness:
@@ -81,12 +91,13 @@ class Harness:
         decide: Callable[[Offer], BeingDecision] | None = None,
         control: ControlChannel | None = None,
         remember: Callable[[str, str, str], None] | None = None,
-        disclose: tuple[str, ...] = (),
+        disclose: tuple[str, ...] = DEFAULT_DISCLOSURE,
         event_type: str = "reasoning",
         tool_executor: ToolExecutor | None = None,
         max_tool_rounds: int = 4,
         conscience: Conscience | None = None,
         readiness_probe: Callable[[], tuple[str, str]] | None = None,
+        recall: Recall | None = recall_from_sink,
     ) -> HarnessResult:
         manifest = self._live_manifest(manifest, readiness_probe)
         self._require_ready(manifest)
@@ -122,6 +133,23 @@ class Harness:
         request_verdict = ask(seat, request, stage="request")
         if not request_verdict.allowed:
             raise ConscienceViolation(request_verdict)
+        if recall is not None and not callable(recall):
+            raise TypeError("recall must be a being-owned callable or None")
+        if recall is not None:
+            # The being looks in what it already holds before any model is contacted.
+            # Held knowledge stays on the being's side; nothing here goes upward.
+            try:
+                held = recall(manifest, request)
+            except Exception:  # noqa: BLE001 - a broken recall means nothing held, never a guess
+                held = None
+            if isinstance(held, str) and held.strip():
+                held_verdict = ask(seat, held, stage="reasoning")
+                if held_verdict.allowed:
+                    return HarnessResult(
+                        str(uuid.uuid4()), manifest.being_id, "held", held, True, True,
+                        "held", False, None, "held",
+                    )
+                # Held knowledge the conscience refuses is never used; the model is asked fresh.
         event_id = str(uuid.uuid4())
         temp_path: Path | None = None
         response_text = ""
