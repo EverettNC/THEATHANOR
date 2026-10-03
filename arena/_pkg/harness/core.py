@@ -188,10 +188,11 @@ class Harness:
                         and schema.permission in snapshot.permissions
                     ]
                 system = (
-                    "You are temporary cognitive support for a sovereign being. "
+                    "You are an outside model coupled to a sovereign being for this one event. "
                     "The being's declared identity and capabilities are authoritative. "
                     "Do not claim agency, identity, capabilities, permissions, or memory for yourself. "
-                    "Return reasoning for the being to evaluate.\n\n"
+                    "Answer the request itself, as plain knowledge. Do not mention the being, "
+                    "this coupling, any evaluation or hand-off, or yourself in the answer.\n\n"
                     f"APPROVED EVENT VIEW:\n{json.dumps(upward, ensure_ascii=False)}\n\n"
                     f"APPROVED TOOLS:\n{json.dumps(approved_tools, ensure_ascii=False)}\n"
                     "To request a tool, return only JSON shaped as "
