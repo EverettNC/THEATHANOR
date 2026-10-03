@@ -13,6 +13,9 @@ export type CustodyAction =
   | "POLLUX_NOTE"
   | "CHIRON_GAP"
   | "CHIRON_HOLD"
+  | "MEDGEMMA_REQUEST"
+  | "MEDGEMMA_RESULT"
+  | "MEDGEMMA_HOLD"
   | "EXPORT";
 
 export type CustodyEntry = {

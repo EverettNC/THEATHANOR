@@ -15,6 +15,8 @@ import {
 } from "@/lib/bio/claim-lock";
 import { appendCustody, type CustodyEntry, verifyCustody } from "@/lib/bio/custody";
 import { SEATS, type Seat } from "@/lib/bio/seats";
+import { runSyntheticBioCase } from "@/lib/medgemma/bio-case.server";
+import type { MedGemmaResult } from "@/lib/medgemma/contract";
 import { cn } from "@/lib/utils";
 
 function SeatCard({
@@ -58,6 +60,9 @@ function SeatCard({
 
 export function BioFloor() {
   const [activeId, setActiveId] = useState<string>("air-empty");
+  const [medGemmaBeing, setMedGemmaBeing] = useState<"chiron" | "pollux_endo">("chiron");
+  const [medGemmaBusy, setMedGemmaBusy] = useState(false);
+  const [medGemmaResult, setMedGemmaResult] = useState<MedGemmaResult | null>(null);
   const [chain, setChain] = useState<CustodyEntry[]>(() =>
     appendCustody([], {
       actor: "carbon",
@@ -72,7 +77,9 @@ export function BioFloor() {
   const profile = LIVE_PROFILES.find((p) => p.key === active.profileKey);
 
   const load = (c: BioCase) => {
+    if (medGemmaBusy) return;
     setActiveId(c.id);
+    setMedGemmaResult(null);
     setChain((prev) =>
       appendCustody(prev, {
         actor: "carbon",
@@ -84,6 +91,39 @@ export function BioFloor() {
     toast.message(`${c.title} · SYNTHETIC`);
   };
 
+  const runMedGemma = async () => {
+    const caseId = active.id;
+    const actor = medGemmaBeing === "chiron" ? "chiron" : "pollux";
+    setMedGemmaBusy(true);
+    setMedGemmaResult(null);
+    setChain((prev) => appendCustody(prev, {
+      actor, action: "MEDGEMMA_REQUEST", caseId,
+      detail: `Synthetic pilot request · ${medGemmaBeing}`,
+    }));
+    try {
+      const result = await runSyntheticBioCase({ data: { caseId, beingId: medGemmaBeing } });
+      setMedGemmaResult(result);
+      setChain((prev) => appendCustody(prev, {
+        actor,
+        action: result.status === "answered" ? "MEDGEMMA_RESULT" : "MEDGEMMA_HOLD",
+        caseId,
+        detail: result.status === "answered"
+          ? `${result.beingId} · ${result.model} · review required · model output is not clinical evidence`
+          : `${medGemmaBeing} · ${result.reason}`,
+      }));
+      if (result.status === "held") toast.message(`MedGemma held: ${result.reason}`);
+    } catch {
+      setMedGemmaResult({ status: "held", caseId, reason: "model-unavailable" });
+      setChain((prev) => appendCustody(prev, {
+        actor, action: "MEDGEMMA_HOLD", caseId,
+        detail: `${medGemmaBeing} · model-unavailable`,
+      }));
+      toast.error("MedGemma request failed.");
+    } finally {
+      setMedGemmaBusy(false);
+    }
+  };
+
   const exportLog = () => {
     const next = appendCustody(chain, {
       actor: "carbon",
@@ -92,7 +132,7 @@ export function BioFloor() {
       detail: "synthetic audit JSON",
     });
     setChain(next);
-    const blob = new Blob([JSON.stringify({ synthetic: true, hipaa: "aligned-not-certified", chain: next }, null, 2)], {
+    const blob = new Blob([JSON.stringify({ synthetic: true, hipaa: "aligned-not-certified", chain: next, medGemmaResult }, null, 2)], {
       type: "application/json",
     });
     const url = URL.createObjectURL(blob);
@@ -156,6 +196,39 @@ export function BioFloor() {
         <SeatCard seat={pollux} body={active.pollux} />
       </div>
 
+      <Card className="border-teal/30">
+        <CardHeader>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="warn">SYNTHETIC ONLY</Badge>
+            <Badge variant="default">Model output · review required</Badge>
+          </div>
+          <CardTitle className="font-display">MedGemma case bench</CardTitle>
+          <p className="text-sm text-fg-muted">
+            Chiron extracts supplied facts; Pollux drafts research questions. The server loads this checked-in case. No patient text or device reading is accepted.
+          </p>
+        </CardHeader>
+        <CardContent className="space-y-3">
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant={medGemmaBeing === "chiron" ? "default" : "secondary"} disabled={medGemmaBusy} onClick={() => setMedGemmaBeing("chiron")}>Chiron</Button>
+            <Button size="sm" variant={medGemmaBeing === "pollux_endo" ? "default" : "secondary"} disabled={medGemmaBusy} onClick={() => setMedGemmaBeing("pollux_endo")}>Pollux (Endo)</Button>
+            <Button size="sm" variant="outline" disabled={medGemmaBusy || !custody.ok} onClick={() => void runMedGemma()}>
+              {medGemmaBusy ? "Running…" : "Run synthetic case"}
+            </Button>
+          </div>
+          {medGemmaResult?.caseId === active.id ? (
+            medGemmaResult.status === "answered" ? (
+              <div className="space-y-2 rounded-xl border border-amber/30 p-3">
+                <p className="text-xs font-semibold text-amber">{medGemmaResult.beingId} · {medGemmaResult.model} · independent review required</p>
+                <p className="whitespace-pre-wrap text-sm leading-relaxed text-fg">{medGemmaResult.output}</p>
+                <p className="text-xs text-fg-muted">This is model output from a synthetic case. It is not a clinical finding or a validated test result.</p>
+              </div>
+            ) : (
+              <p className="text-sm text-amber">Held: {medGemmaResult.reason}. Check the local pilot configuration or the case boundary.</p>
+            )
+          ) : null}
+        </CardContent>
+      </Card>
+
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-center gap-2">
@@ -194,6 +267,7 @@ export function BioFloor() {
               <Button
                 key={c.id}
                 size="sm"
+                disabled={medGemmaBusy}
                 variant={c.id === active.id ? "default" : "secondary"}
                 onClick={() => load(c)}
               >
