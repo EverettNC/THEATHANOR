@@ -30,7 +30,7 @@ function FacilityPage() {
       <div className="space-y-6">
         <header className="space-y-3">
           <div className="flex flex-wrap gap-2">
-            <Badge variant="accent">Harness</Badge>
+            <Badge variant="accent">Saddle</Badge>
             <Badge variant="warn">{FACILITY_DISCLOSURE}</Badge>
           </div>
           <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">Test Facility</h1>

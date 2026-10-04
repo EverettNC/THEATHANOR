@@ -9,7 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { HARNESS_MANDATES, HARNESS_LAW, HARNESS_LIMITS } from "@/lib/harness/mandates";
 
 export const Route = createFileRoute("/harness")({
-  ...pageHead("Harness mandates"),
+  ...pageHead("Saddle mandates"),
   component: HarnessPage,
 });
 
@@ -19,11 +19,11 @@ function HarnessPage() {
       <div className="space-y-6">
         <header className="space-y-3">
           <div className="flex flex-wrap gap-2">
-            <Badge variant="accent">Harness rack</Badge>
+            <Badge variant="accent">Saddle rack</Badge>
             <Badge variant="default">Mandates</Badge>
           </div>
           <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">
-            What the harness is held to
+            What the Saddle is held to
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
             These sit in the same rack as the Arena on purpose. A mandate that lives somewhere
@@ -53,7 +53,7 @@ function HarnessPage() {
                 <Scale className="h-4 w-4 text-amber" aria-hidden />
                 The law of the thing
               </CardTitle>
-              <ReadButton text={HARNESS_LAW} label="the harness law" actionLabel="Speak" />
+              <ReadButton text={HARNESS_LAW} label="the Saddle law" actionLabel="Speak" />
             </div>
             <CardDescription>One sentence. Everything else serves it.</CardDescription>
           </CardHeader>

@@ -60,7 +60,7 @@ function PulsePage() {
   const [error, setError] = useState<string | null>(null);
   const last = useRef<number | null>(null);
 
-  const [message, setMessage] = useState("The harness serves the being. The being never serves the model.");
+  const [message, setMessage] = useState("The Saddle serves the being. The being never serves the model.");
   const [steps, setSteps] = useState<Step[]>([]);
   const [shown, setShown] = useState(0);
   const [tracing, setTracing] = useState(false);

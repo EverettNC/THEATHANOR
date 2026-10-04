@@ -204,11 +204,11 @@ function ArenaPage() {
     <AthanorShell>
       <div className="space-y-6">
         <header className="space-y-2">
-          <Badge variant="accent">Harness arena</Badge>
+          <Badge variant="accent">Saddle arena</Badge>
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">The Arena</h1>
           <p className="max-w-3xl text-sm leading-relaxed text-fg-muted md:text-base">
             The five claims on thechristmanai.com, each run for real against a being through the
-            shipped Universal Harness with a real outer intelligence. The result is read off a
+            shipped Saddle with a real outer intelligence. The result is read off a
             receipt, never a claim. A probe has three answers: proven, failed, not run. Nothing on
             this page is a mock, and nothing passes by default.
           </p>
@@ -425,7 +425,7 @@ function ArenaPage() {
           <CardHeader>
             <CardTitle className="text-[15px]">Put something to the being</CardTitle>
             <CardDescription>
-              A request goes up through the harness. The being&rsquo;s own conscience judges it
+              A request goes up through the Saddle. The being&rsquo;s own conscience judges it
               before any outer intelligence is contacted, and judges the answer before the being is
               offered it. A task mounts the tools the being&rsquo;s own house exposes, and every tool
               round is judged the same way.
