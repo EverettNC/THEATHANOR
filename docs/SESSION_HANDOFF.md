@@ -71,7 +71,7 @@ Sourcing ≠ empirical. Closure = design-target arithmetic (Sheath power corners
 
 ### Conductor
 
-- NVIDIA / xAI keys for **Research Live** and production AI features  
+- NVIDIA keys for **Research Live** and production AI features  
 - **Not** required for Product Lab architecture gate (instant by design)
 
 ---
@@ -117,7 +117,6 @@ Completed mind systems: CHRISTMAN_MIND · AlphaVox · AlphaWolf · Inferno · Fo
 - Offerings are **not** the score; gaps are **not** the offerings  
 - Do not re-score Stardust as Sheath isolation / A1 mold / Litz / FM auth  
 - Do not invent measured coupons or locked MPNs to pass PROCEED  
-- Do not remove Created-with-Grok banner in code (project settings only)  
 - Aether / THESHEATH retired trees are not the daily app  
 
 ---

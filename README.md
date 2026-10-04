@@ -79,13 +79,15 @@ Some rooms are fully local; others need a **key** or a **side engine**.
 ## Power the Intelligence offices (live specialists)
 
 1. Keep Athanor on **:8080**.
-2. Export an xAI key in the **same shell** that starts the app (or your launch env):
+2. Export an NVIDIA key in the **same shell** that starts the app (or your launch env), or paste one into a drop box at **/conductor**:
 
-
+   ```bash
+   export NVIDIA_API_KEY=your-key-here
+   ```
 
 3. Open **http://localhost:8080/research**  
    - Mode **Solo / Team / Full**  
-   - Ask a question → specialists respond via **Grok** when the key is present  
+   - Ask a question → specialists respond through the Conductor when a key is present  
    - Without the key you still get **offline synthesis** (library-grounded, not live model)
 
 Team roster only (no chat): **http://localhost:8080/team**

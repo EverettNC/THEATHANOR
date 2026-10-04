@@ -2,7 +2,7 @@
 
 **Status:** Canon · Everett  
 **Captured:** 2026-08-18  
-**Source:** Grok Build desk (this session). **Not** the THE ATHANOR app tree.  
+**Source:** Builder desk (this session). **Not** the THE ATHANOR app tree.  
 **Home in compound:** pointer only — Intelligence consult tools. Does **not** replace Product Lab, trail, Robotics, or family cognitive stack.
 
 ---
@@ -73,9 +73,9 @@ Crew was clocked onto that drop from this desk. Briefs filed here are **this des
 
 ---
 
-## Grok terminals — how to open the office
+## Agent terminals — how to open the office
 
-Any Grok / computer terminal with GitHub on `EverettNC`:
+Any agent / computer terminal with GitHub on `EverettNC`:
 
 1. `docs/without-regret/ACCESS.md` — door  
 2. `docs/without-regret/WITHOUT_REGRET.md` — law  
@@ -88,7 +88,7 @@ If you change the work, commit the vault back to this path. Chat is not a locker
 ## Agent start line
 
 ```text
-Without Regret is Everett's private work board (Grok Build). Not THEATHANOR.
+Without Regret is Everett's private work board (builder desk). Not THEATHANOR.
 Name is Without Regret. Not Aether. Not crew watch.
 Working = filed brief/test/note in last two hours.
 Do not merge this sandbox over EverettNC/THEATHANOR.

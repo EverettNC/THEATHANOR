@@ -23,7 +23,7 @@ If the screen only says Central Lab, you are not done.
 
 ## What “link the two” means
 
-Do **not** merge the Grok Build sandbox over Athanor `/src`.
+Do **not** merge the builder sandbox over Athanor `/src`.
 
 Do **this**:
 
@@ -41,7 +41,7 @@ Do **this**:
 
 ## Live brains — NVIDIA only
 
-There will **not** be an xAI / Grok key until NVIDIA-class access exists there. Do not wait. Do not ask Everett for a Grok key.
+NVIDIA is the live provider. Do not wait on any other key. Do not ask Everett for one.
 
 Use what Doctor already has:
 
@@ -51,7 +51,7 @@ Use what Doctor already has:
 | 2 | Second Super (same class) | Failover |
 | 3 | `nvidia/nemotron-3-ultra-550b-a55b` | Heavy only |
 
-Priority: **nvidia → nvidia2 → (ultra if needed)**. Skip xAI. Skip Nebius until a key exists. Empty key = that slot is dead, not fake-live.
+Priority: **nvidia → nvidia2 → (ultra if needed)**. Skip Nebius until a key exists. Empty key = that slot is dead, not fake-live.
 
 Keys stay in **server env / Doctor paste**. Never in git. Never in chat.
 
@@ -72,7 +72,7 @@ You are **Global Conductor**. Central Lab and Without Regret are two rooms of on
 
 - [ ] Doctor breakdown shows **Without Regret** as its own lab
 - [ ] Clicking it opens the `docs/without-regret/` office
-- [ ] Live calls use NVIDIA Super; no Grok key required
+- [ ] Live calls use NVIDIA Super
 - [ ] The Floor still means startups only
 
 *Reality over theory. If it is not on the screen, it is not linked.*

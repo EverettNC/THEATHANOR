@@ -10,8 +10,6 @@ import {
   DEFAULT_NVIDIA_MODEL,
   DEFAULT_NVIDIA_MODEL_2,
   DEFAULT_NVIDIA_URL,
-  DEFAULT_XAI_MODEL,
-  DEFAULT_XAI_URL,
   DEFAULT_OPUS5_MODEL,
   DEFAULT_OPUS5_URL,
   PROVIDER_SLOT_IDS,
@@ -56,14 +54,6 @@ function envProviders(): ResolvedProvider[] {
       model: process.env.NEBIUS_MODEL ?? DEFAULT_NEBIUS_MODEL,
       noThink: false,
       maxTokens: Number(process.env.NEBIUS_MAX_TOKENS) || 4000,
-    },
-    {
-      name: "xai",
-      baseUrl: process.env.XAI_BASE_URL ?? DEFAULT_XAI_URL,
-      apiKey: sanitizeApiKey(process.env.XAI_API_KEY),
-      model: process.env.XAI_MODEL ?? DEFAULT_XAI_MODEL,
-      noThink: false,
-      maxTokens: 2800,
     },
     {
       name: "opus5",
@@ -137,14 +127,12 @@ export function envKeyStatus() {
     nvidiaEnv: Boolean(sanitizeApiKey(process.env.NVIDIA_API_KEY)),
     nvidiaSource: nvidiaKeySource(),
     nebiusEnv: Boolean(sanitizeApiKey(process.env.NEBIUS_API_KEY)),
-    xaiEnv: Boolean(sanitizeApiKey(process.env.XAI_API_KEY)),
     opus5Env: Boolean(
       sanitizeApiKey(process.env.OPUS5_API_KEY || process.env.ANTHROPIC_API_KEY),
     ),
     nvidiaModel: process.env.NVIDIA_MODEL ?? DEFAULT_NVIDIA_MODEL,
     nvidiaModel2: process.env.NVIDIA_MODEL_2 ?? DEFAULT_NVIDIA_MODEL_2,
     nebiusModel: process.env.NEBIUS_MODEL ?? DEFAULT_NEBIUS_MODEL,
-    xaiModel: process.env.XAI_MODEL ?? DEFAULT_XAI_MODEL,
     opus5Model: process.env.OPUS5_MODEL ?? DEFAULT_OPUS5_MODEL,
   };
 }

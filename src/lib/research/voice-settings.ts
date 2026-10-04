@@ -16,11 +16,11 @@ function migrateAetherVoiceKey(from: string, to: string) {
 }
 migrateAetherVoiceKey("aether-lab-voices-v1", "athanor-voices-v1");
 
-export type VoiceEnginePref = "auto" | "christman" | "neural" | "browser";
+export type VoiceEnginePref = "auto" | "christman" | "browser";
 
 export interface ExpertVoiceConfig {
   voiceId: string;
-  /** BCP-47 / xAI language code */
+  /** BCP-47 language code */
   language: string;
   /** Optional custom voice id overrides voiceId when set */
   customVoiceId?: string;
@@ -105,7 +105,15 @@ export const useVoiceSettings = create<VoiceSettingsState>()(
           experts: defaultExpertVoices(),
         }),
     }),
-    { name: "athanor-voices-v1" },
+    {
+      name: "athanor-voices-v1",
+      merge: (persisted, current) => {
+        const merged = { ...current, ...(persisted as Partial<VoiceSettingsState>) };
+        // A browser that saved the retired "neural" engine falls back to auto.
+        if (!["auto", "christman", "browser"].includes(merged.engine)) merged.engine = "auto";
+        return merged;
+      },
+    },
   ),
 );
 

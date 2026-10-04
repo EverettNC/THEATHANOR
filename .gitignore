@@ -55,7 +55,6 @@ logs/
 *.sqlite
 
 # Agent / session noise (keep product screenshots)
-.grok/sessions/
 *.local
 
 # Large generated / quarantine if any

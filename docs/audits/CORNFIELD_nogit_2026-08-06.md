@@ -26,7 +26,7 @@
 | **Duration** | ~25–35 minutes wall for Stages 0–5 this invocation |
 | **What this duration bought** | Canon honesty (no-git), staged tree, machine floor on ~307 in-scope sources / ~70k lines, lead safety-analog trace, four named riders on full field sectors, this ledger |
 | **What this duration did NOT buy** | Git pin, full line-read of every engine py file, live CIE/CVE process proof, malware transport certification, production hardware couple, authorized repairs |
-| **Lead** | Grok Build (main) |
+| **Lead** | [name removed] Build (main) |
 | **Riders** | **HARPO** (engines/voice-media), **LUCAS** (research cortex), **GIOVANNI** (frontend compound), **KEEPER** (integration/API/auth) |
 
 **Classify ≠ certify.** This ledger is: ☑ classify only · ☐ certify
@@ -212,7 +212,7 @@ No patient PHI spine in this product. Auth sessions via Better Auth + PGLite/Neo
 | Foundry secondary IA | ✅ intent | |
 | Foundry vs Studio Sheath bay | ❌ / 🔄 | `foundry.tsx:22–25` bounces sheath bay; `studio/shell.tsx:23` still NAV #1 Sheath; `store.ts:153` default bay sheath |
 | Hotkey copy | ❌ | Command says key 2 for Sheath; shell key `"1"` |
-| CreatedWithGrok banner | 🔄 / ❌ vs Agents.md | Null stub + not mounted (product override) |
+| [name removed] banner | 🔄 / ❌ vs Agents.md | Null stub + not mounted (product override) |
 
 **Spot-check:** PASS against ontology law in plan.
 

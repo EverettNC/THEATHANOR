@@ -97,7 +97,7 @@ You’re not boxing empathy; you’re watching when it leaks wrong. That sits wi
 
 ## Readiness language (underpromise)
 
-**Not:** “Ready for xAI and Prometheus” as a verified gate.  
+**Not:** “Ready for [name removed] and Prometheus” as a verified gate.  
 **Yes:** Family is real, building under pressure, map is coherent enough to *walk into* partner rooms with **different, not only** framing and measured claims.
 
 *Communicating with, not at.*

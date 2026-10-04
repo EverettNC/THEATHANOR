@@ -602,7 +602,7 @@ specific, checkable claim about a named company and a named program. It is logge
 **Everett's account**, not as fact. Before it appears in a deck, an application, an email, or
 any partner conversation, get something concrete behind it — meeting invite, attendee list,
 correspondence, program confirmation. Same gate already applied in
-[[Nvidia-Ohio-Outreach]] to the Grok/Musk design claim and the Nationwide Children's fiber
+[[Nvidia-Ohio-Outreach]] to the [name removed] design claim and the Nationwide Children's fiber
 claim. A challenged, unbacked claim about Google would damage every verified item beside it.
 
 **What it would establish if documented:** prior discussion of persistent memory with Google,

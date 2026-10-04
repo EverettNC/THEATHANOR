@@ -11,7 +11,7 @@ import { browserLangFor, voiceMeta } from "@/lib/research/voices";
 import { synthesizeSpeech } from "@/lib/research/tts-server";
 
 export type SpeechStatus = "idle" | "loading" | "speaking" | "paused";
-export type SpeechEngine = "xai" | "christman-sound" | "browser" | null;
+export type SpeechEngine = "christman-sound" | "browser" | null;
 
 export type SpeechListener = (state: {
   status: SpeechStatus;
@@ -77,11 +77,8 @@ type ResolvedProfile = {
   forceNeural: boolean;
 };
 
-function ttsPrefer(): "auto" | "christman" | "neural" {
-  const engine = getVoiceSettingsSnapshot().engine;
-  if (engine === "christman") return "christman";
-  if (engine === "neural") return "neural";
-  return "auto";
+function ttsPrefer(): "auto" | "christman" {
+  return getVoiceSettingsSnapshot().engine === "christman" ? "christman" : "auto";
 }
 
 function resolveVoice(opts?: SpeakOptions): ResolvedProfile {
@@ -120,7 +117,7 @@ function resolveVoice(opts?: SpeakOptions): ResolvedProfile {
     preferGender,
     voiceName: `${displayName} · ${meta.name}`,
     forceBrowser: settings.engine === "browser",
-    forceNeural: settings.engine === "neural" || settings.engine === "christman",
+    forceNeural: settings.engine === "christman",
   };
 }
 
@@ -291,7 +288,7 @@ class SpeechController {
       const controller = new AbortController();
       const timeout = setTimeout(
         () => controller.abort(),
-        ttsPrefer() === "neural" ? 4000 : 25000,
+        25000,
       );
 
       let result: Awaited<ReturnType<typeof synthesizeSpeech>>;
@@ -321,7 +318,7 @@ class SpeechController {
 
       this.queue = chunks;
       this.index = 0;
-      this.engine = result.engine === "christman-sound" ? "christman-sound" : "xai";
+      this.engine = "christman-sound";
       await this.playNeuralChunk(result.audioBase64, result.contentType, gen);
       return true;
     } catch {
@@ -499,7 +496,7 @@ class SpeechController {
 
   pause() {
     if (this.status !== "speaking") return;
-    if (this.engine === "xai" && this.audio) {
+    if (this.engine === "christman-sound" && this.audio) {
       this.audio.pause();
       this.status = "paused";
       this.emit();
@@ -514,7 +511,7 @@ class SpeechController {
 
   resume() {
     if (this.status !== "paused") return;
-    if (this.engine === "xai" && this.audio) {
+    if (this.engine === "christman-sound" && this.audio) {
       void this.audio.play();
       this.status = "speaking";
       this.emit();
