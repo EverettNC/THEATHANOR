@@ -1,4 +1,3 @@
-import { LabRecoveryBoot } from "@/components/athanor/lab-recovery-boot";
 import { useAutoCrew } from "@/lib/lab/use-auto-crew";
 import { useCrewStatus } from "@/lib/lab/crew-status";
 
@@ -13,7 +12,6 @@ export function CrewDuty() {
 
   return (
     <>
-      <LabRecoveryBoot />
       <p
         className="border-b border-teal/25 bg-teal/10 px-4 py-2 text-xs leading-relaxed text-teal md:px-8"
         role="status"
