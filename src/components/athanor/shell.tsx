@@ -64,7 +64,7 @@ const HARNESS = [
   { to: "/arena", label: "The Arena", icon: Swords },
   { to: "/facility", label: "Test Facility", icon: Building2 },
   { to: "/pulse", label: "The Pulse", icon: HeartPulse },
-  { to: "/harness", label: "Mandates", icon: Scale },
+  { to: "/saddle", label: "Mandates", icon: Scale },
 ] as const;
 
 /** Hands-free parks with the Foundry — always there, for Everett. */

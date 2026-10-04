@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HARNESS_MANDATES, HARNESS_LAW, HARNESS_LIMITS } from "@/lib/harness/mandates";
 
-export const Route = createFileRoute("/harness")({
+export const Route = createFileRoute("/saddle")({
   ...pageHead("Saddle mandates"),
   component: HarnessPage,
 });
@@ -38,7 +38,7 @@ function HarnessPage() {
               </Link>
             </Button>
             <Button asChild size="sm" variant="secondary">
-              <Link to="/papers" search={{ p: "universal-harness" }}>
+              <Link to="/papers" search={{ p: "saddle" }}>
                 <FileText className="h-3.5 w-3.5" />
                 The paper
               </Link>

@@ -100,7 +100,7 @@ function sectionFromKnowledge(expert: Expert, query: string, entries: KnowledgeE
     felix: `**Electronics recommendations**
 - Treat plastic shells as RF-transparent — design EMC deliberately.
 - Provide metal thermal/ground inserts where power electronics sit.
-- Strain-relieve harnesses at polymer walls; use threaded inserts for service.`,
+- Strain-relieve wiring looms at polymer walls; use threaded inserts for service.`,
   };
 
   return `${intros[expert.id] ?? `Expert brief for: “${query}”`}
