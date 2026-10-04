@@ -15,7 +15,7 @@ import {
 } from "@/lib/bio/claim-lock";
 import { appendCustody, type CustodyEntry, verifyCustody } from "@/lib/bio/custody";
 import { SEATS, type Seat } from "@/lib/bio/seats";
-import { runSyntheticBioCase } from "@/lib/medgemma/bio-case.server";
+import { runSyntheticBioCase } from "@/lib/medgemma/bio-case.functions";
 import type { MedGemmaResult } from "@/lib/medgemma/contract";
 import { cn } from "@/lib/utils";
 
