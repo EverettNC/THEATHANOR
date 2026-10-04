@@ -1,6 +1,6 @@
 # Without Regret — private office
 
-**For every Grok / agent terminal.**  
+**For every agent terminal.**  
 **Owner:** Everett. Call him Everett.  
 **Compound repo:** `EverettNC/THEATHANOR` · branch `main`  
 **Desk locker (public):** [`EverettNC/QEJC`](https://github.com/EverettNC/QEJC)  
@@ -36,7 +36,7 @@ JSON. Keys: `products` · `tests` · `sessions` (briefs) · `notebook` · `activ
 
 ---
 
-## How a Grok terminal uses it
+## How an agent terminal uses it
 
 1. Read this file.  
 2. Read `WITHOUT_REGRET.md`.  

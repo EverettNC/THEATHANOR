@@ -4,7 +4,6 @@ export type ProviderId =
   | "nvidia"
   | "nvidia2"
   | "nebius"
-  | "xai"
   | "opus5"
   | "custom"
   | "offline";
@@ -13,7 +12,6 @@ export const PROVIDER_SLOT_IDS = [
   "nvidia",
   "nvidia2",
   "nebius",
-  "xai",
   "opus5",
   "custom",
 ] as const;
@@ -26,7 +24,7 @@ export interface ProviderSlot {
   baseUrl: string;
   model: string;
   /**
-   * API key override. Empty = use server env (NVIDIA_API_KEY / XAI_API_KEY).
+   * API key override. Empty = use server env (for example NVIDIA_API_KEY).
    * Stored only in this browser (localStorage). Sent to our server with each call.
    */
   apiKey: string;
@@ -47,12 +45,10 @@ export interface ConductorConfig {
 }
 
 export const DEFAULT_NVIDIA_URL = "https://integrate.api.nvidia.com/v1";
-export const DEFAULT_XAI_URL = "https://api.x.ai/v1";
 /** Default live brain — Super. Ultra is heavy only. */
 export const DEFAULT_NVIDIA_MODEL = "nvidia/nemotron-3-super-120b-a12b";
 /** Heavy only — same NIM key */
 export const DEFAULT_NVIDIA_MODEL_2 = "nvidia/nemotron-3-ultra-550b-a55b";
-export const DEFAULT_XAI_MODEL = "grok-4.5";
 export const DEFAULT_NEBIUS_URL = "https://api.studio.nebius.com/v1";
 /** Open-weight workhorse on Nebius Studio — change in Conductor if they issued you another. */
 export const DEFAULT_NEBIUS_MODEL = "meta-llama/Llama-3.3-70B-Instruct";
@@ -62,7 +58,7 @@ export const DEFAULT_OPUS5_MODEL = "claude-opus-4-5";
 
 export function defaultConductorConfig(): ConductorConfig {
   return {
-    order: ["nvidia", "nvidia2", "nebius", "xai", "opus5", "custom"],
+    order: ["nvidia", "nvidia2", "nebius", "opus5", "custom"],
     forceOffline: false,
     liveLabAssist: false,
     updatedAt: Date.now(),
@@ -95,16 +91,6 @@ export function defaultConductorConfig(): ConductorConfig {
         model: DEFAULT_NEBIUS_MODEL,
         apiKey: "",
         maxTokens: 4000,
-        noThink: false,
-      },
-      xai: {
-        id: "xai",
-        label: "xAI Grok",
-        enabled: false,
-        baseUrl: DEFAULT_XAI_URL,
-        model: DEFAULT_XAI_MODEL,
-        apiKey: "",
-        maxTokens: 2800,
         noThink: false,
       },
       opus5: {

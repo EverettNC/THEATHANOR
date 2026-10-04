@@ -27,9 +27,8 @@ export const Route = createFileRoute("/voices")({
 });
 
 const ENGINE_OPTIONS: { id: VoiceEnginePref; label: string; hint: string }[] = [
-  { id: "auto", label: "Auto", hint: "Christman-Sound first, then neural, then browser" },
+  { id: "auto", label: "Auto", hint: "Christman-Sound first, then browser" },
   { id: "christman", label: "Christman-Sound", hint: "SPEAK · house vocals" },
-  { id: "neural", label: "Neural only", hint: "xAI voices" },
   { id: "browser", label: "Browser only", hint: "System speech, no API" },
 ];
 
@@ -199,7 +198,7 @@ function VoicesPage() {
                       ))}
                     </optgroup>
                   ) : null}
-                  <optgroup label="xAI">
+                  <optgroup label="Voice names">
                     {TTS_VOICES.map((v) => (
                       <option key={v.id} value={v.id}>
                         {v.name} — {v.tone}
@@ -295,7 +294,7 @@ function VoicesPage() {
                           ))}
                         </optgroup>
                       ) : null}
-                      <optgroup label="xAI">
+                      <optgroup label="Voice names">
                         {TTS_VOICES.map((v) => (
                           <option key={v.id} value={v.id}>
                             {v.name} — {v.tone}

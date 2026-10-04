@@ -6,6 +6,7 @@ import {
   type ConductorConfig,
   type ConductorOverride,
   type ProviderId,
+  PROVIDER_SLOT_IDS,
   type ProviderSlot,
 } from "./types";
 
@@ -51,6 +52,12 @@ export const useConductorStore = create<ConductorState>()(
         if (!incoming?.config) return current;
         const fresh = defaultConductorConfig();
         const slots = { ...fresh.slots, ...incoming.config.slots };
+        // A config saved in this browser before a slot was retired may still carry it.
+        for (const key of Object.keys(slots)) {
+          if (!(PROVIDER_SLOT_IDS as readonly string[]).includes(key)) {
+            delete (slots as Record<string, unknown>)[key];
+          }
+        }
         slots.nvidia2 = {
           ...fresh.slots.nvidia2,
           ...incoming.config.slots.nvidia2,
@@ -61,7 +68,9 @@ export const useConductorStore = create<ConductorState>()(
           ...incoming.config.slots.nebius,
           id: "nebius",
         };
-        let order = incoming.config.order ?? fresh.order;
+        let order = (incoming.config.order ?? fresh.order).filter(
+          (id) => id === "offline" || (PROVIDER_SLOT_IDS as readonly string[]).includes(id),
+        );
         if (!order.includes("nvidia2")) {
           const i = order.indexOf("nvidia");
           order =
@@ -82,7 +91,7 @@ export const useConductorStore = create<ConductorState>()(
           id: "opus5",
         };
         if (!order.includes("opus5")) {
-          const i = order.indexOf("xai");
+          const i = order.indexOf("nebius");
           order =
             i >= 0
               ? [...order.slice(0, i + 1), "opus5", ...order.slice(i + 1)]

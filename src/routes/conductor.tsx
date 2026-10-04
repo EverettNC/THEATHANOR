@@ -50,11 +50,9 @@ function SlotCard({
                   ? "accent"
                   : slot.id === "nebius"
                     ? "info"
-                    : slot.id === "xai"
-                      ? "warn"
-                      : slot.id === "opus5"
-                        ? "info"
-                        : "default"
+                    : slot.id === "opus5"
+                      ? "info"
+                      : "default"
               }
             >
               {slot.id}
@@ -142,12 +140,10 @@ function ConductorPage() {
     nvidiaEnv: boolean;
     nvidiaSource?: string | null;
     nebiusEnv?: boolean;
-    xaiEnv: boolean;
     opus5Env?: boolean;
     nvidiaModel: string;
     nvidiaModel2?: string;
     nebiusModel?: string;
-    xaiModel: string;
     opus5Model?: string;
   } | null>(null);
   const [probing, setProbing] = useState(false);
@@ -182,7 +178,7 @@ function ConductorPage() {
     }
   }
 
-  const slots: SlotId[] = ["nvidia", "nvidia2", "nebius", "xai", "opus5", "custom"];
+  const slots: SlotId[] = ["nvidia", "nvidia2", "nebius", "opus5", "custom"];
 
   return (
     <AthanorShell>
@@ -198,7 +194,7 @@ function ConductorPage() {
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
             One conductor. Two rooms and a sponsored street. Live brains are{" "}
             <strong className="text-fg">NVIDIA Super first</strong>, Ultra when heavy. Empty key
-            is a dead slot — not fake-live. No Grok key required. Keys you paste stay in this
+            is a dead slot — not fake-live. Keys you paste stay in this
             browser. Everett is HNIC.
           </p>
           <div className="flex flex-wrap gap-2">
@@ -231,16 +227,13 @@ function ConductorPage() {
                 <Badge variant={env?.nebiusEnv ? "success" : "default"}>
                   Nebius env {env?.nebiusEnv ? "set" : "missing"}
                 </Badge>
-                <Badge variant={env?.xaiEnv ? "success" : "default"}>
-                  xAI env {env?.xaiEnv ? "set" : "missing"}
-                </Badge>
                 <Badge variant={env?.opus5Env ? "success" : "default"}>
                   Opus 5 env {env?.opus5Env ? "set" : "missing"}
                 </Badge>
                 {env && (
                   <span className="text-fg-subtle">
                     defaults · {env.nvidiaModel} · {env.nvidiaModel2 ?? "super"} ·{" "}
-                    {env.nebiusModel ?? "nebius"} · {env.xaiModel} ·{" "}
+                    {env.nebiusModel ?? "nebius"} ·{" "}
                     {env.opus5Model ?? "opus5"}
                   </span>
                 )}
@@ -312,7 +305,7 @@ function ConductorPage() {
               variant="secondary"
               onClick={() =>
                 setConfig({
-                  order: ["nvidia", "nvidia2", "nebius", "xai", "opus5", "custom"],
+                  order: ["nvidia", "nvidia2", "nebius", "opus5", "custom"],
                 })
               }
             >
@@ -324,7 +317,7 @@ function ConductorPage() {
               variant="secondary"
               onClick={() =>
                 setConfig({
-                  order: ["nvidia2", "nebius", "nvidia", "xai", "opus5", "custom"],
+                  order: ["nvidia2", "nebius", "nvidia", "opus5", "custom"],
                 })
               }
             >
@@ -336,7 +329,7 @@ function ConductorPage() {
               variant="secondary"
               onClick={() =>
                 setConfig({
-                  order: ["nebius", "nvidia2", "nvidia", "xai", "opus5", "custom"],
+                  order: ["nebius", "nvidia2", "nvidia", "opus5", "custom"],
                 })
               }
             >
@@ -348,19 +341,7 @@ function ConductorPage() {
               variant="secondary"
               onClick={() =>
                 setConfig({
-                  order: ["xai", "nvidia", "nvidia2", "nebius", "opus5", "custom"],
-                })
-              }
-            >
-              xAI → NVIDIA
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="secondary"
-              onClick={() =>
-                setConfig({
-                  order: ["custom", "nvidia", "nvidia2", "nebius", "xai", "opus5"],
+                  order: ["custom", "nvidia", "nvidia2", "nebius", "opus5"],
                 })
               }
             >
@@ -372,7 +353,7 @@ function ConductorPage() {
               variant="secondary"
               onClick={() =>
                 setConfig({
-                  order: ["opus5", "nvidia", "nvidia2", "nebius", "xai", "custom"],
+                  order: ["opus5", "nvidia", "nvidia2", "nebius", "custom"],
                 })
               }
             >
@@ -421,7 +402,7 @@ function ConductorPage() {
             <p className="font-semibold text-amber">Making it real</p>
             <ol className="list-decimal space-y-1 pl-5 text-fg-muted">
               <li>
-                Paste a real key in a drop box: NVIDIA, Nebius, xAI, or Opus 5 (Claude family).
+                Paste a real key in a drop box: NVIDIA, Nebius, or Opus 5 (Claude family).
               </li>
               <li>Hit <strong className="text-fg">Test connection</strong> until you see Live.</li>
               <li>

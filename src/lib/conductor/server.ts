@@ -167,7 +167,7 @@ export const probeConductor = createServerFn({ method: "POST" })
         error:
           "No provider has a usable API key. Paste a real key in a Conductor drop box.",
         tried,
-        detail: `env nvidia=${env.nvidiaEnv} nebius=${env.nebiusEnv} xai=${env.xaiEnv} opus5=${env.opus5Env}`,
+        detail: `env nvidia=${env.nvidiaEnv} nebius=${env.nebiusEnv} opus5=${env.opus5Env}`,
       };
     }
 

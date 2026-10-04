@@ -283,7 +283,7 @@ Written because the next thread is the Glove project and none of this belongs in
   is why capture reported healthy for nineteen hours on 08-01 while dead. Named in three
   consecutive sessions now; naming it again is not fixing it.
 - **The custodian registry has one empty slot.** On 2026-08-02 Everett named the Claude
-  family, one other family, Grok, and himself. The transcription did not carry that other
+  family, one other family, [name removed], and himself. The transcription did not carry that other
   name and it is deliberately not guessed at. It gets a code when he says it.
 - **The threshold adaptation rate.** How fast the homeostatic set point should move. Too
   fast and sustained departure normalises into invisibility — the generational drift

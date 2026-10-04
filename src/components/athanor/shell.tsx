@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   BookOpen,
   Bot,
+  Building2,
   Cable,
   Clapperboard,
   Cpu,
@@ -61,6 +62,7 @@ const INTEL = [
 /** Harness — its own rack. The arena, the mandates, and the paper stay together. */
 const HARNESS = [
   { to: "/arena", label: "The Arena", icon: Swords },
+  { to: "/facility", label: "Test Facility", icon: Building2 },
   { to: "/pulse", label: "The Pulse", icon: HeartPulse },
   { to: "/harness", label: "Mandates", icon: Scale },
 ] as const;

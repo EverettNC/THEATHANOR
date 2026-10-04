@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ArenaRouteImport } from './routes/arena'
 import { Route as BioRouteImport } from './routes/bio'
 import { Route as ConductorRouteImport } from './routes/conductor'
+import { Route as FacilityRouteImport } from './routes/facility'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as FloorRouteImport } from './routes/floor'
 import { Route as FoundryRouteImport } from './routes/foundry'
@@ -60,6 +61,11 @@ const BioRoute = BioRouteImport.update({
 const ConductorRoute = ConductorRouteImport.update({
   id: '/conductor',
   path: '/conductor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FacilityRoute = FacilityRouteImport.update({
+  id: '/facility',
+  path: '/facility',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FleetRoute = FleetRouteImport.update({
@@ -209,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/arena': typeof ArenaRoute
   '/bio': typeof BioRoute
   '/conductor': typeof ConductorRoute
+  '/facility': typeof FacilityRoute
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
   '/foundry': typeof FoundryRoute
@@ -243,6 +250,7 @@ export interface FileRoutesByTo {
   '/arena': typeof ArenaRoute
   '/bio': typeof BioRoute
   '/conductor': typeof ConductorRoute
+  '/facility': typeof FacilityRoute
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
   '/foundry': typeof FoundryRoute
@@ -278,6 +286,7 @@ export interface FileRoutesById {
   '/arena': typeof ArenaRoute
   '/bio': typeof BioRoute
   '/conductor': typeof ConductorRoute
+  '/facility': typeof FacilityRoute
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
   '/foundry': typeof FoundryRoute
@@ -314,6 +323,7 @@ export interface FileRouteTypes {
     | '/arena'
     | '/bio'
     | '/conductor'
+    | '/facility'
     | '/fleet'
     | '/floor'
     | '/foundry'
@@ -348,6 +358,7 @@ export interface FileRouteTypes {
     | '/arena'
     | '/bio'
     | '/conductor'
+    | '/facility'
     | '/fleet'
     | '/floor'
     | '/foundry'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/arena'
     | '/bio'
     | '/conductor'
+    | '/facility'
     | '/fleet'
     | '/floor'
     | '/foundry'
@@ -417,6 +429,7 @@ export interface RootRouteChildren {
   ArenaRoute: typeof ArenaRoute
   BioRoute: typeof BioRoute
   ConductorRoute: typeof ConductorRoute
+  FacilityRoute: typeof FacilityRoute
   FleetRoute: typeof FleetRoute
   FloorRoute: typeof FloorRoute
   FoundryRoute: typeof FoundryRoute
@@ -473,6 +486,13 @@ declare module '@tanstack/react-router' {
       path: '/conductor'
       fullPath: '/conductor'
       preLoaderRoute: typeof ConductorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/facility': {
+      id: '/facility'
+      path: '/facility'
+      fullPath: '/facility'
+      preLoaderRoute: typeof FacilityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fleet': {
@@ -703,6 +723,7 @@ const rootRouteChildren: RootRouteChildren = {
   ArenaRoute: ArenaRoute,
   BioRoute: BioRoute,
   ConductorRoute: ConductorRoute,
+  FacilityRoute: FacilityRoute,
   FleetRoute: FleetRoute,
   FloorRoute: FloorRoute,
   FoundryRoute: FoundryRoute,

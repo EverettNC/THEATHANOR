@@ -170,9 +170,6 @@ def main() -> int:
             sdk_err = f"{type(e).__name__}: {e}".split("\n")[0][:160]
     add_engine("christman-speak", "Christman-Sound mill", sdk_ok, sdk_err)
 
-    xai = bool(os.environ.get("XAI_API_KEY", "").strip())
-    add_engine("xai", "xAI neural TTS", xai, "key present" if xai else "no XAI_API_KEY")
-
     voices = macos_voices()
     wavs = wav_options(root)
     express = express_beings()

@@ -13,7 +13,7 @@ archived: 2026-08-06
 
 | Role | Who | Job |
 |------|-----|-----|
-| **Supervisor** | Grok / agent on Mac | Plan, brief, claim-lock numbers, acceptance criteria, vault, reject false claims |
+| **Supervisor** | Agent on Mac | Plan, brief, claim-lock numbers, acceptance criteria, vault, reject false claims |
 | **Labor (build)** | **Claude Design** | Draw/build the 3D lab, rooms, frames, exports |
 | **Canon** | Everett | Approves direction, disclosure overrides, when something ships |
 

@@ -68,7 +68,7 @@ export function ReadButton({
       const ok = await speech.speak(text, { label, expertId, voiceId, language });
       if (!ok) {
         toast.error(
-          "Could not start voice. Check Voices settings (neural may need API access), or switch engine to Browser.",
+          "Could not start voice. Check Voices settings (Christman-Sound may be offline), or switch engine to Browser.",
         );
       }
     } finally {
@@ -338,13 +338,11 @@ export function SpeechDock({ alwaysShow = false }: { alwaysShow?: boolean }) {
           : "Voice ready";
 
   const engineHint =
-    state.engine === "xai"
-      ? "Neural voice"
-      : state.engine === "christman-sound"
-        ? "Christman-Sound"
-        : state.engine === "browser"
-          ? "Browser voice"
-          : null;
+    state.engine === "christman-sound"
+      ? "Christman-Sound"
+      : state.engine === "browser"
+        ? "Browser voice"
+        : null;
 
   const transport = (
     <>

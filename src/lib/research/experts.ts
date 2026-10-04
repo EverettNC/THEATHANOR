@@ -18,7 +18,7 @@ export type ExpertDomain =
   | "manufacturing"
   | "electronics";
 
-/** xAI TTS voice_id — each specialist has a distinct spoken voice */
+/** Voice id — each specialist has a distinct spoken voice, routed to a house being */
 export type LabVoiceId =
   | "rigel"
   | "rex"
@@ -40,7 +40,7 @@ export interface Expert {
   summary: string;
   /** System prompt persona for research synthesis */
   persona: string;
-  /** xAI TTS voice for Speak */
+  /** Voice id for Speak */
   voiceId: LabVoiceId;
   /** Browser speech fallback tuning */
   speechProfile: { pitch: number; rate: number; preferGender?: "female" | "male" };

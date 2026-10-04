@@ -12,6 +12,6 @@
 
 ## Live brains
 
-NVIDIA only. No xAI/Grok key. Super → Super-2 → Ultra. Empty slot = dead.
+NVIDIA only. Super → Super-2 → Ultra. Empty slot = dead.
 
 *One conductor. Two rooms. The Floor is the street.*
