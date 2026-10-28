@@ -152,7 +152,7 @@ export const EQUIPMENT_CATALOG: LabEquipment[] = [
         "Controller: Arduino Nano (USB-C power only; serial via USB to host/phone)",
         "Sensor: MQ-135 VOC / air-quality module (Ai/LM class)",
         "MQ-135 pins: VCC → 5V · GND → GND · AOUT → A0 via 10 kΩ pull-up to 5V (analog path)",
-        "Digital status lines from MQ-135 board tied as per plate (green/yellow harness to Nano 5V/GND rails)",
+        "Digital status lines from MQ-135 board tied as per plate (green/yellow wiring loom to Nano 5V/GND rails)",
         "Fan: small 30 mm 5V DC fan · PWM on D9 · power from 5V/GND · exhaust airflow arrow away from sensor face",
         "Control interface (design target): PWM fan duty on D9 for sample airflow · host serial command for fan % · closed-loop sensors = A0 VOC only (no force loop) · bandwidth design target 1–10 Hz chemistry baseline · fan response time design target < 500 ms duty step",
         "Perception / edge DSP (design target): modality = VOC / air-quality (MQ-135) · sample rate design target 1–10 Hz on A0 ADC · edge DSP = Nano moving-average + threshold bands before serial post; host may refine — not a diagnostic classifier claim",

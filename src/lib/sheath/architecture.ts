@@ -854,7 +854,7 @@ export const SHEATH_PHASES: SheathPhase[] = [
     claim:
       "Sheath-side field interface for Stardust wake — housing and carrier only. Soft-touch lives in the chassis nodes, not inside the collar as a second robot.",
     visual:
-      "Same beautiful collar. Front breastplate drop ~3 in over the sternum for Stardust field volume — soft luminous dust under pliable silicone. Shoulders stay free. This plate is the Sheath field surface, not a limb harness.",
+      "Same beautiful collar. Front breastplate drop ~3 in over the sternum for Stardust field volume — soft luminous dust under pliable silicone. Shoulders stay free. This plate is the Sheath field surface, not a limb wiring loom.",
     pitch:
       "P4 on the Sheath is the field interface: FM magnetic carrier (auth OPEN) and energy wash that can wake passive chassis Stardust nodes. Soft-touch micro-movement and baseline tension recycle are chassis-node behaviors under that field — out of scope to redesign here. Residual node discharge is a chassis energy story; Sheath work is material gap + sealed carrier + fail-closed if unauthenticated.",
     stack: [

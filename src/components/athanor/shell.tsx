@@ -59,12 +59,12 @@ const INTEL = [
   { to: "/notebook", label: "Notebook", icon: NotebookPen },
 ] as const;
 
-/** Harness — its own rack. The arena, the mandates, and the paper stay together. */
+/** Saddle — its own rack. The arena, the mandates, and the paper stay together. */
 const HARNESS = [
   { to: "/arena", label: "The Arena", icon: Swords },
   { to: "/facility", label: "Test Facility", icon: Building2 },
   { to: "/pulse", label: "The Pulse", icon: HeartPulse },
-  { to: "/harness", label: "Mandates", icon: Scale },
+  { to: "/saddle", label: "Mandates", icon: Scale },
 ] as const;
 
 /** Hands-free parks with the Foundry — always there, for Everett. */
@@ -203,9 +203,9 @@ export function AthanorShell({ children }: { children: React.ReactNode }) {
       ) : null}
 
       <p className="mb-2 mt-5 px-2 text-[10px] font-medium uppercase tracking-[0.16em] text-fg-subtle">
-        Harness
+        Saddle
       </p>
-      <nav className="flex flex-col gap-0.5" aria-label="Harness">
+      <nav className="flex flex-col gap-0.5" aria-label="Saddle">
         {HARNESS.map((item) => (
           <NavLink
             key={item.to}

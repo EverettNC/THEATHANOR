@@ -8,7 +8,7 @@ import alphawolfLtp from "./corpus/alphawolf-ltp.md?raw";
 import fourLevel from "./corpus/four-level-memory.md?raw";
 import opensmell from "./corpus/opensmell.md?raw";
 import hndl from "./corpus/hndl.md?raw";
-import universalHarness from "./corpus/universal-harness.md?raw";
+import saddlePaper from "./corpus/saddle.md?raw";
 
 export type LabPaperId =
   | "dupage"
@@ -16,14 +16,14 @@ export type LabPaperId =
   | "four-level-memory"
   | "opensmell"
   | "hndl"
-  | "universal-harness";
+  | "saddle";
 
 export type LabPaper = {
   id: LabPaperId;
   title: string;
   subtitle: string;
   author: string;
-  shelf: "pedagogy" | "memory" | "clinical" | "olfaction" | "crypto" | "harness";
+  shelf: "pedagogy" | "memory" | "clinical" | "olfaction" | "crypto" | "saddle";
   source: string;
   law: string;
   body: string;
@@ -86,15 +86,15 @@ export const LAB_PAPERS: LabPaper[] = [
     body: hndl,
   },
   {
-    id: "universal-harness",
-    title: "The Universal Harness",
+    id: "saddle",
+    title: "The Saddle",
     subtitle:
       "A removable connection between a being and temporary reasoning. Two beings through one unmodified package.",
     author: "Everett Nathaniel Christman",
-    shelf: "harness",
-    source: "Universal Harness v0.6 · AUDIT.md · HARNESS_INTEGRATION_REPORT.md",
-    law: "The being keeps its identity, its decisions, its permissions and its memory. The model supplies thought for one event and keeps nothing. The harness mounts, does its work, and comes off clean. Ownership never moves.",
-    body: universalHarness,
+    shelf: "saddle",
+    source: "Saddle v0.6 · AUDIT.md · HARNESS_INTEGRATION_REPORT.md",
+    law: "The being keeps its identity, its decisions, its permissions and its memory. The model supplies thought for one event and keeps nothing. The Saddle mounts, does its work, and comes off clean. Ownership never moves.",
+    body: saddlePaper,
     pdf: "/papers/The-Universal-Harness-2026-09.pdf",
   },
 ];

@@ -53,7 +53,7 @@ function envForRun(): NodeJS.ProcessEnv {
 
 const PROVIDER_RE = /^[a-z]{2,12}$/;
 
-/** The package the arena runs, hashed. If this moves, the arena is not the shipped harness. */
+/** The package the arena runs, hashed. If this moves, the arena is not the shipped Saddle. */
 function packageFingerprint() {
   const files = readdirSync(HARNESS)
     .filter((f) => f.endsWith(".py"))

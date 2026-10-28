@@ -17,7 +17,6 @@ import { Route as FacilityRouteImport } from './routes/facility'
 import { Route as FleetRouteImport } from './routes/fleet'
 import { Route as FloorRouteImport } from './routes/floor'
 import { Route as FoundryRouteImport } from './routes/foundry'
-import { Route as HarnessRouteImport } from './routes/harness'
 import { Route as IntegrationRouteImport } from './routes/integration'
 import { Route as IntelligenceRouteImport } from './routes/intelligence'
 import { Route as LabRouteImport } from './routes/lab'
@@ -27,6 +26,7 @@ import { Route as PapersRouteImport } from './routes/papers'
 import { Route as PulseRouteImport } from './routes/pulse'
 import { Route as ResearchRouteImport } from './routes/research'
 import { Route as RoboticsRouteImport } from './routes/robotics'
+import { Route as SaddleRouteImport } from './routes/saddle'
 import { Route as SheathRouteImport } from './routes/sheath'
 import { Route as StardustRouteImport } from './routes/stardust'
 import { Route as TeamRouteImport } from './routes/team'
@@ -83,11 +83,6 @@ const FoundryRoute = FoundryRouteImport.update({
   path: '/foundry',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HarnessRoute = HarnessRouteImport.update({
-  id: '/harness',
-  path: '/harness',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const IntegrationRoute = IntegrationRouteImport.update({
   id: '/integration',
   path: '/integration',
@@ -131,6 +126,11 @@ const ResearchRoute = ResearchRouteImport.update({
 const RoboticsRoute = RoboticsRouteImport.update({
   id: '/robotics',
   path: '/robotics',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SaddleRoute = SaddleRouteImport.update({
+  id: '/saddle',
+  path: '/saddle',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SheathRoute = SheathRouteImport.update({
@@ -219,7 +219,6 @@ export interface FileRoutesByFullPath {
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
   '/foundry': typeof FoundryRoute
-  '/harness': typeof HarnessRoute
   '/integration': typeof IntegrationRoute
   '/intelligence': typeof IntelligenceRouteWithChildren
   '/lab': typeof LabRoute
@@ -229,6 +228,7 @@ export interface FileRoutesByFullPath {
   '/pulse': typeof PulseRoute
   '/research': typeof ResearchRoute
   '/robotics': typeof RoboticsRoute
+  '/saddle': typeof SaddleRoute
   '/sheath': typeof SheathRoute
   '/stardust': typeof StardustRoute
   '/team': typeof TeamRoute
@@ -254,7 +254,6 @@ export interface FileRoutesByTo {
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
   '/foundry': typeof FoundryRoute
-  '/harness': typeof HarnessRoute
   '/integration': typeof IntegrationRoute
   '/intelligence': typeof IntelligenceRouteWithChildren
   '/lab': typeof LabRoute
@@ -264,6 +263,7 @@ export interface FileRoutesByTo {
   '/pulse': typeof PulseRoute
   '/research': typeof ResearchRoute
   '/robotics': typeof RoboticsRoute
+  '/saddle': typeof SaddleRoute
   '/sheath': typeof SheathRoute
   '/stardust': typeof StardustRoute
   '/team': typeof TeamRoute
@@ -290,7 +290,6 @@ export interface FileRoutesById {
   '/fleet': typeof FleetRoute
   '/floor': typeof FloorRoute
   '/foundry': typeof FoundryRoute
-  '/harness': typeof HarnessRoute
   '/integration': typeof IntegrationRoute
   '/intelligence': typeof IntelligenceRouteWithChildren
   '/lab': typeof LabRoute
@@ -300,6 +299,7 @@ export interface FileRoutesById {
   '/pulse': typeof PulseRoute
   '/research': typeof ResearchRoute
   '/robotics': typeof RoboticsRoute
+  '/saddle': typeof SaddleRoute
   '/sheath': typeof SheathRoute
   '/stardust': typeof StardustRoute
   '/team': typeof TeamRoute
@@ -327,7 +327,6 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/floor'
     | '/foundry'
-    | '/harness'
     | '/integration'
     | '/intelligence'
     | '/lab'
@@ -337,6 +336,7 @@ export interface FileRouteTypes {
     | '/pulse'
     | '/research'
     | '/robotics'
+    | '/saddle'
     | '/sheath'
     | '/stardust'
     | '/team'
@@ -362,7 +362,6 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/floor'
     | '/foundry'
-    | '/harness'
     | '/integration'
     | '/intelligence'
     | '/lab'
@@ -372,6 +371,7 @@ export interface FileRouteTypes {
     | '/pulse'
     | '/research'
     | '/robotics'
+    | '/saddle'
     | '/sheath'
     | '/stardust'
     | '/team'
@@ -397,7 +397,6 @@ export interface FileRouteTypes {
     | '/fleet'
     | '/floor'
     | '/foundry'
-    | '/harness'
     | '/integration'
     | '/intelligence'
     | '/lab'
@@ -407,6 +406,7 @@ export interface FileRouteTypes {
     | '/pulse'
     | '/research'
     | '/robotics'
+    | '/saddle'
     | '/sheath'
     | '/stardust'
     | '/team'
@@ -433,7 +433,6 @@ export interface RootRouteChildren {
   FleetRoute: typeof FleetRoute
   FloorRoute: typeof FloorRoute
   FoundryRoute: typeof FoundryRoute
-  HarnessRoute: typeof HarnessRoute
   IntegrationRoute: typeof IntegrationRoute
   IntelligenceRoute: typeof IntelligenceRouteWithChildren
   LabRoute: typeof LabRoute
@@ -443,6 +442,7 @@ export interface RootRouteChildren {
   PulseRoute: typeof PulseRoute
   ResearchRoute: typeof ResearchRoute
   RoboticsRoute: typeof RoboticsRoute
+  SaddleRoute: typeof SaddleRoute
   SheathRoute: typeof SheathRoute
   StardustRoute: typeof StardustRoute
   TeamRoute: typeof TeamRoute
@@ -516,13 +516,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FoundryRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/harness': {
-      id: '/harness'
-      path: '/harness'
-      fullPath: '/harness'
-      preLoaderRoute: typeof HarnessRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/integration': {
       id: '/integration'
       path: '/integration'
@@ -584,6 +577,13 @@ declare module '@tanstack/react-router' {
       path: '/robotics'
       fullPath: '/robotics'
       preLoaderRoute: typeof RoboticsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/saddle': {
+      id: '/saddle'
+      path: '/saddle'
+      fullPath: '/saddle'
+      preLoaderRoute: typeof SaddleRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sheath': {
@@ -727,7 +727,6 @@ const rootRouteChildren: RootRouteChildren = {
   FleetRoute: FleetRoute,
   FloorRoute: FloorRoute,
   FoundryRoute: FoundryRoute,
-  HarnessRoute: HarnessRoute,
   IntegrationRoute: IntegrationRoute,
   IntelligenceRoute: IntelligenceRouteWithChildren,
   LabRoute: LabRoute,
@@ -737,6 +736,7 @@ const rootRouteChildren: RootRouteChildren = {
   PulseRoute: PulseRoute,
   ResearchRoute: ResearchRoute,
   RoboticsRoute: RoboticsRoute,
+  SaddleRoute: SaddleRoute,
   SheathRoute: SheathRoute,
   StardustRoute: StardustRoute,
   TeamRoute: TeamRoute,
