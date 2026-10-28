@@ -872,7 +872,7 @@ export const SHEATH_PHASES: SheathPhase[] = [
       "Full progressive stack closed on paper: barrier → sensory triad → power → field interface. Chassis Stardust is a separate test.",
     accent: "violet",
     plate: "/media/sheath/patent/a1_dim_stardust_p4.jpg",
-    visionPlate: "/media/sheath/product/stardust_vision.jpg",
+    visionPlate: "/media/stardust/micro-node-matrix.jpg",
     video: "/media/sheath/product/full-engage.mp4",
   },
 ];
