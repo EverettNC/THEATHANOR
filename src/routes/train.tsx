@@ -16,6 +16,7 @@ import {
 } from "@/lib/fleet/roster";
 import { useFleetStore, type SessionKind } from "@/lib/fleet/store";
 import { requestBeingJournal } from "@/lib/fleet/write-journal";
+import { useConductorStore } from "@/lib/conductor/store";
 import { cn } from "@/lib/utils";
 
 const searchSchema = z.object({
@@ -114,6 +115,7 @@ function TrainFloorPage() {
           challenge: active.challenge,
           kind: active.kind,
           prior: active.journals.map((j) => j.body),
+          conductor: useConductorStore.getState().toOverride(),
         },
       });
       if (!out.ok) {

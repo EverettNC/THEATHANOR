@@ -5,6 +5,7 @@
 
 import { createServerFn } from "@tanstack/react-start";
 import { callModel } from "@/lib/research/call-model.server";
+import type { ConductorOverride } from "@/lib/conductor/types";
 
 export const requestBeingJournal = createServerFn({ method: "POST" })
   .validator(
@@ -15,6 +16,7 @@ export const requestBeingJournal = createServerFn({ method: "POST" })
       challenge: string;
       kind: "yellow-zone" | "test";
       prior: string[];
+      conductor?: ConductorOverride | null;
     }) => {
       if (!input?.beingId || !input.beingName) {
         throw new Error("Name the resident.");
@@ -29,6 +31,7 @@ export const requestBeingJournal = createServerFn({ method: "POST" })
         challenge: input.challenge.trim().slice(0, 4000),
         kind: input.kind === "test" ? ("test" as const) : ("yellow-zone" as const),
         prior: (input.prior ?? []).filter(Boolean).slice(-4),
+        conductor: input.conductor ?? null,
       };
     },
   )
@@ -53,7 +56,7 @@ export const requestBeingJournal = createServerFn({ method: "POST" })
       "Write this session's journal. They write. We keep it.",
     ].join("\n\n");
 
-    const live = await callModel(system, user);
+    const live = await callModel(system, user, data.conductor);
     const text = live?.content?.trim();
     if (!text) {
       return {
