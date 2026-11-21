@@ -104,7 +104,7 @@ export const EQUIPMENT_CATALOG: LabEquipment[] = [
         "Features: multi-band GPS · LTE-M connectivity · TCS stimulation · scheduled sessions · secure & private",
       ].join("\n"),
       datasheetNote:
-        "Product tear-down plate: /media/equipment/alphawolf-pulse-tether.jpg · Engineering canon §5.2 Pulse Tether Hardware Stack (docs/sheath/ENGINEERING_CANON_2026-08-06.md) · claim-locked: not FDA-cleared clinical trial complete · COTS alternates later: BLE MCU class + medical electrode materials — no invented MPNs",
+        "Product tear-down plate: /media/equipment/alphawolf-pulse-tether.jpg · claim-locked: not FDA-cleared clinical trial complete · COTS alternates later: BLE MCU class + medical electrode materials — no invented MPNs",
       claims: {
         cotsAvailable: false,
         datasheetInHand: true,

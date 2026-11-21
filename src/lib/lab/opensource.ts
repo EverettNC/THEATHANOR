@@ -157,11 +157,10 @@ export const OPEN_SOURCE: OpenSourceEntry[] = [
   {
     id: "alphawolf-g2",
     name: "AlphaWolf G2 models",
-    role: "Dementia / memory / Pulse Tether track. Paper is on the shelf. Repo is private.",
+    role: "Dementia / memory / Pulse Tether track. Repo is private.",
     github: "https://github.com/The-ChristmanAI-Project/AlphaWolfG2models.git",
     license: "Private",
     visibility: "private",
-    paperId: "alphawolf-ltp",
   },
   {
     id: "glove-layer",

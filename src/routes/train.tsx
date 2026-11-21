@@ -156,14 +156,6 @@ function TrainFloorPage() {
             {" · "}
             <Link
               to="/papers"
-              search={{ p: "alphawolf-ltp" }}
-              className="text-teal underline-offset-2 hover:underline"
-            >
-              AlphaWolf LTP
-            </Link>
-            {" · "}
-            <Link
-              to="/papers"
               search={{ p: "opensmell" }}
               className="text-teal underline-offset-2 hover:underline"
             >

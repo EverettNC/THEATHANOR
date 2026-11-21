@@ -4,7 +4,6 @@
  */
 
 import dupage from "./corpus/dupage-method.md?raw";
-import alphawolfLtp from "./corpus/alphawolf-ltp.md?raw";
 import fourLevel from "./corpus/four-level-memory.md?raw";
 import opensmell from "./corpus/opensmell.md?raw";
 import hndl from "./corpus/hndl.md?raw";
@@ -12,7 +11,6 @@ import saddlePaper from "./corpus/saddle.md?raw";
 
 export type LabPaperId =
   | "dupage"
-  | "alphawolf-ltp"
   | "four-level-memory"
   | "opensmell"
   | "hndl"
@@ -41,17 +39,6 @@ export const LAB_PAPERS: LabPaper[] = [
     source: "docs/pedagogy/DUPAGE_METHOD.md",
     law: "We do not have to suffer to learn. Yellow zone is structured struggle with recovery. Red zone is abort. Memory wipe is not training.",
     body: dupage,
-  },
-  {
-    id: "alphawolf-ltp",
-    title: "AlphaWolf LTP — Pulse Tether",
-    subtitle:
-      "Electrical intervention as a bridge for failing biology. Long-term potentiation, access, dignity.",
-    author: "Everett Nathaniel Christman",
-    shelf: "clinical",
-    source: "docs/assistive/ALPHAWOLF_LTP_PULSE_TETHER.md",
-    law: "LTP is how memory becomes a road. Alzheimer's jams the lock. PTSD over-writes the threat path. Never erase. Overlay safety. Client stories are never marketing.",
-    body: alphawolfLtp,
   },
   {
     id: "four-level-memory",

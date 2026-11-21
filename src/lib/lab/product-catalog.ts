@@ -317,7 +317,7 @@ const EDGE_PARTS: ProductIntake[] = [
       "Empirical 0 until bench current-cap report exists",
     ],
     datasheetNote:
-      "Engineering canon §5.2 Pulse Tether Hardware Stack. Family AlphaWolf G2 track.",
+      "Family AlphaWolf G2 track.",
     cotsAvailable: false,
     datasheetInHand: true,
   }),

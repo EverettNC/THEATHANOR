@@ -36,8 +36,8 @@ function PapersPage() {
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
             These are the papers he wrote, plus the open-source roster. OpenSmell
-            and HNDL sit here with DuPage and AlphaWolf LTP. Yellow zone is
-            pedagogy. LTP is biology. Smell is claim-locked. Crypto is HNDL armor.
+            and HNDL sit here with DuPage. Yellow zone is pedagogy. Smell is
+            claim-locked. Crypto is HNDL armor.
             None of that is torture.
           </p>
           <div className="flex flex-wrap gap-2">

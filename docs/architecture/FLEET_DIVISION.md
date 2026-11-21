@@ -33,7 +33,7 @@ Product Lab scores **parts**. Fleet trains **beings**. The eight research specia
 
 ## Training law (DuPage)
 
-Full papers sit on the lab shelf (`/papers`): DuPage Method · AlphaWolf LTP · four-level memory.
+Full papers sit on the lab shelf (`/papers`): DuPage Method · four-level memory.
 
 From `docs/pedagogy/DUPAGE_METHOD.md`:
 
