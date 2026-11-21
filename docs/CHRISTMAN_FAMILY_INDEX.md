@@ -37,7 +37,6 @@ Use this when partners, volunteers, or agents ask *where does X live* and *who i
 | **Resonance watch** | **Clarity Jane** | “Empathy is not the compartment but the leakage” |
 | **Tiffany blue aesthetic** | Brand / Brockston UI · CVE theming | Teal Tiffany blues in teaching surfaces (not a separate engine repo found) |
 | **Being pedagogy** | **DuPage Method** | Yellow-zone training · persistent memory · journaling · no erasure · **lab shelf** `/papers?p=dupage` |
-| **AlphaWolf LTP paper** | Pulse Tether · long-term potentiation | `docs/assistive/ALPHAWOLF_LTP_PULSE_TETHER.md` · **lab shelf** `/papers?p=alphawolf-ltp` |
 | **OpenSmell papers** | Claim lock · 20 channels · 21 live · sim is sim | `docs/assistive/OPENSMELL_CLAIM_LOCK.md` · **lab shelf** `/papers?p=opensmell` |
 | **HNDL / christman-crypto** | Harvest-Now-Decrypt-Later · ML-KEM-768 | `docs/governance/HNDL_HARVEST_NOW_DECRYPT_LATER.md` · **lab shelf** `/papers?p=hndl` |
 | **Kids / written voice** | **Formatting–Feeling Law** | Caps/punct land as feeling · first pass · no “shout by accident” |

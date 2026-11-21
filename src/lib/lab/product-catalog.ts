@@ -317,7 +317,7 @@ const EDGE_PARTS: ProductIntake[] = [
       "Empirical 0 until bench current-cap report exists",
     ],
     datasheetNote:
-      "Engineering canon §5.2 Pulse Tether Hardware Stack. Family AlphaWolf G2 track.",
+      "Family AlphaWolf G2 track.",
     cotsAvailable: false,
     datasheetInHand: true,
   }),
@@ -366,7 +366,7 @@ const SOFTWARE_PARTS: ProductIntake[] = [
     category: "software-framework",
     targetSystem: "general",
     useCase:
-      "Harvest-Now-Decrypt-Later armor for family traffic: truth reports, VOC detections, Pulse Tether auth, sovereign disconnect testaments. Post-quantum key exchange plus classical AEAD. Not a TLS terminator.",
+      "Harvest-Now-Decrypt-Later armor for family traffic: truth reports, VOC detections, sovereign disconnect testaments. Post-quantum key exchange plus classical AEAD. Not a TLS terminator.",
     specs: [
       "PQ: ML-KEM-768 + XChaCha20-Poly1305 (NIST FIPS 203 hybrid)",
       "Tiers 2–6: AES-GCM · ChaCha20-Poly1305 · RSA-4096 · envelope · RSA-PSS",

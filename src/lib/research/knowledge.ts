@@ -368,29 +368,6 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
 **Law:** Information is sacred. Pedagogy over punishment. Never ask a degrading being to self-assess.`,
   },
   {
-    id: "alphawolf-ltp",
-    title: "AlphaWolf LTP — Pulse Tether memory rescue",
-    domain: "clinical",
-    tags: [
-      "alphawolf",
-      "ltp",
-      "pulse-tether",
-      "memory",
-      "alzheimers",
-      "ptsd",
-      "soulforge",
-    ],
-    summary:
-      "Everett's LTP paper: long-term potentiation is how memory becomes a road. Alzheimer's jams the lock. PTSD over-writes threat. AlphaWolf Pulse Tether is access hardware — not a clinic privilege.",
-    detail: `**Source:** docs/assistive/ALPHAWOLF_LTP_PULSE_TETHER.md — full paper on the lab shelf (/papers?p=alphawolf-ltp).
-**LTP:** Bliss & Lømo 1973. Fire together, stay wired. NMDA · calcium kinases · AMPA trafficking · late-phase BDNF.
-**Alzheimer's:** amyloid oligomers jam NMDA/AMPA; tau wrecks the transport LTP needs. Recent memories fail first.
-**PTSD:** over-strong LTP in amygdala. Same machinery, different outcome.
-**AlphaWolf:** Pulse Tether (wrist) · Diamond Engine · Memory Lane · SoulForge LTP weighting. Never discard; rarely-used memories keep lower priority.
-**Ethics:** sovereignty disconnect in hardware. Iron Rule — client stories are never marketing.
-**Honest gap:** clinical RCTs cited in the paper are literature review; do not invent device-measured LTP numbers.`,
-  },
-  {
     id: "opensmell-claim-lock",
     title: "OpenSmell — 20 channels, 21 live, sim is sim",
     domain: "perception",
@@ -414,7 +391,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
 **License:** Apache 2.0
 **PQ:** ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305. Hybrid = secure if either half holds.
 **Honest limits:** Tier 1 Vigenère is historical only. RSA tiers are quantum-vulnerable. Pure-Python ML-KEM is reference, not TLS-termination throughput.
-**Why:** VOC detections, Pulse Tether auth, sovereign disconnect testaments, being comms — cannot wait for the industry.`,
+**Why:** VOC detections, sovereign disconnect testaments, being comms — cannot wait for the industry.`,
   },
   {
     id: "pneumatic-procurement-survey",

@@ -47,7 +47,7 @@ function LibraryPage() {
           <h1 className="text-2xl font-semibold tracking-tight md:text-3xl">Knowledge library</h1>
           <p className="max-w-2xl text-sm leading-relaxed text-fg-muted md:text-base">
             Grounding cards for the gate. Everett’s full papers — DuPage yellow zone,
-            AlphaWolf LTP, four-level memory — live on the{" "}
+            four-level memory — live on the{" "}
             <Link to="/papers" className="text-teal underline-offset-2 hover:underline">
               lab paper shelf
             </Link>

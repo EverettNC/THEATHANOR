@@ -34,7 +34,7 @@ Doors: `/intelligence` · `/intelligence/$specialty` · Fleet · Training ground
 
 ## Papers already on the shelf
 
-DuPage · AlphaWolf LTP · four-level memory · OpenSmell claim lock · HNDL
+DuPage · four-level memory · OpenSmell claim lock · HNDL
 
 ## Law that stays
 
