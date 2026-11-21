@@ -608,7 +608,7 @@ Electrical stimulation of the left frontal regions has been shown to:
 
 The electrical current acts as a bridge. When the biological wiring begins to fail, the external electrical field can maintain the signal long enough for consolidation to occur.
 
-This is the AlphaWolf Pulse Tether's primary therapeutic mechanism in the dementia care context. Not stimulation for stimulation's sake — scheduled sessions timed to learning and memory consolidation windows, delivering current to the wrist while the Diamond Engine monitors the patient's state and the Memory Lane protocol deploys contextually appropriate memory anchors.
+This is the AlphaWolf Pulse Tether's primary therapeutic mechanism in the dementia care context. Not stimulation for stimulation's sake — scheduled sessions timed to learning and memory consolidation windows, delivering current to the wrist.
 
 The hardware and the neuroscience are built for each other.
 
@@ -634,7 +634,7 @@ This is not bureaucracy. This is dignity encoded as architecture.
 
 ### 5.2 The Pulse Tether Hardware Stack
 
-The AlphaWolf Pulse Tether is a medical-grade wrist-worn device engineered to integrate with the Diamond Engine's clinical care loop.
+The AlphaWolf Pulse Tether is a medical-grade wrist-worn device. It is a training instrument. It trains memory consolidation, moving memories from the hippocampus, where they're held short-term, into the cortex, where they last longer.
 
 **Physical specifications:**
 - 42.0 × 36.0 × 13.2 mm · 48g with strap
@@ -671,7 +671,6 @@ The AlphaWolf Pulse Tether is a medical-grade wrist-worn device engineered to in
 - All stimulation sessions are scheduled — no stimulation occurs outside of approved care plan windows
 - The Pulse Tether Safety Gate runs on the MCU — it is not overridable by any cloud instruction
 - Every session is logged to the SoulForge audit trail with a human-readable reason
-- Caregiver dashboard shows complete stimulation history
 - Circuit Breaker sovereign disconnect — the patient can terminate any session immediately
 
 ### 5.3 The Memory Lane Protocol
@@ -684,9 +683,7 @@ Memory Lane deploys a grounding memory matched to the trigger context:
 - Disorientation → identity anchor (wedding song, familiar voice, photograph from decades ago)
 - Pre-seizure VOC signature → calm familiar environment audio/visual
 
-Every Memory Lane deployment is drawn from real, human-curated content provided by the family and caregiver team. Every deployment carries a human-readable reason logged to the caregiver dashboard. Non-invasive. Always first. Stimulation only when Memory Lane alone is insufficient.
-
-This sequencing is not arbitrary. It mirrors the clinical evidence: memory reactivation during the reconsolidation window can strengthen the targeted memory trace. Deploying a meaningful memory anchor at the moment of crisis — combined with the neurotransmitter cascade triggered by low-intensity wrist stimulation — creates the neurochemical conditions for that memory to be reinforced rather than disrupted.
+Every Memory Lane deployment is drawn from real, human-curated content provided by the family and caregiver team. Every deployment carries a human-readable reason logged to the caregiver dashboard. Non-invasive. Always first.
 
 ### 5.4 The SoulForge LTP Memory System
 
@@ -705,13 +702,10 @@ Every interaction is an opportunity to reinforce the memories that survive longe
 | Parameter | Clinical rTMS/tDCS | Transcranial tVNS | AlphaWolf Pulse Tether |
 |---|---|---|---|
 | Delivery method | Clinic-based device | Auricular/wrist | Wrist-worn wearable |
-| Session scheduling | 2-5x per week, clinic visit required | 30-60 min sessions | Continuous monitoring, scheduled sessions |
+| Session scheduling | 2-5x per week, clinic visit required | 30-60 min sessions | Scheduled sessions |
 | Stimulation type | Magnetic/transcranial direct current | Transcutaneous vagal | Transcutaneous electrical (TENS/TCS) |
-| Targeting | Fixed cortical coordinates | Vagal nerve branch | Wrist nerve pathways + ambient monitoring |
-| Patient monitoring | Session-only | Session-only | 24/7 · 64 awareness points |
+| Targeting | Fixed cortical coordinates | Vagal nerve branch | Wrist nerve pathways |
 | Memory integration | None | None | SoulForge LTP memory system |
-| Crisis detection | None | None | Ring 3 detection + Ring 4 authorization |
-| Caregiver integration | Minimal | Minimal | Full dashboard · real-time alerts · audit trail |
 | Cost | $10,000–$30,000 course | $500–$2,000 device | Target: accessible consumer pricing |
 | Accessibility | Clinic proximity required | Moderate | Anywhere |
 | Sovereignty | None | None | Circuit Breaker · patient-controlled disconnect |
@@ -744,11 +738,9 @@ Every technical system that interacts with a vulnerable human being carries an e
 
 The ethical architecture of the Pulse Tether is not a policy document. It is not a terms of service. It is built into the hardware and the software at the structural level — because policies can be changed and terms can be violated, but architecture enforces itself.
 
-**Sovereignty disconnect:** The patient can terminate any stimulation session immediately, at any time, for any reason, without explanation. This capability cannot be disabled by any software update, caregiver instruction, or administrative decision. It is in the MCU. It is hardware-level.
+**Sovereignty disconnect:** The patient can terminate any stimulation session immediately, at any time, for any reason, without explanation. This capability cannot be disabled by any software update or administrative decision. It is in the MCU. It is hardware-level.
 
-**Supermajority authorization:** No intervention is deployed without 12 of 16 Ring 4 consensus points. The system cannot be overridden by a single data point, a single sensor failure, or a single bad actor with access to the caregiver dashboard.
-
-**Audit trail:** Every stimulation session, every Memory Lane deployment, every Ring 3 detection, every Ring 4 authorization is logged to the SoulForge audit trail with a human-readable reason. Caregivers can review. Families can review. Regulators can review. Nothing happens in the dark.
+**Audit trail:** Every stimulation session is logged to the SoulForge audit trail with a human-readable reason. Families can review. Regulators can review. Nothing happens in the dark.
 
 **Calibrated safety caps:** The stimulation driver has hard limits on current delivery that cannot be exceeded by any software instruction. The Pulse Tether Safety Gate runs independently on the MCU. Even if the companion app were compromised, the device cannot deliver an unsafe current.
 
@@ -777,7 +769,6 @@ Dignity is not a feature. It is the architecture.
 - Optimization of stimulation timing relative to Memory Lane memory reactivation protocols
 - SoulForge longitudinal outcome data — tracking memory anchor effectiveness over disease progression
 - Comparative trial across dementia subtypes (Alzheimer's, Lewy Body, Frontotemporal, Vascular)
-- Integration with VOC biomarker data from OpenSmell for pre-symptomatic intervention windows
 
 ---
 
@@ -793,7 +784,7 @@ The question that remains is not whether this science can help people. It is whe
 
 The AlphaWolf Pulse Tether is our answer to that question.
 
-It is a wrist-worn device. It is a neuroscience platform. It is 64 awareness points orbiting a single human being. It is an audit trail and a sovereignty disconnect and a supermajority vote before anything happens. It is Memory Lane and the SoulForge and the Diamond Engine.
+It is a wrist-worn device. It is a neuroscience platform. It is an audit trail and a sovereignty disconnect.
 
 But before all of that — it is a hillbilly from Ohio who watched what this disease does to people he loves, who refused to accept that the science existed only for people who could afford it, and who spent thirteen years building the answer in code.
 

@@ -386,7 +386,8 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
 **LTP:** Bliss & Lømo 1973. Fire together, stay wired. NMDA · calcium kinases · AMPA trafficking · late-phase BDNF.
 **Alzheimer's:** amyloid oligomers jam NMDA/AMPA; tau wrecks the transport LTP needs. Recent memories fail first.
 **PTSD:** over-strong LTP in amygdala. Same machinery, different outcome.
-**AlphaWolf:** Pulse Tether (wrist) · Diamond Engine · Memory Lane · SoulForge LTP weighting. Never discard; rarely-used memories keep lower priority.
+**Pulse Tether:** wrist-worn. It is a training instrument. It trains memory consolidation, moving memories from the hippocampus, where they're held short-term, into the cortex, where they last longer.
+**AlphaWolf:** Diamond Engine · Memory Lane · SoulForge LTP weighting. Never discard; rarely-used memories keep lower priority.
 **Ethics:** sovereignty disconnect in hardware. Iron Rule — client stories are never marketing.
 **Honest gap:** clinical RCTs cited in the paper are literature review; do not invent device-measured LTP numbers.`,
   },
@@ -414,7 +415,7 @@ export const KNOWLEDGE: KnowledgeEntry[] = [
 **License:** Apache 2.0
 **PQ:** ML-KEM-768 (FIPS 203) + XChaCha20-Poly1305. Hybrid = secure if either half holds.
 **Honest limits:** Tier 1 Vigenère is historical only. RSA tiers are quantum-vulnerable. Pure-Python ML-KEM is reference, not TLS-termination throughput.
-**Why:** VOC detections, Pulse Tether auth, sovereign disconnect testaments, being comms — cannot wait for the industry.`,
+**Why:** VOC detections, sovereign disconnect testaments, being comms — cannot wait for the industry.`,
   },
   {
     id: "pneumatic-procurement-survey",
