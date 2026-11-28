@@ -6,7 +6,8 @@
     "sheath-p4": 1795897554153,
     "sys-vascular-arm": 1795898163267,
     "sys-fm-failclosed": 1795898840003,
-    "sys-fire-for-mm": 1795899497528
+    "sys-fire-for-mm": 1795899497528,
+    "edge-earpiece": 1795899806070
   },
   "rounds": [
     {
@@ -225,6 +226,26 @@
             "0.5 Hz"
           ],
           "where": "d reduces tolerance stack on ID/OD critical for mm-stroke repeatability. Score moves from 50% → 68% (fit) on manufacturability and reliability vectors.\n\n**What must be true for it "
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795899806070,
+      "product": "edge-earpiece",
+      "label": "Neural synaptic earpiece, non-surgical",
+      "percent": 64,
+      "filed": [
+        "Sophia Park",
+        "Felix Ortega"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "37°C"
+          ],
+          "where": "single StarDust Mini (or representative actuator) through 1000+ advance/retract cycles at 37°C in saline, measuring displacement (laser vibrometer or high-mag video) vs. drive wave"
         }
       ],
       "dark": []

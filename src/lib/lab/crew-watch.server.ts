@@ -114,15 +114,18 @@ async function specialistTurn(s: SpecialistScore, ev: LabEvaluation) {
 
 let running: Promise<CrewRound | { stopped: string }> | null = null;
 
-/** One crew round. Concurrent calls share the round in flight. */
-export function runCrewWatchRound(): Promise<CrewRound | { stopped: string }> {
-  running ??= crewRound().finally(() => {
+/**
+ * One crew round. Concurrent calls share the round in flight. `focus` puts the crew on
+ * one product Everett named, if it is still under the bar; otherwise rotation decides.
+ */
+export function runCrewWatchRound(focus?: string): Promise<CrewRound | { stopped: string }> {
+  running ??= crewRound(focus).finally(() => {
     running = null;
   });
   return running;
 }
 
-async function crewRound(): Promise<CrewRound | { stopped: string }> {
+async function crewRound(focus?: string): Promise<CrewRound | { stopped: string }> {
   const state = await readCrewWatch();
 
   // Oldest-checked product still under the bar. Scoring is the lab's own evaluator.
@@ -138,7 +141,8 @@ async function crewRound(): Promise<CrewRound | { stopped: string }> {
       continue;
     }
     if (ev.overallPercent >= BAR) continue;
-    const at = state.checkedAt[e.id] ?? 0;
+    // A named product goes first: it is picked as if never looked at.
+    const at = e.id === focus ? -1 : (state.checkedAt[e.id] ?? 0);
     if (!pick || at < pick.at) pick = { id: e.id, label: e.label, ev, at };
   }
   if (failed.length) console.error("[crew-watch] products the evaluator could not score:", failed);

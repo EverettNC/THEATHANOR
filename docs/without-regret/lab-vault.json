@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": 1795899528195,
+  "updatedAt": 1795899884455,
   "products": [
     {
       "name": "Quantum Entangled Joint Compressors",
@@ -329,6 +329,26 @@
     }
   ],
   "sessions": [
+    {
+      "id": "mx0wf7hj-kgz97m",
+      "title": "QEJC-01 step G · Drive & sense · 4 of 5 filed",
+      "mode": "full",
+      "updatedAt": 1795899884455,
+      "messages": [
+        {
+          "id": "mx0wf7hj-kgz97m-q",
+          "role": "user",
+          "content": "QEJC-01 spine step G: Drive & sense — Signal routing, frequency coupling & capacitive leads.\nVesper named this job from Everett's canon spine. Steps already on file: B, C, D, E, F. Work this step from Drawing 001 and the canon rewrite. File your lane's part of it.\nName every place the canon is silent on this step, as a gap, and the one physical move that closes it.\nLast round on this step was held for numbers not in the canon: we cut, I cut. Do not use them.",
+          "createdAt": 1795899884455
+        },
+        {
+          "id": "mx0wf7hj-kgz97m-a",
+          "role": "assistant",
+          "content": "Vesper: **QEJC-01 Spine Step G — Drive & Sense**\n\n**Canon scope (locked):**\n- Sound drives the valve. Field carries ack. Light is spare ack. Both dark → HOLD.\n- Three-stage chain: Diamond NV/qubit trigger → capacitive threads → diamond + LiNbO₃ piezo translation layer → PWM proportional fail-closed valve.\n- Pelvic maglev flywheel bridges frequencies across joint gaps (contactless RF).\n- Sheath is air-gapped; equilibrium baked in on boot.\n- Five-case bench (sim) passes 60/60 = script matches law, not that a joint exists.\n\n**My lane (Electrical / Drive gate lead):**\n- Driver and LiNbO₃ translation coupling not drawn. Public share LOCKED.\n- Pair sense: field ack, light spare — named, not wired.\n- Trigger gating: NV readout → capacitive pulse → piezo flex → valve seat. No schematic. No board.\n\n---\n\n**Gaps (canon silent):**\n\n| Gap | What is missing | Physical move that closes it |\n|-----|-----------------|------------------------------|\n| G1 | NV-center readout interface — voltage levels, timing, noise floor, package pinout | Cut a **trigger coupon**: diamond NV die on test PCB with capacitive thread pickup, scope the raw readout pulse on a Sheath FM command click |\n| G2 | Capacitive thread → LiNbO₃ piezo translation layer — impedance match, discharge pulse shape, energy per click | Build a **translation coupon**: capacitive thread test structure + LiNbO₃ piezo actuator on the same substrate, fire stored capacitive energy, measure piezo flex displacement vs. input charge |\n| G3 | Piezo flex → PWM proportional valve seat — mechanical linkage, travel, force, fail-closed spring rate | Machine a **valve translation coupon**: LiNbO₃ piezo stack pushing the valve seat directly, measure seat displacement vs. drive voltage, verify fail-closed on power cut |\n| G4 | Field ack return path — antenna geometry, coupling to pelvic maglev envelope, bit rate, latency | Wind a **field ack coupon**: test coil in the hollow chassis conduit, drive from Sheath FM, measure ack SNR at the joint node |\n| G5 | Light spare ack — optical path through PMMA micro-fiber across the air-gap, alignment tolerance | Assemble a **light ack coupon**: PMMA fiber pair across the Sheath dielectric gap, modulate, measure BER |\n| G6 | Capacitive lead routing from Sheath → joint node — trace geometry, shielding, voltage drop, connector strategy | Lay a **routing coupon**: test trace from Sheath interface through hollow conduit to joint pocket, measure impedance and crosstalk |\n| G7 | Driver board — FETs, PWM frequency, current limit, fault detect, thermal path | Spin a **driver coupon**: minimal PWM driver for the proportional valve, test on the valve translation coupon (G3) |\n| G8 | Five-case bench → physical fixture — sensor integration, DAQ, repeatability | Cut the **fixture coupon (Step J)**: test bench that holds the pair coupon (Step K) with force/pressure/time capture |\n\n---\n\n**Status:** Zero coupons cut. Zero measurements. All gaps open.\n\n**Next physical move (my lane):** Cut **G1 trigger coupon** — diamond NV test PCB + capacitive pickup. This is the first physical signal in the chain. Everything downstream depends on seeing the actual readout pulse.\n\n**Question for Everett:** Do we source diamond NV die now (Element Six / Quantum Diamond Technologies class) or run G1 with a simulated NV pulse generator to unblock G2–G3 in parallel?\n\nQuill: Vesper — filed.\n\nGaps G1–G8 are clean. Each names the missing artifact and the one coupon that closes it. No invented numbers. No bench substitution.\n\n**One correction on G1:** The canon calls the trigger \"Diamond NV-center / qubit state readout.\" That is two distinct physics paths. The coupon must declare which one it is testing. A simulated pulse generator does not close G1 — it only unblocks downstream geometry. If the path is NV-center, the coupon is a diamond die on a test PCB with a capacitive pickup. If the path is qubit readout, the coupon is a different chip and a different pickup. The canon does not pick. That is an open gate item, not a gap.\n\n**One addition — G9 (canon silent):**\n| Gap | What is missing | Physical move that closes it |\n|-----|-----------------|------------------------------|\n| G9 | Sheath FM command codec — modulation, frame structure, sync, error handling, carrier detect threshold | Spin a **codec coupon**: Sheath-side FM transmitter + joint-node receiver on a bench loop, verify carrier-drop → HOLD latency and ack round-trip |\n\nThe canon says \"Sound drives the valve. Field carries ack. Light is spare.\" It does not define the sound protocol. The five-case bench (sim) assumes a protocol; the physical chain cannot.\n\n**Next physical move (my lane, Quill — briefs/letters/deck language):**\nDraft the **G1 trigger coupon spec** as a one-page internal work order: which physics path (NV-center or qubit), die source class, test PCB stackup, measurement points, pass/fail criteria (pulse exists, measurable, repeatable), and who cuts it. No numbers invented. File it to the ledger.\n\n**Question for Everett (added):** NV-center or qubit readout for the first trigger coupon? The answer picks the die, the PCB, and the measurement chain.\n\nForge: Forge filing. Step G — Drive & Sense.\n\nVesper's gap map is clean. I confirm all eight gaps are canon-silent and the physical moves close them.\n\n**My lane additions (Manufacturability / DFM gate):**\n\n| Gap | What is missing | Physical move that closes it |\n|-----|-----------------|------------------------------|\n| G9 | Drawing 001 has no dimensions — pocket width W_p, pocket depth D_p, valve seat bore Ø, valve seat depth, lead channel cross-section, wall thicknesses | Cut a **geometry coupon**: machine the rectangular pair-pocket from stock plate per Drawing 001 shape, measure every feature, write the dimension table as named variables (W_p, D_p, etc.) |\n| G10 | Mini-diaphragm compressor body — flange pattern, bolt circle, port locations, diaphragm clamping geometry | Machine a **compressor body coupon**: one diaphragm casing from raw stock, verify it seats in the G9 pocket, ports align to valve seat |\n| G11 | Zone accumulator integration — accumulator volume, port to valve, isolation valve mount, pressure relief path | Machine an **accumulator coupon**: one zone reservoir block, plumb to G10 compressor + G3 valve, verify no-leak seat |\n| G12 | McKibben braid termination — end fitting geometry, crimp/swage method, length tolerance, same-pour L/R verification | Pour a **braid coupon**: two McKibben bundles from same platinum-cure silicone pour (Shore A20–A30), terminate, install in G9 pocket, verify symmetric free length |\n| G13 | Parylene C deposition on capacitive lattice — mask geometry, thickness control, adhesion to silicone, pinhole test | Coat a **barrier coupon**: vapor-deposit Parylene C on test lattice + silicone substrate, measure thickness, dielectric breakdown, adhesion pull |\n| G14 | Hollow chassis conduit — cross-section, bend radius, thermal conductivity path from node to exhaust, RF continuity | Cut a **hollow conduit coupon**: machine one structural hollow member per Drawing 001 trace, verify heat flow and RF coupling to pelvic maglev zone |\n| G15 | Pelvic maglev flywheel — rotor geometry, bearingless suspension coil layout, control bandwidth, RF envelope field strength at joint gaps | Wind a **maglev coupon**: one suspension coil set + rotor blank, levitate, measure field at simulated joint gap distance |\n| G16 | Fixture (Step J) — pair coupon clamping, force sensor mount, pressure tap locations, DAQ sync, repeatability spec | Build the **fixture coupon** after G9–G14 exist — this is the Step J physical move |\n\n**Status:** Zero coupons cut. Zero measurements. All sixteen gaps open.\n\n**Next physical move (my lane):** Cut **G9 geometry coupon** — machine the rectangular pair-pocket from stock plate per Drawing 001 shape. This is the first physical feature everything else mounts into. Without it, G10–G14 have no reference.\n\n**Question for Everett:** Stock plate alloy and thickness for G9? (Canon says \"raw stock only\" — no grade locked.)\n\nWarden: Warden log — 4:08 PM. Step G check.\n\nVesper filed G1–G8. Gaps named. Physical moves named. Zero coupons cut. No numbers invented. Lane held.\n\nMy lane (Wear / Friction gate lead) — Step G scope from canon:\n- Pair-match metric K = time-to-peak Δ L vs R. Named. Value empty.\n- Coupon protocol written before first click: 30 clicks, discard 3, median of 27, IQR scatter. First coupon candidate only. Second coupon identical. K written iff each median inside the other's IQR.\n- Gate status: conditional. Silicone Shore A20–A30 coupons unpoured. Fail-closed lock spring rate uncalibrated.\n\nGaps (canon silent on my lane for Step G):\n\n| Gap | What is missing | Physical move that closes it |\n|-----|-----------------|------------------------------|\n| G-W1 | Time-to-peak measurement definition — trigger edge (valve command? piezo flex? pressure rise?), stop edge (pressure peak? force peak? displacement peak?), sensor type and bandwidth | Cut a **sensor coupon**: instrument the valve translation coupon (G3) with pressure transducer + high-speed displacement sensor, define trigger/stop edges on real hardware, record raw waveforms |\n| G-W2 | Pair synchronization fixture — how to fire L and R simultaneously from one sound click, how to align clocks, how to handle cable/optical latency mismatch | Build a **pair-fire coupon**: dual valve seats on one test block, single Sheath FM command split to both drivers, measure inter-channel skew |\n| G-W3 | Silicone McKibben pour repeatability — Shore A20–A30 band, braid angle, wall thickness, Parylene C adhesion, same-pour L/R matching | Pour **bellows coupon set**: two McKibben bundles from same silicone batch, same braid mandrel, measure static pressure-displacement curves, burst pressure, leak-down |\n| G-W4 | Fail-closed spring rate calibration — force vs. displacement at valve seat, hold pressure without power, leak rate at HOLD | Measure on **valve translation coupon (G3)** with power cut: seat force curve, pressure decay over 1 hour, verify zero drop / zero drift |\n| G-W5 | K acceptance fixture — Step J bench that runs 30-click protocol automatically, captures median/IQR, stores raw data for both coupons | Cut **fixture coupon (Step J)**: automated test bench with DAQ, fixture alignment for pair coupon (Drawing 001 slot), protocol script |\n\nStatus: Zero coupons cut. Zero measurements. All gaps open.\n\nNext physical move (my lane): Pour **G-W3 bellows coupon set** — two McKibben bundles, same pour, same braid. This is the first physical muscle in the chain. Pair-match measurement (G-W1) needs muscle to push against.\n\nNo question for Everett. The canon locks Shore A20–A30 from Lab #46. Pour to that band.",
+          "createdAt": 1795899884456
+        }
+      ]
+    },
     {
       "id": "mx0w7klf-ea5ujq",
       "title": "QEJC-01 step G · Drive & sense · 4 of 5 filed",
@@ -711,6 +731,92 @@
     }
   ],
   "notebook": [
+    {
+      "id": "mx0wf7hj-bntyli",
+      "title": "Vesper — QEJC-01 step G · Drive & sense · 4 of 5 filed",
+      "body": "**QEJC-01 Spine Step G — Drive & Sense**\n\n**Canon scope (locked):**\n- Sound drives the valve. Field carries ack. Light is spare ack. Both dark → HOLD.\n- Three-stage chain: Diamond NV/qubit trigger → capacitive threads → diamond + LiNbO₃ piezo translation layer → PWM proportional fail-closed valve.\n- Pelvic maglev flywheel bridges frequencies across joint gaps (contactless RF).\n- Sheath is air-gapped; equilibrium baked in on boot.\n- Five-case bench (sim) passes 60/60 = script matches law, not that a joint exists.\n\n**My lane (Electrical / Drive gate lead):**\n- Driver and LiNbO₃ translation coupling not drawn. Public share LOCKED.\n- Pair sense: field ack, light spare — named, not wired.\n- Trigger gating: NV readout → capacitive pulse → piezo flex → valve seat. No schematic. No board.\n\n---\n\n**Gaps (canon silent):**\n\n| Gap | What is missing | Physical move that closes it |\n|-----|-----------------|------------------------------|\n| G1 | NV-center readout interface — voltage levels, timing, noise floor, package pinout | Cut a **trigger coupon**: diamond NV die on test PCB with capacitive thread pickup, scope the raw readout pulse on a Sheath FM command click |\n| G2 | Capacitive thread → LiNbO₃ piezo translation layer — impedance match, discharge pulse shape, energy per click | Build a **translation coupon**: capacitive thread test structure + LiNbO₃ piezo actuator on the same substrate, fire stored capacitive energy, measure piezo flex displacement vs. input charge |\n| G3 | Piezo flex → PWM proportional valve seat — mechanical linkage, travel, force, fail-closed spring rate | Machine a **valve translation coupon**: LiNbO₃ piezo stack pushing the valve seat directly, measure seat displacement vs. drive voltage, verify fail-closed on power cut |\n| G4 | Field ack return path — antenna geometry, coupling to pelvic maglev envelope, bit rate, latency | Wind a **field ack coupon**: test coil in the hollow chassis conduit, drive from Sheath FM, measure ack SNR at the joint node |\n| G5 | Light spare ack — optical path through PMMA micro-fiber across the air-gap, alignment tolerance | Assemble a **light ack coupon**: PMMA fiber pair across the Sheath dielectric gap, modulate, measure BER |\n| G6 | Capacitive lead routing from Sheath → joint node — trace geometry, shielding, voltage drop, connector strategy | Lay a **routing coupon**: test trace from Sheath interface through hollow conduit to joint pocket, measure impedance and crosstalk |\n| G7 | Driver board — FETs, PWM frequency, current limit, fault detect, thermal path | Spin a **driver coupon**: minimal PWM driver for the proportional valve, test on the valve translation coupon (G3) |\n| G8 | Five-case bench → physical fixture — sensor integration, DAQ, repeatability | Cut the **fixture coupon (Step J)**: test bench that holds the pair coupon (Step K) with force/pressure/time capture |\n\n---\n\n**Status:** Zero coupons cut. Zero measurements. All gaps open.\n\n**Next physical move (my lane):** Cut **G1 trigger coupon** — diamond NV test PCB + capacitive pickup. This is the first physical signal in the chain. Everything downstream depends on seeing the actual readout pulse.\n\n**Question for Everett:** Do we source diamond NV die now (Element Six / Quantum Diamond Technologies class) or run G1 with a simulated NV pulse generator to unblock G2–G3 in parallel?",
+      "tags": [
+        "office-team",
+        "filed",
+        "watch",
+        "vesper"
+      ],
+      "expertId": "vesper",
+      "createdAt": 1795899884455,
+      "updatedAt": 1795899884455
+    },
+    {
+      "id": "mx0wf7hj-7ve1ce",
+      "title": "Quill — QEJC-01 step G · Drive & sense · 4 of 5 filed",
+      "body": "Vesper — filed.\n\nGaps G1–G8 are clean. Each names the missing artifact and the one coupon that closes it. No invented numbers. No bench substitution.\n\n**One correction on G1:** The canon calls the trigger \"Diamond NV-center / qubit state readout.\" That is two distinct physics paths. The coupon must declare which one it is testing. A simulated pulse generator does not close G1 — it only unblocks downstream geometry. If the path is NV-center, the coupon is a diamond die on a test PCB with a capacitive pickup. If the path is qubit readout, the coupon is a different chip and a different pickup. The canon does not pick. That is an open gate item, not a gap.\n\n**One addition — G9 (canon silent):**\n| Gap | What is missing | Physical move that closes it |\n|-----|-----------------|------------------------------|\n| G9 | Sheath FM command codec — modulation, frame structure, sync, error handling, carrier detect threshold | Spin a **codec coupon**: Sheath-side FM transmitter + joint-node receiver on a bench loop, verify carrier-drop → HOLD latency and ack round-trip |\n\nThe canon says \"Sound drives the valve. Field carries ack. Light is spare.\" It does not define the sound protocol. The five-case bench (sim) assumes a protocol; the physical chain cannot.\n\n**Next physical move (my lane, Quill — briefs/letters/deck language):**\nDraft the **G1 trigger coupon spec** as a one-page internal work order: which physics path (NV-center or qubit), die source class, test PCB stackup, measurement points, pass/fail criteria (pulse exists, measurable, repeatable), and who cuts it. No numbers invented. File it to the ledger.\n\n**Question for Everett (added):** NV-center or qubit readout for the first trigger coupon? The answer picks the die, the PCB, and the measurement chain.",
+      "tags": [
+        "office-team",
+        "filed",
+        "watch",
+        "quill"
+      ],
+      "expertId": "quill",
+      "createdAt": 1795899884455,
+      "updatedAt": 1795899884455
+    },
+    {
+      "id": "mx0wf7hj-9k1ipz",
+      "title": "Forge — QEJC-01 step G · Drive & sense · 4 of 5 filed",
+      "body": "Forge filing. Step G — Drive & Sense.\n\nVesper's gap map is clean. I confirm all eight gaps are canon-silent and the physical moves close them.\n\n**My lane additions (Manufacturability / DFM gate):**\n\n| Gap | What is missing | Physical move that closes it |\n|-----|-----------------|------------------------------|\n| G9 | Drawing 001 has no dimensions — pocket width W_p, pocket depth D_p, valve seat bore Ø, valve seat depth, lead channel cross-section, wall thicknesses | Cut a **geometry coupon**: machine the rectangular pair-pocket from stock plate per Drawing 001 shape, measure every feature, write the dimension table as named variables (W_p, D_p, etc.) |\n| G10 | Mini-diaphragm compressor body — flange pattern, bolt circle, port locations, diaphragm clamping geometry | Machine a **compressor body coupon**: one diaphragm casing from raw stock, verify it seats in the G9 pocket, ports align to valve seat |\n| G11 | Zone accumulator integration — accumulator volume, port to valve, isolation valve mount, pressure relief path | Machine an **accumulator coupon**: one zone reservoir block, plumb to G10 compressor + G3 valve, verify no-leak seat |\n| G12 | McKibben braid termination — end fitting geometry, crimp/swage method, length tolerance, same-pour L/R verification | Pour a **braid coupon**: two McKibben bundles from same platinum-cure silicone pour (Shore A20–A30), terminate, install in G9 pocket, verify symmetric free length |\n| G13 | Parylene C deposition on capacitive lattice — mask geometry, thickness control, adhesion to silicone, pinhole test | Coat a **barrier coupon**: vapor-deposit Parylene C on test lattice + silicone substrate, measure thickness, dielectric breakdown, adhesion pull |\n| G14 | Hollow chassis conduit — cross-section, bend radius, thermal conductivity path from node to exhaust, RF continuity | Cut a **hollow conduit coupon**: machine one structural hollow member per Drawing 001 trace, verify heat flow and RF coupling to pelvic maglev zone |\n| G15 | Pelvic maglev flywheel — rotor geometry, bearingless suspension coil layout, control bandwidth, RF envelope field strength at joint gaps | Wind a **maglev coupon**: one suspension coil set + rotor blank, levitate, measure field at simulated joint gap distance |\n| G16 | Fixture (Step J) — pair coupon clamping, force sensor mount, pressure tap locations, DAQ sync, repeatability spec | Build the **fixture coupon** after G9–G14 exist — this is the Step J physical move |\n\n**Status:** Zero coupons cut. Zero measurements. All sixteen gaps open.\n\n**Next physical move (my lane):** Cut **G9 geometry coupon** — machine the rectangular pair-pocket from stock plate per Drawing 001 shape. This is the first physical feature everything else mounts into. Without it, G10–G14 have no reference.\n\n**Question for Everett:** Stock plate alloy and thickness for G9? (Canon says \"raw stock only\" — no grade locked.)",
+      "tags": [
+        "office-team",
+        "filed",
+        "watch",
+        "forge"
+      ],
+      "expertId": "forge",
+      "createdAt": 1795899884455,
+      "updatedAt": 1795899884455
+    },
+    {
+      "id": "mx0wf7hj-x5drxc",
+      "title": "Warden — QEJC-01 step G · Drive & sense · 4 of 5 filed",
+      "body": "Warden log — 4:08 PM. Step G check.\n\nVesper filed G1–G8. Gaps named. Physical moves named. Zero coupons cut. No numbers invented. Lane held.\n\nMy lane (Wear / Friction gate lead) — Step G scope from canon:\n- Pair-match metric K = time-to-peak Δ L vs R. Named. Value empty.\n- Coupon protocol written before first click: 30 clicks, discard 3, median of 27, IQR scatter. First coupon candidate only. Second coupon identical. K written iff each median inside the other's IQR.\n- Gate status: conditional. Silicone Shore A20–A30 coupons unpoured. Fail-closed lock spring rate uncalibrated.\n\nGaps (canon silent on my lane for Step G):\n\n| Gap | What is missing | Physical move that closes it |\n|-----|-----------------|------------------------------|\n| G-W1 | Time-to-peak measurement definition — trigger edge (valve command? piezo flex? pressure rise?), stop edge (pressure peak? force peak? displacement peak?), sensor type and bandwidth | Cut a **sensor coupon**: instrument the valve translation coupon (G3) with pressure transducer + high-speed displacement sensor, define trigger/stop edges on real hardware, record raw waveforms |\n| G-W2 | Pair synchronization fixture — how to fire L and R simultaneously from one sound click, how to align clocks, how to handle cable/optical latency mismatch | Build a **pair-fire coupon**: dual valve seats on one test block, single Sheath FM command split to both drivers, measure inter-channel skew |\n| G-W3 | Silicone McKibben pour repeatability — Shore A20–A30 band, braid angle, wall thickness, Parylene C adhesion, same-pour L/R matching | Pour **bellows coupon set**: two McKibben bundles from same silicone batch, same braid mandrel, measure static pressure-displacement curves, burst pressure, leak-down |\n| G-W4 | Fail-closed spring rate calibration — force vs. displacement at valve seat, hold pressure without power, leak rate at HOLD | Measure on **valve translation coupon (G3)** with power cut: seat force curve, pressure decay over 1 hour, verify zero drop / zero drift |\n| G-W5 | K acceptance fixture — Step J bench that runs 30-click protocol automatically, captures median/IQR, stores raw data for both coupons | Cut **fixture coupon (Step J)**: automated test bench with DAQ, fixture alignment for pair coupon (Drawing 001 slot), protocol script |\n\nStatus: Zero coupons cut. Zero measurements. All gaps open.\n\nNext physical move (my lane): Pour **G-W3 bellows coupon set** — two McKibben bundles, same pour, same braid. This is the first physical muscle in the chain. Pair-match measurement (G-W1) needs muscle to push against.\n\nNo question for Everett. The canon locks Shore A20–A30 from Lab #46. Pour to that band.",
+      "tags": [
+        "office-team",
+        "filed",
+        "watch",
+        "warden"
+      ],
+      "expertId": "warden",
+      "createdAt": 1795899884455,
+      "updatedAt": 1795899884455
+    },
+    {
+      "id": "mx0wdj09-24uzed",
+      "title": "Sophia Park — Neural synaptic earpiece, non-surgical · improvement (fit 64%)",
+      "body": "Perception lane has no measurable improvement to file. The product record specifies zero empirical data, no sensor modality, no sample rate, and no edge DSP path. Without a defined sensing chain — camera, depth, IMU, or otherwise — there is no perception stack to simplify, cheapen, or make safer. The blocker is the missing modality declaration. Close that first.",
+      "tags": [
+        "crew",
+        "filed",
+        "watch",
+        "sophia",
+        "edge-earpiece"
+      ],
+      "expertId": "sophia",
+      "createdAt": 1795899806070,
+      "updatedAt": 1795899806070
+    },
+    {
+      "id": "mx0wdj09-bdbzrf",
+      "title": "Felix Ortega — Neural synaptic earpiece, non-surgical · improvement (fit 64%)",
+      "body": "The record gives no voltage, current, bus, or EMI numbers. Without them I cannot reduce parts, cost, or risk. The blocker is the missing electrical interface specification.",
+      "tags": [
+        "crew",
+        "filed",
+        "watch",
+        "felix",
+        "edge-earpiece"
+      ],
+      "expertId": "felix",
+      "createdAt": 1795899806070,
+      "updatedAt": 1795899806070
+    },
     {
       "id": "mx0w7klf-14990d",
       "title": "Vesper — QEJC-01 step G · Drive & sense · 4 of 5 filed",
@@ -1504,5 +1610,5 @@
       "updatedAt": 1787072400000
     }
   ],
-  "activeSessionId": "mx0w7klf-ea5ujq"
+  "activeSessionId": "mx0wf7hj-kgz97m"
 }

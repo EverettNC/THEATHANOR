@@ -356,6 +356,27 @@ const EDGE_PARTS: ProductIntake[] = [
     ],
     datasheetNote: "Stardust tactile pillar · Integration T2.",
   }),
+  // Everett's statements of 2026-11-26, and nothing beyond them. No sensor, signal or
+  // power figure is on record yet, so none is written here.
+  part({
+    name: "Neural synaptic earpiece, non-surgical",
+    vendor: "Christman · Athanor lab · device partner in the Netherlands (verbal, not contracted)",
+    partNumber: "EDGE-EARPIECE",
+    category: "sensor",
+    targetSystem: "sensory",
+    useCase:
+      "Hands-free, mind-controlled computing without surgery. Filaments go into the inner ear and connect without an implant. StarDust Minis drive forward and fan out to get what implants get.",
+    specs: [
+      "Non-surgical: filaments into the internal ear, no implant",
+      "StarDust Minis: target size 0.1–0.5 µm (Everett, 2026-11-26; the 0.8–2 in the lab survey was a misprint)",
+      "Written up in the TCAP patent work",
+      "Drawings and videos on file are drafts, not final sketches",
+      "Empirical 0 until a bench article exists",
+    ],
+    datasheetNote: "Everett, 2026-11-26. Research pictures on the ELEMENTS volume are AI-generated drafts.",
+    cotsAvailable: false,
+    datasheetInHand: false,
+  }),
 ];
 
 const SOFTWARE_PARTS: ProductIntake[] = [

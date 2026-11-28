@@ -20,9 +20,11 @@ export const Route = createFileRoute("/api/watch")({
           crew: { rounds: crew.rounds.slice(-10) },
         });
       },
-      POST: async () => {
+      POST: async ({ request }) => {
         ensureServerEnv();
-        const [floor, crew] = await Promise.allSettled([runWatchRound(), runCrewWatchRound()]);
+        // ?crew=<product id> puts Mara's eight on that product this round.
+        const focus = new URL(request.url).searchParams.get("crew") ?? undefined;
+        const [floor, crew] = await Promise.allSettled([runWatchRound(), runCrewWatchRound(focus)]);
         const out = (r: PromiseSettledResult<unknown>) =>
           r.status === "fulfilled"
             ? r.value

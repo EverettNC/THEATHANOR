@@ -456,6 +456,27 @@
       ],
       "dark": [],
       "advanced": false
+    },
+    {
+      "at": 1795899884458,
+      "step": "G",
+      "filed": [
+        "Vesper",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Canon",
+          "numbers": [
+            "we cut"
+          ],
+          "where": "ed as built.\n\n**Question for Everett:** Drawing 001 is a schematic with no dimensions. Do we cut the first pocket port coupon at a scale factor (e.g., 1:1 for a single joint, or 2:"
+        }
+      ],
+      "dark": [],
+      "advanced": false
     }
   ]
 }
