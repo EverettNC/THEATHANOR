@@ -225,4 +225,20 @@ export const STARDUST_REEL = [
     note: "Decentralized chassis · exploded layers · FM tension map.",
     seconds: 10,
   },
+  {
+    id: "matrixcloser",
+    src: "/media/stardust/reel/matrixcloser.mp4",
+    poster: "/media/stardust/posters/matrixcloser.jpg",
+    title: "Micro-node matrix · push in",
+    note: "Same full figure, camera moving in past the exploded layers. Schematic numbers are diagram, not measured.",
+    seconds: 6,
+  },
+  {
+    id: "celebratingbuilders",
+    src: "/media/stardust/reel/celebratingbuilders.mp4",
+    poster: "/media/stardust/posters/celebratingbuilders.jpg",
+    title: "Celebrating the builders",
+    note: "To every developer still showing up. Inception energy · developers · Tavily · Nebius.",
+    seconds: 26,
+  },
 ] as const;
