@@ -1,7 +1,7 @@
 {
   "holder": "Vesper",
   "watch": "Warden",
-  "step": "E",
+  "step": "G",
   "done": [
     {
       "step": "B",
@@ -16,6 +16,16 @@
     {
       "step": "D",
       "at": 1795895040973,
+      "by": "all five, live, lock law clean"
+    },
+    {
+      "step": "E",
+      "at": 1795897547740,
+      "by": "all five, live, lock law clean"
+    },
+    {
+      "step": "F",
+      "at": 1795898230863,
       "by": "all five, live, lock law clean"
     }
   ],
@@ -275,6 +285,151 @@
             "0.3 mm"
           ],
           "where": "blank, BC_bolt, W_flange, n_bolts, Ø_bolt). Cut 3 blanks from candidate shim stock (e.g., 0.25 mm 301 SS, 0.3 mm BeCu). Measure spring rate vs. thickness. Pick one. |\n| 4 | **McKib"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795896303124,
+      "step": "E",
+      "filed": [
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "72 hr",
+            "40 °C",
+            "0.1 %",
+            "24 hr",
+            "0.25 mm",
+            "0.3 mm"
+          ],
+          "where": "al number is invented.\n\n**Held items from last round (numbers not in canon — discarded)**\n72 hr, 40 °C, 0.1 %, 24 hr, 72 hr, 40 °C, 0.1 %, 24 hr, 0.25 mm, 0.3 mm — not used.\n\n**Sta"
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "72 hr",
+            "40 °C",
+            "0.1 %",
+            "24 hr",
+            "0.25 mm",
+            "0.3 mm"
+          ],
+          "where": "dimension is invented.\n\n**Held items from last round (numbers not in canon — discarded)**\n72 hr, 40 °C, 0.1 %, 24 hr, 72 hr, 40 °C, 0.1 %, 24 hr, 0.25 mm, 0.3 mm — not used.\n\n**Sta"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "72 hr",
+            "40 °C",
+            "0.1 %",
+            "24 hr",
+            "0.25 mm",
+            "0.3 mm"
+          ],
+          "where": "every seal number is invented.\n\n**Held items from last round (discarded — not in canon)**\n72 hr, 40 °C, 0.1 %, 24 hr, 72 hr, 40 °C, 0.1 %, 24 hr, 0.25 mm, 0.3 mm — not used.\n\n**Sta"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "72 hr",
+            "40 °C",
+            "0.1 %",
+            "24 hr",
+            "0.25 mm",
+            "0.3 mm"
+          ],
+          "where": "dimension is invented.\n\n**Held items from last round (numbers not in canon — discarded)**\n72 hr, 40 °C, 0.1 %, 24 hr, 72 hr, 40 °C, 0.1 %, 24 hr, 0.25 mm, 0.3 mm — not used.\n\n**Sta"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795896931215,
+      "step": "E",
+      "filed": [
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "72 hr",
+            "40 °C"
+          ],
+          "where": "r L & R. Vesper runs: helium leak-rate on the assembled stack, dielectric withstand after 72 hr water soak at 40 °C, compression-set check after sustained clamp. Data goes to the e"
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "72 hr",
+            "40 °C"
+          ],
+          "where": "r L & R. Vesper runs: helium leak-rate on the assembled stack, dielectric withstand after 72 hr water soak at 40 °C, compression-set check after sustained clamp. Data goes to the e"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795897547740,
+      "step": "E",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [],
+      "dark": [],
+      "advanced": true
+    },
+    {
+      "at": 1795898230863,
+      "step": "F",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [],
+      "dark": [],
+      "advanced": true
+    },
+    {
+      "at": 1795898877249,
+      "step": "G",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill"
+      ],
+      "held": [
+        {
+          "name": "Forge",
+          "numbers": [
+            "12 mm",
+            "I cut"
+          ],
+          "where": "try.\n\n**Next physical move (Forge)**\n\n**Cut the two Drawing 001 pocket blanks** (6061-T6, 12 mm plate, vacuum fixture, 3-axis mill). One ships to Vesper for G1 routing coupon. One "
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "24 hrs",
+            "24 hr"
+          ],
+          "where": "bmerge **barrier coupon** (from G3/G8) at 1 m depth, pressurize to working pressure, hold 24 hrs, measure leak rate and capacitive drift. |\n| WG6 | **K acceptance fixture readiness"
         }
       ],
       "dark": [],

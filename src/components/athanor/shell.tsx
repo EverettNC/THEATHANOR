@@ -23,6 +23,7 @@ import {
   Sparkles,
   Swords,
   Users,
+  ListChecks,
   X,
   type LucideIcon, HeartPulse } from "lucide-react";
 import { useState } from "react";
@@ -40,6 +41,7 @@ const PRIMARY = [
 
 /** Robotics first. Intelligence Fleet sits at the bottom of the Intelligence rack. */
 const ROBOTICS = [
+  { to: "/results", label: "Test results", icon: ListChecks },
   { to: "/robotics", label: "Robotics overview", icon: Bot },
   { to: "/sheath", label: "The Sheath", icon: Shield },
   { to: "/stardust", label: "Stardust", icon: Sparkles },

@@ -1,6 +1,11 @@
 {
   "checkedAt": {
-    "sheath-p1": 1795895654692
+    "sheath-p1": 1795895654692,
+    "sheath-p2": 1795896293838,
+    "sheath-p3": 1795896918168,
+    "sheath-p4": 1795897554153,
+    "sys-vascular-arm": 1795898163267,
+    "sys-fm-failclosed": 1795898840003
   },
   "rounds": [
     {
@@ -20,6 +25,169 @@
             "1310 nm"
           ],
           "where": " bench fixture: two A1-flare-radius PMMA bundles (16 mm path) with COTS VCSEL/PD pairs at 850 nm (down) and 1310 nm (up), run mutual-auth frame exchange at target rate while inject"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795896293838,
+      "product": "sheath-p2",
+      "label": "Sheath P2 · sensory",
+      "percent": 78,
+      "filed": [],
+      "held": [
+        {
+          "name": "Sophia Park",
+          "numbers": [
+            "50 mm",
+            "16.5 mm"
+          ],
+          "where": "longside PVDF filaments and Litz coils in the flare.\n\n**One move that proves it:** Cast a 50 mm × 50 mm × 16.5 mm coupon: matrix silicone + PMMA sheet + PVDF filaments at productio"
+        },
+        {
+          "name": "Mara Chen",
+          "numbers": [
+            "50 mm",
+            "1310 nm"
+          ],
+          "where": "rst article).\n\n**One move that proves it**  \nRun a **first-article co-extrusion coupon**: 50 mm hybrid filament → cast in locked Shore A 40–55 silicone → measure (a) optical insert"
+        },
+        {
+          "name": "Rina Okonkwo",
+          "numbers": [
+            "250 µm",
+            "80 °C",
+            "0.5 N",
+            "300 mm",
+            "50 mm"
+          ],
+          "where": "it to hold:**  \n1. A co-extruded PMMA/PVDF ribbon exists at the required filament gauge (≤250 µm each channel) with optical attenuation <0.5 dB/cm and PVDF d33 ≥20 pC/N after co-ex"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795896918168,
+      "product": "sheath-p3",
+      "label": "Sheath P3 · Litz / power",
+      "percent": 80,
+      "filed": [],
+      "held": [
+        {
+          "name": "Mara Chen",
+          "numbers": [
+            "3 dB"
+          ],
+          "where": "e.\n\nMust be true: The PMMA bundle has one spare filament (or one can be allocated) with < 3 dB excess loss over the 4.5 in flare path at the chosen LED wavelength. The core photodi"
+        },
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "1.5–2 mm",
+            "5 %"
+          ],
+          "where": "tain the 4.5 in flare depth and the +3 in sternum drop. Thicken the flare wall locally by 1.5–2 mm in the mold — same platinum-cure pour, one durometer, one cure cycle.\n\n**Why it r"
+        },
+        {
+          "name": "Rina Okonkwo",
+          "numbers": [
+            "80 °C"
+          ],
+          "where": " be true for it to hold:**  \n1. Litz insulation withstands platinum-cure cure exotherm (≤ 80 °C typical for Ecoflex/Dragon Skin class) without cracking or outgassing.  \n2. Coil geo"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795897554153,
+      "product": "sheath-p4",
+      "label": "Sheath P4 · field interface",
+      "percent": 80,
+      "filed": [
+        "Mara Chen",
+        "Kai Nakamura"
+      ],
+      "held": [
+        {
+          "name": "Rina Okonkwo",
+          "numbers": [
+            "5%"
+          ],
+          "where": "t the coil radius, pre- and post- 500 cervical-flex cycles.  \n- Coil inductance/Q shift < 5% vs. free-air wound reference.  \n- Zero delamination at the Shore-grade interface under "
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795898163267,
+      "product": "sys-vascular-arm",
+      "label": "Vascular-isolate arm zone",
+      "percent": 66,
+      "filed": [
+        "Leo Brandt"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "5 %",
+            "3 %",
+            "2 %",
+            "1 kHz",
+            "170 MHz",
+            "2 ms"
+          ],
+          "where": "e true for it to hold**  \n1. Compressor motor current + encoder resolution must resolve ≤ 5 % stiffness change in the plastic arm structure (simulation says yes, bench not run).  \n"
+        },
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "150–300 kPa",
+            "80%",
+            "50%",
+            "15%",
+            "70 °C",
+            "22 h",
+            "1.2 MPa",
+            "2 mm"
+          ],
+          "where": "uts 3–4 BOM lines (braid, bladder, adhesive, clamp), removes delamination failure mode at 150–300 kPa cycling, and gives a single Shore band to qualify for cut/hold vascular defaul"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795898840003,
+      "product": "sys-fm-failclosed",
+      "label": "FM-drop fail-closed muscle",
+      "percent": 71,
+      "filed": [],
+      "held": [
+        {
+          "name": "Leo Brandt",
+          "numbers": [
+            "40 %",
+            "6 bar",
+            "40 °C"
+          ],
+          "where": "s compressor, motor driver, pressure sensor, and their wiring; cuts bill-of-materials by ~40 % and eliminates the only rigid, vibration-generating component on the sheath.\n\nWhy it "
+        },
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "40%",
+            "30 s",
+            "15%"
+          ],
+          "where": "t once at build, not tuned in software.\n\n**One move that proves it:** Bench test: command 40% pressure, pull FM signal, measure pressure decay and output force for 30 s. If force s"
+        },
+        {
+          "name": "Rina Okonkwo",
+          "numbers": [
+            "40 %",
+            "4–5 bar"
+          ],
+          "where": "dump. Cuts part count by 2, removes two fittings and two leak paths, drops assembly time ~40 %, and keeps the fail-closed HOLD state when power is lost — exactly the default the re"
         }
       ],
       "dark": []

@@ -25,6 +25,7 @@ import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as PapersRouteImport } from './routes/papers'
 import { Route as PulseRouteImport } from './routes/pulse'
 import { Route as ResearchRouteImport } from './routes/research'
+import { Route as ResultsRouteImport } from './routes/results'
 import { Route as RoboticsRouteImport } from './routes/robotics'
 import { Route as SaddleRouteImport } from './routes/saddle'
 import { Route as SheathRouteImport } from './routes/sheath'
@@ -34,6 +35,7 @@ import { Route as TrailRouteImport } from './routes/trail'
 import { Route as TrainRouteImport } from './routes/train'
 import { Route as VoicesRouteImport } from './routes/voices'
 import { Route as WithoutRegretRouteImport } from './routes/without-regret'
+import { Route as ApiResultsRouteImport } from './routes/api/results'
 import { Route as ApiWatchRouteImport } from './routes/api/watch'
 import { Route as IntelligenceSpecialtyRouteImport } from './routes/intelligence.$specialty'
 import { Route as ApiArenaSplatRouteImport } from './routes/api/arena/$'
@@ -124,6 +126,11 @@ const ResearchRoute = ResearchRouteImport.update({
   path: '/research',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResultsRoute = ResultsRouteImport.update({
+  id: '/results',
+  path: '/results',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoboticsRoute = RoboticsRouteImport.update({
   id: '/robotics',
   path: '/robotics',
@@ -167,6 +174,11 @@ const VoicesRoute = VoicesRouteImport.update({
 const WithoutRegretRoute = WithoutRegretRouteImport.update({
   id: '/without-regret',
   path: '/without-regret',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiResultsRoute = ApiResultsRouteImport.update({
+  id: '/api/results',
+  path: '/api/results',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiWatchRoute = ApiWatchRouteImport.update({
@@ -233,6 +245,7 @@ export interface FileRoutesByFullPath {
   '/papers': typeof PapersRoute
   '/pulse': typeof PulseRoute
   '/research': typeof ResearchRoute
+  '/results': typeof ResultsRoute
   '/robotics': typeof RoboticsRoute
   '/saddle': typeof SaddleRoute
   '/sheath': typeof SheathRoute
@@ -242,6 +255,7 @@ export interface FileRoutesByFullPath {
   '/train': typeof TrainRoute
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
+  '/api/results': typeof ApiResultsRoute
   '/api/watch': typeof ApiWatchRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
   '/api/arena/$': typeof ApiArenaSplatRoute
@@ -269,6 +283,7 @@ export interface FileRoutesByTo {
   '/papers': typeof PapersRoute
   '/pulse': typeof PulseRoute
   '/research': typeof ResearchRoute
+  '/results': typeof ResultsRoute
   '/robotics': typeof RoboticsRoute
   '/saddle': typeof SaddleRoute
   '/sheath': typeof SheathRoute
@@ -278,6 +293,7 @@ export interface FileRoutesByTo {
   '/train': typeof TrainRoute
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
+  '/api/results': typeof ApiResultsRoute
   '/api/watch': typeof ApiWatchRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
   '/api/arena/$': typeof ApiArenaSplatRoute
@@ -306,6 +322,7 @@ export interface FileRoutesById {
   '/papers': typeof PapersRoute
   '/pulse': typeof PulseRoute
   '/research': typeof ResearchRoute
+  '/results': typeof ResultsRoute
   '/robotics': typeof RoboticsRoute
   '/saddle': typeof SaddleRoute
   '/sheath': typeof SheathRoute
@@ -315,6 +332,7 @@ export interface FileRoutesById {
   '/train': typeof TrainRoute
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
+  '/api/results': typeof ApiResultsRoute
   '/api/watch': typeof ApiWatchRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
   '/api/arena/$': typeof ApiArenaSplatRoute
@@ -344,6 +362,7 @@ export interface FileRouteTypes {
     | '/papers'
     | '/pulse'
     | '/research'
+    | '/results'
     | '/robotics'
     | '/saddle'
     | '/sheath'
@@ -353,6 +372,7 @@ export interface FileRouteTypes {
     | '/train'
     | '/voices'
     | '/without-regret'
+    | '/api/results'
     | '/api/watch'
     | '/intelligence/$specialty'
     | '/api/arena/$'
@@ -380,6 +400,7 @@ export interface FileRouteTypes {
     | '/papers'
     | '/pulse'
     | '/research'
+    | '/results'
     | '/robotics'
     | '/saddle'
     | '/sheath'
@@ -389,6 +410,7 @@ export interface FileRouteTypes {
     | '/train'
     | '/voices'
     | '/without-regret'
+    | '/api/results'
     | '/api/watch'
     | '/intelligence/$specialty'
     | '/api/arena/$'
@@ -416,6 +438,7 @@ export interface FileRouteTypes {
     | '/papers'
     | '/pulse'
     | '/research'
+    | '/results'
     | '/robotics'
     | '/saddle'
     | '/sheath'
@@ -425,6 +448,7 @@ export interface FileRouteTypes {
     | '/train'
     | '/voices'
     | '/without-regret'
+    | '/api/results'
     | '/api/watch'
     | '/intelligence/$specialty'
     | '/api/arena/$'
@@ -453,6 +477,7 @@ export interface RootRouteChildren {
   PapersRoute: typeof PapersRoute
   PulseRoute: typeof PulseRoute
   ResearchRoute: typeof ResearchRoute
+  ResultsRoute: typeof ResultsRoute
   RoboticsRoute: typeof RoboticsRoute
   SaddleRoute: typeof SaddleRoute
   SheathRoute: typeof SheathRoute
@@ -462,6 +487,7 @@ export interface RootRouteChildren {
   TrainRoute: typeof TrainRoute
   VoicesRoute: typeof VoicesRoute
   WithoutRegretRoute: typeof WithoutRegretRoute
+  ApiResultsRoute: typeof ApiResultsRoute
   ApiWatchRoute: typeof ApiWatchRoute
   ApiArenaSplatRoute: typeof ApiArenaSplatRoute
   ApiPulseSplatRoute: typeof ApiPulseSplatRoute
@@ -585,6 +611,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResearchRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/results': {
+      id: '/results'
+      path: '/results'
+      fullPath: '/results'
+      preLoaderRoute: typeof ResultsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/robotics': {
       id: '/robotics'
       path: '/robotics'
@@ -646,6 +679,13 @@ declare module '@tanstack/react-router' {
       path: '/without-regret'
       fullPath: '/without-regret'
       preLoaderRoute: typeof WithoutRegretRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/results': {
+      id: '/api/results'
+      path: '/api/results'
+      fullPath: '/api/results'
+      preLoaderRoute: typeof ApiResultsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/watch': {
@@ -755,6 +795,7 @@ const rootRouteChildren: RootRouteChildren = {
   PapersRoute: PapersRoute,
   PulseRoute: PulseRoute,
   ResearchRoute: ResearchRoute,
+  ResultsRoute: ResultsRoute,
   RoboticsRoute: RoboticsRoute,
   SaddleRoute: SaddleRoute,
   SheathRoute: SheathRoute,
@@ -764,6 +805,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrainRoute: TrainRoute,
   VoicesRoute: VoicesRoute,
   WithoutRegretRoute: WithoutRegretRoute,
+  ApiResultsRoute: ApiResultsRoute,
   ApiWatchRoute: ApiWatchRoute,
   ApiArenaSplatRoute: ApiArenaSplatRoute,
   ApiPulseSplatRoute: ApiPulseSplatRoute,
