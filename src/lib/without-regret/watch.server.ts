@@ -105,7 +105,7 @@ function fileTurns(v: OfficeVault, title: string, query: string, turns: OfficeTu
   return {
     ...v,
     sessions: [brief, ...v.sessions].slice(0, 40),
-    notebook: [...notes, ...v.notebook].slice(0, 80),
+    notebook: [...notes, ...v.notebook].slice(0, 200),
     activeSessionId: sid,
     updatedAt: now,
   };

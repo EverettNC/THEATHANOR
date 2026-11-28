@@ -1,7 +1,7 @@
 {
   "holder": "Vesper",
   "watch": "Warden",
-  "step": "D",
+  "step": "E",
   "done": [
     {
       "step": "B",
@@ -11,6 +11,11 @@
     {
       "step": "C",
       "at": 1795892349510,
+      "by": "all five, live, lock law clean"
+    },
+    {
+      "step": "D",
+      "at": 1795895040973,
       "by": "all five, live, lock law clean"
     }
   ],
@@ -216,6 +221,60 @@
             "40°C"
           ],
           "where": "perature. Braid OD `D_m` change vs. temperature not measured. | Heat first poured pair to 40°C. Measure `D_m` vs. `T`. Record `ΔD_m/ΔT`. |\n| 8 | **Parylene C abrasion life at braid"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795895040973,
+      "step": "D",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [],
+      "dark": [],
+      "advanced": true
+    },
+    {
+      "at": 1795895676185,
+      "step": "E",
+      "filed": [
+        "Canon",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "72 hr",
+            "40 °C",
+            "0.1 %",
+            "24 hr"
+          ],
+          "where": "time, temperature, surfactant, or dry-out cycle defined. | **Define a soak coupon test**: 72 hr in 40 °C water + 0.1 % surfactant, then 24 hr dry, then leak check. Repeat 10×. Reco"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "72 hr",
+            "40 °C",
+            "0.1 %",
+            "24 hr"
+          ],
+          "where": "time, temperature, surfactant, or dry-out cycle defined. | **Define a soak coupon test**: 72 hr in 40 °C water + 0.1 % surfactant, then 24 hr dry, then leak check. Repeat 10×. Reco"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "0.25 mm",
+            "0.3 mm"
+          ],
+          "where": "blank, BC_bolt, W_flange, n_bolts, Ø_bolt). Cut 3 blanks from candidate shim stock (e.g., 0.25 mm 301 SS, 0.3 mm BeCu). Measure spring rate vs. thickness. Pick one. |\n| 4 | **McKib"
         }
       ],
       "dark": [],

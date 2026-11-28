@@ -1,0 +1,28 @@
+{
+  "checkedAt": {
+    "sheath-p1": 1795895654692
+  },
+  "rounds": [
+    {
+      "at": 1795895654692,
+      "product": "sheath-p1",
+      "label": "Sheath P1 · barrier",
+      "percent": 81,
+      "filed": [
+        "Rina Okonkwo",
+        "Leo Brandt"
+      ],
+      "held": [
+        {
+          "name": "Mara Chen",
+          "numbers": [
+            "850 nm",
+            "1310 nm"
+          ],
+          "where": " bench fixture: two A1-flare-radius PMMA bundles (16 mm path) with COTS VCSEL/PD pairs at 850 nm (down) and 1310 nm (up), run mutual-auth frame exchange at target rate while inject"
+        }
+      ],
+      "dark": []
+    }
+  ]
+}

@@ -12,6 +12,7 @@ type WatchView = {
   step: string;
   stepName: string | null;
   rounds: { at: number; step: string; filed: string[]; held: { name: string }[]; dark: string[]; advanced: boolean }[];
+  crew?: { rounds: { at: number; label: string; percent: number; filed: string[]; held: { name: string }[]; dark: string[] }[] };
 };
 
 function clock(at: number) {
@@ -26,7 +27,14 @@ function watchLine(w: WatchView): string {
   const parts = [`${last.filed.length} of 5 filed`];
   if (last.held.length) parts.push(`held: ${last.held.map((h) => h.name).join(", ")}`);
   if (last.dark.length) parts.push(`dark, not working: ${last.dark.join(", ")}`);
-  return `${head} · last round ${clock(last.at)} on ${last.step}: ${parts.join(" · ")}`;
+  const floor = `${head} · last round ${clock(last.at)} on ${last.step}: ${parts.join(" · ")}`;
+  // Mara's eight, on the same server clock: which product, who filed an improvement.
+  const c = w.crew?.rounds.at(-1);
+  if (!c) return `${floor} · crew: no round yet`;
+  const cp = [`filed: ${c.filed.join(", ") || "none"}`];
+  if (c.held.length) cp.push(`held: ${c.held.map((h) => h.name).join(", ")}`);
+  if (c.dark.length) cp.push(`dark: ${c.dark.join(", ")}`);
+  return `${floor} · crew ${clock(c.at)} on ${c.label} (fit ${c.percent}%): ${cp.join(" · ")}`;
 }
 
 export function CrewDuty() {
