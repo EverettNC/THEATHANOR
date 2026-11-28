@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { callModel } from "@/lib/research/call-model.server";
+import type { ConductorOverride } from "@/lib/conductor/types";
 import { OFFICE_TEAM, type OfficeMember } from "./office-team";
 
 export type OfficeTurn = {
@@ -13,34 +14,59 @@ const REST = OFFICE_TEAM.filter((m) => m.id !== "vesper");
 
 const LOCK_LAW = [
   "Lock law: Coupon is not K. Click is not K. Bench is not the number. Empirical 0. K empty.",
-  "Do not invent Hz, bar, L/min, Nm, cycle life, MPNs, or serial numbers.",
+  "Do not invent Hz, bar, L/min, Nm, cycle life, tolerances, thread classes, material grades, MPNs, or serial numbers.",
   "If you do not know the next test, do not invent one. File: no job named, not working.",
   "Do not pick leftover vault products. Do not run a canned Fit 0% office-gate to look busy.",
   "A result only counts if Everett, through Vesper, named the job.",
   "Dark line is offline. Do not mark working. Do not substitute OFFICE_TRIO.",
 ].join("\n");
 
+/**
+ * The office reads the canon it is asked to work, not a summary of it.
+ * Without this every member asks Everett what the canon already says.
+ * Fails loud if the canon file is missing: a job against canon nobody can read is not a job.
+ */
+async function canonFor(query: string): Promise<string[]> {
+  if (!/QEJC/i.test(query)) return [];
+  const fs = await import("node:fs/promises");
+  const path = await import("node:path");
+  const file = path.join(process.cwd(), "docs/without-regret/QEJC-01_CANON_REWRITE.md");
+  const text = await fs.readFile(file, "utf8");
+  return [
+    "QEJC-01 canon on file. Everett's own words. The only source for this job. Quote it; do not add to it:",
+    text,
+    "Drawing 001 is not on this desk as an image. Work from what the canon says about it. Where the canon is silent, say it is silent and file the gap. Do not fill it.",
+  ];
+}
+
 function offlineLine(m: OfficeMember, query: string) {
   return `${m.name} (${m.callsign}) — live line is dark. Standing post: ${m.job}\n\nHeard: “${query.slice(0, 240)}”\nI cannot file a live brief until the line is up. I am still on this desk. Do not mark me working until I write for real.`;
 }
 
-function namedQuery(input: { query: string }) {
+function namedQuery(input: { query: string; conductor?: ConductorOverride | null }) {
   if (!input || typeof input.query !== "string" || !input.query.trim()) {
     throw new Error("Say what you need.");
   }
-  return { query: input.query.trim().slice(0, 4000) };
+  return { query: input.query.trim().slice(0, 4000), conductor: input.conductor ?? null };
 }
 
-async function oneTurn(member: OfficeMember, query: string, extra: string[]): Promise<OfficeTurn> {
+async function oneTurn(
+  member: OfficeMember,
+  query: string,
+  extra: string[],
+  conductor: ConductorOverride | null = null,
+): Promise<OfficeTurn> {
+  const canon = await canonFor(query);
   const system = [
     member.standingOrders,
     "Desk: Without Regret. Owner: Everett. Private team. No public product voice.",
     `Job on the door: ${member.job}`,
     ...extra,
+    ...canon,
     "Answer in your own voice. Short. No markdown theater. No emoji.",
     LOCK_LAW,
   ].join("\n");
-  const live = await callModel(system, query);
+  const live = await callModel(system, query, conductor);
   const text = live?.content?.trim();
   return {
     memberId: member.id,
@@ -60,7 +86,7 @@ export const talkToVesper = createServerFn({ method: "POST" })
       "Name the test job in plain words. Restate the job in your own words before anyone else files.",
       "If you are unclear, ask Everett one question. Do not guess.",
       "Do not pick leftover vault products. Do not invent a test to look busy.",
-    ]);
+    ], data.conductor);
     return { turn };
   });
 
@@ -73,7 +99,7 @@ export const runOfficeRest = createServerFn({ method: "POST" })
       "Do not pick leftover vault products. Do not run a canned Fit 0% office-gate.",
       "Stay in your lane. Do not speak for the others.",
     ];
-    const turns = await Promise.all(REST.map((m) => oneTurn(m, data.query, extra)));
+    const turns = await Promise.all(REST.map((m) => oneTurn(m, data.query, extra, data.conductor)));
     return { turns };
   });
 
@@ -86,7 +112,7 @@ export const runOfficeTeam = createServerFn({ method: "POST" })
     ];
     const turns: OfficeTurn[] = [];
     for (const member of OFFICE_TEAM) {
-      turns.push(await oneTurn(member, data.query, extra));
+      turns.push(await oneTurn(member, data.query, extra, data.conductor));
     }
     return { turns };
   });

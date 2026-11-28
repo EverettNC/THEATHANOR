@@ -17,7 +17,11 @@ import { PROVIDER_SLOT_IDS } from "./types.ts";
 
 export type DropSlotId = (typeof PROVIDER_SLOT_IDS)[number];
 
-const held = new Map<DropSlotId, string>();
+// Held on the process, not the module: a code reload in the running Athanor must not
+// drop Everett's key. Still memory only; when the process stops, it is gone.
+const HOLD = Symbol.for("athanor.conductor.key-drop");
+const g = globalThis as typeof globalThis & { [HOLD]?: Map<DropSlotId, string> };
+const held: Map<DropSlotId, string> = g[HOLD] ?? (g[HOLD] = new Map<DropSlotId, string>());
 
 export function isDropSlot(id: unknown): id is DropSlotId {
   return typeof id === "string" && (PROVIDER_SLOT_IDS as readonly string[]).includes(id);
