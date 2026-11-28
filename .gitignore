@@ -77,3 +77,4 @@ arena/rounds/
 
 # Arena work ledgers (beings doing real tasks)
 arena/work/
+.watch.log

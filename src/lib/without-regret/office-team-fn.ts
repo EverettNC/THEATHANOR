@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { callModel } from "@/lib/research/call-model.server";
 import type { ConductorOverride } from "@/lib/conductor/types";
 import { OFFICE_TEAM, type OfficeMember } from "./office-team";
-import { inventedQuantities } from "./office-lock";
+import { inventedQuantities, physicalClaims } from "./office-lock";
 
 export type OfficeTurn = {
   memberId: string;
@@ -13,7 +13,7 @@ export type OfficeTurn = {
   held?: string[];
 };
 
-const REST = OFFICE_TEAM.filter((m) => m.id !== "vesper");
+export const REST = OFFICE_TEAM.filter((m) => m.id !== "vesper");
 
 const LOCK_LAW = [
   "Lock law: Coupon is not K. Click is not K. Bench is not the number. Empirical 0. K empty.",
@@ -22,6 +22,8 @@ const LOCK_LAW = [
   "Do not pick leftover vault products. Do not run a canned Fit 0% office-gate to look busy.",
   "A result only counts if Everett, through Vesper, named the job.",
   "Dark line is offline. Do not mark working. Do not substitute OFFICE_TRIO.",
+  "Nothing physical has been made yet. Do not say a coupon was cut, poured, drilled, measured or witnessed, and do not count coupons up from zero. Plans are written as plans: what will be done, by whom, and what it needs.",
+  "Drawing 001 is Everett's first plate (2026-08-18): the Stardust Micro-Node Matrix limb and torso cross-section. It is a schematic, not to scale, with no dimensions on it. Nobody can read a size off it. Write every dimension as a named variable (for example pocket width W_p), set at the bench when the first article is cut and recorded as built. No number with a unit unless it is quoted from the structure on file.",
 ].join("\n");
 
 /**
@@ -67,7 +69,7 @@ function namedQuery(input: { query: string; conductor?: ConductorOverride | null
   return { query: input.query.trim().slice(0, 4000), conductor: input.conductor ?? null };
 }
 
-async function oneTurn(
+export async function oneTurn(
   member: OfficeMember,
   query: string,
   extra: string[],
@@ -85,7 +87,9 @@ async function oneTurn(
   ].join("\n");
   const live = await callModel(system, query, conductor);
   const text = live?.content?.trim();
-  const held = text && canon.length ? inventedQuantities(text, canon.join("\n")) : [];
+  const held = text && canon.length
+    ? [...inventedQuantities(text, canon.join("\n")), ...physicalClaims(text)]
+    : [];
   return {
     memberId: member.id,
     memberName: member.name,
@@ -95,30 +99,33 @@ async function oneTurn(
   };
 }
 
+export const VESPER_EXTRA = [
+  "Everett is talking to you. You are the only person he is talking to.",
+  "Name the test job in plain words. Restate the job in your own words before anyone else files.",
+  "If you are unclear, ask Everett one question. Do not guess.",
+  "Do not pick leftover vault products. Do not invent a test to look busy.",
+];
+
+export const REST_EXTRA = [
+  "Vesper named this job. Everett named it through Vesper. Test this job. Not leftover vault junk.",
+  "If the job is not named, file: no job named, not working. Do not invent a test.",
+  "Do not pick leftover vault products. Do not run a canned Fit 0% office-gate.",
+  "Stay in your lane. Do not speak for the others.",
+];
+
 export const talkToVesper = createServerFn({ method: "POST" })
   .validator(namedQuery)
   .handler(async ({ data }): Promise<{ turn: OfficeTurn }> => {
     const vesper = OFFICE_TEAM.find((m) => m.id === "vesper");
     if (!vesper) throw new Error("Vesper is not on this desk.");
-    const turn = await oneTurn(vesper, data.query, [
-      "Everett is talking to you. You are the only person he is talking to.",
-      "Name the test job in plain words. Restate the job in your own words before anyone else files.",
-      "If you are unclear, ask Everett one question. Do not guess.",
-      "Do not pick leftover vault products. Do not invent a test to look busy.",
-    ], data.conductor);
+    const turn = await oneTurn(vesper, data.query, VESPER_EXTRA, data.conductor);
     return { turn };
   });
 
 export const runOfficeRest = createServerFn({ method: "POST" })
   .validator(namedQuery)
   .handler(async ({ data }): Promise<{ turns: OfficeTurn[] }> => {
-    const extra = [
-      "Vesper named this job. Everett named it through Vesper. Test this job. Not leftover vault junk.",
-      "If the job is not named, file: no job named, not working. Do not invent a test.",
-      "Do not pick leftover vault products. Do not run a canned Fit 0% office-gate.",
-      "Stay in your lane. Do not speak for the others.",
-    ];
-    const turns = await Promise.all(REST.map((m) => oneTurn(m, data.query, extra, data.conductor)));
+    const turns = await Promise.all(REST.map((m) => oneTurn(m, data.query, REST_EXTRA, data.conductor)));
     return { turns };
   });
 

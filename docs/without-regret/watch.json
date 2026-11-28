@@ -1,0 +1,204 @@
+{
+  "holder": "Vesper",
+  "watch": "Warden",
+  "step": "D",
+  "done": [
+    {
+      "step": "B",
+      "at": 1795891800000,
+      "by": "Drawing 001 + canon rewrite (ruled 2026-11-28)"
+    },
+    {
+      "step": "C",
+      "at": 1795892349510,
+      "by": "all five, live, lock law clean"
+    }
+  ],
+  "rounds": [
+    {
+      "at": 1795891923548,
+      "step": "C",
+      "filed": [],
+      "held": [
+        {
+          "name": "Canon",
+          "numbers": [
+            "Coupons made: 0 → 1 (pulled after filing: no coupon was made)"
+          ]
+        },
+        {
+          "name": "Vesper",
+          "numbers": [
+            "0.3 mm"
+          ]
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "0.3 mm"
+          ]
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "0.3 mm"
+          ]
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "0.3 mm"
+          ]
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795892024728,
+      "step": "C",
+      "filed": [],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "1.6 µm",
+            "0.1 mm"
+          ]
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "180°",
+            "1.6 µm",
+            "0.1 mm"
+          ]
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "0.1 mm",
+            "1.6 µm"
+          ]
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "120 × 90 × 45 mm",
+            "55 mm",
+            "18 × 12 mm",
+            "60 × 40 mm",
+            "90°",
+            "28 mm",
+            "17 mm",
+            "45 mm",
+            "6 mm",
+            "10 mm",
+            "18 × 2 mm",
+            "22 mm",
+            "36 mm",
+            "0.1 mm",
+            "1.6 µm",
+            "32 mm",
+            "55 × 6 mm",
+            "38 × 2 mm",
+            "12 × 22 mm"
+          ]
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "4 mm",
+            "1.6 µm",
+            "0.1 mm"
+          ]
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795892161572,
+      "step": "C",
+      "filed": [
+        "Quill",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "first coupon is cut"
+          ]
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "We cut"
+          ]
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "first metal cut"
+          ]
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795892283657,
+      "step": "C",
+      "filed": [
+        "Quill"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "First coupon cut"
+          ],
+          "where": "\n---\n\n### Status for this step:\n\n- **Draft:** Blocked on Drawing 001 variable values.\n- **First coupon cut:** Not started. Empirical coupons = 0.\n- **Gate 2 (Mechanical):** Conditi"
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "First metal cut"
+          ],
+          "where": "t**  \n**Status:** BLOCKED on Drawing 001 variable values.  \n**Empirical coupons:** 0.  \n**First metal cut:** Not started.\n\n**Gaps recorded (10):** Drawing 001 absent; Mount/load pa"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "First metal cut"
+          ],
+          "where": " absent** — all pocket/seat/valve/port/mount/datum variables unvalued | §3, §5, Spine C | First metal cut (Step C → J) |\n| 2 | **Mounting flange / reaction pads** — `W_mount, H_mou"
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "First coupon cut"
+          ],
+          "where": "\n---\n\n### Status for this step:\n\n- **Draft:** Blocked on Drawing 001 variable values.\n- **First coupon cut:** Not started. Empirical coupons = 0.\n- **Gate 2 (Mechanical):** Conditi"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795892349510,
+      "step": "C",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [],
+      "dark": [],
+      "advanced": true
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { inventedQuantities } from "./office-lock.ts";
+import { inventedQuantities, physicalClaims } from "./office-lock.ts";
 
 // Lines quoted from the QEJC-01 canon rewrite (Everett, 2026-11-28).
 const CANON = [
@@ -44,4 +44,28 @@ describe("Without Regret lock law on the desk", () => {
     const brief = "Spine step F. Gate 6. Clock: 2026-11-28 08:55 ET. Two coupons.";
     assert.deepEqual(inventedQuantities(brief, CANON), []);
   });
+});
+
+it("a talk-only brief that claims a coupon was made is held", () => {
+  const brief = "Step C filed. Forge owns the cut. Coupons made: 0 → 1 (this step). K still empty.";
+  assert.deepEqual(physicalClaims(brief), ["Coupons made: 0 → 1"]);
+});
+
+it("a plan written as a plan is not held", () => {
+  const brief = "Forge will cut the pocket when Drawing 001 is read. Coupons made: 0. Canon will witness the first click.";
+  assert.deepEqual(physicalClaims(brief), []);
+});
+
+it("a claim inside a condition is not held", () => {
+  const brief = "K stays empty until the first coupon is cut. Forge holds the stock before first metal cut.";
+  assert.deepEqual(physicalClaims(brief), []);
+});
+
+it("a status label is not a claim", () => {
+  const brief = "- **First coupon cut:** Not started. Empirical coupons = 0.\n**First metal cut:** Not started.";
+  assert.deepEqual(physicalClaims(brief), []);
+});
+
+it("saying the first coupon was cut is held", () => {
+  assert.deepEqual(physicalClaims("The first coupon was cut this morning."), ["first coupon was cut"]);
 });

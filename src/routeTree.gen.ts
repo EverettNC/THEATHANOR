@@ -34,6 +34,7 @@ import { Route as TrailRouteImport } from './routes/trail'
 import { Route as TrainRouteImport } from './routes/train'
 import { Route as VoicesRouteImport } from './routes/voices'
 import { Route as WithoutRegretRouteImport } from './routes/without-regret'
+import { Route as ApiWatchRouteImport } from './routes/api/watch'
 import { Route as IntelligenceSpecialtyRouteImport } from './routes/intelligence.$specialty'
 import { Route as ApiArenaSplatRouteImport } from './routes/api/arena/$'
 import { Route as ApiPulseSplatRouteImport } from './routes/api/pulse/$'
@@ -168,6 +169,11 @@ const WithoutRegretRoute = WithoutRegretRouteImport.update({
   path: '/without-regret',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiWatchRoute = ApiWatchRouteImport.update({
+  id: '/api/watch',
+  path: '/api/watch',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IntelligenceSpecialtyRoute = IntelligenceSpecialtyRouteImport.update({
   id: '/$specialty',
   path: '/$specialty',
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/train': typeof TrainRoute
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
+  '/api/watch': typeof ApiWatchRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
   '/api/arena/$': typeof ApiArenaSplatRoute
   '/api/pulse/$': typeof ApiPulseSplatRoute
@@ -271,6 +278,7 @@ export interface FileRoutesByTo {
   '/train': typeof TrainRoute
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
+  '/api/watch': typeof ApiWatchRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
   '/api/arena/$': typeof ApiArenaSplatRoute
   '/api/pulse/$': typeof ApiPulseSplatRoute
@@ -307,6 +315,7 @@ export interface FileRoutesById {
   '/train': typeof TrainRoute
   '/voices': typeof VoicesRoute
   '/without-regret': typeof WithoutRegretRoute
+  '/api/watch': typeof ApiWatchRoute
   '/intelligence/$specialty': typeof IntelligenceSpecialtyRoute
   '/api/arena/$': typeof ApiArenaSplatRoute
   '/api/pulse/$': typeof ApiPulseSplatRoute
@@ -344,6 +353,7 @@ export interface FileRouteTypes {
     | '/train'
     | '/voices'
     | '/without-regret'
+    | '/api/watch'
     | '/intelligence/$specialty'
     | '/api/arena/$'
     | '/api/pulse/$'
@@ -379,6 +389,7 @@ export interface FileRouteTypes {
     | '/train'
     | '/voices'
     | '/without-regret'
+    | '/api/watch'
     | '/intelligence/$specialty'
     | '/api/arena/$'
     | '/api/pulse/$'
@@ -414,6 +425,7 @@ export interface FileRouteTypes {
     | '/train'
     | '/voices'
     | '/without-regret'
+    | '/api/watch'
     | '/intelligence/$specialty'
     | '/api/arena/$'
     | '/api/pulse/$'
@@ -450,6 +462,7 @@ export interface RootRouteChildren {
   TrainRoute: typeof TrainRoute
   VoicesRoute: typeof VoicesRoute
   WithoutRegretRoute: typeof WithoutRegretRoute
+  ApiWatchRoute: typeof ApiWatchRoute
   ApiArenaSplatRoute: typeof ApiArenaSplatRoute
   ApiPulseSplatRoute: typeof ApiPulseSplatRoute
   ApiStudioHealthRoute: typeof ApiStudioHealthRoute
@@ -635,6 +648,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WithoutRegretRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/watch': {
+      id: '/api/watch'
+      path: '/api/watch'
+      fullPath: '/api/watch'
+      preLoaderRoute: typeof ApiWatchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/intelligence/$specialty': {
       id: '/intelligence/$specialty'
       path: '/$specialty'
@@ -744,6 +764,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrainRoute: TrainRoute,
   VoicesRoute: VoicesRoute,
   WithoutRegretRoute: WithoutRegretRoute,
+  ApiWatchRoute: ApiWatchRoute,
   ApiArenaSplatRoute: ApiArenaSplatRoute,
   ApiPulseSplatRoute: ApiPulseSplatRoute,
   ApiStudioHealthRoute: ApiStudioHealthRoute,
