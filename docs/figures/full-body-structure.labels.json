@@ -1,0 +1,1058 @@
+{
+ "erase": [
+  [
+   19,
+   140,
+   266,
+   334
+  ],
+  [
+   370,
+   112,
+   465,
+   165
+  ],
+  [
+   774,
+   122,
+   860,
+   157
+  ],
+  [
+   792,
+   226,
+   895,
+   260
+  ],
+  [
+   292,
+   332,
+   425,
+   366
+  ],
+  [
+   824,
+   368,
+   918,
+   403
+  ],
+  [
+   291,
+   450,
+   390,
+   488
+  ],
+  [
+   326,
+   601,
+   420,
+   637
+  ],
+  [
+   784,
+   624,
+   877,
+   661
+  ],
+  [
+   972,
+   64,
+   1160,
+   80
+  ],
+  [
+   972,
+   266,
+   1160,
+   306
+  ],
+  [
+   1576,
+   197,
+   1745,
+   270
+  ],
+  [
+   1576,
+   313,
+   1745,
+   370
+  ],
+  [
+   1576,
+   395,
+   1745,
+   469
+  ],
+  [
+   1576,
+   493,
+   1748,
+   566
+  ],
+  [
+   1576,
+   588,
+   1748,
+   662
+  ],
+  [
+   233,
+   941,
+   356,
+   957
+  ],
+  [
+   440,
+   896,
+   690,
+   956
+  ],
+  [
+   1092,
+   752,
+   1192,
+   770
+  ],
+  [
+   1128,
+   780,
+   1162,
+   912
+  ],
+  [
+   1297,
+   792,
+   1478,
+   843
+  ],
+  [
+   1297,
+   870,
+   1462,
+   904
+  ],
+  [
+   1297,
+   912,
+   1472,
+   966
+  ],
+  [
+   1297,
+   771,
+   1410,
+   784
+  ],
+  [
+   247,
+   851,
+   390,
+   868
+  ],
+  [
+   247,
+   827,
+   390,
+   842
+  ]
+ ],
+ "text": [
+  {
+   "t": "A humanoid-form robotic chassis built",
+   "xy": [
+    21,
+    140.0
+   ],
+   "size": 15,
+   "color": [
+    214,
+    215,
+    216
+   ],
+   "wght": 400,
+   "wdth": 84,
+   "track": 0
+  },
+  {
+   "t": "upon a decentralized matrix of passive",
+   "xy": [
+    21,
+    161.8
+   ],
+   "size": 15,
+   "color": [
+    214,
+    215,
+    216
+   ],
+   "wght": 400,
+   "wdth": 84,
+   "track": 0
+  },
+  {
+   "t": "micro-nodes. No central servo trunk.",
+   "xy": [
+    21,
+    183.6
+   ],
+   "size": 15,
+   "color": [
+    214,
+    215,
+    216
+   ],
+   "wght": 400,
+   "wdth": 84,
+   "track": 0
+  },
+  {
+   "t": "The brain lives in the drop-in Sheath.",
+   "xy": [
+    21,
+    205.4
+   ],
+   "size": 15,
+   "color": [
+    214,
+    215,
+    216
+   ],
+   "wght": 400,
+   "wdth": 84,
+   "track": 0
+  },
+  {
+   "t": "Muscle is QEJC-01 pairs and braided",
+   "xy": [
+    21,
+    227.2
+   ],
+   "size": 15,
+   "color": [
+    214,
+    215,
+    216
+   ],
+   "wght": 400,
+   "wdth": 84,
+   "track": 0
+  },
+  {
+   "t": "McKibben bundles at each joint.",
+   "xy": [
+    21,
+    249.0
+   ],
+   "size": 15,
+   "color": [
+    214,
+    215,
+    216
+   ],
+   "wght": 400,
+   "wdth": 84,
+   "track": 0
+  },
+  {
+   "t": "Stored air and charge do the work.",
+   "xy": [
+    21,
+    270.8
+   ],
+   "size": 15,
+   "color": [
+    214,
+    215,
+    216
+   ],
+   "wght": 400,
+   "wdth": 84,
+   "track": 0
+  },
+  {
+   "t": "Fail-closed: field and light dark, HOLD.",
+   "xy": [
+    21,
+    292.6
+   ],
+   "size": 15,
+   "color": [
+    214,
+    215,
+    216
+   ],
+   "wght": 400,
+   "wdth": 84,
+   "track": 0
+  },
+  {
+   "t": "CRANIAL NODES",
+   "xy": [
+    372,
+    111
+   ],
+   "size": 13,
+   "color": [
+    158,
+    214,
+    220
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "PASSIVE SENSING",
+   "xy": [
+    372,
+    130
+   ],
+   "size": 13,
+   "color": [
+    158,
+    214,
+    220
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "NO SERVO",
+   "xy": [
+    776,
+    122
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "QEJC-01 PAIR",
+   "xy": [
+    776,
+    141
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "NO SERVO",
+   "xy": [
+    794,
+    226
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "McKIBBEN BUNDLES",
+   "xy": [
+    794,
+    245
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "QEJC-01 PAIR",
+   "xy": [
+    294,
+    332
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "+ CAPACITIVE",
+   "xy": [
+    294,
+    351
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "MAGLEV FLYWHEEL",
+   "xy": [
+    826,
+    368
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "PASSIVE LATTICE",
+   "xy": [
+    293,
+    452
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "PASSIVE LATTICE",
+   "xy": [
+    328,
+    601
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "PASSIVE LATTICE",
+   "xy": [
+    786,
+    624
+   ],
+   "size": 13,
+   "color": [
+    227,
+    232,
+    234
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "COMMAND + ACK CARRIER",
+   "xy": [
+    974,
+    63
+   ],
+   "size": 12,
+   "color": [
+    126,
+    190,
+    194
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "BRAIN: DROP-IN SHEATH",
+   "xy": [
+    974,
+    266
+   ],
+   "size": 13,
+   "color": [
+    143,
+    208,
+    214
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "FIELD + LIGHT DARK \u2192 HOLD",
+   "xy": [
+    974,
+    288
+   ],
+   "size": 13,
+   "color": [
+    143,
+    208,
+    214
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "OUTER SKIN",
+   "xy": [
+    1578,
+    197.0
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "SILICONE A20\u2013A30",
+   "xy": [
+    1578,
+    215.6
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "+ PARYLENE C BARRIER",
+   "xy": [
+    1578,
+    234.2
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "PASSIVE TRANSPONDERS",
+   "xy": [
+    1578,
+    315.0
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "WAKE UNDER SHEATH FM",
+   "xy": [
+    1578,
+    333.6
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "CAPACITIVE RESIDUAL",
+   "xy": [
+    1578,
+    395.0
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "THREADS: BASELINE",
+   "xy": [
+    1578,
+    413.6
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "TENSION + VALVE GAIN",
+   "xy": [
+    1578,
+    432.2
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "PNEUMATIC LINES",
+   "xy": [
+    1578,
+    493.0
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "QEJC-01 PAIRS",
+   "xy": [
+    1578,
+    511.6
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "+ ZONE ACCUMULATORS",
+   "xy": [
+    1578,
+    530.2
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "HOLLOW CHASSIS",
+   "xy": [
+    1578,
+    588.0
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "HEAT & FREQUENCY",
+   "xy": [
+    1578,
+    606.6
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "CONDUIT",
+   "xy": [
+    1578,
+    625.2
+   ],
+   "size": 13,
+   "color": [
+    237,
+    238,
+    240
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "NOT TO SCALE",
+   "xy": [
+    235,
+    941
+   ],
+   "size": 12,
+   "color": [
+    205,
+    210,
+    213
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "NODE COUNT: NOT MEASURED",
+   "xy": [
+    443,
+    896.0
+   ],
+   "size": 13,
+   "color": [
+    137,
+    196,
+    202
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "DENSITY: NOT MEASURED",
+   "xy": [
+    443,
+    917.5
+   ],
+   "size": 13,
+   "color": [
+    137,
+    196,
+    202
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "DISTRIBUTION: EVEN / ADAPTIVE",
+   "xy": [
+    443,
+    939.0
+   ],
+   "size": 13,
+   "color": [
+    137,
+    196,
+    202
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "TENSION",
+   "xy": [
+    1094,
+    752
+   ],
+   "size": 12,
+   "color": [
+    151,
+    199,
+    203
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "HIGH",
+   "xy": [
+    1133,
+    782
+   ],
+   "size": 12,
+   "color": [
+    151,
+    199,
+    203
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "LOW",
+   "xy": [
+    1133,
+    897
+   ],
+   "size": 12,
+   "color": [
+    151,
+    199,
+    203
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "NOT MEASURED",
+   "xy": [
+    1094,
+    925
+   ],
+   "size": 11,
+   "color": [
+    151,
+    199,
+    203
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 1
+  },
+  {
+   "t": "No central servo trunk.",
+   "xy": [
+    1299,
+    769
+   ],
+   "size": 13,
+   "color": [
+    202,
+    206,
+    208
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 0
+  },
+  {
+   "t": "FAIL-CLOSED",
+   "xy": [
+    1299,
+    793.0
+   ],
+   "size": 14,
+   "color": [
+    148,
+    212,
+    218
+   ],
+   "wght": 500,
+   "wdth": 86,
+   "track": 0.8
+  },
+  {
+   "t": "Field and light dark \u2192 HOLD.",
+   "xy": [
+    1299,
+    812
+   ],
+   "size": 13,
+   "color": [
+    202,
+    206,
+    208
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 0
+  },
+  {
+   "t": "Zero drop, zero drift.",
+   "xy": [
+    1299,
+    829
+   ],
+   "size": 13,
+   "color": [
+    202,
+    206,
+    208
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 0
+  },
+  {
+   "t": "Crush a zone: its valves seal it.",
+   "xy": [
+    1299,
+    870
+   ],
+   "size": 13,
+   "color": [
+    202,
+    206,
+    208
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 0
+  },
+  {
+   "t": "The rest keeps working.",
+   "xy": [
+    1299,
+    887
+   ],
+   "size": 13,
+   "color": [
+    202,
+    206,
+    208
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 0
+  },
+  {
+   "t": "STORED ENERGY",
+   "xy": [
+    1299,
+    912.0
+   ],
+   "size": 14,
+   "color": [
+    148,
+    212,
+    218
+   ],
+   "wght": 500,
+   "wdth": 86,
+   "track": 0.8
+  },
+  {
+   "t": "Stored air and capacitive",
+   "xy": [
+    1299,
+    931
+   ],
+   "size": 13,
+   "color": [
+    202,
+    206,
+    208
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 0
+  },
+  {
+   "t": "charge do the work.",
+   "xy": [
+    1299,
+    948
+   ],
+   "size": 13,
+   "color": [
+    202,
+    206,
+    208
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 0
+  },
+  {
+   "t": "FM TRANSPONDER",
+   "xy": [
+    249,
+    826.5
+   ],
+   "size": 13,
+   "color": [
+    205,
+    210,
+    213
+   ],
+   "wght": 430,
+   "wdth": 78,
+   "track": 0.6
+  },
+  {
+   "t": "CAPACITIVE THREAD TAP",
+   "xy": [
+    249,
+    851.8
+   ],
+   "size": 13,
+   "color": [
+    205,
+    210,
+    213
+   ],
+   "wght": 430,
+   "wdth": 78,
+   "track": 0.6
+  }
+ ]
+}

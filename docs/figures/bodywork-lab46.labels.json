@@ -1,0 +1,752 @@
+{
+ "erase": [
+  [
+   692,
+   38,
+   1392,
+   62
+  ],
+  [
+   1562,
+   27,
+   1700,
+   76
+  ],
+  [
+   49,
+   236,
+   262,
+   253
+  ],
+  [
+   48,
+   338,
+   246,
+   352
+  ],
+  [
+   48,
+   360,
+   262,
+   424
+  ],
+  [
+   49,
+   478,
+   284,
+   522
+  ],
+  [
+   48,
+   606,
+   294,
+   627
+  ],
+  [
+   48,
+   720,
+   236,
+   764
+  ],
+  [
+   835,
+   374,
+   1026,
+   444
+  ],
+  [
+   1253,
+   157,
+   1512,
+   203
+  ],
+  [
+   1253,
+   329,
+   1480,
+   350
+  ],
+  [
+   1253,
+   583,
+   1410,
+   627
+  ],
+  [
+   1253,
+   723,
+   1395,
+   742
+  ],
+  [
+   41,
+   924,
+   312,
+   941
+  ],
+  [
+   780,
+   841,
+   950,
+   860
+  ],
+  [
+   1003,
+   812,
+   1262,
+   970
+  ],
+  [
+   1352,
+   822,
+   1662,
+   925
+  ],
+  [
+   1485,
+   950,
+   1722,
+   972
+  ],
+  [
+   1291,
+   218,
+   1366,
+   230
+  ],
+  [
+   1291,
+   362,
+   1366,
+   374
+  ],
+  [
+   1291,
+   503,
+   1366,
+   515
+  ],
+  [
+   1291,
+   642,
+   1366,
+   654
+  ],
+  [
+   1291,
+   758,
+   1366,
+   770
+  ]
+ ],
+ "text": [
+  {
+   "t": "PRODUCT LAB #46  \u00b7  LOCKED PATH  \u00b7  EMPIRICAL 0  \u00b7  K EMPTY",
+   "xy": [
+    700,
+    40
+   ],
+   "size": 20,
+   "color": [
+    186,
+    222,
+    220
+   ],
+   "wght": 500,
+   "wdth": 95,
+   "track": 2.2
+  },
+  {
+   "t": "LOCKED PATH",
+   "xy": [
+    1566,
+    30
+   ],
+   "size": 18,
+   "color": [
+    134,
+    225,
+    216
+   ],
+   "wght": 500,
+   "wdth": 95,
+   "track": 2
+  },
+  {
+   "t": "NOT VALIDATED",
+   "xy": [
+    1568,
+    57
+   ],
+   "size": 14,
+   "color": [
+    186,
+    222,
+    220
+   ],
+   "wght": 500,
+   "wdth": 95,
+   "track": 1.6
+  },
+  {
+   "t": "McKIBBEN MUSCLE BUNDLES",
+   "xy": [
+    51,
+    234
+   ],
+   "size": 17,
+   "color": [
+    134,
+    225,
+    216
+   ],
+   "wght": 500,
+   "wdth": 80,
+   "track": 1.1
+  },
+  {
+   "t": "QEJC-01 COMPRESSOR",
+   "xy": [
+    51,
+    336
+   ],
+   "size": 17,
+   "color": [
+    134,
+    225,
+    216
+   ],
+   "wght": 500,
+   "wdth": 80,
+   "track": 1.1
+  },
+  {
+   "t": "PAIRS",
+   "xy": [
+    51,
+    358
+   ],
+   "size": 17,
+   "color": [
+    134,
+    225,
+    216
+   ],
+   "wght": 500,
+   "wdth": 80,
+   "track": 1.1
+  },
+  {
+   "t": "Paired mini-diaphragm, per joint",
+   "xy": [
+    50,
+    382.0
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "Pre-charged zone accumulators",
+   "xy": [
+    50,
+    404.5
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "PWM fail-closed \u00b7 Local pressure loop",
+   "xy": [
+    50,
+    477.0
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "Diamond trigger \u2192 LiNbO\u2083 piezo layer",
+   "xy": [
+    50,
+    499.5
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "Passive sensing \u00b7 wakes under Sheath FM",
+   "xy": [
+    50,
+    605
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 86,
+   "track": 0
+  },
+  {
+   "t": "Baseline tension",
+   "xy": [
+    50,
+    718.0
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "+ valve gain",
+   "xy": [
+    50,
+    740.5
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "Default HOLD when Sheath FM",
+   "xy": [
+    837,
+    373
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "field and light both go dark",
+   "xy": [
+    837,
+    397
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "Zero drop \u00b7 Zero drift",
+   "xy": [
+    837,
+    421
+   ],
+   "size": 16,
+   "color": [
+    227,
+    228,
+    228
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "Platinum-cure silicone A20\u2013A30",
+   "xy": [
+    1255,
+    154
+   ],
+   "size": 19,
+   "color": [
+    144,
+    218,
+    214
+   ],
+   "wght": 400,
+   "wdth": 92,
+   "track": 0.6
+  },
+  {
+   "t": "+ Parylene C under the skin",
+   "xy": [
+    1255,
+    180
+   ],
+   "size": 19,
+   "color": [
+    144,
+    218,
+    214
+   ],
+   "wght": 400,
+   "wdth": 92,
+   "track": 0.6
+  },
+  {
+   "t": "+ PWM fail-closed valves",
+   "xy": [
+    1255,
+    327
+   ],
+   "size": 19,
+   "color": [
+    144,
+    218,
+    214
+   ],
+   "wght": 400,
+   "wdth": 92,
+   "track": 0.6
+  },
+  {
+   "t": "One pocket, one valve, two seats",
+   "xy": [
+    1255,
+    581
+   ],
+   "size": 19,
+   "color": [
+    144,
+    218,
+    214
+   ],
+   "wght": 400,
+   "wdth": 92,
+   "track": 0.6
+  },
+  {
+   "t": "+ zone isolation valves",
+   "xy": [
+    1255,
+    607
+   ],
+   "size": 19,
+   "color": [
+    144,
+    218,
+    214
+   ],
+   "wght": 400,
+   "wdth": 92,
+   "track": 0.6
+  },
+  {
+   "t": "Field + light dark \u2192 HOLD",
+   "xy": [
+    1255,
+    721
+   ],
+   "size": 19,
+   "color": [
+    144,
+    218,
+    214
+   ],
+   "wght": 400,
+   "wdth": 92,
+   "track": 0.6
+  },
+  {
+   "t": "LOCKED",
+   "xy": [
+    1298,
+    215
+   ],
+   "size": 14,
+   "color": [
+    211,
+    167,
+    134
+   ],
+   "wght": 500,
+   "wdth": 95,
+   "track": 2.4
+  },
+  {
+   "t": "LOCKED",
+   "xy": [
+    1298,
+    359
+   ],
+   "size": 14,
+   "color": [
+    211,
+    167,
+    134
+   ],
+   "wght": 500,
+   "wdth": 95,
+   "track": 2.4
+  },
+  {
+   "t": "LOCKED",
+   "xy": [
+    1298,
+    500
+   ],
+   "size": 14,
+   "color": [
+    211,
+    167,
+    134
+   ],
+   "wght": 500,
+   "wdth": 95,
+   "track": 2.4
+  },
+  {
+   "t": "LOCKED",
+   "xy": [
+    1298,
+    639
+   ],
+   "size": 14,
+   "color": [
+    211,
+    167,
+    134
+   ],
+   "wght": 500,
+   "wdth": 95,
+   "track": 2.4
+  },
+  {
+   "t": "LOCKED",
+   "xy": [
+    1298,
+    755
+   ],
+   "size": 14,
+   "color": [
+    211,
+    167,
+    134
+   ],
+   "wght": 500,
+   "wdth": 95,
+   "track": 2.4
+  },
+  {
+   "t": "Field + light dark \u2192 all valves fail closed",
+   "xy": [
+    43,
+    922
+   ],
+   "size": 15,
+   "color": [
+    131,
+    203,
+    197
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "QEJC-01 Compressor Pair",
+   "xy": [
+    782,
+    840
+   ],
+   "size": 14,
+   "color": [
+    135,
+    197,
+    189
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "STATUS",
+   "xy": [
+    1008,
+    813
+   ],
+   "size": 17,
+   "color": [
+    134,
+    225,
+    216
+   ],
+   "wght": 500,
+   "wdth": 92,
+   "track": 2
+  },
+  {
+   "t": "\u2022  Empirical coupons: 0",
+   "xy": [
+    1012,
+    846.0
+   ],
+   "size": 15,
+   "color": [
+    131,
+    203,
+    197
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "\u2022  K: empty",
+   "xy": [
+    1012,
+    871.5
+   ],
+   "size": 15,
+   "color": [
+    131,
+    203,
+    197
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "\u2022  Design locked, not validated",
+   "xy": [
+    1012,
+    897.0
+   ],
+   "size": 15,
+   "color": [
+    131,
+    203,
+    197
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "\u2022  Public share: locked",
+   "xy": [
+    1012,
+    922.5
+   ],
+   "size": 15,
+   "color": [
+    131,
+    203,
+    197
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "\u2022  No central servo trunk",
+   "xy": [
+    1012,
+    948.0
+   ],
+   "size": 15,
+   "color": [
+    131,
+    203,
+    197
+   ],
+   "wght": 400,
+   "wdth": 88,
+   "track": 0
+  },
+  {
+   "t": "NOT YET VALIDATED",
+   "xy": [
+    1395,
+    822
+   ],
+   "size": 22,
+   "color": [
+    134,
+    225,
+    216
+   ],
+   "wght": 500,
+   "wdth": 95,
+   "track": 2.4
+  },
+  {
+   "t": "LOCKED",
+   "xy": [
+    1360,
+    856
+   ],
+   "size": 66,
+   "color": [
+    86,
+    200,
+    195
+   ],
+   "wght": 600,
+   "wdth": 90,
+   "track": 3
+  },
+  {
+   "t": "Product Lab #46  \u00b7  2026-11-28",
+   "xy": [
+    1487,
+    950
+   ],
+   "size": 15,
+   "color": [
+    131,
+    203,
+    197
+   ],
+   "wght": 400,
+   "wdth": 90,
+   "track": 0.4
+  }
+ ]
+}

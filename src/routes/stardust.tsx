@@ -251,10 +251,10 @@ function StardustPage() {
               Micro-node matrix · production
             </h2>
             <p className="mt-1 max-w-3xl text-sm leading-relaxed text-fg-muted">
-              Cross-section law: passive crystalline nodes, Sheath FM field, capacitive
-              copper residual, pneumatic valves. No central servo trunk. Function emerges
-              from the lattice. Diagram is not to scale — do not treat overlay counts as
-              measured.
+              Cross-section law: passive crystalline nodes woken by the Sheath FM field,
+              capacitive copper residual threads for baseline tension and valve gain,
+              pneumatic lines to the QEJC-01 pairs and zone accumulators. No central servo
+              trunk. The brain is the drop-in Sheath. Diagram is not to scale.
             </p>
           </div>
           <figure className="overflow-hidden rounded-2xl border border-line bg-void">
@@ -275,17 +275,17 @@ function StardustPage() {
                 className="w-full"
               />
               <figcaption className="px-4 py-2 font-mono text-[11px] text-fg-subtle">
-                Full figure · exploded structural module · Sheath FM tension map. Overlay numbers are diagram, not measured.
+                Full figure · exploded layer stack · Sheath FM tension map. Labels set to the QEJC-01 canon; nothing on it is measured.
               </figcaption>
             </figure>
             <figure className="overflow-hidden rounded-2xl border border-line bg-void">
               <img
                 src="/media/stardust/bodywork-lab46.jpg"
-                alt="Product Lab 46 — chassis and pneumatic matrix: McKibben bundles, mini-diaphragm compressors, PWM fail-closed valves"
+                alt="Product Lab 46 — chassis and pneumatic matrix: McKibben bundles, QEJC-01 compressor pairs, PWM fail-closed valves"
                 className="w-full"
               />
               <figcaption className="px-4 py-2 font-mono text-[11px] text-fg-subtle">
-                Product Lab #46 · chassis & pneumatic matrix · locked path. Overlay numbers are diagram, not measured.
+                Product Lab #46 · chassis & pneumatic matrix · locked path, not yet validated. Empirical 0, K empty.
               </figcaption>
             </figure>
           </div>

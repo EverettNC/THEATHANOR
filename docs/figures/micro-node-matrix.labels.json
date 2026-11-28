@@ -1,0 +1,492 @@
+{
+ "erase": [
+  [
+   46,
+   134,
+   292,
+   315
+  ],
+  [
+   724,
+   184,
+   962,
+   250
+  ],
+  [
+   1586,
+   241,
+   1756,
+   281
+  ],
+  [
+   44,
+   628,
+   282,
+   762
+  ],
+  [
+   572,
+   750,
+   816,
+   838
+  ],
+  [
+   1292,
+   524,
+   1650,
+   541
+  ],
+  [
+   1398,
+   633,
+   1660,
+   662
+  ],
+  [
+   1398,
+   754,
+   1660,
+   792
+  ],
+  [
+   1398,
+   798,
+   1660,
+   836
+  ]
+ ],
+ "text": [
+  {
+   "t": "Thousands of passive",
+   "xy": [
+    48,
+    133.0
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 80,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "micro-nodes evenly distributed in",
+   "xy": [
+    48,
+    155.4
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 80,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "a lattice of stardust. Each",
+   "xy": [
+    48,
+    177.8
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 80,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "micro-node is a tiny crystalline",
+   "xy": [
+    48,
+    200.2
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 80,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "sphere with a microscopic receiver.",
+   "xy": [
+    48,
+    222.6
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 80,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "No valve inside. Glows teal-cyan",
+   "xy": [
+    48,
+    245.0
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 80,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "when woken by the Sheath FM field.",
+   "xy": [
+    48,
+    267.4
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 80,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "The brain is the drop-in Sheath.",
+   "xy": [
+    727,
+    183.0
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "Command and ack ride its field.",
+   "xy": [
+    727,
+    205.5
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "No hardwired central control.",
+   "xy": [
+    727,
+    228.0
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "CAPACITIVE THREAD TAP",
+   "xy": [
+    1589,
+    241
+   ],
+   "size": 14,
+   "color": [
+    191,
+    219,
+    219
+   ],
+   "wdth": 85,
+   "wght": 500,
+   "track": 1.2
+  },
+  {
+   "t": "(BASELINE + VALVE GAIN)",
+   "xy": [
+    1589,
+    259
+   ],
+   "size": 14,
+   "color": [
+    191,
+    219,
+    219
+   ],
+   "wdth": 85,
+   "wght": 500,
+   "track": 1.2
+  },
+  {
+   "t": "Capacitive residual threads,",
+   "xy": [
+    48,
+    627.0
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "shown as soft copper energy",
+   "xy": [
+    48,
+    649.7
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "threads. They hold baseline",
+   "xy": [
+    48,
+    672.4
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "tension and set valve gain",
+   "xy": [
+    48,
+    695.1
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "across the matrix.",
+   "xy": [
+    48,
+    717.8
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "QEJC-01 pairs and McKibben",
+   "xy": [
+    575,
+    749
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "bundles work at each joint.",
+   "xy": [
+    575,
+    772
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "Stored air and charge do the work.",
+   "xy": [
+    575,
+    795
+   ],
+   "size": 17,
+   "color": [
+    184,
+    216,
+    217
+   ],
+   "wdth": 88,
+   "wght": 400,
+   "track": 0
+  },
+  {
+   "t": "EVENLY DISTRIBUTED  \u2022  PASSIVE  \u2022  SHEATH-DRIVEN",
+   "xy": [
+    1294,
+    523
+   ],
+   "size": 14,
+   "color": [
+    197,
+    226,
+    227
+   ],
+   "wdth": 85,
+   "wght": 500,
+   "track": 1.2
+  },
+  {
+   "t": "OUTER SKIN (SILICONE A20\u2013A30)",
+   "xy": [
+    1400,
+    629
+   ],
+   "size": 14,
+   "color": [
+    191,
+    219,
+    219
+   ],
+   "wdth": 85,
+   "wght": 500,
+   "track": 1.2
+  },
+  {
+   "t": "+ PARYLENE C DIELECTRIC BARRIER",
+   "xy": [
+    1400,
+    645
+   ],
+   "size": 14,
+   "color": [
+    191,
+    219,
+    219
+   ],
+   "wdth": 85,
+   "wght": 500,
+   "track": 1.2
+  },
+  {
+   "t": "PNEUMATIC LINES",
+   "xy": [
+    1400,
+    755
+   ],
+   "size": 14,
+   "color": [
+    191,
+    219,
+    219
+   ],
+   "wdth": 85,
+   "wght": 500,
+   "track": 1.2
+  },
+  {
+   "t": "(QEJC-01 PAIRS + ZONE ACCUMULATORS)",
+   "xy": [
+    1400,
+    772
+   ],
+   "size": 14,
+   "color": [
+    191,
+    219,
+    219
+   ],
+   "wdth": 85,
+   "wght": 500,
+   "track": 1.2
+  },
+  {
+   "t": "HOLLOW CHASSIS",
+   "xy": [
+    1400,
+    799
+   ],
+   "size": 14,
+   "color": [
+    191,
+    219,
+    219
+   ],
+   "wdth": 85,
+   "wght": 500,
+   "track": 1.2
+  },
+  {
+   "t": "(HEAT + FREQUENCY CONDUIT)",
+   "xy": [
+    1400,
+    816
+   ],
+   "size": 14,
+   "color": [
+    191,
+    219,
+    219
+   ],
+   "wdth": 85,
+   "wght": 500,
+   "track": 1.2
+  }
+ ]
+}
