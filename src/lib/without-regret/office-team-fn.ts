@@ -22,20 +22,34 @@ const LOCK_LAW = [
 ].join("\n");
 
 /**
- * The office reads the canon it is asked to work, not a summary of it.
- * Without this every member asks Everett what the canon already says.
- * Fails loud if the canon file is missing: a job against canon nobody can read is not a job.
+ * The office reads the whole structure Everett handed over, not a summary of it:
+ * the QEJC-01 canon rewrite, the QEJC desk page and data, the Robotics Division
+ * architecture and the Stardust chassis. Without it every member asks Everett
+ * for what is already on file.
+ * Fails loud if any file is missing: a job against canon nobody can read is not a job.
  */
+const QEJC_STRUCTURE = [
+  ["QEJC-01 canon rewrite (Everett, 2026-11-28)", "docs/without-regret/QEJC-01_CANON_REWRITE.md"],
+  ["QEJC desk page", "docs/without-regret/QEJC.md"],
+  ["QEJC desk data: spine and gates", "src/lib/without-regret/qejc.ts"],
+  ["Robotics Division architecture", "docs/architecture/ROBOTICS_DIVISION.md"],
+  ["Stardust chassis architecture", "src/lib/stardust/architecture.ts"],
+] as const;
+
 async function canonFor(query: string): Promise<string[]> {
   if (!/QEJC/i.test(query)) return [];
   const fs = await import("node:fs/promises");
   const path = await import("node:path");
-  const file = path.join(process.cwd(), "docs/without-regret/QEJC-01_CANON_REWRITE.md");
-  const text = await fs.readFile(file, "utf8");
+  const parts = await Promise.all(
+    QEJC_STRUCTURE.map(async ([label, rel]) => {
+      const text = await fs.readFile(path.join(process.cwd(), rel), "utf8");
+      return `=== ${label} (${rel}) ===\n${text}`;
+    }),
+  );
   return [
-    "QEJC-01 canon on file. Everett's own words. The only source for this job. Quote it; do not add to it:",
-    text,
-    "Drawing 001 is not on this desk as an image. Work from what the canon says about it. Where the canon is silent, say it is silent and file the gap. Do not fill it.",
+    "The complete QEJC-01 structure on file. Everett's own canon. The only source for this job. Quote it; do not add to it:",
+    ...parts,
+    "Work from this structure. Where it is silent, say exactly which line is silent and file the gap. Do not fill it with invented numbers.",
   ];
 }
 
