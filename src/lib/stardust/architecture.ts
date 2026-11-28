@@ -9,7 +9,7 @@ export const STARDUST_META = {
   role: "Physical execution layer",
   mandate: "It has to work in the real world. Reality over theory.",
   summary:
-    "A completely decentralized, pneumatically driven robotic body that operates without a central computational nervous system. Commands and power arrive across the Sheath’s material air-gap (dielectric spacing — not free-float maglev; magnets assist power/command only). Built for biological-level dexterity and trauma-aware physical interaction with zero single points of mechanical failure.",
+    "A completely decentralized, pneumatically driven robotic body that operates without a central computational nervous system. Commands and power arrive across the Sheath’s dielectric material air-gap. Built with braided silicone McKibben muscles, pre-charged zone air accumulators, a pelvic maglev balance core, hollow heat/RF conduits, and Parylene C wet-care sealing for trauma-aware assistive care with zero single points of mechanical failure.",
   tagline: "Heavy-metal resilience meets trauma-aware precision.",
 } as const;
 
@@ -24,58 +24,71 @@ export interface StardustPillar {
 export const STARDUST_PILLARS: StardustPillar[] = [
   {
     id: "micro-nodes",
-    title: "Stardust Micro-Node Matrix",
+    title: "Stardust Micro-Node Matrix & Three-Stage Trigger",
     short: "Decentralized command",
-    body: "Traditional robotics rely on heavy, centralized servo trunks. This chassis replaces that bottleneck with thousands of passive micro-nodes distributed evenly throughout the physical frame.",
+    body: "Replaces centralized servo trunks with passive micro-nodes and capacitive residual energy threads distributed evenly through the frame. Quantum/crystalline readout acts strictly as a frequency-selective trigger—never a power source—gating capacitive pulses into the diamond + LiNbO3 piezo valve layer.",
     bullets: [
-      "Passive transponder receivers — chip + antenna, no node battery (RFID / NFC class)",
-      "COTS size class: Murata 1.25 mm brick · HID glass Ø 1.4 × 8 mm · ceramic puck. Survey in docs/stardust/TRANSPONDER_COTS_SURVEY.md",
-      "Operate −40…+85 °C for a care chassis. 200–250 °C is survival/cast, not the working read",
+      "Passive transponder receivers + capacitive residual energy threads (baseline tension + valve gain)",
+      "Three-stage chain: Diamond NV / qubit trigger → capacitive pulse → LiNbO3 piezo translation → PWM fail-closed valve",
+      "COTS size class for Lab #46 survey: Murata 1.25 mm brick · HID glass Ø 1.4 × 8 mm · ceramic puck (docs/stardust/TRANSPONDER_COTS_SURVEY.md)",
       "Wake only under Sheath field. Valves / muscle are a separate pillar. Do not collapse node into compressor",
     ],
   },
   {
     id: "pneumatics",
-    title: "Distributed Micro-Pneumatics",
-    short: "The muscle",
-    body: "Proximity principle: things that collaborate sit shoulder-to-shoulder. Actuation is driven by localized mini-compressors at articulation points — not a central industrial air trunk.",
+    title: "Distributed Micro-Pneumatics & Zone Accumulators",
+    short: "QEJC-01 muscle & burst reserve",
+    body: "Proximity principle: localized mini-diaphragm compressor pairs and pre-charged air accumulator packs sit directly at articulation zones—eliminating central air trunks, chest pumps, and hydraulics.",
     bullets: [
-      "Vascular resilience: crush an arm → remaining zones stay operational",
-      "Acoustic preservation: compressors fire only for the exact mm of needed motion",
-      "Near-silent operation protects the core’s acoustic sensors across the gap",
+      "Pre-charged zone accumulator compartments (Big Boy B) deliver instant burst force for bathing slip catches, meltdown containment, or split-second deflection",
+      "Vascular resilience: crush an arm → isolation valves seal the zone; remaining zones stay operational",
+      "Fail-closed HOLD on Sheath FM carrier drop or pair asymmetry (zero drop, zero drift)",
+      "Near-silent fire-for-mm duty protects the core’s acoustic sensors across the gap",
     ],
   },
   {
     id: "soft-touch",
-    title: "Biological Soft-Touch Dynamics",
+    title: "Biological Soft-Touch & Wet-Care Barrier",
     short: "Trauma-aware limbs",
-    body: "Electric servos are inherently rigid and dangerous in clinical contact. Compressed air naturally compresses — spongy, shock-absorbing resistance built into the limbs.",
+    body: "Electric servos are rigid and hydraulics leak. Braided platinum-cure silicone (Shore A20–A30) McKibben bundles yield naturally under air compression, sealed with vapor-deposited Parylene C for safe bathing and dementia care.",
     bullets: [
-      "Kinetic yield under patient or load shift",
-      "Organic-muscle-like give instead of stripping gears",
-      "Safe physical interaction by material physics, not only software limits",
+      "Physical air-yield on contact prevents bruising and skin tears during quadriplegic, ALS, dementia, and nonverbal care",
+      "Vapor-deposited Parylene C (microns thick) seals the capacitive/piezoresistive lattice beneath the outer silicone skin",
+      "Non-conductive, non-magnetic, minimal dielectric loss — preserves RF drive and touch sensing in wet/bathing transfers",
+    ],
+  },
+  {
+    id: "core-hollows",
+    title: "Pelvic Maglev Core & Biomimetic Hollow Chassis",
+    short: "Agility, RF bridge & heat path",
+    body: "A contactless magnetically levitated flywheel sits at the pelvic center of mass while hollow structural members ('pterodactyl-bone' conduits) carry frequency and route waste heat out of the body.",
+    bullets: [
+      "Pelvic maglev flywheel acts as a Control Moment Gyroscope for transient dynamic balance and agility",
+      "Generates an internal magnetic envelope helping control frequencies bridge across joint gaps without wire harnesses",
+      "Hollow structural conduits maximize strength-to-weight ratio and route process heat to charge nodes/QEJC before exhausting (path locked; conversion mechanism OPEN — do not lock TEGs)",
     ],
   },
   {
     id: "tactile",
-    title: "Bi-Directional Tactile Feedback",
-    short: "AlphaWolf sensory gloves",
-    body: "The chassis feels physical interactions and returns data across the air-gap without compromising the hardware firewall. PVDF filaments in peripheral sensory gloves flex under touch.",
+    title: "Bi-Directional Tactile & 5-Sense Preponderance",
+    short: "Seraphina & offline sensory edge",
+    body: "The chassis feels physical interactions via the capacitive/PVDF lattice and returns acoustic pulses across the air-gap with zero copper into the core. Action is gated by multi-sensory preponderance across all five offline senses.",
     bullets: [
-      "Micro-voltage from PVDF flex → high-frequency acoustic pulse",
-      "Acoustic return to The Sheath — zero exposed wiring into the core",
-      "Granular pressure (e.g. handshake) readable by the isolated AI",
+      "Seraphina two-way tactile loop: reads grip tension/micro-tremors while delivering a calming physical heartbeat tick",
+      "Full offline sensory edge: OpenSmell (proven VOCs), Lucent (C++ cornea + MedGemma 1.5 4B pure C++), Corti (silicon cochlea), Christman Sound (custom C DSP + nonverbal acoustic engine)",
+      "Preponderance rule: no single-input crisis decisions; the ear measures and never votes on valence",
+      "AlphaWolf (dementia/Alzheimer’s) and AlphaVox (nonverbal autistic youth) deploy on the same air-gapped Sheath architecture",
     ],
   },
 ];
 
 export const STARDUST_ZONES = [
-  { id: "neck", label: "Cervical mount", note: "Sheath interface · kinetic smooth zone" },
-  { id: "torso", label: "Torso matrix", note: "Micro-node density · baseline tension" },
-  { id: "arm-l", label: "Left arm", note: "Localized compressors · vascular isolate" },
-  { id: "arm-r", label: "Right arm", note: "Localized compressors · vascular isolate" },
-  { id: "hand-l", label: "Left glove", note: "AlphaWolf PVDF tactile return" },
-  { id: "hand-r", label: "Right glove", note: "AlphaWolf PVDF tactile return" },
+  { id: "neck", label: "Cervical mount", note: "Sheath interface · dielectric air-gap · kinetic smooth zone" },
+  { id: "torso", label: "Torso & pelvic core", note: "Micro-node matrix · pelvic maglev flywheel · hollow heat/RF conduits" },
+  { id: "arm-l", label: "Left arm", note: "QEJC-01 pair · zone air accumulator · vascular isolate" },
+  { id: "arm-r", label: "Right arm", note: "QEJC-01 pair · zone air accumulator · vascular isolate" },
+  { id: "hand-l", label: "Left glove", note: "Seraphina PVDF/capacitive tactile return · Parylene C barrier" },
+  { id: "hand-r", label: "Right glove", note: "Seraphina PVDF/capacitive tactile return · Parylene C barrier" },
 ] as const;
 
 export type StardustZoneId = (typeof STARDUST_ZONES)[number]["id"];
@@ -96,8 +109,8 @@ export const STARDUST_FIRST_ARTICLE = {
   locked: [
     {
       slot: "Topology",
-      use: "Zone micro-compressor + isolation valves (crush-arm vascular isolate)",
-      alt: "Per-joint compressor only if zone mass fails the envelope",
+      use: "Zone micro-compressor + pre-charged air accumulator + isolation valves (crush-arm vascular isolate)",
+      alt: "Per-joint QEJC-01 pair (Drawing 001 slot) once K acceptance repeats",
     },
     {
       slot: "Muscle",
@@ -105,18 +118,23 @@ export const STARDUST_FIRST_ARTICLE = {
       alt: "Shore A40 + bellows / rolling diaphragm on coarse DOF",
     },
     {
+      slot: "Moisture barrier",
+      use: "Vapor-deposited Parylene C over capacitive/piezoresistive lattice + outer silicone skin",
+      alt: "Conformal silicone-only seal for dry-bench coupon 0",
+    },
+    {
       slot: "Valve / control",
-      use: "Local pressure loop + PWM / proportional valve (Festo / Clippard class)",
-      alt: "Bang-bang + pressure deadband if proportional lead time blocks the article",
+      use: "Local pressure loop + PWM proportional fail-closed valve (diamond + LiNbO3 piezo translation target; Festo / Clippard shape class)",
+      alt: "Bang-bang + pressure deadband if proportional lead time blocks the bench article",
     },
     {
       slot: "Safety",
-      use: "Fail-closed HOLD on Sheath carrier drop · physical air-yield at contact",
+      use: "Fail-closed HOLD on Sheath carrier drop · physical air-yield at contact · 5-sense preponderance gating",
       alt: "Zone bleed-to-safe if HOLD would trap force near a person",
     },
     {
       slot: "Power",
-      use: "Body-side rail only. Muscle is not on Sheath LTO.",
+      use: "Body-side rail + capacitive energy threads. Muscle is not on Sheath LTO.",
       alt: "Zone capacitive buffer if compressor inrush trips the edge rail",
     },
     {
@@ -126,15 +144,16 @@ export const STARDUST_FIRST_ARTICLE = {
     },
   ],
   survey: [
-    "Mini diaphragm / linear free-piston compressor: Parker · Nitto · alt Thomas / SMC mini",
-    "Proportional valve: Festo VEMD-class · Clippard SCPV / EVP · alt SMC / Parker",
+    "Mini diaphragm / linear free-piston compressor (shape class): Parker · Nitto · alt Thomas / SMC mini",
+    "Proportional valve (shape class): Festo VEMD-class · Clippard SCPV / EVP · alt SMC / Parker",
     "Isolation valve: SMC / Festo / Clippard on/off class",
     "Tube + push-to-connect: standard OD, no custom manifold until this zone coupons",
-    "Bladder: medical / platinum-cure silicone family (Smooth-On / Wacker class)",
+    "Bladder & wet barrier: platinum-cure silicone Shore A20–A30 (Smooth-On / Wacker class) + Parylene C vapor coat",
   ],
   stillOpen: [
     "No BOM-locked manufacturer part number",
     "No measured pressure, flow, force, or duty",
+    "Heat-to-electric conversion mechanism in hollow chassis remains OPEN (no locked TEGs)",
     "Datasheets not in hand",
     "Which exact tube OD / voltage class (12 V vs 24 V) waits on the compressor sheet",
   ],
