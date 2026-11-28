@@ -55,6 +55,7 @@ INTERNAL. Everett dreamed it. The pair is the SKU.
 Sources: Lab #46 · Drawing 001.
 Canon rewrite (2026-11-28): [`QEJC-01_CANON_REWRITE.md`](./QEJC-01_CANON_REWRITE.md) · original [PDF](./QEJC-01_Athanor_Canon_Rewrite.pdf).
 Topology drawing from the canon (shape only, no dimensions): [`QEJC-01_topology.svg`](./QEJC-01_topology.svg)
+Renderings from the canon (Higgsfield Soul Cinema, 2026-11-28; illustration, not dimensions): [A](./QEJC-01_render_A.png) · [B](./QEJC-01_render_B.png)
 Ledger: `docs/without-regret/LEDGER.md`.
 
 Do not lock TEGs as the heat mechanism. Three candidates stay open until a coupon measures a gradient.
