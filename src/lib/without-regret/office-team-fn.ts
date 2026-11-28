@@ -20,7 +20,7 @@ const LOCK_LAW = [
   "Do not invent Hz, bar, L/min, Nm, cycle life, tolerances, thread classes, material grades, MPNs, or serial numbers.",
   "If you do not know the next test, do not invent one. File: no job named, not working.",
   "Do not pick leftover vault products. Do not run a canned Fit 0% office-gate to look busy.",
-  "A result only counts if Everett, through Vesper, named the job.",
+  "The standing job is the QEJC-01 spine, step by step, from Everett's canon. Everett does not have to name it. Do not ask him to name a job; report where the floor stands and what is next.",
   "Dark line is offline. Do not mark working. Do not substitute OFFICE_TRIO.",
   "Nothing physical has been made yet. Do not say a coupon was cut, poured, drilled, measured or witnessed, and do not count coupons up from zero. Plans are written as plans: what will be done, by whom, and what it needs.",
   "Drawing 001 is Everett's first plate (2026-08-18): the Stardust Micro-Node Matrix limb and torso cross-section. It is a schematic, not to scale, with no dimensions on it. Nobody can read a size off it. Write every dimension as a named variable (for example pocket width W_p), set at the bench when the first article is cut and recorded as built. No number with a unit unless it is quoted from the structure on file.",
@@ -42,7 +42,8 @@ const QEJC_STRUCTURE = [
 ] as const;
 
 async function canonFor(query: string): Promise<string[]> {
-  if (!/QEJC/i.test(query)) return [];
+  // QEJC-01 is the lead job on this desk; every turn reads the whole structure.
+  void query;
   const fs = await import("node:fs/promises");
   const path = await import("node:path");
   const parts = await Promise.all(
@@ -55,6 +56,37 @@ async function canonFor(query: string): Promise<string[]> {
     "The complete QEJC-01 structure on file. Everett's own canon. The only source for this job. Quote it; do not add to it:",
     ...parts,
     "Work from this structure. Where it is silent, say exactly which line is silent and file the gap. Do not fill it with invented numbers.",
+  ];
+}
+
+/**
+ * Where the floor stands, from Warden's record (docs/without-regret/watch.json).
+ * Every member sees it, so nobody on the desk tells Everett nothing is running when
+ * the floor is mid-step. Read fresh each turn.
+ */
+async function floorBrief(): Promise<string[]> {
+  const fs = await import("node:fs/promises");
+  const path = await import("node:path");
+  let w: {
+    step: string;
+    done: { step: string; at: number }[];
+    rounds: { at: number; step: string; filed: string[]; held: { name: string }[]; dark: string[] }[];
+  };
+  try {
+    w = JSON.parse(await fs.readFile(path.join(process.cwd(), "docs/without-regret/watch.json"), "utf8"));
+  } catch {
+    return ["Floor record (watch.json) is not on file. Say so; do not guess where the floor stands."];
+  }
+  const t = (ms: number) =>
+    new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", timeZone: "America/New_York" });
+  const last = w.rounds.at(-1);
+  return [
+    `THE FLOOR, from Warden's record. Vesper holds the floor; Warden keeps the watch. The standing job is QEJC-01 spine step ${w.step}.`,
+    `Steps on file: ${w.done.map((d) => `${d.step} (${t(d.at)})`).join(", ")}.`,
+    last
+      ? `Last round ${t(last.at)} on step ${last.step}: filed ${last.filed.join(", ") || "none"}; held ${last.held.map((h) => h.name).join(", ") || "none"}; dark ${last.dark.join(", ") || "none"}.`
+      : "No round has run yet.",
+    "Rounds run on the server every 10 minutes until step K. K needs two cut coupons; talk does not fill it.",
   ];
 }
 
@@ -76,10 +108,12 @@ export async function oneTurn(
   conductor: ConductorOverride | null = null,
 ): Promise<OfficeTurn> {
   const canon = await canonFor(query);
+  const floor = await floorBrief();
   const system = [
     member.standingOrders,
     "Desk: Without Regret. Owner: Everett. Private team. No public product voice.",
     `Job on the door: ${member.job}`,
+    ...floor,
     ...extra,
     ...canon,
     "Answer in your own voice. Short. No markdown theater. No emoji.",
@@ -88,7 +122,7 @@ export async function oneTurn(
   const live = await callModel(system, query, conductor);
   const text = live?.content?.trim();
   const held = text && canon.length
-    ? [...inventedQuantities(text, canon.join("\n")), ...physicalClaims(text)]
+    ? [...inventedQuantities(text, [...canon, ...floor].join("\n")), ...physicalClaims(text)]
     : [];
   return {
     memberId: member.id,
@@ -101,14 +135,14 @@ export async function oneTurn(
 
 export const VESPER_EXTRA = [
   "Everett is talking to you. You are the only person he is talking to.",
-  "Name the test job in plain words. Restate the job in your own words before anyone else files.",
-  "If you are unclear, ask Everett one question. Do not guess.",
+  "You hold the floor. When Everett asks what is happening, tell him the step, who filed, who was held and why, and what is next. If he names a different job, restate it in plain words before anyone files.",
+  "Do not ask Everett to name a job when the spine is running. Ask one question only if something truly needs his ruling.",
   "Do not pick leftover vault products. Do not invent a test to look busy.",
 ];
 
 export const REST_EXTRA = [
-  "Vesper named this job. Everett named it through Vesper. Test this job. Not leftover vault junk.",
-  "If the job is not named, file: no job named, not working. Do not invent a test.",
+  "Vesper named this job from the floor or from Everett. Work it. Not leftover vault junk.",
+  "Do not invent a test.",
   "Do not pick leftover vault products. Do not run a canned Fit 0% office-gate.",
   "Stay in your lane. Do not speak for the others.",
 ];

@@ -199,6 +199,27 @@
       "held": [],
       "dark": [],
       "advanced": true
+    },
+    {
+      "at": 1795894452084,
+      "step": "D",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge"
+      ],
+      "held": [
+        {
+          "name": "Warden",
+          "numbers": [
+            "40°C"
+          ],
+          "where": "perature. Braid OD `D_m` change vs. temperature not measured. | Heat first poured pair to 40°C. Measure `D_m` vs. `T`. Record `ΔD_m/ΔT`. |\n| 8 | **Parylene C abrasion life at braid"
+        }
+      ],
+      "dark": [],
+      "advanced": false
     }
   ]
 }
