@@ -2,12 +2,15 @@ import { createServerFn } from "@tanstack/react-start";
 import { callModel } from "@/lib/research/call-model.server";
 import type { ConductorOverride } from "@/lib/conductor/types";
 import { OFFICE_TEAM, type OfficeMember } from "./office-team";
+import { inventedQuantities } from "./office-lock";
 
 export type OfficeTurn = {
   memberId: string;
   memberName: string;
   content: string;
   live: boolean;
+  /** Quantities in this brief that are not in Everett's structure on file. Held, never filed. */
+  held?: string[];
 };
 
 const REST = OFFICE_TEAM.filter((m) => m.id !== "vesper");
@@ -82,11 +85,13 @@ async function oneTurn(
   ].join("\n");
   const live = await callModel(system, query, conductor);
   const text = live?.content?.trim();
+  const held = text && canon.length ? inventedQuantities(text, canon.join("\n")) : [];
   return {
     memberId: member.id,
     memberName: member.name,
     content: text || offlineLine(member, query),
     live: Boolean(text),
+    held,
   };
 }
 

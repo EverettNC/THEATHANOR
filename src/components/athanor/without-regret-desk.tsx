@@ -17,6 +17,7 @@ import {
 } from "@/lib/without-regret/clock";
 import { OFFICE_TEAM, getOfficeMember } from "@/lib/without-regret/office-team";
 import { runOfficeRest, talkToVesper } from "@/lib/without-regret/office-team-fn";
+import { useConductorStore } from "@/lib/conductor/store";
 import { saveOfficeVault } from "@/lib/without-regret/persist";
 import {
   BLUEPRINT,
@@ -118,12 +119,17 @@ export function WithoutRegretDesk() {
     }
     setBusy(true);
     try {
-      const { turn } = await talkToVesper({ data: { query: q } });
-      if (turn.live) fileOfficeTurns(q, [turn]);
+      const { turn } = await talkToVesper({ data: { query: q, conductor: useConductorStore.getState().toOverride() } });
+      const vesperHeld = turn.held?.length ? turn.held : null;
+      if (turn.live && !vesperHeld) fileOfficeTurns(q, [turn]);
       setLastJob(q);
       setVesperReply(turn);
       flushVault();
-      toast.success(turn.live ? "Vesper named the job." : "Vesper line is dark. Not working.");
+      if (vesperHeld) {
+        toast.error(`Vesper held, not filed. Numbers not in the canon: ${vesperHeld.join(", ")}`);
+      } else {
+        toast.success(turn.live ? "Vesper named the job." : "Vesper line is dark. Not working.");
+      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Vesper missed.");
     } finally {
@@ -142,16 +148,26 @@ export function WithoutRegretDesk() {
       const named = vesperReply
         ? `Job Everett named: ${q}\n\nVesper restated:\n${vesperReply.content}`
         : q;
-      const { turns } = await runOfficeRest({ data: { query: named } });
-      const live = turns.filter((t) => t.live);
+      const { turns } = await runOfficeRest({
+        data: { query: named, conductor: useConductorStore.getState().toOverride() },
+      });
+      const live = turns.filter((t) => t.live && !t.held?.length);
+      const held = turns.filter((t) => t.live && t.held?.length);
       if (live.length) fileOfficeTurns(q, live);
+      for (const t of held) {
+        toast.error(`${t.memberName} held, not filed. Numbers not in the canon: ${t.held!.join(", ")}`);
+      }
       flushVault();
       setRoom("notes");
-      toast.success(
-        live.length
-          ? `Canon, Quill, Forge, Warden on the named job. ${live.length} live.`
-          : "Line dark. Four filed offline. Not working.",
-      );
+      if (live.length) {
+        toast.success(
+          `Canon, Quill, Forge, Warden on the named job. ${live.length} filed${held.length ? `, ${held.length} held` : ""}.`,
+        );
+      } else if (held.length) {
+        toast.error(`None filed. ${held.length} held by lock law.`);
+      } else {
+        toast.error("Line dark. Four filed offline. Not working.");
+      }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "Office missed. Job is not filed.");
     } finally {
