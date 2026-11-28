@@ -5,7 +5,8 @@
     "sheath-p3": 1795896918168,
     "sheath-p4": 1795897554153,
     "sys-vascular-arm": 1795898163267,
-    "sys-fm-failclosed": 1795898840003
+    "sys-fm-failclosed": 1795898840003,
+    "sys-fire-for-mm": 1795899497528
   },
   "rounds": [
     {
@@ -188,6 +189,42 @@
             "4–5 bar"
           ],
           "where": "dump. Cuts part count by 2, removes two fittings and two leak paths, drops assembly time ~40 %, and keeps the fail-closed HOLD state when power is lost — exactly the default the re"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795899497528,
+      "product": "sys-fire-for-mm",
+      "label": "Fire-for-mm acoustic-safe duty",
+      "percent": 66,
+      "filed": [
+        "Elena Voss"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "1–50 ms",
+            "0.1–5 mm",
+            "5%"
+          ],
+          "where": "or mm-scale bursts.\n\n**One move to prove it:** Bench characterization: sweep pulse width (1–50 ms) vs. delivered displacement (0.1–5 mm) across 10 thermal cycles and 10k cycles. If"
+        },
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "50%",
+            "68%",
+            "300%",
+            "0.5–1.0 MPa",
+            "3%",
+            "180–200°C",
+            "10 mm",
+            "0.7 MPa",
+            "0.5 Hz"
+          ],
+          "where": "d reduces tolerance stack on ID/OD critical for mm-stroke repeatability. Score moves from 50% → 68% (fit) on manufacturability and reliability vectors.\n\n**What must be true for it "
         }
       ],
       "dark": []

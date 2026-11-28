@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { pageHead } from "@/lib/athanor/page-title";
 import { AthanorShell } from "@/components/athanor/shell";
 import { Badge } from "@/components/ui/badge";
@@ -19,64 +19,216 @@ type Product = {
   blockers?: string[];
   error?: string;
 };
+type Approval = { id: string; product: string; what: string; by: string; at: number; source: string; withdrawnAt?: number };
+type Person = { desk: string; name: string; filed: number; held: number; dark: number; onNotice: boolean };
+type Round = { at: number; filed: string[]; held: { name: string; numbers: string[] }[]; dark: string[] };
 type Results = {
   bar: number;
   products: Product[];
+  approvals: Approval[];
+  people: Person[];
   floor: {
     step: string;
     spine: { id: string; name: string; done: number | null }[];
-    rounds: { at: number; step: string; filed: string[]; held: { name: string; numbers: string[] }[]; dark: string[]; advanced: boolean }[];
+    rounds: (Round & { step: string; advanced: boolean })[];
   };
-  crew: { at: number; label: string; percent: number; filed: string[]; held: { name: string; numbers: string[] }[]; dark: string[] }[];
+  crew: (Round & { label: string; percent: number })[];
   filings: { id: string; title: string; body: string; at: number; crew: boolean }[];
 };
 
 const when = (at: number) =>
   new Date(at).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 
-// One page for every result. Read straight from the server each minute, so it never
-// shows a browser's stale copy. What is measured and what is not are said in words.
+// The lab's verdict words, in plain language.
+const VERDICT: Record<string, string> = {
+  "proceed-paper": "Cleared on paper",
+  proceed: "Cleared",
+  caution: "Caution",
+  hold: "On hold",
+};
+
+// One page for every result, read straight from the server each minute.
+// Everett's column is the only place an approval comes from: the lab clears on paper,
+// the floor files work, and neither one is Everett's approval.
 function ResultsPage() {
   const [r, setR] = useState<Results | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [find, setFind] = useState("");
 
-  useEffect(() => {
-    let alive = true;
-    const load = () =>
+  const load = useCallback(
+    () =>
       fetch("/api/results")
         .then((x) => (x.ok ? x.json() : Promise.reject(new Error(`results ${x.status}`))))
-        .then((j: Results) => alive && (setR(j), setError(null)))
-        .catch((e: unknown) => alive && setError(e instanceof Error ? e.message : "results unreachable"));
+        .then((j: Results) => {
+          setR(j);
+          setError(null);
+        })
+        .catch((e: unknown) => setError(e instanceof Error ? e.message : "results unreachable")),
+    [],
+  );
+
+  useEffect(() => {
     void load();
-    const id = window.setInterval(load, 60_000);
-    return () => {
-      alive = false;
-      window.clearInterval(id);
-    };
-  }, []);
+    const id = window.setInterval(() => void load(), 60_000);
+    return () => window.clearInterval(id);
+  }, [load]);
 
-  if (error) return <AthanorShell><p className="text-amber">Results did not load: {error}</p></AthanorShell>;
-  if (!r) return <AthanorShell><p className="text-fg-muted">Reading the lab.</p></AthanorShell>;
+  const post = async (body: object) => {
+    const x = await fetch("/api/approvals", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!x.ok) {
+      const j = (await x.json().catch(() => ({}))) as { error?: string };
+      setError(j.error ?? `approval ${x.status}`);
+      return;
+    }
+    await load();
+  };
 
+  const approveDesign = (p: Product) => {
+    const what = window.prompt(`What are you approving on ${p.label}?`, "Design approved. Not validated.");
+    if (what && what.trim()) void post({ product: p.id, what });
+  };
+
+  if (!r) {
+    return (
+      <AthanorShell>
+        <p className={error ? "text-amber" : "text-fg-muted"}>{error ? `Results did not load: ${error}` : "Reading the lab."}</p>
+      </AthanorShell>
+    );
+  }
+
+  const live = r.approvals.filter((a) => !a.withdrawnAt);
+  const approvalFor = (id: string) => live.filter((a) => a.product === id);
+  const q = find.trim().toLowerCase();
+  const shown = [...r.products]
+    .filter((p) => !q || `${p.label} ${p.family} ${p.id}`.toLowerCase().includes(q))
+    .sort((a, b) => (b.fit ?? -1) - (a.fit ?? -1));
   const scored = r.products.filter((p) => typeof p.fit === "number");
-  const atBar = scored.filter((p) => (p.fit ?? 0) >= r.bar).length;
   const measured = scored.filter((p) => (p.empirical ?? 0) > 0).length;
-  const sorted = [...r.products].sort((a, b) => (b.fit ?? -1) - (a.fit ?? -1));
+  const atBar = scored.filter((p) => (p.fit ?? 0) >= r.bar).length;
+  const notice = r.people.filter((p) => p.onNotice);
 
   return (
     <AthanorShell>
       <div className="space-y-10">
         <header className="space-y-3">
           <Badge variant="accent">Test results</Badge>
-          <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">Every result in the lab</h1>
+          <h1 className="font-display text-3xl font-bold text-fg md:text-4xl">What is being tested</h1>
           <p className="max-w-3xl text-lg text-fg">
-            {scored.length} products scored · {atBar} at the {r.bar}% bar · {measured} physically measured.
+            {scored.length} products on the bench · {live.length} approved by Everett · {atBar} at the {r.bar}% bar ·{" "}
+            {measured} physically measured.
           </p>
           <p className="max-w-3xl text-sm text-fg-muted">
-            Fit is the design scored against the spec. Measured is a part on the bench. Nothing is
-            called validated until it is measured.
+            Fit is the design scored against the spec. Measured is a part on the bench. Only Everett approves.
           </p>
+          {error ? <p className="text-sm text-amber">{error}</p> : null}
+          <input
+            value={find}
+            onChange={(e) => setFind(e.target.value)}
+            placeholder="Find a product: sheath, glove, earpiece…"
+            className="w-full max-w-xl rounded-lg border border-line bg-panel px-4 py-3 text-base text-fg placeholder:text-fg-3"
+          />
         </header>
+
+        {notice.length ? (
+          <section className="rounded-xl border border-amber px-4 py-3">
+            <p className="font-semibold text-amber">On notice: three misses in a row</p>
+            <p className="text-sm text-fg">{notice.map((p) => `${p.name} (${p.desk})`).join(" · ")}</p>
+          </section>
+        ) : null}
+
+        <section className="space-y-3">
+          <h2 className="font-display text-xl font-semibold text-accent">Products, best fit first</h2>
+          {q && shown.length === 0 ? (
+            <p className="text-lg text-amber">Nothing on the bench matches “{find}”. Nobody is testing it.</p>
+          ) : null}
+          <div className="overflow-x-auto rounded-xl border border-line">
+            <table className="w-full text-left text-sm">
+              <thead className="bg-panel text-fg-3">
+                <tr>
+                  <th className="px-3 py-2">Product</th>
+                  <th className="px-3 py-2 text-right">Fit</th>
+                  <th className="px-3 py-2">Lab verdict</th>
+                  <th className="px-3 py-2">Measured</th>
+                  <th className="px-3 py-2">Everett</th>
+                  <th className="px-3 py-2">Holding it back</th>
+                </tr>
+              </thead>
+              <tbody>
+                {shown.map((p) => {
+                  const mine = approvalFor(p.id);
+                  return (
+                    <tr key={p.id} className="border-t border-line align-top">
+                      <td className="px-3 py-3">
+                        <p className="font-medium text-fg">{p.label}</p>
+                        <p className="text-xs text-fg-3">{p.family}</p>
+                      </td>
+                      {p.error ? (
+                        <td colSpan={5} className="px-3 py-3 text-amber">Could not score: {p.error}</td>
+                      ) : (
+                        <>
+                          <td className={`px-3 py-3 text-right text-base font-semibold ${(p.fit ?? 0) >= r.bar ? "text-accent" : "text-fg"}`}>
+                            {p.fit}%
+                          </td>
+                          <td className="px-3 py-3 text-fg">{VERDICT[p.verdict ?? ""] ?? p.verdict}</td>
+                          <td className="px-3 py-3 text-fg-muted">{p.empirical ? `${p.empirical}%` : "Not yet"}</td>
+                          <td className="px-3 py-3">
+                            {mine.length ? (
+                              mine.map((a) => (
+                                <div key={a.id} className="mb-2">
+                                  <p className="font-semibold text-accent">Approved by {a.by}</p>
+                                  <p className="text-xs text-fg">{a.what}</p>
+                                  <p className="text-xs text-fg-3">{when(a.at)}</p>
+                                  <button
+                                    type="button"
+                                    onClick={() => void post({ withdraw: a.id })}
+                                    className="mt-1 text-xs text-fg-3 underline"
+                                  >
+                                    Withdraw
+                                  </button>
+                                </div>
+                              ))
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => approveDesign(p)}
+                                className="rounded-md border border-line px-2 py-1 text-xs text-fg hover:border-accent"
+                              >
+                                Not approved · Approve
+                              </button>
+                            )}
+                          </td>
+                          <td className="px-3 py-3 text-xs text-fg-muted">
+                            {p.blockers?.length ? p.blockers.map((b) => <p key={b} className="mb-1">{b}</p>) : "Nothing on record"}
+                          </td>
+                        </>
+                      )}
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="space-y-3">
+          <h2 className="font-display text-xl font-semibold text-accent">Who worked · last 20 rounds</h2>
+          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {r.people.map((p) => (
+              <div key={`${p.desk}-${p.name}`} className={`rounded-lg border px-3 py-2 ${p.onNotice ? "border-amber" : "border-line"}`}>
+                <p className="font-semibold text-fg">{p.name}</p>
+                <p className="text-xs text-fg-3">{p.desk}</p>
+                <p className="text-sm text-fg-muted">
+                  filed {p.filed} · held {p.held} · dark {p.dark}
+                  {p.onNotice ? <span className="text-amber"> · on notice</span> : null}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
 
         <section className="space-y-3">
           <h2 className="font-display text-xl font-semibold text-accent">QEJC-01 floor · step {r.floor.step}</h2>
@@ -91,64 +243,6 @@ function ResultsPage() {
               </li>
             ))}
           </ol>
-          <ul className="space-y-1 text-sm">
-            {r.floor.rounds.map((x) => (
-              <li key={x.at} className="text-fg-muted">
-                <span className="text-fg">{when(x.at)} · step {x.step}</span> · filed {x.filed.join(", ") || "none"}
-                {x.held.length ? ` · held ${x.held.map((h) => `${h.name} (${h.numbers.join(", ")})`).join("; ")}` : ""}
-                {x.dark.length ? ` · dark ${x.dark.join(", ")}` : ""}
-                {x.advanced ? " · step advanced" : ""}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-display text-xl font-semibold text-accent">Products, best fit first</h2>
-          <div className="overflow-x-auto rounded-xl border border-line">
-            <table className="w-full text-left text-sm">
-              <thead className="bg-panel text-fg-3">
-                <tr>
-                  <th className="px-3 py-2">Product</th>
-                  <th className="px-3 py-2">Family</th>
-                  <th className="px-3 py-2 text-right">Fit</th>
-                  <th className="px-3 py-2">Verdict</th>
-                  <th className="px-3 py-2 text-right">Measured</th>
-                </tr>
-              </thead>
-              <tbody>
-                {sorted.map((p) => (
-                  <tr key={p.id} className="border-t border-line">
-                    <td className="px-3 py-2 text-fg">{p.label}</td>
-                    <td className="px-3 py-2 text-fg-muted">{p.family}</td>
-                    {p.error ? (
-                      <td colSpan={3} className="px-3 py-2 text-amber">Could not score: {p.error}</td>
-                    ) : (
-                      <>
-                        <td className={`px-3 py-2 text-right font-semibold ${(p.fit ?? 0) >= r.bar ? "text-accent" : "text-fg"}`}>{p.fit}%</td>
-                        <td className="px-3 py-2 text-fg-muted">{p.verdict}</td>
-                        <td className="px-3 py-2 text-right text-fg-muted">{p.empirical ? `${p.empirical}%` : "not yet"}</td>
-                      </>
-                    )}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-display text-xl font-semibold text-accent">Mara's eight · last rounds</h2>
-          <ul className="space-y-1 text-sm">
-            {r.crew.length === 0 ? <li className="text-fg-muted">No crew round yet.</li> : null}
-            {r.crew.map((x) => (
-              <li key={x.at} className="text-fg-muted">
-                <span className="text-fg">{when(x.at)} · {x.label} ({x.percent}%)</span> · filed {x.filed.join(", ") || "none"}
-                {x.held.length ? ` · held ${x.held.map((h) => `${h.name} (${h.numbers.join(", ")})`).join("; ")}` : ""}
-                {x.dark.length ? ` · dark ${x.dark.join(", ")}` : ""}
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section className="space-y-3">
@@ -156,7 +250,7 @@ function ResultsPage() {
           {r.filings.map((f) => (
             <details key={f.id} className="rounded-xl border border-line bg-panel px-4 py-3">
               <summary className="cursor-pointer text-sm text-fg">
-                {when(f.at)} · {f.crew ? "Crew" : "Floor"} · {f.title}
+                {when(f.at)} · {f.crew ? "Mara's eight" : "Floor"} · {f.title}
               </summary>
               <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-fg-muted">{f.body}</p>
             </details>

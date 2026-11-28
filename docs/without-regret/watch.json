@@ -434,6 +434,28 @@
       ],
       "dark": [],
       "advanced": false
+    },
+    {
+      "at": 1795899528198,
+      "step": "G",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Forge",
+          "numbers": [
+            "we cut",
+            "I cut"
+          ],
+          "where": "asteners and raw stock only.\n- Capacitive residual energy threads are physical conductors we cut/route, not a vendor harness.\n- LiNbO₃ piezo translation layer is a stack we bond (d"
+        }
+      ],
+      "dark": [],
+      "advanced": false
     }
   ]
 }

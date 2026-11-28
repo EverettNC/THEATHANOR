@@ -79,6 +79,7 @@ const LAW = [
   "Do not invent Hz, bar, L/min, Nm, watts, cycle life, tolerances, material grades, MPNs, prices or serial numbers. A number with a unit only if it is quoted from the product record above.",
   "Nothing has been built or measured. Do not say anything was cut, poured, printed, drilled, tested or witnessed. Plans are written as plans.",
   "If your lane has nothing real to improve on this product, say exactly that in one line. Do not pad.",
+  "Everett, 2026-11-28, to every member: \"If they don't fucking work, then I will be deleting their profile and creating another one, because I'm tired of fucking around.\" Working means filing clean, live work. Three misses in a row (held or dark) puts you on notice on the Test results page, where Everett reads it.",
 ].join("\n");
 
 async function specialistTurn(s: SpecialistScore, ev: LabEvaluation) {
@@ -103,6 +104,7 @@ async function specialistTurn(s: SpecialistScore, ev: LabEvaluation) {
     `${ev.intake.name}: file one improvement from your lane (${expert.shortTitle}).`,
     "Make it more efficient: fewer parts, less cost, a simpler build, or a safer one, inside what the record says the product must do and must not do.",
     "Say what it changes, why it raises your score, what must be true for it to hold, and the one move that proves it. If the record is missing the fact that blocks your score, name that fact instead.",
+    "If the record lists blockers, work the one your lane can close first.",
   ].join("\n");
   const live = await callModel(system, ask, null);
   const text = live?.content?.trim() ?? "";

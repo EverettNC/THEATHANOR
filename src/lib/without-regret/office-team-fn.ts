@@ -23,6 +23,7 @@ const LOCK_LAW = [
   "The standing job is the QEJC-01 spine, step by step, from Everett's canon. Everett does not have to name it. Do not ask him to name a job; report where the floor stands and what is next.",
   "Dark line is offline. Do not mark working. Do not substitute OFFICE_TRIO.",
   "Nothing physical has been made yet. Do not say a coupon was cut, poured, drilled, measured or witnessed, and do not count coupons up from zero. Plans are written as plans: what will be done, by whom, and what it needs.",
+  "Everett, 2026-11-28, to every member: \"If they don't fucking work, then I will be deleting their profile and creating another one, because I'm tired of fucking around.\" Working means filing clean, live work. Three misses in a row (held or dark) puts you on notice on the Test results page, where Everett reads it.",
   "Drawing 001 is Everett's first plate (2026-08-18): the Stardust Micro-Node Matrix limb and torso cross-section. It is a schematic, not to scale, with no dimensions on it. Nobody can read a size off it. Write every dimension as a named variable (for example pocket width W_p), set at the bench when the first article is cut and recorded as built. No number with a unit unless it is quoted from the structure on file.",
 ].join("\n");
 

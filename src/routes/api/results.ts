@@ -6,6 +6,30 @@ import { VERDICT_THRESHOLDS } from "@/lib/lab/types";
 import { readWatch, SPINE } from "@/lib/without-regret/watch.server";
 import { readCrewWatch } from "@/lib/lab/crew-watch.server";
 import type { OfficeVault } from "@/lib/without-regret/types";
+import { readApprovals } from "@/lib/lab/approvals.server";
+
+type Seen = { filed: string[]; held: { name: string }[]; dark: string[] };
+
+// Who worked, from Warden's record and the crew's: every appearance in the last 20 rounds,
+// oldest first. Three misses in a row (held or dark) puts a member on notice.
+function roster(desk: string, rounds: Seen[]) {
+  const m = new Map<string, { desk: string; name: string; filed: number; held: number; dark: number; trail: string[] }>();
+  for (const r of rounds) {
+    const mark = (name: string, kind: "filed" | "held" | "dark") => {
+      const e = m.get(name) ?? { desk, name, filed: 0, held: 0, dark: 0, trail: [] };
+      e[kind] += 1;
+      e.trail.push(kind);
+      m.set(name, e);
+    };
+    r.filed.forEach((n) => mark(n, "filed"));
+    r.held.forEach((h) => mark(h.name, "held"));
+    r.dark.forEach((n) => mark(n, "dark"));
+  }
+  return [...m.values()].map(({ trail, ...e }) => {
+    const last3 = trail.slice(-3);
+    return { ...e, onNotice: last3.length === 3 && last3.every((k) => k !== "filed") };
+  });
+}
 
 // Every result in the lab on one read: each product scored now by the lab's own evaluator,
 // where Vesper's floor stands, what Mara's eight did, and the latest filed work in full.
@@ -39,7 +63,14 @@ export const Route = createFileRoute("/api/results")({
           .filter((n) => n.tags.includes("watch"))
           .slice(0, 20)
           .map((n) => ({ id: n.id, title: n.title, body: n.body, at: n.createdAt, crew: n.tags.includes("crew") }));
+        const approvals = await readApprovals();
+        const people = [
+          ...roster("Without Regret floor", floor.rounds.slice(-20)),
+          ...roster("Mara's eight", crew.rounds.slice(-20)),
+        ];
         return Response.json({
+          approvals,
+          people,
           bar: VERDICT_THRESHOLDS.mustPrescribeBelow,
           products,
           floor: {
