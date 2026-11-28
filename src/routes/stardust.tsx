@@ -267,6 +267,28 @@ function StardustPage() {
               Stardust Empire · technical schematic · harmony through distribution
             </figcaption>
           </figure>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <figure className="overflow-hidden rounded-2xl border border-line bg-void">
+              <img
+                src="/media/stardust/full-body-structure.jpg"
+                alt="Stardust micro-node matrix — full figure, exploded structural module, FM tension map"
+                className="w-full"
+              />
+              <figcaption className="px-4 py-2 font-mono text-[11px] text-fg-subtle">
+                Full figure · exploded structural module · Sheath FM tension map. Overlay numbers are diagram, not measured.
+              </figcaption>
+            </figure>
+            <figure className="overflow-hidden rounded-2xl border border-line bg-void">
+              <img
+                src="/media/stardust/bodywork-lab46.jpg"
+                alt="Product Lab 46 — chassis and pneumatic matrix: McKibben bundles, mini-diaphragm compressors, PWM fail-closed valves"
+                className="w-full"
+              />
+              <figcaption className="px-4 py-2 font-mono text-[11px] text-fg-subtle">
+                Product Lab #46 · chassis & pneumatic matrix · locked path. Overlay numbers are diagram, not measured.
+              </figcaption>
+            </figure>
+          </div>
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_16rem]">
             <figure className="space-y-2">
               <video
