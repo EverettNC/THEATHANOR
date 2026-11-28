@@ -11,9 +11,11 @@ import {
 } from "./product-catalog";
 import {
   catalogIdFromPartNumber,
-  runDeskJob,
   type DeskJob,
 } from "./test-queue";
+import { getCatalogEntry } from "./product-catalog";
+import { recordLabRun } from "./record-lab-run";
+import { sameResult } from "./same-result";
 import { useProductLabStore } from "./store";
 import { VERDICT_THRESHOLDS, type LabEvaluation } from "./types";
 
@@ -44,6 +46,10 @@ export function latestByCatalog(history: LabEvaluation[]): Map<string, LabEvalua
 
 const QEJC_ID = "qejc-01";
 
+// When the crew last looked at each product, filed or not. A re-score that matches the
+// last one on file is not filed, so rotation cannot ride on the trail's timestamps alone.
+const checkedAt = new Map<string, number>();
+
 /** Oldest unstamped product, else oldest product still under 95. */
 export function nextCrewJob(
   history: LabEvaluation[],
@@ -56,7 +62,7 @@ export function nextCrewJob(
     const ev = latest.get(e.id);
     const needs = !ev || ev.overallPercent < CREW_BAR;
     if (!needs) continue;
-    const at = ev?.createdAt ?? 0;
+    const at = Math.max(ev?.createdAt ?? 0, checkedAt.get(e.id) ?? 0);
     const job: DeskJob = { id: e.id, label: e.label, family: e.family as CatalogFamily };
     if (!pick || at < pick.at) pick = { job, at };
   }
@@ -95,13 +101,18 @@ export function runCrewTick(skipIds?: Set<string>): CrewTick | null {
   const history = useProductLabStore.getState().history;
   const job = nextCentralJob(history, skipIds);
   if (!job) return null;
-  let ev;
+  const entry = getCatalogEntry(job.id);
+  if (!entry) throw new Error(`Unknown desk job: ${job.id}`);
+  let fresh: LabEvaluation;
   try {
-    ev = runDeskJob(job.id, "compact");
+    fresh = entry.run();
   } catch (err) {
     skipIds?.add(job.id);
     throw err;
   }
+  checkedAt.set(job.id, Date.now());
+  const prev = latestByCatalog(history).get(job.id);
+  const ev = prev && sameResult(prev, fresh) ? prev : recordLabRun(fresh, "compact");
   return {
     at: Date.now(),
     desk: "central",

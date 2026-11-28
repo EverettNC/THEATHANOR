@@ -75,7 +75,6 @@ export function WithoutRegretDesk() {
   const notebook = useOfficeVault((s) => s.notebook);
   const dropNote = useOfficeVault((s) => s.dropNote);
   const fileOfficeTurns = useOfficeVault((s) => s.fileOfficeTurns);
-  const fileProductTest = useOfficeVault((s) => s.fileProductTest);
   const vault = useOfficeVault();
 
   const [room, setRoom] = useState<Room>("board");
@@ -111,8 +110,8 @@ export function WithoutRegretDesk() {
   const qejc = products.find((p) => p.id === QEJC_PRODUCT_ID || p.sku === QEJC_SKU) ?? products[0];
   const rest = products.filter((p) => p.id !== qejc?.id);
 
-  async function tellVesper() {
-    const q = drop.trim();
+  async function tellVesper(job?: string) {
+    const q = (job ?? drop).trim();
     if (!q) {
       toast.error("Tell Vesper what to test.");
       return;
@@ -196,17 +195,9 @@ export function WithoutRegretDesk() {
     }
     setTestingId(id);
     try {
-      const { runOfficeProductTest } = await import("@/lib/without-regret/office-test");
-      const rec = runOfficeProductTest(p);
-      fileProductTest(rec);
-      flushVault();
-      setOpenTest(rec.id);
-      setRoom("tests");
-      toast.success(
-        `${p.sku} · ${rec.metrics[0]?.value ?? "—"} · ${rec.status}. Filed on this lab. Not metal.`,
-      );
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Test did not finish.");
+      // A live job to Vesper, held by the lock law. No local template is filed as a test.
+      await tellVesper(`${p.sku} · ${p.name}. ${p.description ?? ""}`);
+      setRoom("board");
     } finally {
       setTestingId(null);
     }
@@ -539,7 +530,7 @@ export function WithoutRegretDesk() {
                   {testingId === p!.id ? (
                     <Loader2 className="h-4 w-4 animate-spin" />
                   ) : null}
-                  Test this product
+                  Name this job to Vesper
                 </Button>
               </li>
             ))}
@@ -551,7 +542,7 @@ export function WithoutRegretDesk() {
         <ul className="space-y-2">
           {tests.length === 0 && (
             <li className="text-sm text-fg-muted">
-              No tests on this desk yet. Open Products and hit Test this product.
+              No tests on this desk yet. Tests come from the five, live, through Vesper.
             </li>
           )}
           {tests.map((t) => {

@@ -3,6 +3,7 @@ import { persist } from "zustand/middleware";
 import type { ExpertId } from "@/lib/research/experts";
 import type { ResearchResult } from "@/lib/research/synthesize";
 import seed from "../../../docs/without-regret/lab-vault.json";
+import { dropCanned } from "./canned";
 import { QEJC_PRODUCT_ID, QEJC_SKU, QEJC_SPEC } from "./qejc";
 import type {
   OfficeBrief,
@@ -82,7 +83,7 @@ function ensureQejc(v: OfficeVault): OfficeVault {
   };
 }
 
-const seeded = ensureQejc(asVault(seed));
+const seeded = ensureQejc(dropCanned(asVault(seed)));
 
 interface OfficeState extends OfficeVault {
   dropNote: (title: string, body: string) => string;
@@ -272,7 +273,7 @@ export const useOfficeVault = create<OfficeState>()(
       name: "without-regret-office-v1",
       merge: (persisted, current) => {
         const p = asVault(persisted);
-        const merged = ensureQejc({
+        const merged = ensureQejc(dropCanned({
           version: Math.max(p.version, current.version),
           updatedAt: Math.max(p.updatedAt, current.updatedAt),
           products: byId(current.products, p.products),
@@ -280,7 +281,7 @@ export const useOfficeVault = create<OfficeState>()(
           sessions: byId(current.sessions, p.sessions),
           notebook: byId(current.notebook, p.notebook),
           activeSessionId: p.activeSessionId ?? current.activeSessionId,
-        });
+        }));
         return { ...current, ...merged };
       },
     },

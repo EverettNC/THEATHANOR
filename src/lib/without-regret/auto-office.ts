@@ -1,14 +1,18 @@
 /**
- * Without Regret testers work this desk without Everett assigning.
- * Local gate only. Live five-way LLM waves froze the tab — those stay
- * on the Vesper button, not this loop.
+ * Without Regret duty walk. It files nothing. The only tests on this desk are live
+ * turns from the five, through Vesper, held by the lock law. The old local gate filed a
+ * fixed template every few minutes and called it a test; it is gone (see canned.ts).
+ * This walk reports which product is oldest and still under the bar, from tests that
+ * were actually filed. Live five-way LLM waves froze the tab — those stay on the buttons.
  */
 
-import { officeTurnsForProduct, runOfficeProductTest } from "./office-test";
 import { useOfficeVault } from "./vault";
 import { QEJC_SKU } from "./qejc";
 import type { CrewTick } from "@/lib/lab/auto-crew";
 import { CREW_BAR } from "@/lib/lab/auto-crew";
+
+// Rotation lives here, not in the vault, so the walk moves on without filing anything.
+const checkedAt = new Map<string, number>();
 
 function latestTestFor(productId: string) {
   const tests = useOfficeVault.getState().tests;
@@ -24,47 +28,35 @@ function fitOf(test: { metrics?: { label: string; value: string }[] } | null): n
 }
 
 export function runOfficeCrewTick(): CrewTick | null {
-  const vault = useOfficeVault.getState();
-  const products = vault.products ?? [];
-  if (products.length === 0) return null;
-
-  let pick = products[0];
+  const products = useOfficeVault.getState().products ?? [];
+  let pick: (typeof products)[number] | null = null;
   let oldest = Number.POSITIVE_INFINITY;
-  let found = false;
   for (const p of products) {
-    // QEJC-01 is worked only against Everett's canon, through Vesper. The regiment's
-    // canned options are not canon, so the crew never files on QEJC by itself.
+    // QEJC-01 is worked only against Everett's canon, through Vesper.
     if (p.sku === QEJC_SKU) continue;
     const last = latestTestFor(p.id);
     const fit = fitOf(last);
-    const needs = last == null || fit == null || fit < CREW_BAR;
-    if (!needs) continue;
-    const at = last?.createdAt ?? 0;
+    if (fit != null && fit >= CREW_BAR) continue;
+    const at = Math.max(last?.createdAt ?? 0, checkedAt.get(p.id) ?? 0);
     if (at < oldest) {
       oldest = at;
       pick = p;
-      found = true;
     }
   }
-  if (!found) return null;
+  if (!pick) return null;
+  checkedAt.set(pick.id, Date.now());
 
-  const rec = runOfficeProductTest(pick);
-  vault.fileProductTest(rec);
-  vault.fileOfficeTurns(
-    `${pick.sku} · ${pick.name} · regiment`,
-    officeTurnsForProduct(pick.sku),
-  );
-
-  const nextFit = fitOf(rec) ?? 0;
+  const last = latestTestFor(pick.id);
+  const fit = fitOf(last) ?? 0;
   return {
     at: Date.now(),
     desk: "without-regret",
     jobId: pick.id,
     label: `${pick.sku} · ${pick.name}`,
-    percent: nextFit,
+    percent: fit,
     empirical: 0,
-    verdict: rec.status,
-    underBar: nextFit < CREW_BAR,
-    options: rec.recommendations?.length ?? 0,
+    verdict: last ? last.status : "not tested",
+    underBar: fit < CREW_BAR,
+    options: last?.recommendations?.length ?? 0,
   };
 }
