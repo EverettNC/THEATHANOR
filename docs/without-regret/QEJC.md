@@ -7,6 +7,8 @@
 **Mind:** **Inside the sheath**  
 **Mechanism:** **Sound** (the sound the qubits are original with — no Hz invented)
 
+**Canon rewrite (2026-11-28):** [QEJC-01_CANON_REWRITE.md](./QEJC-01_CANON_REWRITE.md) · original [PDF](./QEJC-01_Athanor_Canon_Rewrite.pdf). Signal chain, topology, K acceptance protocol, spine and gate status live there.
+
 ---
 
 ## Law (do not soften)
