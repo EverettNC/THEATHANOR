@@ -6,6 +6,7 @@
 
 import { officeTurnsForProduct, runOfficeProductTest } from "./office-test";
 import { useOfficeVault } from "./vault";
+import { QEJC_SKU } from "./qejc";
 import type { CrewTick } from "@/lib/lab/auto-crew";
 import { CREW_BAR } from "@/lib/lab/auto-crew";
 
@@ -31,6 +32,9 @@ export function runOfficeCrewTick(): CrewTick | null {
   let oldest = Number.POSITIVE_INFINITY;
   let found = false;
   for (const p of products) {
+    // QEJC-01 is worked only against Everett's canon, through Vesper. The regiment's
+    // canned options are not canon, so the crew never files on QEJC by itself.
+    if (p.sku === QEJC_SKU) continue;
     const last = latestTestFor(p.id);
     const fit = fitOf(last);
     const needs = last == null || fit == null || fit < CREW_BAR;

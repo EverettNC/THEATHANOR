@@ -7,14 +7,15 @@
       "sku": "QEJC-01",
       "category": "joint-compressor",
       "wing": "test",
-      "description": "Paired joint compressors in the body. Brand new duty. No vendor sells this. We make the pair from scratch. Bolts and stock only. The brain is inside the sheath. Control is sound. Heat in the hollows charges nodes and QEJC. No invented numbers. No public share until it repeats.",
+      "description": "Paired joint compressors with pre-charged zone air accumulators. Brand new duty. No vendor sells this. We make the pair from scratch. Bolts and stock only. Diamond NV / qubit readout triggers capacitive threads into a diamond + LiNbO3 piezo valve layer (never a power source or vacuum). Brain in the sheath; sound drives the valve; hollow chassis routes heat (mechanism open); Parylene C + silicone seals wet-care sensing. No invented numbers. No public share until it repeats.",
       "materials": [
-        "we make the mini-diaphragm body",
+        "we make the mini-diaphragm body + zone air accumulators",
         "we pour the McKibben A20\u2013A30",
-        "we make the PWM fail-closed valve",
+        "diamond + LiNbO3 piezo translation layer on the PWM fail-closed valve",
+        "Parylene C + silicone dielectric barrier over capacitive lattice",
         "buy: bolts, screws, stock"
       ],
-      "targetUse": "Joint muscle \u2014 paired compressors. What Everett saw, made by us, measured by us.",
+      "targetUse": "Joint muscle \u2014 paired compressors for soft-touch assistive care (Big Boy B, AlphaWolf, AlphaVox). What Everett saw, made by us, measured by us.",
       "manufacturerNotes": "INTERNAL. FROM SCRATCH. No vendor QEJC. No public RFQ. Class names are geometry, not purchase orders. K value empty.",
       "id": "wr-qejc-2026-08-18",
       "createdAt": 1787011200000,
@@ -69,60 +70,6 @@
     }
   ],
   "tests": [
-    {
-      "id": "mwn11txn-klq6v6",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795061131979
-    },
     {
       "id": "mwn0zp1i-2ww8v3",
       "productId": "demo-0-msi02s0e-cjc6cv",
@@ -284,60 +231,6 @@
       ],
       "mfgReady": false,
       "createdAt": 1795060984327
-    },
-    {
-      "id": "mwn0ye0j-kb1ws6",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795060971379
     },
     {
       "id": "mwn0xweb-4ywjwe",
@@ -502,60 +395,6 @@
       "createdAt": 1795060851547
     },
     {
-      "id": "mwn0vgfq-6fjpv7",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795060834550
-    },
-    {
       "id": "mwn0u0qj-diybtg",
       "productId": "demo-0-msi02s0e-cjc6cv",
       "kind": "office-gate",
@@ -716,60 +555,6 @@
       ],
       "mfgReady": false,
       "createdAt": 1795060719380
-    },
-    {
-      "id": "mwn0sh1x-r1i0jo",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795060695381
     },
     {
       "id": "mwn0ryj9-tp75ps",
@@ -934,60 +719,6 @@
       "createdAt": 1795060623325
     },
     {
-      "id": "mwn0qexq-fu838x",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795060599326
-    },
-    {
       "id": "mwn0pwf1-nwx2k7",
       "productId": "demo-0-msi02s0e-cjc6cv",
       "kind": "office-gate",
@@ -1148,60 +879,6 @@
       ],
       "mfgReady": false,
       "createdAt": 1795060527325
-    },
-    {
-      "id": "mwn0ocv1-vafin7",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795060503325
     },
     {
       "id": "mwn0nucd-1632ok",
@@ -1366,60 +1043,6 @@
       "createdAt": 1795060431326
     },
     {
-      "id": "mwn0masd-8zk5z1",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795060407325
-    },
-    {
       "id": "mwn0ls9r-2wy6bn",
       "productId": "demo-0-msi02s0e-cjc6cv",
       "kind": "office-gate",
@@ -1580,114 +1203,6 @@
       ],
       "mfgReady": false,
       "createdAt": 1795060348859
-    },
-    {
-      "id": "mtjnc0rn-jvsxbv",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1788326347235
-    },
-    {
-      "id": "mtjnbktf-jyv1n8",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1788326326563
     },
     {
       "id": "mtjnb7gd-4yxqiy",
@@ -1852,60 +1367,6 @@
       "createdAt": 1788326253901
     },
     {
-      "id": "mtjn9i8d-debaob",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1788326229901
-    },
-    {
       "id": "mtjn8zpq-dxgzfk",
       "productId": "demo-0-msi02s0e-cjc6cv",
       "kind": "office-gate",
@@ -2066,60 +1527,6 @@
       ],
       "mfgReady": false,
       "createdAt": 1788326157897
-    },
-    {
-      "id": "mtjn7iod-fowfbi",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1788326137165
     },
     {
       "id": "mtjn705p-6mlvq8",
@@ -2284,60 +1691,6 @@
       "createdAt": 1788326065163
     },
     {
-      "id": "mtjn519e-2cs310",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1788326021282
-    },
-    {
       "id": "mtjn4g6f-kjgbgp",
       "productId": "demo-0-msi02s0e-cjc6cv",
       "kind": "office-gate",
@@ -2498,60 +1851,6 @@
       ],
       "mfgReady": false,
       "createdAt": 1788325941123
-    },
-    {
-      "id": "mtjn2tah-1q6w6m",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1788325917641
     },
     {
       "productId": "demo-0-msi02s0e-cjc6cv",
@@ -2973,60 +2272,6 @@
       "createdAt": 1795063388892
     },
     {
-      "id": "mwn2dgwu-x2hbqd",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795063354590
-    },
-    {
       "id": "mwn2cye7-qhhlyy",
       "productId": "demo-0-msi02s0e-cjc6cv",
       "kind": "office-gate",
@@ -3351,60 +2596,6 @@
       "createdAt": 1795063064593
     },
     {
-      "id": "mwn26qmq-t3fkb7",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795063040594
-    },
-    {
       "id": "mwn26842-c057po",
       "productId": "demo-0-msi02s0e-cjc6cv",
       "kind": "office-gate",
@@ -3565,60 +2756,6 @@
       ],
       "mfgReady": false,
       "createdAt": 1795062967918
-    },
-    {
-      "id": "mwn24o19-gas21c",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795062943917
     },
     {
       "id": "mwn245ig-ssn5vy",
@@ -3783,60 +2920,6 @@
       "createdAt": 1795062871892
     },
     {
-      "id": "mwn22lxx-1hqjix",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795062847893
-    },
-    {
       "id": "mwn223f9-uvmleq",
       "productId": "demo-0-msi02s0e-cjc6cv",
       "kind": "office-gate",
@@ -3997,60 +3080,6 @@
       ],
       "mfgReady": false,
       "createdAt": 1795062775893
-    },
-    {
-      "id": "mwn20jv9-qnzb1j",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795062751893
     },
     {
       "id": "mwn201cl-fgeldx",
@@ -4215,60 +3244,6 @@
       "createdAt": 1795062679893
     },
     {
-      "id": "mwn1yhsm-x872pf",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795062655894
-    },
-    {
       "id": "mwn1xz9y-ibb0xo",
       "productId": "demo-0-msi02s0e-cjc6cv",
       "kind": "office-gate",
@@ -4375,60 +3350,6 @@
       ],
       "mfgReady": false,
       "createdAt": 1795063542933
-    },
-    {
-      "id": "mwn2gxws-ylsk7l",
-      "productId": "wr-qejc-2026-08-18",
-      "kind": "office-gate",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 under 95",
-      "status": "caution",
-      "leadExpertId": "warden",
-      "leadExpertName": "Warden",
-      "summary": "Quantum Entangled Joint Compressors. Without Regret testers: Vesper, Canon, Quill, Forge, Warden. Empirical 0. K empty. Coupon is not K. Bench is not the number.",
-      "method": "Without Regret office gate. Not Central Lab.",
-      "findings": [
-        "Vesper \u00b7 Lead: coupon 0 \u00b7 three options filed",
-        "Canon \u00b7 Record: coupon 0 \u00b7 three options filed",
-        "Quill \u00b7 Write: coupon 0 \u00b7 three options filed",
-        "Forge \u00b7 Build: coupon 0 \u00b7 three options filed",
-        "Warden \u00b7 Watch: coupon 0 \u00b7 three options filed"
-      ],
-      "metrics": [
-        {
-          "label": "Fit",
-          "value": "0%",
-          "ok": false
-        },
-        {
-          "label": "Empirical",
-          "value": "0%",
-          "ok": false
-        }
-      ],
-      "recommendations": [
-        "OPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.",
-        "OPTION 2: freeze the sheath wall. Do not grow a chassis brain.",
-        "OPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.",
-        "OPTION 1: file locked vs open. K is named. K value empty. Empirical 0.",
-        "OPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.",
-        "OPTION 3: no public line until a coupon we made repeats.",
-        "OPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.",
-        "OPTION 2: first-article sentence only. Not a production casing.",
-        "OPTION 3: internal locker copy. Not a press deck.",
-        "OPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.",
-        "OPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.",
-        "OPTION 3: first article is the coupon. Buy list is bolts, screws, stock.",
-        "OPTION 1: inspect the clock. Working means they filed.",
-        "OPTION 2: fail-closed if field and light are both dark.",
-        "OPTION 3: this office does not use Central Lab names."
-      ],
-      "openIssues": [
-        "First coupon not cut.",
-        "K value empty.",
-        "Public share locked."
-      ],
-      "mfgReady": false,
-      "createdAt": 1795063516588
     },
     {
       "id": "mwn2gfe4-mr38ic",
@@ -4635,66 +3556,6 @@
       ]
     },
     {
-      "id": "mx0k60h9-ngh7k8",
-      "title": "Everett (relayed by Claude on Everett's go-ahead, 2026-11-28 08:55 ET): Vesper, the job is QEJC-",
-      "mode": "full",
-      "updatedAt": 1795879300077,
-      "messages": [
-        {
-          "id": "mx0k60h9-ngh7k8-q",
-          "role": "user",
-          "content": "Everett (relayed by Claude on Everett's go-ahead, 2026-11-28 08:55 ET): Vesper, the job is QEJC-01 first article against the canon rewrite (docs/without-regret/QEJC-01_CANON_REWRITE.md). Canon draws the mount and reaction path and the coupon CAD on Drawing 001. Vesper draws the driver to LiNbO3 coupling at spine step F and writes the environmental and wet-care test method. Warden writes the stored-energy dump instrumentation and the fail-closed lock spring calibration procedure. Forge delivers a fabrication packet Kyros can cut from, bolts, screws and stock only, plus the K test sheet: 30 clicks per coupon, discard first 3, median and IQR of 27, two coupons, each median inside the other's IQR. Quill keeps the record. No invented numbers. Coupons get cut in metal, not simulated. From the canon itself, on the step F question the office asked: the canon names step F, Valve & LiNbO3 translation layer, piezo translation assembly and seat integration, and gives no interface geometry; the electrical gate says the coupling is not drawn. Vesper defines it from scratch, in words, no numbers.",
-          "createdAt": 1795879300077
-        },
-        {
-          "id": "mx0k60h9-ngh7k8-a",
-          "role": "assistant",
-          "content": "Quill: Job received. Record opened.\n\n**Status: QEJC-01 First Article \u2014 Active**\n\n**Assignments logged:**\n- **Forge:** Fabrication packet (Drawing 001 pocket, 2 diaphragms, 1 valve, fasteners/raw stock only) + K test sheet (30 clicks, discard 3, me\n\nForge: Job received. Restating in my own words:\n\n**Job:** QEJC-01 First Article \u2014 Forge deliverables\n- **Fabrication packet** Kyros can cut from: Drawing 001 pocket geometry, two diaphragm casings, one valve body, fasteners and raw stock callouts ",
-          "createdAt": 1795879300078
-        }
-      ]
-    },
-    {
-      "id": "mx0k5hwc-dbssod",
-      "title": "Everett (relayed by Claude on Everett's go-ahead, 2026-11-28 08:55 ET): Vesper, the job is QEJC-",
-      "mode": "full",
-      "updatedAt": 1795879275996,
-      "messages": [
-        {
-          "id": "mx0k5hwc-dbssod-q",
-          "role": "user",
-          "content": "Everett (relayed by Claude on Everett's go-ahead, 2026-11-28 08:55 ET): Vesper, the job is QEJC-01 first article against the canon rewrite (docs/without-regret/QEJC-01_CANON_REWRITE.md). Canon draws the mount and reaction path and the coupon CAD on Drawing 001. Vesper draws the driver to LiNbO3 coupling at spine step F and writes the environmental and wet-care test method. Warden writes the stored-energy dump instrumentation and the fail-closed lock spring calibration procedure. Forge delivers a fabrication packet Kyros can cut from, bolts, screws and stock only, plus the K test sheet: 30 clicks per coupon, discard first 3, median and IQR of 27, two coupons, each median inside the other's IQR. Quill keeps the record. No invented numbers. Coupons get cut in metal, not simulated. From the canon itself, on the step F question the office asked: the canon names step F, Valve & LiNbO3 translation layer, piezo translation assembly and seat integration, and gives no interface geometry; the electrical gate says the coupling is not drawn. Vesper defines it from scratch, in words, no numbers.",
-          "createdAt": 1795879275996
-        },
-        {
-          "id": "mx0k5hwc-dbssod-a",
-          "role": "assistant",
-          "content": "Vesper: Job received. Restating in my own words:\n\n**Job:** QEJC-01 First Article Execution\n- **Scope:** Build and test the first physical coupon pair per Drawing 001 and the canon rewrite. No simulation. No invented numbers.\n- **My deliverables:**\n",
-          "createdAt": 1795879275997
-        }
-      ]
-    },
-    {
-      "id": "mwn2hpq2-s11iv3",
-      "title": "Test QEJC-01, the pair coupon. Everett wants the QEJC working: paired joint compressors in the b",
-      "mode": "full",
-      "updatedAt": 1795063552634,
-      "messages": [
-        {
-          "id": "mwn2hpq2-s11iv3-q",
-          "role": "user",
-          "content": "Test QEJC-01, the pair coupon. Everett wants the QEJC working: paired joint compressors in the body, the brain inside the sheath controls the sound, both sides fire at the same time. Product Lab has it at caution 74, one point short. Weakest: Controls 64 (state control interface, bandwidth, sensors) and Soft Robotics 66 (joint noise and vibration at duty). Work the path to fire left and right together: same pour, matched volumes and orifices, one pulse then trim the lagging side. Make the pair, buy bolts and stock only. No invented numbers; K stays empty until the coupon is measured. Report what is true and what is next.",
-          "createdAt": 1795063552634
-        },
-        {
-          "id": "mwn2hpq2-s11iv3-a",
-          "role": "assistant",
-          "content": "Vesper: Job: QEJC-01 pair coupon \u2014 get left and right compressors firing simultaneously. Matched pour, matched orifices, single pulse command, trim the lagging side. Buy bolts and stock only. No invented numbers. K empty until measured.\n\nWeak links",
-          "createdAt": 1795063552635
-        }
-      ]
-    },
-    {
       "id": "mwn0zp1k-nc6l6u",
       "title": "SH-WRIST-01 \u00b7 Cable sheath \u2014 wrist loom \u00b7 regiment",
       "mode": "full",
@@ -4751,26 +3612,6 @@
           "role": "assistant",
           "content": "Vesper: GP-SOFT-02\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until \n\nCanon: GP-SOFT-02\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. B\n\nQuill: GP-SOFT-02\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is \n\nForge: GP-SOFT-02\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolt\n\nWarden: GP-SOFT-02\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
           "createdAt": 1795060984329
-        }
-      ]
-    },
-    {
-      "id": "mwn0ye0k-ifm9qq",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-      "mode": "full",
-      "updatedAt": 1795060971380,
-      "messages": [
-        {
-          "id": "mwn0ye0k-ifm9qq-q",
-          "role": "user",
-          "content": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-          "createdAt": 1795060971380
-        },
-        {
-          "id": "mwn0ye0k-ifm9qq-a",
-          "role": "assistant",
-          "content": "Vesper: QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Eve\n\nCanon: QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Benc\n\nQuill: QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not\n\nForge: QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, \n\nWarden: QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-          "createdAt": 1795060971381
         }
       ]
     },
@@ -4835,26 +3676,6 @@
       ]
     },
     {
-      "id": "mwn0vgfr-tvxfuz",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-      "mode": "full",
-      "updatedAt": 1795060834551,
-      "messages": [
-        {
-          "id": "mwn0vgfr-tvxfuz-q",
-          "role": "user",
-          "content": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-          "createdAt": 1795060834551
-        },
-        {
-          "id": "mwn0vgfr-tvxfuz-a",
-          "role": "assistant",
-          "content": "Vesper: QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Eve\n\nCanon: QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Benc\n\nQuill: QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not\n\nForge: QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, \n\nWarden: QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-          "createdAt": 1795060834552
-        }
-      ]
-    },
-    {
       "id": "mwn0u0qk-4alluy",
       "title": "SH-WRIST-01 \u00b7 Cable sheath \u2014 wrist loom \u00b7 regiment",
       "mode": "full",
@@ -4911,26 +3732,6 @@
           "role": "assistant",
           "content": "Vesper: GP-SOFT-02\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until \n\nCanon: GP-SOFT-02\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. B\n\nQuill: GP-SOFT-02\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is \n\nForge: GP-SOFT-02\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolt\n\nWarden: GP-SOFT-02\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
           "createdAt": 1795060719383
-        }
-      ]
-    },
-    {
-      "id": "mwn0sh1y-uyqlp0",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-      "mode": "full",
-      "updatedAt": 1795060695382,
-      "messages": [
-        {
-          "id": "mwn0sh1y-uyqlp0-q",
-          "role": "user",
-          "content": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-          "createdAt": 1795060695382
-        },
-        {
-          "id": "mwn0sh1y-uyqlp0-a",
-          "role": "assistant",
-          "content": "Vesper: QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Eve\n\nCanon: QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Benc\n\nQuill: QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not\n\nForge: QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, \n\nWarden: QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-          "createdAt": 1795060695383
         }
       ]
     },
@@ -4995,26 +3796,6 @@
       ]
     },
     {
-      "id": "mwn0qexr-dp7nvw",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-      "mode": "full",
-      "updatedAt": 1795060599327,
-      "messages": [
-        {
-          "id": "mwn0qexr-dp7nvw-q",
-          "role": "user",
-          "content": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-          "createdAt": 1795060599327
-        },
-        {
-          "id": "mwn0qexr-dp7nvw-a",
-          "role": "assistant",
-          "content": "Vesper: QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Eve\n\nCanon: QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Benc\n\nQuill: QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not\n\nForge: QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, \n\nWarden: QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-          "createdAt": 1795060599328
-        }
-      ]
-    },
-    {
       "id": "mwn0pwf2-qkzp3k",
       "title": "SH-WRIST-01 \u00b7 Cable sheath \u2014 wrist loom \u00b7 regiment",
       "mode": "full",
@@ -5071,26 +3852,6 @@
           "role": "assistant",
           "content": "Vesper: GP-SOFT-02\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until \n\nCanon: GP-SOFT-02\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. B\n\nQuill: GP-SOFT-02\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is \n\nForge: GP-SOFT-02\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolt\n\nWarden: GP-SOFT-02\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
           "createdAt": 1795060527327
-        }
-      ]
-    },
-    {
-      "id": "mwn0ocv3-eptg2o",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-      "mode": "full",
-      "updatedAt": 1795060503327,
-      "messages": [
-        {
-          "id": "mwn0ocv3-eptg2o-q",
-          "role": "user",
-          "content": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-          "createdAt": 1795060503327
-        },
-        {
-          "id": "mwn0ocv3-eptg2o-a",
-          "role": "assistant",
-          "content": "Vesper: QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Eve\n\nCanon: QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Benc\n\nQuill: QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not\n\nForge: QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, \n\nWarden: QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-          "createdAt": 1795060503328
         }
       ]
     },
@@ -5155,26 +3916,6 @@
       ]
     },
     {
-      "id": "mwn0mase-m92lrx",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-      "mode": "full",
-      "updatedAt": 1795060407326,
-      "messages": [
-        {
-          "id": "mwn0mase-m92lrx-q",
-          "role": "user",
-          "content": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-          "createdAt": 1795060407326
-        },
-        {
-          "id": "mwn0mase-m92lrx-a",
-          "role": "assistant",
-          "content": "Vesper: QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Eve\n\nCanon: QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Benc\n\nQuill: QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not\n\nForge: QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, \n\nWarden: QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-          "createdAt": 1795060407327
-        }
-      ]
-    },
-    {
       "id": "mwn0ls9s-bnkkvi",
       "title": "SH-WRIST-01 \u00b7 Cable sheath \u2014 wrist loom \u00b7 regiment",
       "mode": "full",
@@ -5231,26 +3972,6 @@
           "role": "assistant",
           "content": "Vesper: GP-SOFT-02\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until \n\nCanon: GP-SOFT-02\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. B\n\nQuill: GP-SOFT-02\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is \n\nForge: GP-SOFT-02\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolt\n\nWarden: GP-SOFT-02\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
           "createdAt": 1795060348862
-        }
-      ]
-    },
-    {
-      "id": "mtjnbktg-f4me4p",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-      "mode": "full",
-      "updatedAt": 1788326326564,
-      "messages": [
-        {
-          "id": "mtjnbktg-f4me4p-q",
-          "role": "user",
-          "content": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-          "createdAt": 1788326326564
-        },
-        {
-          "id": "mtjnbktg-f4me4p-a",
-          "role": "assistant",
-          "content": "Vesper: QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Eve\n\nCanon: QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Benc\n\nQuill: QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not\n\nForge: QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, \n\nWarden: QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-          "createdAt": 1788326326565
         }
       ]
     },
@@ -5315,26 +4036,6 @@
       ]
     },
     {
-      "id": "mtjn9i8f-atk7hy",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-      "mode": "full",
-      "updatedAt": 1788326229903,
-      "messages": [
-        {
-          "id": "mtjn9i8f-atk7hy-q",
-          "role": "user",
-          "content": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-          "createdAt": 1788326229903
-        },
-        {
-          "id": "mtjn9i8f-atk7hy-a",
-          "role": "assistant",
-          "content": "Vesper: QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Eve\n\nCanon: QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Benc\n\nQuill: QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not\n\nForge: QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, \n\nWarden: QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-          "createdAt": 1788326229904
-        }
-      ]
-    },
-    {
       "id": "mtjn8zpr-1i84wm",
       "title": "SH-WRIST-01 \u00b7 Cable sheath \u2014 wrist loom \u00b7 regiment",
       "mode": "full",
@@ -5391,26 +4092,6 @@
           "role": "assistant",
           "content": "Vesper: GP-SOFT-02\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until \n\nCanon: GP-SOFT-02\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. B\n\nQuill: GP-SOFT-02\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is \n\nForge: GP-SOFT-02\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolt\n\nWarden: GP-SOFT-02\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
           "createdAt": 1788326157899
-        }
-      ]
-    },
-    {
-      "id": "mtjn7ioe-ym3wjw",
-      "title": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-      "mode": "full",
-      "updatedAt": 1788326137166,
-      "messages": [
-        {
-          "id": "mtjn7ioe-ym3wjw-q",
-          "role": "user",
-          "content": "QEJC-01 \u00b7 Quantum Entangled Joint Compressors \u00b7 regiment",
-          "createdAt": 1788326137166
-        },
-        {
-          "id": "mtjn7ioe-ym3wjw-a",
-          "role": "assistant",
-          "content": "Vesper: QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Eve\n\nCanon: QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Benc\n\nQuill: QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not\n\nForge: QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, \n\nWarden: QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-          "createdAt": 1788326137167
         }
       ]
     },
@@ -5540,58 +4221,6 @@
       "expertId": "vesper",
       "createdAt": 1795879891272,
       "updatedAt": 1795879891272
-    },
-    {
-      "id": "mx0k60h9-ze4bsl",
-      "title": "Quill \u2014 private office",
-      "body": "Job received. Record opened.\n\n**Status: QEJC-01 First Article \u2014 Active**\n\n**Assignments logged:**\n- **Forge:** Fabrication packet (Drawing 001 pocket, 2 diaphragms, 1 valve, fasteners/raw stock only) + K test sheet (30 clicks, discard 3, median/IQR of 27, dual coupon, median-in-IQR rule).\n- **Warden:** Stored-energy dump instrumentation spec (words). Fail-closed spring calibration procedure (words).\n- **Vesper:** Step F driver-to-LiNbO3 coupling definition (words, no numbers). Environmental/wet-care test method (words, no numbers).\n- **Quill:** Record custody. Gate tracker. Public share LOCKED until Step K verified.\n\n**Open question to Everett (via Vesper):**\nDrawing 001 is not on this desk. The canon describes it (rectangular pair-pocket, two seats, one valve) but gives no dimensions, tolerances, or seat/valve interface geometry. \n\nFor Step F, Vesper needs to know: does she write the coupling definition against a verbal geometry description from you/Forge, or does Forge deliver a dimensioned drawing/text spec first that she references? The canon is silent on the interface geometry; the electrical gate (Gate 6) is already conditional on \"piezo translation coupling unverified.\"\n\n**Gate 6 (Electrical/Drive) blocker noted:** Coupling undefined. Cannot close until Vesper delivers Step F words and Forge delivers the geometry they reference.\n\n**No invented numbers. No simulation. Coupons cut in metal. K empty.**",
-      "tags": [
-        "office-team",
-        "filed",
-        "quill"
-      ],
-      "expertId": "quill",
-      "createdAt": 1795879300077,
-      "updatedAt": 1795879300077
-    },
-    {
-      "id": "mx0k60h9-keptal",
-      "title": "Forge \u2014 private office",
-      "body": "Job received. Restating in my own words:\n\n**Job:** QEJC-01 First Article \u2014 Forge deliverables\n- **Fabrication packet** Kyros can cut from: Drawing 001 pocket geometry, two diaphragm casings, one valve body, fasteners and raw stock callouts only. No vendor parts.\n- **K test sheet** formatted: 30 clicks/coupon, discard first 3, median/IQR of remaining 27, two coupons, each median inside the other's IQR. K empty until met.\n\n**Open question for Vesper (relay to Everett):**\nThe canon says Drawing 001 defines the rectangular pair-pocket, two seats, one valve. Drawing 001 is not on this desk as an image. I cannot cut a pocket or valve body from words alone. I need a dimensioned drawing or a complete text spec (profile dims, seat bores, valve cavity, port locations, bolt pattern, wall thicknesses, datum scheme) before I can write a Kyros-cuttable packet.\n\n**My next action:**\nWait for that drawing/spec. I will not invent geometry. If it does not arrive, I file: no job named, not working.\n\n**Gaps I see now:**\n- Drawing 001 missing (blocker for Forge, Vesper Step F, Warden instrumentation mount)\n- No raw stock list yet (alloy, plate thickness, tube OD/ID/wall, elastomer durometer source)\n- No fastener schedule (thread, length, grade, qty)\n- K test sheet template ready but empty \u2014 needs fixture datum references from the drawing",
-      "tags": [
-        "office-team",
-        "filed",
-        "forge"
-      ],
-      "expertId": "forge",
-      "createdAt": 1795879300077,
-      "updatedAt": 1795879300077
-    },
-    {
-      "id": "mx0k5hwc-xe8r5i",
-      "title": "Vesper \u2014 private office",
-      "body": "Job received. Restating in my own words:\n\n**Job:** QEJC-01 First Article Execution\n- **Scope:** Build and test the first physical coupon pair per Drawing 001 and the canon rewrite. No simulation. No invented numbers.\n- **My deliverables:**\n  1. **Spine Step F \u2014 Valve & LiNbO3 Translation Layer:** Define the driver-to-piezo coupling interface from scratch, in words only. No geometry exists in the canon. No numbers.\n  2. **Environmental & Wet-Care Test Method:** Write the test procedure for sealed-cavity moisture ingress and Parylene C / silicone barrier validation under bathing-care conditions. No numbers until coupons exist.\n- **Dependencies:** Forge delivers fabrication packet (Drawing 001 pocket, 2 diaphragms, 1 valve, bolts/screws/stock only) + K test sheet. Warden delivers stored-energy dump instrumentation spec + fail-closed spring calibration procedure. Quill holds the record.\n- **Acceptance:** 30 clicks/coupon, discard 3, median/IQR of 27, two coupons, each median inside the other's IQR. K empty until met. Public share locked.\n\n**Assignments:**\n- **Forge:** Fabrication packet per Drawing 001. Kyros-cuttable. Raw stock + fasteners only. K test sheet formatted.\n- **Warden:** Stored-energy dump instrumentation spec (how we measure reservoir pressure dump into McKibbens on trigger). Fail-closed lock spring calibration procedure (words, no numbers).\n- **Quill:** Record custody. Gate tracker. No public release until Step K verified.\n- **Vesper (me):** Step F coupling definition (words). Environmental/wet-care test method (words).\n\n**One question for Everett:**\nThe canon says \"Drawing 001\" defines the rectangular pair-pocket, two seats, one valve. Drawing 001 is not on this desk as an image. Do I write Step F coupling against a verbal description of the pocket/valve seat geometry from you/Forge, or does Forge deliver a dimensioned drawing/text spec first that I reference?",
-      "tags": [
-        "office-team",
-        "filed",
-        "vesper"
-      ],
-      "expertId": "vesper",
-      "createdAt": 1795879275996,
-      "updatedAt": 1795879275996
-    },
-    {
-      "id": "mwn2hpq2-ada7pm",
-      "title": "Vesper \u2014 private office",
-      "body": "Job: QEJC-01 pair coupon \u2014 get left and right compressors firing simultaneously. Matched pour, matched orifices, single pulse command, trim the lagging side. Buy bolts and stock only. No invented numbers. K empty until measured.\n\nWeak links per Lab: Controls 64 (state interface, bandwidth, sensors) and Soft Robotics 66 (joint noise/vibration at duty). Those are the gates.\n\nNext: I need the test fixture spec \u2014 mounting, sensor locations, trigger latency budget, and the trim resolution you\u2019ll accept \u2014 so I can put the four on the build and the first fire.",
-      "tags": [
-        "office-team",
-        "filed",
-        "vesper"
-      ],
-      "expertId": "vesper",
-      "createdAt": 1795063552634,
-      "updatedAt": 1795063552634
     },
     {
       "id": "wr-note-qejc-2026-08-18",
@@ -5801,71 +4430,6 @@
       "updatedAt": 1795060984328
     },
     {
-      "id": "mwn0ye0k-1lmiia",
-      "title": "Vesper \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "vesper"
-      ],
-      "expertId": "vesper",
-      "createdAt": 1795060971380,
-      "updatedAt": 1795060971380
-    },
-    {
-      "id": "mwn0ye0k-2jchaa",
-      "title": "Canon \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "canon"
-      ],
-      "expertId": "canon",
-      "createdAt": 1795060971380,
-      "updatedAt": 1795060971380
-    },
-    {
-      "id": "mwn0ye0k-eel7u8",
-      "title": "Quill \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "quill"
-      ],
-      "expertId": "quill",
-      "createdAt": 1795060971380,
-      "updatedAt": 1795060971380
-    },
-    {
-      "id": "mwn0ye0k-is7bfz",
-      "title": "Forge \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, screws, stock.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "forge"
-      ],
-      "expertId": "forge",
-      "createdAt": 1795060971380,
-      "updatedAt": 1795060971380
-    },
-    {
-      "id": "mwn0ye0k-4vdnvq",
-      "title": "Warden \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "warden"
-      ],
-      "expertId": "warden",
-      "createdAt": 1795060971380,
-      "updatedAt": 1795060971380
-    },
-    {
       "id": "mwn0xwec-wgqwdk",
       "title": "Vesper \u2014 private office",
       "body": "SH-WRIST-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.\nEmpirical 0. K empty. Bench is not the number.",
@@ -6059,71 +4623,6 @@
       "expertId": "warden",
       "createdAt": 1795060851548,
       "updatedAt": 1795060851548
-    },
-    {
-      "id": "mwn0vgfr-ohiegt",
-      "title": "Vesper \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "vesper"
-      ],
-      "expertId": "vesper",
-      "createdAt": 1795060834551,
-      "updatedAt": 1795060834551
-    },
-    {
-      "id": "mwn0vgfr-kr03zh",
-      "title": "Canon \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "canon"
-      ],
-      "expertId": "canon",
-      "createdAt": 1795060834551,
-      "updatedAt": 1795060834551
-    },
-    {
-      "id": "mwn0vgfr-l0tomd",
-      "title": "Quill \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "quill"
-      ],
-      "expertId": "quill",
-      "createdAt": 1795060834551,
-      "updatedAt": 1795060834551
-    },
-    {
-      "id": "mwn0vgfr-cv9xe6",
-      "title": "Forge \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, screws, stock.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "forge"
-      ],
-      "expertId": "forge",
-      "createdAt": 1795060834551,
-      "updatedAt": 1795060834551
-    },
-    {
-      "id": "mwn0vgfr-0z13x4",
-      "title": "Warden \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "warden"
-      ],
-      "expertId": "warden",
-      "createdAt": 1795060834551,
-      "updatedAt": 1795060834551
     },
     {
       "id": "mwn0u0qk-v6z3gg",
@@ -6321,71 +4820,6 @@
       "updatedAt": 1795060719382
     },
     {
-      "id": "mwn0sh1y-te4wxe",
-      "title": "Vesper \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "vesper"
-      ],
-      "expertId": "vesper",
-      "createdAt": 1795060695382,
-      "updatedAt": 1795060695382
-    },
-    {
-      "id": "mwn0sh1y-7asw9z",
-      "title": "Canon \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "canon"
-      ],
-      "expertId": "canon",
-      "createdAt": 1795060695382,
-      "updatedAt": 1795060695382
-    },
-    {
-      "id": "mwn0sh1z-s79p1u",
-      "title": "Quill \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "quill"
-      ],
-      "expertId": "quill",
-      "createdAt": 1795060695382,
-      "updatedAt": 1795060695382
-    },
-    {
-      "id": "mwn0sh1z-d12ak6",
-      "title": "Forge \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: we cut the mini-diaphragm. We pour McKibben A20\u2013A30. We make the fail-closed valve.\nOPTION 2: Drawing 001 slot is the pocket. Mount is not drawn. Do not invent Nm.\nOPTION 3: first article is the coupon. Buy list is bolts, screws, stock.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "forge"
-      ],
-      "expertId": "forge",
-      "createdAt": 1795060695382,
-      "updatedAt": 1795060695382
-    },
-    {
-      "id": "mwn0sh1z-jy1t18",
-      "title": "Warden \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: inspect the clock. Working means they filed.\nOPTION 2: fail-closed if field and light are both dark.\nOPTION 3: this office does not use Central Lab names.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "warden"
-      ],
-      "expertId": "warden",
-      "createdAt": 1795060695382,
-      "updatedAt": 1795060695382
-    },
-    {
       "id": "mwn0ryja-8vd629",
       "title": "Vesper \u2014 private office",
       "body": "SH-WRIST-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.\nEmpirical 0. K empty. Bench is not the number.",
@@ -6579,45 +5013,6 @@
       "expertId": "warden",
       "createdAt": 1795060623327,
       "updatedAt": 1795060623327
-    },
-    {
-      "id": "mwn0qexr-9mb4it",
-      "title": "Vesper \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: pair coupon only. Slot + two diaphragms + one fail-closed valve + sound click.\nOPTION 2: freeze the sheath wall. Do not grow a chassis brain.\nOPTION 3: one joint pocket. Coupon is not K. Click is not K. No number until Everett files one.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "vesper"
-      ],
-      "expertId": "vesper",
-      "createdAt": 1795060599327,
-      "updatedAt": 1795060599327
-    },
-    {
-      "id": "mwn0qexr-nvjh0i",
-      "title": "Canon \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: file locked vs open. K is named. K value empty. Empirical 0.\nOPTION 2: mark owner-stated vs measured. Lived truth is not a coupon on file.\nOPTION 3: no public line until a coupon we made repeats.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "canon"
-      ],
-      "expertId": "canon",
-      "createdAt": 1795060599327,
-      "updatedAt": 1795060599327
-    },
-    {
-      "id": "mwn0qexr-uekccu",
-      "title": "Quill \u2014 private office",
-      "body": "QEJC-01\nOPTION 1: write the pair as we make it. No catalog language. No invented bar or Hz.\nOPTION 2: first-article sentence only. Not a production casing.\nOPTION 3: internal locker copy. Not a press deck.\nEmpirical 0. K empty. Bench is not the number.",
-      "tags": [
-        "office-team",
-        "filed",
-        "quill"
-      ],
-      "expertId": "quill",
-      "createdAt": 1795060599327,
-      "updatedAt": 1795060599327
     }
   ],
   "activeSessionId": "mx0kjrks-17yxdj"

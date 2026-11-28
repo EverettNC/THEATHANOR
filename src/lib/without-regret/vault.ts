@@ -63,11 +63,13 @@ function byId<T extends { id: string }>(a: T[], b: T[]): T[] {
   return [...map.values()];
 }
 
+// The QEJC card on the desk is Everett's canon (qejc.ts), never an older copy a
+// browser or the vault file kept. Its canon fields are rewritten from QEJC_SPEC on
+// every load; only its id and filing date are kept.
 function ensureQejc(v: OfficeVault): OfficeVault {
-  const products = v.products.some(
-    (p) => p.id === QEJC_PRODUCT_ID || p.sku === QEJC_SKU,
-  )
-    ? v.products
+  const isQejc = (p: OfficeProduct) => p.id === QEJC_PRODUCT_ID || p.sku === QEJC_SKU;
+  const products = v.products.some(isQejc)
+    ? v.products.map((p) => (isQejc(p) ? { ...p, ...QEJC_SPEC, id: QEJC_PRODUCT_ID } : p))
     : [QEJC_PRODUCT, ...v.products];
   const notebook = v.notebook.some((n) => n.id === QEJC_NOTE.id)
     ? v.notebook
