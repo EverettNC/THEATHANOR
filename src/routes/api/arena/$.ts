@@ -41,7 +41,7 @@ const KEY_ENV: Record<string, string> = {
 const sessionKeys = new Map<string, string>();
 
 function envForRun(): NodeJS.ProcessEnv {
-  // Same seat as the Conductor: ~/.env, project .env, NVIDIA_NEMO_* aliases.
+  // Same seat as the Conductor: keys ride the Conductor override from Dropbox; no .env files.
   ensureServerEnv();
   const env: NodeJS.ProcessEnv = { ...process.env };
   for (const [provider, value] of sessionKeys) {

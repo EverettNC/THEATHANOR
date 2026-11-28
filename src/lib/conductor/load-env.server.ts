@@ -1,45 +1,15 @@
 /**
- * Load env into process.env for server fns.
- * Vite does not put NVIDIA_API_KEY on process.env by default.
- * Everett seats NVIDIA as NVIDIA_NEMO_* in ~/.env — alias those names.
+ * Server-side key seating for server fns.
+ * No .env files. Ever. Keys come from Everett's Dropbox into the Conductor and ride
+ * each call as the Conductor override (see resolve.server.ts). Nothing is read from disk here.
+ * This only maps NVIDIA_NEMO_* names already in process memory (shell-seated) onto the slots.
  * Never import this from client code. Never log values.
  */
 
-import { existsSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
-import { resolve } from "node:path";
-
-let loaded = false;
 let nvidiaSource: string | null = null;
-const shellSeated = new Set<string>();
 
 function alreadySeated(key: string): boolean {
   return Boolean(sanitizeApiKey(process.env[key]));
-}
-
-function applyFile(file: string) {
-  if (!existsSync(file)) return;
-  try {
-    const text = readFileSync(file, "utf8");
-    for (const raw of text.split("\n")) {
-      const line = raw.trim();
-      if (!line || line.startsWith("#")) continue;
-      const eq = line.indexOf("=");
-      if (eq < 0) continue;
-      const key = line.slice(0, eq).trim();
-      if (!key || shellSeated.has(key)) continue;
-      let val = line.slice(eq + 1).trim();
-      if (
-        (val.startsWith('"') && val.endsWith('"')) ||
-        (val.startsWith("'") && val.endsWith("'"))
-      ) {
-        val = val.slice(1, -1);
-      }
-      process.env[key] = val;
-    }
-  } catch {
-    /* ignore unreadable env */
-  }
 }
 
 function fill(target: string, value: string | undefined, source: string) {
@@ -81,16 +51,6 @@ function applyNvidiaAliases(): void {
 }
 
 export function ensureServerEnv(): void {
-  if (!loaded) {
-    loaded = true;
-    for (const [k, v] of Object.entries(process.env)) {
-      if (sanitizeApiKey(v)) shellSeated.add(k);
-    }
-    // Home first (Everett's seated keys). Project files overwrite. Shell already-set wins.
-    applyFile(resolve(homedir(), ".env"));
-    applyFile(resolve(process.cwd(), ".env"));
-    applyFile(resolve(process.cwd(), ".env.local"));
-  }
   applyNvidiaAliases();
 }
 
