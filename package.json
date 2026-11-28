@@ -13,7 +13,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview --host 127.0.0.1 --port 8080",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test src/lib/bio/bio.test.ts src/lib/facility/campus.test.ts",
+    "test": "node --experimental-strip-types --test src/lib/bio/bio.test.ts src/lib/facility/campus.test.ts src/lib/conductor/key-drop.test.ts",
     "lint": "eslint .",
     "format": "prettier --write ."
   },

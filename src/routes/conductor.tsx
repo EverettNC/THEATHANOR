@@ -17,7 +17,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { getConductorEnvStatus, probeConductor } from "@/lib/conductor/server";
+import {
+  dropConductorKey,
+  getConductorEnvStatus,
+  probeConductor,
+  releaseConductorKey,
+} from "@/lib/conductor/server";
 import { useConductorStore } from "@/lib/conductor/store";
 import type { ProviderId, ProviderSlot } from "@/lib/conductor/types";
 import { cn } from "@/lib/utils";
@@ -32,11 +37,46 @@ type SlotId = Exclude<ProviderId, "offline">;
 
 function SlotCard({
   slot,
+  held,
   onChange,
+  onHeldChange,
 }: {
   slot: ProviderSlot;
+  held: boolean;
   onChange: (patch: Partial<ProviderSlot>) => void;
+  onHeldChange: () => void;
 }) {
+  const [drop, setDrop] = useState("");
+  const [dropping, setDropping] = useState(false);
+
+  async function absorb() {
+    if (!drop.trim()) {
+      toast.error("Paste the key first.");
+      return;
+    }
+    setDropping(true);
+    try {
+      await dropConductorKey({ data: { id: slot.id, key: drop } });
+      toast.success(`${slot.label} key absorbed. Held in server memory only.`);
+      onHeldChange();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Drop failed. Nothing was absorbed.");
+    } finally {
+      setDrop("");
+      setDropping(false);
+    }
+  }
+
+  async function letGo() {
+    try {
+      await releaseConductorKey({ data: { id: slot.id } });
+      toast.success(`${slot.label} key released.`);
+      onHeldChange();
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Release failed.");
+    }
+  }
+
   return (
     <Card className={cn("border-line bg-panel", !slot.enabled && "opacity-70")}>
       <CardContent className="space-y-3 p-4 md:p-5">
@@ -89,18 +129,37 @@ function SlotCard({
           />
         </label>
 
-        <label className="block space-y-1 text-xs font-medium text-fg-3">
-          API key (optional override)
-          <Input
-            type="password"
-            value={slot.apiKey}
-            onChange={(e) => onChange({ apiKey: e.target.value })}
-            placeholder="Leave empty to use server env"
-            className="mt-1 font-mono text-xs"
-            autoComplete="off"
-            spellCheck={false}
-          />
-        </label>
+        <div className="space-y-1 text-xs font-medium text-fg-3">
+          <div className="flex items-center gap-2">
+            Drop box
+            <Badge variant={held ? "success" : "default"}>
+              {held ? "Key held in server memory" : "No key held"}
+            </Badge>
+          </div>
+          <div className="flex gap-2">
+            <Input
+              type="password"
+              value={drop}
+              onChange={(e) => setDrop(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") void absorb();
+              }}
+              placeholder="Paste the key and drop it. Never stored in this browser."
+              className="mt-1 font-mono text-xs"
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <Button type="button" size="sm" className="mt-1" disabled={dropping} onClick={() => void absorb()}>
+              {dropping && <Loader2 className="h-4 w-4 animate-spin" />}
+              Drop
+            </Button>
+            {held ? (
+              <Button type="button" size="sm" variant="ghost" className="mt-1" onClick={() => void letGo()}>
+                Release
+              </Button>
+            ) : null}
+          </div>
+        </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block space-y-1 text-xs font-medium text-fg-3">
@@ -137,6 +196,7 @@ function ConductorPage() {
   const toOverride = useConductorStore((s) => s.toOverride);
 
   const [env, setEnv] = useState<{
+    held?: string[];
     nvidiaEnv: boolean;
     nvidiaSource?: string | null;
     nebiusEnv?: boolean;
@@ -149,8 +209,17 @@ function ConductorPage() {
   const [probing, setProbing] = useState(false);
   const [probeNote, setProbeNote] = useState<string | null>(null);
 
+  function refreshEnv() {
+    void getConductorEnvStatus()
+      .then(setEnv)
+      .catch((err) => {
+        setEnv(null);
+        toast.error(err instanceof Error ? err.message : "Could not read the Conductor status.");
+      });
+  }
+
   useEffect(() => {
-    void getConductorEnvStatus().then(setEnv).catch(() => setEnv(null));
+    refreshEnv();
   }, []);
 
   async function runProbe() {
@@ -194,8 +263,9 @@ function ConductorPage() {
           <p className="max-w-3xl text-base leading-relaxed text-fg-muted">
             One conductor. Two rooms and a sponsored street. Live brains are{" "}
             <strong className="text-fg">NVIDIA Super first</strong>, Ultra when heavy. Empty key
-            is a dead slot — not fake-live. Keys you paste stay in this
-            browser. Everett is HNIC.
+            is a dead slot — not fake-live. A key you drop goes into this server's memory only:
+            never this browser, never a file. Every desk and every browser uses it. Restart the
+            server, drop it again. Everett is HNIC.
           </p>
           <div className="flex flex-wrap gap-2">
             <Button asChild size="sm" variant="secondary">
@@ -285,7 +355,7 @@ function ConductorPage() {
             Priority order
           </h2>
           <p className="text-xs text-fg-muted">
-            First enabled provider with a key (Conductor paste or server env) wins. Failover walks
+            First enabled provider with a dropped key wins. Failover walks
             the list.
           </p>
           <div className="flex flex-wrap gap-2">
@@ -368,7 +438,9 @@ function ConductorPage() {
             <SlotCard
               key={id}
               slot={config.slots[id]}
+              held={Boolean(env?.held?.includes(id))}
               onChange={(patch) => setSlot(id, patch)}
+              onHeldChange={refreshEnv}
             />
           ))}
         </section>

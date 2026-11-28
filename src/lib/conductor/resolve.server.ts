@@ -15,6 +15,12 @@ import {
   PROVIDER_SLOT_IDS,
 } from "./types";
 import { ensureServerEnv, nvidiaKeySource, sanitizeApiKey } from "./load-env.server";
+import { heldKey, heldSlots } from "./key-drop";
+
+/** A local model server (Ollama) needs no key; it gets the placeholder it expects. */
+function isLoopback(url: string | undefined): boolean {
+  return Boolean(url && /^https?:\/\/(127\.0\.0\.1|localhost|\[::1\])(:|\/|$)/i.test(url));
+}
 
 export interface ResolvedProvider {
   name: string;
@@ -32,7 +38,7 @@ function envProviders(): ResolvedProvider[] {
     {
       name: "nvidia",
       baseUrl: process.env.NVIDIA_BASE_URL ?? DEFAULT_NVIDIA_URL,
-      apiKey: sanitizeApiKey(process.env.NVIDIA_API_KEY),
+      apiKey: heldKey("nvidia") || sanitizeApiKey(process.env.NVIDIA_API_KEY),
       model: process.env.NVIDIA_MODEL ?? DEFAULT_NVIDIA_MODEL,
       noThink: !thinkingOn,
       maxTokens: Number(process.env.NVIDIA_MAX_TOKENS) || (thinkingOn ? 12000 : 8000),
@@ -41,6 +47,8 @@ function envProviders(): ResolvedProvider[] {
       name: "nvidia2",
       baseUrl: process.env.NVIDIA_BASE_URL ?? DEFAULT_NVIDIA_URL,
       apiKey:
+        heldKey("nvidia2") ||
+        heldKey("nvidia") ||
         sanitizeApiKey(process.env.NVIDIA_API_KEY_2) ||
         sanitizeApiKey(process.env.NVIDIA_API_KEY),
       model: process.env.NVIDIA_MODEL_2 ?? DEFAULT_NVIDIA_MODEL_2,
@@ -50,7 +58,7 @@ function envProviders(): ResolvedProvider[] {
     {
       name: "nebius",
       baseUrl: process.env.NEBIUS_BASE_URL ?? DEFAULT_NEBIUS_URL,
-      apiKey: sanitizeApiKey(process.env.NEBIUS_API_KEY),
+      apiKey: heldKey("nebius") || sanitizeApiKey(process.env.NEBIUS_API_KEY),
       model: process.env.NEBIUS_MODEL ?? DEFAULT_NEBIUS_MODEL,
       noThink: false,
       maxTokens: Number(process.env.NEBIUS_MAX_TOKENS) || 4000,
@@ -58,7 +66,9 @@ function envProviders(): ResolvedProvider[] {
     {
       name: "opus5",
       baseUrl: process.env.OPUS5_BASE_URL ?? DEFAULT_OPUS5_URL,
-      apiKey: sanitizeApiKey(process.env.OPUS5_API_KEY || process.env.ANTHROPIC_API_KEY),
+      apiKey:
+        heldKey("opus5") ||
+        sanitizeApiKey(process.env.OPUS5_API_KEY || process.env.ANTHROPIC_API_KEY),
       model: process.env.OPUS5_MODEL ?? DEFAULT_OPUS5_MODEL,
       noThink: false,
       maxTokens: Number(process.env.OPUS5_MAX_TOKENS) || 8000,
@@ -97,16 +107,18 @@ export function resolveProviders(override?: ConductorOverride | null): ResolvedP
     );
     const nvidiaKey = sanitizeApiKey(envByName.get("nvidia")?.apiKey);
     const slotKey = sanitizeApiKey(slot.apiKey);
+    const baseUrl = (slot.baseUrl || envFallback?.baseUrl || DEFAULT_NVIDIA_URL).replace(/\/$/, "");
     const apiKey =
       slotKey ||
+      heldKey(id) ||
       sanitizeApiKey(envFallback?.apiKey) ||
       (id === "nvidia" || id === "nvidia2" ? nvidiaKey : undefined) ||
-      undefined;
+      (isLoopback(baseUrl) ? "ollama" : undefined);
     if (!apiKey) continue;
 
     resolved.push({
       name: id,
-      baseUrl: (slot.baseUrl || envFallback?.baseUrl || DEFAULT_NVIDIA_URL).replace(/\/$/, ""),
+      baseUrl,
       apiKey,
       model: slot.model || envFallback?.model || "unknown",
       noThink: slot.noThink ?? envFallback?.noThink ?? false,
@@ -124,6 +136,8 @@ export function resolveProviders(override?: ConductorOverride | null): ResolvedP
 export function envKeyStatus() {
   ensureServerEnv();
   return {
+    /** Slots whose key was dropped into this server. Names only. */
+    held: heldSlots(),
     nvidiaEnv: Boolean(sanitizeApiKey(process.env.NVIDIA_API_KEY)),
     nvidiaSource: nvidiaKeySource(),
     nebiusEnv: Boolean(sanitizeApiKey(process.env.NEBIUS_API_KEY)),

@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { envKeyStatus, resolveProviders, type ResolvedProvider } from "./resolve.server";
+import { absorbKey, heldSlots, releaseKey } from "./key-drop";
 import type { ConductorOverride } from "./types";
 
 export type ProbeResult =
@@ -151,6 +152,29 @@ export const getConductorEnvStatus = createServerFn({ method: "GET" }).handler(a
   return envKeyStatus();
 });
 
+/** Drop box: the key goes into this server's memory only. The reply names the slot, never the key. */
+export const dropConductorKey = createServerFn({ method: "POST" })
+  .validator((input: { id: string; key: string }) => {
+    if (!input || typeof input.id !== "string" || typeof input.key !== "string") {
+      throw new Error("Drop needs a slot and a key.");
+    }
+    return { id: input.id, key: input.key };
+  })
+  .handler(async ({ data }) => {
+    const id = absorbKey(data.id, data.key);
+    return { ok: true as const, id, held: heldSlots() };
+  });
+
+export const releaseConductorKey = createServerFn({ method: "POST" })
+  .validator((input: { id: string }) => {
+    if (!input || typeof input.id !== "string") throw new Error("Release needs a slot.");
+    return { id: input.id };
+  })
+  .handler(async ({ data }) => {
+    const was = releaseKey(data.id);
+    return { ok: true as const, released: was, held: heldSlots() };
+  });
+
 export const probeConductor = createServerFn({ method: "POST" })
   .validator((input: { conductor?: ConductorOverride }) => ({
     conductor: input?.conductor ?? null,
@@ -165,7 +189,7 @@ export const probeConductor = createServerFn({ method: "POST" })
       return {
         ok: false,
         error:
-          "No provider has a usable API key. Paste a real key in a Conductor drop box.",
+          "No provider has a key. Drop a real key in a Conductor drop box.",
         tried,
         detail: `env nvidia=${env.nvidiaEnv} nebius=${env.nebiusEnv} opus5=${env.opus5Env}`,
       };

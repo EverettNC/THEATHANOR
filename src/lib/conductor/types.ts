@@ -24,8 +24,9 @@ export interface ProviderSlot {
   baseUrl: string;
   model: string;
   /**
-   * API key override. Empty = use server env (for example NVIDIA_API_KEY).
-   * Stored only in this browser (localStorage). Sent to our server with each call.
+   * Never a real secret at rest. Real keys go through the drop box (key-drop.ts) into
+   * server memory only. This field carries only a non-secret placeholder such as
+   * "ollama" for a local slot, and is stripped before anything is written to this browser.
    */
   apiKey: string;
   maxTokens: number;
@@ -145,10 +146,37 @@ export function configToOverride(cfg: ConductorConfig): ConductorOverride {
           enabled: s.enabled,
           baseUrl: s.baseUrl.trim(),
           model: s.model.trim(),
-          apiKey: s.apiKey.trim() || undefined,
+          apiKey: (s.apiKey ?? "").trim() || undefined,
           maxTokens: s.maxTokens,
           noThink: s.noThink,
         };
       }),
   };
+}
+
+/**
+ * The config as it may be written to this browser: every apiKey removed.
+ * Removed, not blanked, so a slot's non-secret default (local Ollama) comes back on load.
+ */
+export function stripKeys(cfg: ConductorConfig): ConductorConfig {
+  const slots = {} as ConductorConfig["slots"];
+  for (const id of PROVIDER_SLOT_IDS) {
+    const { apiKey: _drop, ...rest } = cfg.slots[id];
+    slots[id] = rest as ProviderSlot;
+  }
+  return { ...cfg, slots };
+}
+
+/**
+ * Keys an older Athanor left in browser storage, so they can be dropped into the
+ * server once and then wiped from the browser. Defaults that are not secrets are skipped.
+ */
+export function legacyKeys(cfg: ConductorConfig): { id: (typeof PROVIDER_SLOT_IDS)[number]; key: string }[] {
+  const fresh = defaultConductorConfig();
+  const out: { id: (typeof PROVIDER_SLOT_IDS)[number]; key: string }[] = [];
+  for (const id of PROVIDER_SLOT_IDS) {
+    const key = cfg.slots[id]?.apiKey?.trim();
+    if (key && key !== fresh.slots[id].apiKey) out.push({ id, key });
+  }
+  return out;
 }

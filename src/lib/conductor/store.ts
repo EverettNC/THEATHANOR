@@ -3,6 +3,8 @@ import { persist } from "zustand/middleware";
 import {
   configToOverride,
   defaultConductorConfig,
+  legacyKeys,
+  stripKeys,
   type ConductorConfig,
   type ConductorOverride,
   type ProviderId,
@@ -47,11 +49,34 @@ export const useConductorStore = create<ConductorState>()(
     }),
     {
       name: "athanor-conductor-v2",
+      // Keys are never written to this browser. They live in the server's drop box.
+      partialize: (state) => ({ config: stripKeys(state.config) }),
+      onRehydrateStorage: () => (state) => {
+        if (!state) return;
+        const left = legacyKeys(state.config);
+        if (!left.length) return;
+        // An older Athanor kept keys here. Drop each into the server once, then wipe it.
+        void import("./server").then(async ({ dropConductorKey }) => {
+          for (const { id, key } of left) {
+            try {
+              await dropConductorKey({ data: { id, key } });
+              state.setSlot(id, { apiKey: "" });
+            } catch (err) {
+              console.error(`[conductor] could not move the ${id} key into the drop box`, err);
+            }
+          }
+        });
+      },
       merge: (persisted, current) => {
         const incoming = persisted as { config?: ConductorConfig } | undefined;
         if (!incoming?.config) return current;
         const fresh = defaultConductorConfig();
-        const slots = { ...fresh.slots, ...incoming.config.slots };
+        // Slot by slot over the defaults, so a field this browser never stored (apiKey) keeps its default.
+        const slots = { ...fresh.slots } as ConductorConfig["slots"];
+        for (const [key, saved] of Object.entries(incoming.config.slots ?? {})) {
+          const base = (fresh.slots as Record<string, ProviderSlot>)[key];
+          (slots as Record<string, ProviderSlot>)[key] = { ...base, ...(saved as ProviderSlot) };
+        }
         // A config saved in this browser before a slot was retired may still carry it.
         for (const key of Object.keys(slots)) {
           if (!(PROVIDER_SLOT_IDS as readonly string[]).includes(key)) {
