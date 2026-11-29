@@ -88,7 +88,10 @@ export function CrewDuty() {
         {watchError ? (
           <span className="text-amber">Watch error · {watchError}</span>
         ) : watch ? (
-          watchLine(watch)
+          // The whole line opens Test results, where every result is in one place.
+          <a href="/results" className="hover:underline">
+            {watchLine(watch)} · open Test results
+          </a>
         ) : (
           "Watch · reading the floor"
         )}

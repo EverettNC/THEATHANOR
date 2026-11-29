@@ -17,9 +17,11 @@ type Product = {
   empirical?: number;
   verdict?: string;
   blockers?: string[];
+  improvementsApproved?: number;
   error?: string;
 };
-type Approval = { id: string; product: string; what: string; by: string; at: number; source: string; withdrawnAt?: number };
+type Waiting = { id: string; title: string; body: string; at: number; product: string };
+type Approval = { id: string; product: string; what: string; by: string; at: number; source: string; withdrawnAt?: number; kind?: string };
 type Person = { desk: string; name: string; filed: number; held: number; dark: number; onNotice: boolean };
 type Round = { at: number; filed: string[]; held: { name: string; numbers: string[] }[]; dark: string[] };
 type Results = {
@@ -33,7 +35,8 @@ type Results = {
     rounds: (Round & { step: string; advanced: boolean })[];
   };
   crew: (Round & { label: string; percent: number })[];
-  filings: { id: string; title: string; body: string; at: number; crew: boolean }[];
+  filings: { id: string; title: string; body: string; at: number; crew: boolean; approved: boolean }[];
+  waiting: Waiting[];
 };
 
 const when = (at: number) =>
@@ -133,12 +136,60 @@ function ResultsPage() {
           />
         </header>
 
+        <section className="rounded-xl border border-accent bg-panel px-5 py-4">
+          <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-accent">Right now</p>
+          <ul className="space-y-1 text-base text-fg">
+            <li>
+              QEJC-01 floor is on step {r.floor.step}
+              {r.floor.spine.find((x) => x.id === r.floor.step)?.name ? ` (${r.floor.spine.find((x) => x.id === r.floor.step)?.name})` : ""}.{" "}
+              {r.floor.rounds[0]
+                ? `Last round ${when(r.floor.rounds[0].at)}: ${r.floor.rounds[0].filed.length} of 5 filed.`
+                : "No round yet."}
+            </li>
+            <li>
+              {r.crew[0]
+                ? `Mara's eight are on ${r.crew[0].label} (${r.crew[0].percent}%). Last round ${when(r.crew[0].at)}: ${r.crew[0].filed.length} filed.`
+                : "Mara's eight have not run a round yet."}
+            </li>
+            <li>
+              {r.waiting.length
+                ? `${r.waiting.length} improvements are waiting on you. Nothing moves a score until you approve it into the design.`
+                : "No improvements waiting on you."}
+            </li>
+            <li>Nothing has been physically measured yet. Passing on paper needs the design record to close its gaps; passing for real needs a part on the bench.</li>
+          </ul>
+        </section>
+
         {notice.length ? (
           <section className="rounded-xl border border-amber px-4 py-3">
             <p className="font-semibold text-amber">On notice: three misses in a row</p>
             <p className="text-sm text-fg">{notice.map((p) => `${p.name} (${p.desk})`).join(" · ")}</p>
           </section>
         ) : null}
+
+        <section className="space-y-3">
+          <h2 className="font-display text-xl font-semibold text-accent">Waiting on you · approve into the design</h2>
+          <p className="text-sm text-fg-muted">
+            Approving puts the improvement into that product&apos;s design record and the lab scores it again.
+            Withdraw it from the product row any time.
+          </p>
+          {r.waiting.length === 0 ? <p className="text-fg-muted">Nothing waiting.</p> : null}
+          {r.waiting.map((w) => (
+            <details key={w.id} className="rounded-xl border border-line bg-panel px-4 py-3">
+              <summary className="cursor-pointer text-sm text-fg">
+                {when(w.at)} · {w.title}
+              </summary>
+              <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-fg-muted">{w.body}</p>
+              <button
+                type="button"
+                onClick={() => void post({ noteId: w.id })}
+                className="mt-3 rounded-md border border-accent px-3 py-1 text-sm text-accent"
+              >
+                Approve into the design
+              </button>
+            </details>
+          ))}
+        </section>
 
         <section className="space-y-3">
           <h2 className="font-display text-xl font-semibold text-accent">Products, best fit first</h2>
@@ -172,6 +223,11 @@ function ResultsPage() {
                         <>
                           <td className={`px-3 py-3 text-right text-base font-semibold ${(p.fit ?? 0) >= r.bar ? "text-accent" : "text-fg"}`}>
                             {p.fit}%
+                            {p.improvementsApproved ? (
+                              <span className="block text-xs font-normal text-fg-3">
+                                {p.improvementsApproved} improvement{p.improvementsApproved > 1 ? "s" : ""} in
+                              </span>
+                            ) : null}
                           </td>
                           <td className="px-3 py-3 text-fg">{VERDICT[p.verdict ?? ""] ?? p.verdict}</td>
                           <td className="px-3 py-3 text-fg-muted">{p.empirical ? `${p.empirical}%` : "Not yet"}</td>
@@ -179,7 +235,9 @@ function ResultsPage() {
                             {mine.length ? (
                               mine.map((a) => (
                                 <div key={a.id} className="mb-2">
-                                  <p className="font-semibold text-accent">Approved by {a.by}</p>
+                                  <p className="font-semibold text-accent">
+                                    {a.kind === "improvement" ? "Improvement approved" : "Approved"} by {a.by}
+                                  </p>
                                   <p className="text-xs text-fg">{a.what}</p>
                                   <p className="text-xs text-fg-3">{when(a.at)}</p>
                                   <button

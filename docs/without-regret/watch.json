@@ -1,7 +1,7 @@
 {
   "holder": "Vesper",
   "watch": "Warden",
-  "step": "G",
+  "step": "T",
   "done": [
     {
       "step": "B",
@@ -26,6 +26,21 @@
     {
       "step": "F",
       "at": 1795898230863,
+      "by": "all five, live, lock law clean"
+    },
+    {
+      "step": "G",
+      "at": 1795905352859,
+      "by": "all five, live, lock law clean"
+    },
+    {
+      "step": "H",
+      "at": 1795907286822,
+      "by": "all five, live, lock law clean"
+    },
+    {
+      "step": "S",
+      "at": 1795913690548,
       "by": "all five, live, lock law clean"
     }
   ],
@@ -476,6 +491,1059 @@
         }
       ],
       "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795900172238,
+      "step": "G",
+      "filed": [
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "12–24 V"
+          ],
+          "where": "— single-channel PWM, fail-closed logic, field/light ack inputs. Target: hand-solderable, 12–24 V rail, current limit for piezo drive.\n2. **Spec the acoustic ingress coupon** (G5) "
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795900813560,
+      "step": "G",
+      "filed": [
+        "Canon",
+        "Quill"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "12–24 V"
+          ],
+          "where": "eath FM transducer. Mark every field \"TBD — coupon first.\"\n\n**Held items from last round (12–24 V)**: Discarded. Not in canon. Do not reappear.\n\n**Next**: Canon files the flex layo"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "25 µm",
+            "50 µm"
+          ],
+          "where": "Forge on step G.\n\n**What I will do**\nSource polyimide copper clad (1 oz / 25 µm, 50 µm Kapton), laser-cut the capacitive lead flex to the DXF Canon delivers, pot a "
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "500 VDC",
+            "60 s",
+            "1 kHz",
+            "1 V",
+            "20 %",
+            "500 cycles",
+            "1 Hz",
+            "10 %"
+          ],
+          "where": " free.\n3. Isolation — Trace-to-trace, trace-to-shield (if stacked), trace-to-chassis tab. 500 VDC, 60 s hold. Record leakage nA. Pass = no breakdown.\n4. Capacitance to LiNbO₃ pad f"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795901458155,
+      "step": "G",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Forge",
+          "numbers": [
+            "we cut"
+          ],
+          "where": "Buy bolts, screws, stock. The pair pocket (Drawing 001 slot), two diaphragms, one valve — we cut or pour them.\n- First article = pair coupon. Not a production casing. Not a sheath-"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795902120662,
+      "step": "G",
+      "filed": [
+        "Canon",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "0.5–3 mm"
+          ],
+          "where": "ethod. | Build a gap-coupling coupon: two pocket halves on a fixture with adjustable gap (0.5–3 mm), maglev flywheel spinning at nominal RPM, inject Sheath FM tone on one side, mea"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "0.5–3 mm"
+          ],
+          "where": "ethod. | Build a gap-coupling coupon: two pocket halves on a fixture with adjustable gap (0.5–3 mm), maglev flywheel spinning at nominal RPM, inject Sheath FM tone on one side, mea"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "0.5–3 mm",
+            "I cut"
+          ],
+          "where": "gap-coupling coupon** (shared with Vesper G3): two pocket halves on rails, adjustable gap 0.5–3 mm, register to maglev flywheel axis. Measure mechanical repeatability. |\n| G-M6 | *"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795902772248,
+      "step": "G",
+      "filed": [],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "5×5×0.5 mm"
+          ],
+          "where": "-sided FR4, 2-layer, hand-solderable\n- Drives one LiNbO₃ piezo actuator (shape reference: 5×5×0.5 mm plate, electrodes top/bottom)\n- PWM proportional output, fail-closed default (d"
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "5×5×0.5 mm"
+          ],
+          "where": "sided FR4, 2-layer, hand-solderable.\n- Drives one LiNbO₃ piezo actuator (shape reference: 5×5×0.5 mm plate, electrodes top/bottom).\n- PWM proportional output, fail-closed default ("
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "5×5×0.5 mm"
+          ],
+          "where": "e-sided FR4, 2-layer, hand-solderable. Drives one LiNbO₃ piezo actuator (shape reference: 5×5×0.5 mm plate, electrodes top/bottom). PWM proportional output, fail-closed default (de"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "500 µm",
+            "100 mm",
+            "5×5 mm"
+          ],
+          "where": "late, electrode pattern, flexure mount to valve seat reference.**\n\n- Stock: LiNbO₃ wafer (500 µm thick, 100 mm Ø, Z-cut, optical grade) — raw stock only, no vendor MPN lock\n- Cut: "
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "5×5×0.5 mm"
+          ],
+          "where": "-sided FR4, 2-layer, hand-solderable\n- Drives one LiNbO₃ piezo actuator (shape reference: 5×5×0.5 mm plate, electrodes top/bottom)\n- PWM proportional output, fail-closed default (d"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795903421957,
+      "step": "G",
+      "filed": [
+        "Canon",
+        "Quill"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "3 dB"
+          ],
+          "where": " include Parylene C + silicone stack in the G-1 coupling coupon. Measure attenuation. If >3 dB at command frequencies, the barrier thickness or composition must change.\n- **Gate 6 "
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "1 mm",
+            "150 × 100 × 25 mm"
+          ],
+          "where": "footprints (Murata brick, HID glass, ceramic puck). Verify clearance to diaphragm seats (≥1 mm wall). Lock node pocket pattern as `NODE_POCKETS_G`. |\n| G-M3 | **Capacitive thread c"
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "90%",
+            "1%"
+          ],
+          "where": "re the valve (bench driver from G-3/G-7). Record left/right signals. Define \"peak\" as the 90% rise point on the pressure/strain curve. Measure Δ. Verify synchronization error < 1% "
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795904059388,
+      "step": "G",
+      "filed": [
+        "Vesper",
+        "Quill",
+        "Forge"
+      ],
+      "held": [
+        {
+          "name": "Canon",
+          "numbers": [
+            "3 dB",
+            "1 mm",
+            "150×100×25 mm",
+            "90%",
+            "1%"
+          ],
+          "where": " classes, material grades, MPNs, or serial numbers invented.\n- Last round's held numbers (3 dB, 1 mm, 150×100×25 mm, 90%, 1%) not used.\n\n**Lane status**\n- Vesper (Drive & Sense): c"
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "10%"
+          ],
+          "where": "m or equivalent) at design pressure. Not in canon.\n3. **Spring life / creep** — cycles to 10% preload loss, or time at temperature. Not in canon. Do not invent cycle life.\n4. **Sto"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795904708318,
+      "step": "G",
+      "filed": [
+        "Quill",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "30 V",
+            "50 V",
+            "1 mm",
+            "we cut"
+          ],
+          "where": "es, FETs, TVS, test points). No MPNs invented — class names only (e.g., \"logic-level FET, 30 V class\", \"ceramic cap 10 µF 50 V class\"). Target: board in hand for bring-up.\n2. **G5 "
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "0.1 mm"
+          ],
+          "where": "variables on the bench.** Machine an aluminum test block (6061-T6 class, bench tolerance ±0.1 mm) with: pocket width `W_p`, pocket depth `D_p`, seat bore `Ø_s`, seat depth `L_s`, p"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "0.1 mm",
+            "100 mm",
+            "10 mm",
+            "Canon cut"
+          ],
+          "where": " seat profile from Drawing 001 (SVG → DXF). Cut 6061-T6 aluminum block, bench tolerance (±0.1 mm on seat faces). Two seats, one valve center. Drill/tap M3 sensor mounts for Vesper'"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795905352859,
+      "step": "G",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [],
+      "dark": [],
+      "advanced": true
+    },
+    {
+      "at": 1795905982618,
+      "step": "H",
+      "filed": [
+        "Vesper",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [],
+      "dark": [
+        "Canon"
+      ],
+      "advanced": false
+    },
+    {
+      "at": 1795906653303,
+      "step": "H",
+      "filed": [],
+      "held": [],
+      "dark": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "advanced": false
+    },
+    {
+      "at": 1795907286822,
+      "step": "H",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [],
+      "dark": [],
+      "advanced": true
+    },
+    {
+      "at": 1795907935033,
+      "step": "S",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Quill",
+          "numbers": [
+            "Vesper cut"
+          ],
+          "where": " variable names with Canon (Step I mount) and Vesper (driver coupling) so the dock coupon Vesper cut and the mount Canon draws reference the same numbers."
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "25 µm"
+          ],
+          "where": "ock face.\n- One flatness witness pad on the dock face (`sheath_face_flatness_um` target ≤ 25 µm over full face).\n- Pocket cavity milled to `pocket_depth_mm` (named variable), walls"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795908605846,
+      "step": "S",
+      "filed": [],
+      "held": [],
+      "dark": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "advanced": false
+    },
+    {
+      "at": 1795909206281,
+      "step": "S",
+      "filed": [],
+      "held": [],
+      "dark": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "advanced": false
+    },
+    {
+      "at": 1795909844586,
+      "step": "S",
+      "filed": [],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "150 × 120 mm",
+            "10 °C",
+            "50 °C"
+          ],
+          "where": "rawing 001 neck pocket coupon** — a single aluminum block (6061-T6511 plate, 25 mm thick, 150 × 120 mm) faced, pocket-milled to the nominal envelope W_p × D_p × H_p with datum targ"
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "150 × 120 mm",
+            "10 °C",
+            "50 °C"
+          ],
+          "where": "rawing 001 neck pocket coupon** — a single aluminum block (6061-T6511 plate, 25 mm thick, 150 × 120 mm) faced, pocket-milled to the nominal envelope W_p × D_p × H_p with datum targ"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "2 ms",
+            "1 ms",
+            "500 µs",
+            "10 Hz"
+          ],
+          "where": "D_VALVE` | Sheath → Body | Joint ID, target pressure code (7 bits), checksum (4 bits) | ≤ 2 ms air time |\n| `ACK_FIELD` | Body → Sheath | Joint ID, measured peak time (t_peak), sta"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "150 × 120 mm"
+          ],
+          "where": ".\n\n**Cut job:** Drawing 001 neck pocket coupon.\n**Stock:** 6061-T6511 plate, 25 mm thick, 150 × 120 mm. Faced both sides.\n**Operation:** 3-axis pocket mill to nominal envelope W_p "
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "150 × 120 mm",
+            "10 °C",
+            "50 °C"
+          ],
+          "where": "rawing 001 neck pocket coupon** — a single aluminum block (6061-T6511 plate, 25 mm thick, 150 × 120 mm) faced, pocket-milled to the nominal envelope W_p × D_p × H_p with datum targ"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795910490814,
+      "step": "S",
+      "filed": [],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "3 mm",
+            "15 µm",
+            "10 °C",
+            "60 °C",
+            "95 %",
+            "2 hr"
+          ],
+          "where": "ental slice:**\nCut a **Sheath interface coupon** — a flat test plate (raw aluminum stock, 3 mm) with:\n- Parylene C vapor run (target 15 µm, measure actual)\n- Printed capacitive lat"
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "6 mm"
+          ],
+          "where": "loses the mechanical slice:**\nForge cuts a **Sheath pocket coupon** — raw aluminum plate (6 mm stock) with:\n- Pocket milled to candidate `W_p` × `L_p` × `D_p` (named variables only"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "3 mm",
+            "15 µm",
+            "10 °C",
+            "60 °C",
+            "95 %",
+            "2 hr"
+          ],
+          "where": " the record)**\nCut a **Sheath interface coupon** — a flat test plate (raw aluminum stock, 3 mm) with:\n- Parylene C vapor run (target 15 µm, measure actual)\n- Printed capacitive lat"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "3 mm",
+            "15 µm",
+            "I cut"
+          ],
+          "where": " — Step S (Sheath interface coupon).\n\n**What I cut**\nFlat test plate, raw aluminum stock, 3 mm thick.\nBolt pattern: Drawing 001 pocket bolt circle — named variables only:\n- `bolt_c"
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "3 mm",
+            "10 mm",
+            "10 °C",
+            "60 °C",
+            "95 %",
+            "2 hr",
+            "50 cycles"
+          ],
+          "where": " mechanical coupon** — the mating half to Vesper's interface plate:\n- Raw aluminum stock, 3 mm plate + 10 mm boss (machined pocket per Drawing 001 bolt circle variables: `bolt_circ"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795911118839,
+      "step": "S",
+      "filed": [
+        "Canon"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "1 ms",
+            "5 psi"
+          ],
+          "where": "er path** — how \"both comms dark\" is detected electrically and latched to valve HOLD in < 1 ms. No circuit, no timing.\n\n**One physical move that closes the connector gap (gap 1)**\n"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "1 ms",
+            "5 psi"
+          ],
+          "where": "er path** — how \"both comms dark\" is detected electrically and latched to valve HOLD in < 1 ms. No circuit, no timing.\n\n**One physical move that closes the connector gap (Gap 1)**\n"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "5 psi"
+          ],
+          "where": "mount sketch, not drawn). Measure register to pocket, insertion force, and gasket seal at 5 psi air. Record every measure as a named variable set at the bench. No invented dimensio"
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "1 ms",
+            "5 psi"
+          ],
+          "where": "losed trigger path — electrical detection of \"both comms dark\" latched to valve HOLD in < 1 ms. No circuit, no timing.\n\nOne physical move named: Forge cuts the Sheath–body interfac"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795911763136,
+      "step": "S",
+      "filed": [
+        "Canon"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "0 mm",
+            "2 mm"
+          ],
+          "where": "e) on the bench. Drive a known carrier. Measure ack round-trip latency and packet loss at 0 mm, 2 mm, 5 mm gap. Record the frequency that works. |\n| 3. Light spare ack path | \"Ligh"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "0 mm",
+            "2 mm"
+          ],
+          "where": "est click through the Sheath wall material stack (silicone + PMMA fiber + PVDF + Litz) at 0 mm, 2 mm, 5 mm gap. Measure SNR and bit error rate. Document the frequency band that sur"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "50×50×3 mm",
+            "650 nm",
+            "5 µm",
+            "1 µm",
+            "100 kHz",
+            "10 MHz",
+            "1 hr",
+            "24 hr",
+            "20°",
+            "25°",
+            "30°",
+            "200 mm"
+          ],
+          "where": " measured mechanical compliance of the stack. | Pour a Sheath housing coupon (flat panel, 50×50×3 mm) with the full 4-layer stack: silicone / PMMA fiber array / PVDF filament layer"
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "24 hr"
+          ],
+          "where": "upon (Forge Gap 1) with live field/light links. Verify signal integrity and no corrosion. 24 hr soak. |\n\nFloor stands:\n- Vesper: working (filed gaps + next move).\n- Forge: no filin"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795912410431,
+      "step": "S",
+      "filed": [],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "50×50 mm",
+            "100 kHz",
+            "10 MHz",
+            "10%",
+            "650 nm",
+            "24 hr",
+            "24hr"
+          ],
+          "where": "er thicknesses, or total stack height. | Vesper + Forge pour **dielectric stack coupon** (50×50 mm) per ROBOTICS_DIVISION §7 layer table. Measure total stack height `H_gap` with mi"
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "0 mm",
+            "2 mm",
+            "50×50×3 mm",
+            "650 nm",
+            "5 µm",
+            "1 µm",
+            "100 kHz",
+            "10 MHz",
+            "1 hr",
+            "24 hr",
+            "20°",
+            "25°",
+            "30°",
+            "200 mm"
+          ],
+          "where": " lane filed.\n\nGaps 1–10 recorded as written. No numbers carried. Discarded the held list (0 mm, 2 mm, 50×50×3 mm, 650 nm, 5 µm, 1 µm, 100 kHz, 10 MHz, 1 hr, 24 hr, 20°, 25°, 30°, 2"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "50×50 mm",
+            "10%",
+            "24 hr",
+            "24hr"
+          ],
+          "where": "otal stack height `H_gap` unspecified. | Vesper + Forge pour **dielectric stack coupon** (50×50 mm) per ROBOTICS_DIVISION §7 layer table. Measure `H_gap` with micrometer. Verify no"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "50×50 mm"
+          ],
+          "where": " individual layer thicknesses, or total stack height. | **Pour dielectric stack coupon** (50×50 mm) per ROBOTICS_DIVISION §7 layer table. Measure total stack height `H_gap` with mi"
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "0 mm",
+            "2 mm",
+            "50×50×3 mm",
+            "650 nm",
+            "5 µm",
+            "1 µm",
+            "100 kHz",
+            "10 MHz",
+            "1 hr",
+            "24 hr",
+            "20°",
+            "25°",
+            "30°",
+            "200 mm"
+          ],
+          "where": " filed clean. Ten gaps. Ten physical moves. No invented numbers. Discarded the held list (0 mm, 2 mm, 50×50×3 mm, 650 nm, 5 µm, 1 µm, 100 kHz, 10 MHz, 1 hr, 24 hr, 20°, 25°, 30°, 2"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795913047796,
+      "step": "S",
+      "filed": [
+        "Canon",
+        "Forge"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "5 A",
+            "20 A"
+          ],
+          "where": "Build a **power feedthrough coupon** (hermetic header or inductive coil pair); run 24 V / 5 A continuous + 20 A pulse; measure temp rise and isolation |\n| 7 | **Environmental seal "
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "20°C",
+            "50°C"
+          ],
+          "where": "teria | Draft the **Sheath environmental qualification plan**: IPX7 soak, thermal shock (-20°C to 50°C), Parylene C adhesion cross-hatch, silicone compression set, VOC sensor drift"
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "500 cycles",
+            "Forge cut"
+          ],
+          "where": "k/undock cycles | Run the **seating coupon** (Forge cut) on a reciprocating dock fixture: 500 cycles, measure dimensional shift and surface degradation |\n| 12 | **Fail-closed sprin"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795913690548,
+      "step": "S",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge",
+        "Warden"
+      ],
+      "held": [],
+      "dark": [],
+      "advanced": true
+    },
+    {
+      "at": 1795914383513,
+      "step": "T",
+      "filed": [
+        "Canon",
+        "Warden"
+      ],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "90°",
+            "12 mm",
+            "1.5 mm",
+            "300 mm"
+          ],
+          "where": " Machine a representative hollow segment from Drawing 001 torso cross-section (straight + 90° bend + branch tee). Name every dimension as a variable (e.g., `D_hollow`, `t_wall`, `R"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "90°",
+            "60°C",
+            "10°C",
+            "90%",
+            "1 hr",
+            "10 cycles"
+          ],
+          "where": "ollow conduit wall thickness | Drawing 001 — schematic only |\n| `R_bend` | Bend radius at 90° elbow | Drawing 001 — schematic only |\n| `A_branch` | Branch tee cross-section area | "
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "90°",
+            "12 mm",
+            "1.5 mm",
+            "300 mm",
+            "I cut"
+          ],
+          "where": " Machine a representative hollow segment from Drawing 001 torso cross-section (straight + 90° bend + branch tee + pocket-to-hollow transition). Name every dimension as a variable ("
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795915014171,
+      "step": "T",
+      "filed": [],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "90°",
+            "12 mm",
+            "1.5 mm",
+            "300 mm",
+            "60°C",
+            "10°C",
+            "90%",
+            "1 hr",
+            "10 cycles"
+          ],
+          "where": "cycles, hours. Protocol only.\n\n**Held items from last round (discarded per your order):**\n90°, 12 mm, 1.5 mm, 300 mm, 60°C, 10°C, 90%, 1 hr, 10 cycles — none are in the canon. Not "
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "90°",
+            "12 mm",
+            "1.5 mm",
+            "300 mm",
+            "60°C",
+            "10°C",
+            "90%",
+            "1 hr",
+            "10 cycles"
+          ],
+          "where": "ours. Drawing variables only.\n\n**Held items from last round (discarded per your order):**\n90°, 12 mm, 1.5 mm, 300 mm, 60°C, 10°C, 90%, 1 hr, 10 cycles — none are in the canon. Not "
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "90°",
+            "12 mm",
+            "1.5 mm",
+            "300 mm",
+            "60°C",
+            "10°C",
+            "90%",
+            "1 hr",
+            "10 cycles"
+          ],
+          "where": "tocol. No numbers until measured.\"\n\n**Held items from last round (discarded per order):**\n90°, 12 mm, 1.5 mm, 300 mm, 60°C, 10°C, 90%, 1 hr, 10 cycles — none are in the canon. Not "
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "90°",
+            "12 mm",
+            "1.5 mm",
+            "300 mm",
+            "60°C",
+            "10°C",
+            "90%",
+            "1 hr",
+            "10 cycles"
+          ],
+          "where": "s. Protocol only. No numbers.\n\n**Held items from last round (discarded per your order):**\n90°, 12 mm, 1.5 mm, 300 mm, 60°C, 10°C, 90%, 1 hr, 10 cycles — none are in the canon. Not "
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "90°",
+            "12 mm",
+            "1.5 mm",
+            "300 mm",
+            "60°C",
+            "10°C",
+            "90%",
+            "1 hr",
+            "10 cycles"
+          ],
+          "where": ". Vesper tests moisture/thermal. Warden witnesses.\n\n**Held from last round (discarded):** 90°, 12 mm, 1.5 mm, 300 mm, 60°C, 10°C, 90%, 1 hr, 10 cycles — none in canon. Not used.\n\n*"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795915638451,
+      "step": "T",
+      "filed": [
+        "Vesper",
+        "Canon",
+        "Quill",
+        "Forge"
+      ],
+      "held": [],
+      "dark": [
+        "Warden"
+      ],
+      "advanced": false
+    },
+    {
+      "at": 1795916276253,
+      "step": "T",
+      "filed": [],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "150 mm"
+          ],
+          "where": "ysical move that closes Step T for Vesper lane:**\n> **Cut a thermal-coupon test bar** — a 150 mm straight section of the hollow structural member (same stock, same wall thickness a"
+        },
+        {
+          "name": "Canon",
+          "numbers": [
+            "150 mm"
+          ],
+          "where": "n the lattice, not the conduit.\n9. **Thermal test coupon geometry** — Vesper calls for a \"150 mm straight section.\" That length, wall thickness, and end condition are not canon. Th"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "150 mm"
+          ],
+          "where": " method, how it maps to \"process heat\" the canon describes.\n5. Coupon geometry not drawn: 150 mm straight bar is Vesper's proposal. Drawing 001 shows curved limb/torso conduits. No"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "150 mm",
+            "10 mm",
+            "2 mm",
+            "0.5 mm",
+            "25.4 mm",
+            "3.2 mm"
+          ],
+          "where": "al move that closes Step T for Forge lane:\n> **Cut the first structural test coupon** — a 150 mm straight section of candidate limb conduit stock (same alloy, same OD/ID/wall as wi"
+        },
+        {
+          "name": "Warden",
+          "numbers": [
+            "150 mm",
+            "5 s",
+            "100 cycles"
+          ],
+          "where": "es Step T for Warden lane:\n> **Pour a thermal-wear coupon** — same hollow test bar stock (150 mm, same wall), instrumented for Vesper's thermal run, ADD:\n> - One braided McKibben b"
+        }
+      ],
+      "dark": [],
+      "advanced": false
+    },
+    {
+      "at": 1795916892302,
+      "step": "T",
+      "filed": [
+        "Canon",
+        "Warden"
+      ],
+      "held": [],
+      "dark": [
+        "Vesper",
+        "Quill",
+        "Forge"
+      ],
+      "advanced": false
+    },
+    {
+      "at": 1795917525554,
+      "step": "T",
+      "filed": [
+        "Vesper",
+        "Quill"
+      ],
+      "held": [
+        {
+          "name": "Forge",
+          "numbers": [
+            "We cut"
+          ],
+          "where": "nsions, no wall thicknesses, no conduit IDs, no surface areas, no flow paths.\n- Make law: We cut the hollow members from raw stock. Buy bolts, screws, stock plate, tube, raw metal."
+        }
+      ],
+      "dark": [
+        "Canon",
+        "Warden"
+      ],
+      "advanced": false
+    },
+    {
+      "at": 1795918155151,
+      "step": "T",
+      "filed": [
+        "Vesper",
+        "Canon"
+      ],
+      "held": [
+        {
+          "name": "Forge",
+          "numbers": [
+            "90°"
+          ],
+          "where": " raw stock (aluminum 6061-T6 plate, per buy list: stock plate). One straight section, one 90° branch, one micro-node pocket, one exhaust port. Dimensions recorded as built variable"
+        }
+      ],
+      "dark": [
+        "Quill",
+        "Warden"
+      ],
+      "advanced": false
+    },
+    {
+      "at": 1795918789781,
+      "step": "T",
+      "filed": [],
+      "held": [
+        {
+          "name": "Vesper",
+          "numbers": [
+            "150 mm",
+            "40–60°C",
+            "5–10 L/min",
+            "50 µm",
+            "100 µm",
+            "1.5 N",
+            "2–5 W",
+            "4×4 mm",
+            "6×6 mm",
+            "8×8 mm",
+            "60°C",
+            "5 W",
+            "10 W",
+            "15 W",
+            "90°"
+          ],
+          "where": "ss, internal diameter per zone (neck, torso, arm, hand) | Cut **first thermal coupon**: a 150 mm straight section of the torso hollow (Drawing 001 torso conduit) from raw stock (al"
+        },
+        {
+          "name": "Quill",
+          "numbers": [
+            "150 mm",
+            "50 µm",
+            "100 µm",
+            "1.5 N",
+            "2–5 W",
+            "4×4 mm",
+            "6×6 mm",
+            "8×8 mm",
+            "60°C",
+            "5 W",
+            "10 W",
+            "15 W",
+            "90°"
+          ],
+          "where": "iameter ID_hollow for neck, torso, arm, hand conduits | Cut **first geometry witness**: a 150 mm straight section of the torso hollow (Drawing 001 torso conduit) from raw stock (al"
+        },
+        {
+          "name": "Forge",
+          "numbers": [
+            "300 mm",
+            "20×12 mm",
+            "2.5 mm",
+            "16 mm",
+            "10 mm",
+            "12 mm",
+            "1.5 mm",
+            "150 mm",
+            "50×40×30 mm",
+            "25×25×10 mm",
+            "6×3 mm",
+            "8×8×2 mm",
+            "0.5 mm",
+            "1.5 N",
+            "45°",
+            "200 µm",
+            "6×2 mm",
+            "1 mm",
+            "0.05 mm",
+            "100 V",
+            "3 mm",
+            "2 mm",
+            "90°"
+          ],
+          "where": "lloy, temper, form (extrusion vs. drilled bar), source, cost, lead time | **Procure three 300 mm test lengths**: (a) 6061-T6 aluminum extrusion, rectangular, ~20×12 mm OD, 2.5 mm w"
+        }
+      ],
+      "dark": [
+        "Canon",
+        "Warden"
+      ],
       "advanced": false
     }
   ]

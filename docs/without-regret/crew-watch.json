@@ -7,7 +7,37 @@
     "sys-vascular-arm": 1795898163267,
     "sys-fm-failclosed": 1795898840003,
     "sys-fire-for-mm": 1795899497528,
-    "edge-earpiece": 1795899806070
+    "edge-earpiece": 1795899806070,
+    "sys-air-yield-care": 1795900137537,
+    "sys-dual-rail": 1795900783297,
+    "sys-acoustic-tactile": 1795901424155,
+    "stardust-pneumatics": 1795902098914,
+    "stardust-micro-nodes": 1795902731906,
+    "stardust-soft-touch": 1795903385403,
+    "stardust-tactile": 1795904029829,
+    "stardust-full": 1795904670442,
+    "cots-micro-compressor": 1795905321692,
+    "cots-prop-valve": 1795905957683,
+    "cots-iso-valve": 1795906653363,
+    "cots-fittings": 1795907260746,
+    "cots-mckibben-bladder": 1795907896412,
+    "cots-sheath-silicone": 1795908605831,
+    "cots-pvdf-film": 1795909206263,
+    "cots-litz-coil": 1795909822040,
+    "cots-lto-core": 1795910456421,
+    "cots-kinetic-scavenge": 1795911097161,
+    "cots-transponder": 1795911729717,
+    "edge-opensmell-mq135": 1795912367672,
+    "edge-aw-pulse-tether": 1795913023202,
+    "edge-cochlea-sound": 1795913655518,
+    "edge-aw-gloves": 1795914298085,
+    "int-t1": 1795914994828,
+    "int-t2": 1795915622902,
+    "int-t3": 1795916252208,
+    "int-t4": 1795916889497,
+    "int-t5": 1795917501638,
+    "int-t6": 1795918131090,
+    "int-t7": 1795918762568
   },
   "rounds": [
     {
@@ -246,6 +276,903 @@
             "37°C"
           ],
           "where": "single StarDust Mini (or representative actuator) through 1000+ advance/retract cycles at 37°C in saline, measuring displacement (laser vibrometer or high-mag video) vs. drive wave"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795900137537,
+      "product": "sys-air-yield-care",
+      "label": "Air-yield care-contact joint",
+      "percent": 73,
+      "filed": [
+        "Rina Okonkwo"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "200 ms",
+            "100 Hz",
+            "50 cycles",
+            "15%"
+          ],
+          "where": "t tasks without feedback. Valve bleed rate empties the bladder faster than human reflex (~200 ms). No central air trunk — micro-compressor local to joint, as record requires.\n\nOne "
+        },
+        {
+          "name": "Leo Brandt",
+          "numbers": [
+            "40%",
+            "400%",
+            "15%",
+            "0.6 MPa",
+            "50 mm",
+            "200 mm",
+            "74%"
+          ],
+          "where": "ed tube with integrated barbed ports.  \n\n**Why it raises the score:** Cuts part count by ~40%, eliminates a delamination failure mode at the bladder/braid interface, and keeps the "
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795900783297,
+      "product": "sys-dual-rail",
+      "label": "Dual-rail body vs mind power",
+      "percent": 73,
+      "filed": [
+        "Amir Hassan",
+        "Elena Voss"
+      ],
+      "held": [
+        {
+          "name": "Mara Chen",
+          "numbers": [
+            "2.7V",
+            "10s",
+            "0.5V",
+            "85°C",
+            "4.5V"
+          ],
+          "where": "body rail, switched per-zone via MOSFET array.\n\n**What changes:** One bank (e.g., 3× 500F 2.7V cells in series) + 6 MOSFETs replaces 6× per-zone capacitor assemblies. BOM drops ~12"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795901424155,
+      "product": "sys-acoustic-tactile",
+      "label": "Acoustic tactile return · no copper",
+      "percent": 72,
+      "filed": [
+        "Felix Ortega"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "10–20 dB",
+            "0.1°"
+          ],
+          "where": "xist yet (empirical 0%). Phase-shift demodulation recovers sub-wavelength displacement at 10–20 dB lower SNR, turning the same acoustic return into a usable control signal without "
+        },
+        {
+          "name": "Sophia Park",
+          "numbers": [
+            "64%",
+            "80%",
+            "200 kHz",
+            "300 kHz"
+          ],
+          "where": "R) and gives a single calibrated surface for both modalities. Perception score moves from 64% toward 80% if the single-layer SNR meets the coupon threshold.\n\nMust be true: PVDF fil"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795902098914,
+      "product": "stardust-pneumatics",
+      "label": "Stardust · muscle architecture",
+      "percent": 70,
+      "filed": [
+        "Leo Brandt"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "0–50 °C"
+          ],
+          "where": "a step pressure profile. Measure settling time, overshoot, and burst repeatability across 0–50 °C. No Sheath, no gloves, no maglev. Pass/fail on pressure error band and fail-closed"
+        },
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "30%",
+            "65%",
+            "78%",
+            "1.5 MPa",
+            "6 bar",
+            "0.5 Hz",
+            "15°",
+            "24 bar",
+            "5%",
+            "7 bar",
+            "1 Hz",
+            "2%"
+          ],
+          "where": "), and one failure mode (delamination under cyclic pressurization). Reduces BOM lines by ~30% for pneumatic sub-assemblies.\n\n**Why it raises score:** Current record names \"braided "
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795902731906,
+      "product": "stardust-micro-nodes",
+      "label": "Stardust · micro-nodes",
+      "percent": 78,
+      "filed": [
+        "Felix Ortega",
+        "Mara Chen"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "12 V",
+            "20%",
+            "20 to 60 °C",
+            "5%",
+            "1 kHz"
+          ],
+          "where": "ts, simpler BOM, safer fail-closed physics.\n\n**What must be true:** NV readout delivers ≥ 12 V into piezo capacitance (< 50 pF per node) with < 200 ns rise time across the Sheath a"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795903385403,
+      "product": "stardust-soft-touch",
+      "label": "Stardust · soft-touch",
+      "percent": 71,
+      "filed": [],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "30 s",
+            "2 mm"
+          ],
+          "where": "and, measure settling time and overshoot; then cut FM carrier, verify position hold for ≥ 30 s with ≤ 2 mm drift at fingertip. Pass/fail criterion written before power-on.\n\n**Missi"
+        },
+        {
+          "name": "Leo Brandt",
+          "numbers": [
+            "15 mm",
+            "280 mm",
+            "1.2 mm",
+            "6 mm",
+            "500 cycles"
+          ],
+          "where": "apse.  \n- Parylene C adhesion to the outer silicone skin survives repeated bending radii ≥15 mm without delamination.  \n- Zone micro-compressor flow/pressure envelope can charge th"
+        },
+        {
+          "name": "Felix Ortega",
+          "numbers": [
+            "300 mm",
+            "24 V",
+            "1.5 A",
+            "15 mm"
+          ],
+          "where": "ession (proximity rule) because the driver sits in the pelvic core, not a central trunk — 300 mm max cable to each compressor, still decentralized. EMI improves: one switching node"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795904029829,
+      "product": "stardust-tactile",
+      "label": "Stardust · tactile architecture",
+      "percent": 67,
+      "filed": [],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "0.1%",
+            "50 ms",
+            "1 kHz",
+            "100 ms"
+          ],
+          "where": "ves Parylene C wet-care cycling and pneumatic pressure range\n- Proportional valve leaks < 0.1% supply when de-energized (bleed path dominant)\n- FM carrier watchdog timeout < 50 ms "
+        },
+        {
+          "name": "Sophia Park",
+          "numbers": [
+            "64%"
+          ],
+          "where": " the ear still measures and never votes on valence.\n\nWhy it raises the score: the current 64% is capped by integration risk — four independent sensory edges each need power, shield"
+        },
+        {
+          "name": "Felix Ortega",
+          "numbers": [
+            "1 µs"
+          ],
+          "where": "nduits carry a clean, deterministic time-slot clock from pelvic core to both gloves with <1 µs jitter; the shared ASIC sample rate covers both gloves at the required tactile bandwi"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795904670442,
+      "product": "stardust-full",
+      "label": "Stardust · full matrix",
+      "percent": 71,
+      "filed": [],
+      "held": [
+        {
+          "name": "Sophia Park",
+          "numbers": [
+            "60%"
+          ],
+          "where": "safe measurement plan — that is a test gap, not a perception build change. My score stays 60%."
+        },
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "40%"
+          ],
+          "where": "e loop, one watchdog, one HOLD-on-carrier-drop path. Cuts micro-node firmware surface by ~40%, eliminates cross-fork race conditions at joint limits, and makes the vascular-isolati"
+        },
+        {
+          "name": "Leo Brandt",
+          "numbers": [
+            "37 °C",
+            "5 %"
+          ],
+          "where": "proves it: cast two identical bellows actuators, cycle one 10 k times at zone pressure in 37 °C water bath, measure force-stroke drift and Parylene adhesion — zero delamination, ≤ "
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795905321692,
+      "product": "cots-micro-compressor",
+      "label": "Joint-local micro-compressor · Parker / Nitto class",
+      "percent": 64,
+      "filed": [
+        "Elena Voss"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "42%",
+            "0-100%",
+            "10%",
+            "1 mm"
+          ],
+          "where": " continuous idle roar.\n\n**Why it raises my score:** The record's \"caution\" verdict and my 42% score stem from the open topology fork (per-joint vs. zone) and unspecified control ar"
+        },
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "15%",
+            "1 Hz",
+            "23 °C",
+            "37 °C",
+            "2 Hz"
+          ],
+          "where": "ssor now has a load line.\nMust be true: bladder burst ≥ 3× working pressure; hysteresis < 15% at 1 Hz; biocompatible surface per ISO 10993-5/10; bondable to 3D-printed rigid end-ca"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795905957683,
+      "product": "cots-prop-valve",
+      "label": "Proportional valve · Festo / Clippard class",
+      "percent": 72,
+      "filed": [
+        "Felix Ortega"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "200 Hz",
+            "10 kHz",
+            "5 ms",
+            "15 ms",
+            "10%"
+          ],
+          "where": "aware compliance.\n\nMust be true: valve datasheet confirms internal sense port bandwidth > 200 Hz and PWM frequency > 10 kHz; joint MCU has spare timer/ADC; carrier loss detection l"
+        },
+        {
+          "name": "Leo Brandt",
+          "numbers": [
+            "66%"
+          ],
+          "where": "cycle — by moving the noise source away from the trauma-aware interface. Score moves from 66% toward pass once the bench shows lower joint vibration with the restrictor in place.\n\n"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795906653363,
+      "product": "cots-iso-valve",
+      "label": "On/off isolation valve · bang-bang class",
+      "percent": 71,
+      "filed": [
+        "Elena Voss"
+      ],
+      "held": [],
+      "dark": [
+        "Amir Hassan",
+        "Leo Brandt"
+      ]
+    },
+    {
+      "at": 1795907260746,
+      "product": "cots-fittings",
+      "label": "Push-to-connect fittings + tube · standard OD",
+      "percent": 64,
+      "filed": [
+        "Amir Hassan",
+        "Felix Ortega"
+      ],
+      "held": [
+        {
+          "name": "Elena Voss",
+          "numbers": [
+            "4 mm",
+            "6 mm",
+            "40%",
+            "62%",
+            "74%"
+          ],
+          "where": "**Improvement: Consolidate to single OD (4 mm) with unified fitting family**\n\n**What changes:** Reduce tube/fitting SKUs from mixed"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795907896412,
+      "product": "cots-mckibben-bladder",
+      "label": "McKibben / silicone bladder muscle",
+      "percent": 69,
+      "filed": [],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "42%",
+            "60%"
+          ],
+          "where": " always vents the muscle; no held pressure, no software-dependent hold.\n\nScore rises from 42% toward 60% because the architecture now matches the record's hard requirement: \"physic"
+        },
+        {
+          "name": "Elena Voss",
+          "numbers": [
+            "6 bar"
+          ],
+          "where": "one coupons at Shore A20, A25, A30 — tensile, tear, compression set, 500-cycle fatigue at 6 bar."
+        },
+        {
+          "name": "Leo Brandt",
+          "numbers": [
+            "60%",
+            "15%",
+            "150 kPa"
+          ],
+          "where": "-cavity cast Pneunets per finger — one mold pour, no post-cure assembly. Cuts part count ~60% on the hand. Eliminates braid-angle tolerance stack that drives contraction variance.\n"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795908605831,
+      "product": "cots-sheath-silicone",
+      "label": "Platinum-cure sheath elastomer · Smooth-On Ecoflex / Dragon Skin class (platinum-cure)",
+      "percent": 72,
+      "filed": [],
+      "held": [],
+      "dark": [
+        "Elena Voss",
+        "Felix Ortega",
+        "Rina Okonkwo"
+      ]
+    },
+    {
+      "at": 1795909206263,
+      "product": "cots-pvdf-film",
+      "label": "PVDF piezo film · TE Connectivity piezo film (ex Measurement Specialties)",
+      "percent": 68,
+      "filed": [],
+      "held": [],
+      "dark": [
+        "Kai Nakamura",
+        "Sophia Park",
+        "Leo Brandt"
+      ]
+    },
+    {
+      "at": 1795909822040,
+      "product": "cots-litz-coil",
+      "label": "Planar Litz coil · New England Wire / industrial Litz stock",
+      "percent": 70,
+      "filed": [],
+      "held": [
+        {
+          "name": "Elena Voss",
+          "numbers": [
+            "60%",
+            "80%",
+            "0.5 mm"
+          ],
+          "where": "c strength + thickness) verified by design rule, not a process variable. Score moves from 60% → 80% once the co-mold geometry is drawn and the silicone grade is specified to meet t"
+        },
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "85A",
+            "90A",
+            "5 kV",
+            "1,000h",
+            "85 °C",
+            "85 %",
+            "450 %",
+            "0.35–0.45 mm",
+            "0.03 mm",
+            "60 °C",
+            "60 s"
+          ],
+          "where": "he sheath from two-part platinum-cure silicone to a single-pass extruded TPU over-jacket (85A–90A, medical-grade, halogen-free). One material, one continuous operation, no pot-life"
+        },
+        {
+          "name": "Leo Brandt",
+          "numbers": [
+            "3 MPa"
+          ],
+          "where": "e. The coil sits in a sacrificial mandrel; liquid silicone (Shore 00-30 target, tensile ≥ 3 MPa, tear ≥ 15 kN/m) is injected around it and the flare's inner radius simultaneously. "
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795910456421,
+      "product": "cots-lto-core",
+      "label": "LTO sovereign core · Toshiba SCiB (LTO) class cells",
+      "percent": 71,
+      "filed": [
+        "Leo Brandt"
+      ],
+      "held": [
+        {
+          "name": "Elena Voss",
+          "numbers": [
+            "3 mm",
+            "0.1 mm"
+          ],
+          "where": "survives 2000-cycle compression creep at pack temperature without losing rib height below 3 mm creepage. Mold tool allows 0.1 mm rib tolerance.\n\nOne move that proves it: first-arti"
+        },
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "85A",
+            "0.8 mm",
+            "1.2 mm",
+            "45–55 °C",
+            "1000 V",
+            "20 °C",
+            "60 °C",
+            "500 h",
+            "85%",
+            "15 MPa",
+            "100 V",
+            "0–500 N",
+            "0.1 Hz",
+            "1000 cycles",
+            "10 µA"
+          ],
+          "where": "ell) into a single overmolded TPU grade (e.g., Lubrizol Estane 58244 or BASF Elastollan 1185A10V) at 85A Shore, 0.8 mm uniform wall with 1.2 mm ribs over cell flats. Removes adhesi"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795911097161,
+      "product": "cots-kinetic-scavenge",
+      "label": "PVDF kinetic scavenge path",
+      "percent": 68,
+      "filed": [
+        "Leo Brandt"
+      ],
+      "held": [
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "150 °C",
+            "85%",
+            "25–50 µm"
+          ],
+          "where": "ries) with published modulus (~2–3 GPa), Shore D (~78), and max continuous service temp (~150 °C) in the BOM, replacing the generic \"Christman · TE / Kureha class film\" line. This "
+        },
+        {
+          "name": "Sophia Park",
+          "numbers": [
+            "62%"
+          ],
+          "where": "h; perception is not in the critical path for harvest, routing, or interface. Score stays 62%."
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795911729717,
+      "product": "cots-transponder",
+      "label": "Passive micro transponder · RFID / NFC class",
+      "percent": 71,
+      "filed": [
+        "Amir Hassan",
+        "Elena Voss"
+      ],
+      "held": [
+        {
+          "name": "Felix Ortega",
+          "numbers": [
+            "85%"
+          ],
+          "where": "y slot.\n\nWhy it raises the score: Closes the only electrical gap on the record (fit 71% → 85%+) by proving the passive tag survives the node's own parasitics.\n\nMust be true: Node M"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795912367672,
+      "product": "edge-opensmell-mq135",
+      "label": "OpenSmell VOC Detector — Nano + MQ-135 + fan",
+      "percent": 69,
+      "filed": [
+        "Sophia Park"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "100 ms",
+            "25 kHz",
+            "64%"
+          ],
+          "where": "er.\n\nImprovement: define the control interface in the product record — loop period (e.g., 100 ms), ADC averaging (e.g., 8 samples), fan PWM frequency (e.g., 25 kHz), and a software"
+        },
+        {
+          "name": "Felix Ortega",
+          "numbers": [
+            "3.3 V"
+          ],
+          "where": "not file a valid improvement until the product record specifies: Nano supply rail (5 V or 3.3 V), MQ-135 heater and signal currents, fan PWM voltage and max current, USB-C PD contr"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795913023202,
+      "product": "edge-aw-pulse-tether",
+      "label": "AlphaWolf Pulse Tether",
+      "percent": 63,
+      "filed": [],
+      "held": [
+        {
+          "name": "Sophia Park",
+          "numbers": [
+            "38%"
+          ],
+          "where": "on block. No perception modality, sample rate, or edge DSP path is specified. Score stays 38% until those facts exist."
+        },
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "10 ms",
+            "1 kHz",
+            "45°",
+            "6 dB",
+            "2 ms"
+          ],
+          "where": " design exists to score.\n\nImprovement: Define the control contract in the datasheet — max 10 ms end-to-end latency (PPG/motion → MCU Safety Gate → stim DAC), 1 kHz minimum control "
+        },
+        {
+          "name": "Felix Ortega",
+          "numbers": [
+            "30%",
+            "1 dB",
+            "150 kHz",
+            "30 MHz"
+          ],
+          "where": "assives, 1 LDO, 1 crystal, and 1 RF shield can. PCB area for the radio subsystem shrinks ~30%. Assembly loses two pick-and-place steps and one reflow zone for the shield. The MCU S"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795913655518,
+      "product": "edge-cochlea-sound",
+      "label": "Silicon Cochlea + Christman_Sound edge DSP",
+      "percent": 72,
+      "filed": [
+        "Sophia Park",
+        "Felix Ortega"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "64%"
+          ],
+          "where": "ify a stability margin, sampling schedule, or impedance interface — so the score stays at 64%.\n\nBlocker to close first: publish the cochlea channel update rate (samples/s per chann"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795914298085,
+      "product": "edge-aw-gloves",
+      "label": "AlphaWolf PVDF sensory gloves",
+      "percent": 66,
+      "filed": [],
+      "held": [
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "23 °C"
+          ],
+          "where": "erial property disclosure.\n\nRequired from vendor datasheet: Shore A/D, tensile modulus at 23 °C, and max continuous service temperature for the exact film grade supplied.\n\nOne move"
+        },
+        {
+          "name": "Sophia Park",
+          "numbers": [
+            "200 kHz",
+            "100 kHz",
+            "1 Hz",
+            "1 mm",
+            "10 dB"
+          ],
+          "where": "-voltage → HF acoustic pulse return across the glove-to-Sheath material gap. Sample rate: 200 kHz minimum to resolve the acoustic round-trip at hand scale. Edge DSP path: bandpass "
+        },
+        {
+          "name": "Felix Ortega",
+          "numbers": [
+            "3×3 mm",
+            "30 %",
+            "12 µA",
+            "3 µA",
+            "0.1–10 Hz",
+            "1.8–3.6 V",
+            "1 kHz",
+            "20 dB"
+          ],
+          "where": "ove.**\n\n**What it changes:** Collapses 6–8 passives, 2 ICs, and a flex-PCB layer into one 3×3 mm QFN. Cuts BOM cost ~30 %, assembly steps by two reflow cycles, and standby current "
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795914994828,
+      "product": "int-t1",
+      "label": "Integration T1 · Quiet mm-scale motion",
+      "percent": 60,
+      "filed": [],
+      "held": [
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "0.25 mm",
+            "85A",
+            "35 MPa",
+            "40 °C",
+            "30 to 80 °C",
+            "0.3 mm",
+            "40 to 100 °C",
+            "85%",
+            "98%",
+            "0.5 mm",
+            "2 Hz",
+            "1.5 bar",
+            "100 mm"
+          ],
+          "where": "ys at 60% and empirical at 0%.\n\nImprovement: Specify the Sheath air-gap layer as a single 0.25 mm TPU film (Shore 85A, tensile modulus ~35 MPa, Tg -40 °C, continuous use -30 to 80 "
+        },
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "10 %",
+            "1 kHz",
+            "5 %"
+          ],
+          "where": "est plan. Excite each joint compressor with a pseudorandom pressure sequence (amplitude ≤ 10 % of supply), log pressure and joint angle at ≥ 1 kHz, fit a second-order model with ra"
+        },
+        {
+          "name": "Rina Okonkwo",
+          "numbers": [
+            "0.5 W",
+            "12 V",
+            "0.2 L/min",
+            "1.5 bar"
+          ],
+          "where": "and a date exist.\n\nImprovement: qualify one alternate COTS micro-compressor (e.g., Parker 0.5 W diaphragm pump, 12 V, 0.2 L/min, 1.5 bar) that fits the mm-scale envelope and can be"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795915622902,
+      "product": "int-t2",
+      "label": "Integration T2 · Handshake pressure map",
+      "percent": 64,
+      "filed": [
+        "Sophia Park"
+      ],
+      "held": [
+        {
+          "name": "Amir Hassan",
+          "numbers": [
+            "50%"
+          ],
+          "where": "the PVDF-to-Sheath acoustic path. Without these, no controller can be synthesized and the 50% score stands.\n\n**Improvement:** Define the minimal control interface contract in `src/"
+        },
+        {
+          "name": "Rina Okonkwo",
+          "numbers": [
+            "12 mm",
+            "0–150 kPa",
+            "24 VDC",
+            "50%"
+          ],
+          "where": " MPN for a PVDF film sensor with the required d33 and thickness, and a micro-compressor (≤12 mm OD, 0–150 kPa, 24 VDC) with stock lead time, or the score stays at 50%."
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795916252208,
+      "product": "int-t3",
+      "label": "Integration T3 · Arm crush / vascular cut",
+      "percent": 60,
+      "filed": [
+        "Amir Hassan"
+      ],
+      "held": [
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "85A",
+            "90A",
+            "40 MPa",
+            "40°C",
+            "10 bar",
+            "70 MPa",
+            "100°C",
+            "0.05 mm",
+            "300 mm",
+            "12 bar",
+            "25°C",
+            "20°C"
+          ],
+          "where": "lti-vendor availability.\n\nWhat must be true for it to hold:\n- Vascular sleeve: TPU, Shore 85A–90A, tensile ≥ 40 MPa, Tg ≤ -40°C, burst ≥ 10 bar, biocompatible grade (e.g., Lubrizol"
+        },
+        {
+          "name": "Rina Okonkwo",
+          "numbers": [
+            "35%",
+            "0 bar"
+          ],
+          "where": "); assembly steps drop from ~18 to ~6; fixture count cut in half; BOM cost per arm falls ~35%.\n\nWhat must be true: the COTS pump's wetted materials survive the vascular simulant; i"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795916889497,
+      "product": "int-t4",
+      "label": "Integration T4 · Chassis power kill",
+      "percent": 62,
+      "filed": [],
+      "held": [
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "30%",
+            "94 V",
+            "220 °C",
+            "200 °C",
+            "0.05 mm",
+            "1000 h"
+          ],
+          "where": "ame grade that replaces the current multi-piece potting + gasket stack. Candidate family: 30% glass-filled PPS (e.g., Ryton R-4-02 or Torelina A504X90) — UL 94 V-0, CTI 600, Tg > 2"
+        },
+        {
+          "name": "Rina Okonkwo",
+          "numbers": [
+            "63 A",
+            "23A",
+            "98%",
+            "75%",
+            "35 mm"
+          ],
+          "where": "assis power-cut fixture with a COTS IEC 60947-3 load-break switch module (DIN-rail mount, 63 A, AC-23A) and a standard M12 4-pin connector for the Sheath air-gap command link. Remo"
+        },
+        {
+          "name": "Elena Voss",
+          "numbers": [
+            "12 V"
+          ],
+          "where": "ay (custom manifold, custom brackets, custom fittings, custom harness) with a single COTS 12 V diaphragm pump (e.g., Parker T1-12 or equivalent) and a laser-cut acrylic manifold bl"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795917501638,
+      "product": "int-t5",
+      "label": "Integration T5 · Hardware malware on body bus",
+      "percent": 60,
+      "filed": [
+        "Amir Hassan",
+        "Rina Okonkwo"
+      ],
+      "held": [
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "48%"
+          ],
+          "where": "s cannot verify the isolation barrier survives the duty cycle, so the lane score stays at 48%.\n\nRequired fact: Sheath air-gap material datasheet with grade family and the five prop"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795918131090,
+      "product": "int-t6",
+      "label": "Integration T6 · Heavy fall / kinetic slam",
+      "percent": 62,
+      "filed": [
+        "Amir Hassan",
+        "Elena Voss"
+      ],
+      "held": [
+        {
+          "name": "Rina Okonkwo",
+          "numbers": [
+            "25×10 mm",
+            "40%",
+            "0.1 mm"
+          ],
+          "where": "om Halbach array and machined compression fixture with a COTS pot-magnet stack (e.g., 3× Ø25×10 mm N42 in mild steel cups) and a laser-cut shim pack for preload. Same opposing-pola"
+        }
+      ],
+      "dark": []
+    },
+    {
+      "at": 1795918762568,
+      "product": "int-t7",
+      "label": "Integration T7 · Being swap under umbrella",
+      "percent": 60,
+      "filed": [
+        "Amir Hassan",
+        "Rina Okonkwo"
+      ],
+      "held": [
+        {
+          "name": "Kai Nakamura",
+          "numbers": [
+            "30%",
+            "220°C",
+            "98%",
+            "80°C",
+            "20 Hz"
+          ],
+          "where": "rame that meets the same mechanical envelope.\n\nChange: Specify a glass-filled PA66 (e.g., 30% GF, UL94 V-0, Tg ~220°C, Shore D 85, tensile modulus ~9 GPa) for the chassis profile i"
         }
       ],
       "dark": []

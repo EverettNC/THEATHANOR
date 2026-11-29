@@ -19,6 +19,8 @@ import { inventedQuantities, physicalClaims } from "@/lib/without-regret/office-
 import { dropCanned } from "@/lib/without-regret/canned";
 import type { OfficeNote, OfficeVault } from "@/lib/without-regret/types";
 import { PRODUCT_CATALOG } from "./product-catalog";
+import { readApprovals } from "./approvals.server";
+import { scoreWithApproved } from "./accepted.server";
 import { VERDICT_THRESHOLDS, type LabEvaluation, type SpecialistScore } from "./types";
 
 const BAR = VERDICT_THRESHOLDS.mustPrescribeBelow;
@@ -131,11 +133,13 @@ async function crewRound(focus?: string): Promise<CrewRound | { stopped: string 
   // Oldest-checked product still under the bar. Scoring is the lab's own evaluator.
   let pick: { id: string; label: string; ev: LabEvaluation; at: number } | null = null;
   const failed: string[] = [];
+  // The crew works the design as it stands, including what Everett approved into it.
+  const approvals = await readApprovals();
   for (const e of PRODUCT_CATALOG) {
     if (NOT_THIS_DESK.has(e.id)) continue;
     let ev: LabEvaluation;
     try {
-      ev = e.run();
+      ev = scoreWithApproved(e, approvals);
     } catch (err) {
       failed.push(`${e.id}: ${err instanceof Error ? err.message : String(err)}`);
       continue;

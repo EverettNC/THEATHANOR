@@ -16,6 +16,12 @@ export type Approval = {
   at: number;
   source: string;
   withdrawnAt?: number;
+  /** "design": Everett approves the design as it stands. "improvement": he approves a
+   *  filed improvement into the product's design record, and the lab re-scores it. */
+  kind?: "design" | "improvement";
+  /** For an improvement: the filed note it came from, and its full text as approved. */
+  noteId?: string;
+  text?: string;
 };
 
 const FILE = join(process.cwd(), "docs/lab/approvals.json");
@@ -34,9 +40,16 @@ async function save(list: Approval[]) {
   await writeFile(FILE, `${JSON.stringify(list, null, 2)}\n`, "utf8");
 }
 
-export async function approve(product: string, what: string): Promise<Approval> {
+export async function approve(
+  product: string,
+  what: string,
+  improvement?: { noteId: string; text: string },
+): Promise<Approval> {
   if (!product.trim() || !what.trim()) throw new Error("An approval needs the product and what is approved.");
   const list = await readApprovals();
+  if (improvement && list.some((x) => x.noteId === improvement.noteId && !x.withdrawnAt)) {
+    throw new Error("That improvement is already approved.");
+  }
   const a: Approval = {
     id: `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
     product: product.trim(),
@@ -44,6 +57,8 @@ export async function approve(product: string, what: string): Promise<Approval> 
     by: "Everett",
     at: Date.now(),
     source: "Everett, Test results page",
+    kind: improvement ? "improvement" : "design",
+    ...(improvement ? { noteId: improvement.noteId, text: improvement.text } : {}),
   };
   await save([...list, a]);
   return a;

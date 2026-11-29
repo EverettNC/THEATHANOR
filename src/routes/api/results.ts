@@ -7,6 +7,7 @@ import { readWatch, SPINE } from "@/lib/without-regret/watch.server";
 import { readCrewWatch } from "@/lib/lab/crew-watch.server";
 import type { OfficeVault } from "@/lib/without-regret/types";
 import { readApprovals } from "@/lib/lab/approvals.server";
+import { approvedImprovements, scoreWithApproved } from "@/lib/lab/accepted.server";
 
 type Seen = { filed: string[]; held: { name: string }[]; dark: string[] };
 
@@ -38,9 +39,11 @@ export const Route = createFileRoute("/api/results")({
   server: {
     handlers: {
       GET: async () => {
+        const approvals = await readApprovals();
         const products = PRODUCT_CATALOG.map((e) => {
           try {
-            const ev = e.run();
+            // Scored with any improvements Everett approved into the design.
+            const ev = scoreWithApproved(e, approvals);
             return {
               id: e.id,
               label: e.label,
@@ -49,6 +52,7 @@ export const Route = createFileRoute("/api/results")({
               empirical: ev.empiricalPercent,
               verdict: ev.verdict,
               blockers: ev.blockers.slice(0, 3),
+              improvementsApproved: approvedImprovements(e.id, approvals).length,
             };
           } catch (err) {
             return { id: e.id, label: e.label, family: e.family, error: err instanceof Error ? err.message : String(err) };
@@ -62,13 +66,25 @@ export const Route = createFileRoute("/api/results")({
         const filings = vault.notebook
           .filter((n) => n.tags.includes("watch"))
           .slice(0, 20)
-          .map((n) => ({ id: n.id, title: n.title, body: n.body, at: n.createdAt, crew: n.tags.includes("crew") }));
-        const approvals = await readApprovals();
+          .map((n) => ({
+            id: n.id,
+            title: n.title,
+            body: n.body,
+            at: n.createdAt,
+            crew: n.tags.includes("crew"),
+            approved: approvals.some((a) => a.noteId === n.id && !a.withdrawnAt),
+          }));
         const people = [
           ...roster("Without Regret floor", floor.rounds.slice(-20)),
           ...roster("Mara's eight", crew.rounds.slice(-20)),
         ];
+        // Every crew improvement still waiting on Everett, newest first.
+        const waiting = vault.notebook
+          .filter((n) => n.tags.includes("crew") && !approvals.some((a) => a.noteId === n.id && !a.withdrawnAt))
+          .slice(0, 40)
+          .map((n) => ({ id: n.id, title: n.title, body: n.body, at: n.createdAt, product: n.tags[n.tags.length - 1] }));
         return Response.json({
+          waiting,
           approvals,
           people,
           bar: VERDICT_THRESHOLDS.mustPrescribeBelow,
